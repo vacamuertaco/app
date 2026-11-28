@@ -80,6 +80,7 @@ renombraron a la versión que quedó registrada:
 | `20261128175001_seed_secciones_y_geografia`    | aplicada | pendiente de aprobación |
 | `20261128175004_seed_tipos_aviso`              | aplicada | pendiente de aprobación |
 | `20261128175012_seed_rubros_servicios`         | aplicada | pendiente de aprobación |
+| `20261128203314_fix_publico_rubros_servicios`  | aplicada | pendiente de aprobación (se aplica después del seed; corrige `publico` según DA-06) |
 
 - **Baseline `create_waitlist`:** la tabla la creó la landing y existe en ambos proyectos con
   versiones distintas (producción `20261117175508`, staging `20261117200133`). En staging se alineó

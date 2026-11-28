@@ -28,9 +28,9 @@ select results_eq($$select nombre from public.categoria order by orden$$,
            ('Gastronomía y catering'), ('Seguridad'), ('Limpieza'), ('Talleres'), ('Alquiler de equipos')$$,
   'los ocho rubros de Servicios');
 select results_eq($$select nombre from public.categoria where publico = 'empresas' order by orden$$,
-  $$values ('Mantenimiento industrial'), ('Transporte de personal'), ('Transporte de cargas')$$,
-  'publico=empresas (provisorio)');
-select is((select count(*)::int from public.categoria where publico = 'ambos'), 5, 'publico=ambos para el resto (provisorio)');
+  $$values ('Mantenimiento industrial'), ('Transporte de personal'), ('Transporte de cargas'), ('Alquiler de equipos')$$,
+  'publico=empresas (DA-06)');
+select is((select count(*)::int from public.categoria where publico = 'ambos'), 4, 'publico=ambos para los otros cuatro (DA-06)');
 select is((select count(*)::int from public.categoria where publico is null), 0, 'todos los rubros de Servicios tienen publico');
 
 select is((select count(*)::int from public.localidad where slug = 'anelo'), 1, 'slug de Añelo sin tilde ni eñe');
