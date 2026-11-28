@@ -33,6 +33,12 @@ la de `turbo-ignore` en ambos `vercel.json`.
 
 Los proyectos de us-east-1 (`xdpr…`, `lozd…`) están en desuso y **no se borran**.
 
+## Operación
+
+- **Pausas por inactividad (plan Free):** [keep-alive-supabase.md](keep-alive-supabase.md) (mitigación
+  programada, secretos y alertas) y [restaurar-proyecto-pausado.md](restaurar-proyecto-pausado.md)
+  (procedimiento de restauración). La solución definitiva es Supabase Pro antes del lanzamiento.
+
 ## Variables
 
 | Variable                               | Dónde            | Secreta |
