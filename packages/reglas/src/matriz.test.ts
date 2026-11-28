@@ -90,6 +90,24 @@ describe("matriz del aviso: consistencia", () => {
     expect(paresEstadosAviso().map(norm).sort()).toEqual(esperado.map(norm).sort());
   });
 
+  it("PRD §8.5 en los datos: entrar a pendiente o rechazada vacía vence_en; solo aprobar, renovar y publicar sin precio lo calculan", () => {
+    for (const f of TRANSICIONES_AVISO) {
+      if (f.destino === "pendiente" || f.destino === "rechazada") {
+        expect(f.vencimiento, `${f.origen}+${f.evento}`).toBe("vaciar");
+      }
+    }
+    const calculan = TRANSICIONES_AVISO.filter((f) => f.vencimiento === "calcular").map((f) => `${f.origen}+${f.evento}:${f.tipos}`);
+    expect(calculan.sort()).toEqual(
+      ["borrador+publicar:sin_precio", "nuevo+publicar:sin_precio", "pendiente+aprobar:todos", "vencida+renovar:todos"].sort(),
+    );
+  });
+
+  it("publicar y enviar fijan enviado_en", () => {
+    for (const f of TRANSICIONES_AVISO) {
+      expect(f.fijaEnvio, `${f.origen}+${f.evento}`).toBe(f.evento === "publicar" || f.evento === "enviar");
+    }
+  });
+
   it("los pares no se repiten", () => {
     const pares = paresEstadosAviso().map((p) => `${p[0]}>${p[1]}`);
     expect(new Set(pares).size).toBe(pares.length);

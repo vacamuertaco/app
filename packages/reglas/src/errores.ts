@@ -1,9 +1,7 @@
 /** Errores tipados de las máquinas de estado. */
 export const CODIGOS_ERROR = [
-  /** No existe la transición (origen, evento) en la matriz. */
+  /** No existe la transición (origen, evento) para este tipo en la matriz. */
   "transicion_invalida",
-  /** La transición existe pero no para este tipo (por ejemplo `publicar` directo con precio). */
-  "tipo_no_permitido",
   /** La categoría de actor no puede disparar este evento. */
   "actor_no_permitido",
   /** `rechazar` sin motivo. */

@@ -41,6 +41,7 @@ const ESPERADO: Array<{
   { origen: "nuevo", evento: "guardar_borrador", destino: "borrador", actores: ["anunciante"], tipos: ["simple", "destacado", "premium"] },
   { origen: "nuevo", evento: "publicar", destino: "pendiente", actores: ["anunciante"], tipos: ["destacado", "premium"] },
   { origen: "nuevo", evento: "publicar", destino: "activa", actores: ["anunciante"], tipos: ["simple"] },
+  { origen: "borrador", evento: "publicar", destino: "pendiente", actores: ["anunciante"], tipos: ["destacado", "premium"] },
   { origen: "borrador", evento: "publicar", destino: "activa", actores: ["anunciante"], tipos: ["simple"] },
   { origen: "borrador", evento: "enviar", destino: "pendiente", actores: ["anunciante"], tipos: ["simple", "destacado", "premium"] },
   { origen: "pendiente", evento: "aprobar", destino: "activa", actores: ["backoffice"], tipos: ["simple", "destacado", "premium"] },
@@ -82,15 +83,13 @@ describe("aviso: matriz completa (7 orígenes × 12 eventos × 3 tipos)", () => 
 
   it.each(casos)("%s + %s (%s)", (origen, evento, tipo) => {
     const valida = VALIDAS.find((v) => v.origen === origen && v.evento === evento && v.tipo === tipo);
-    const existeParaOtroTipo = ESPERADO.some((v) => v.origen === origen && v.evento === evento);
     const actor = valida?.actores[0] ?? "backoffice";
     const r = transicionarAviso(origen, evento, ctxValido(tipo, actor));
 
     if (valida) {
       expect(r).toMatchObject({ ok: true, estado: valida.destino });
     } else {
-      const codigo = existeParaOtroTipo ? "tipo_no_permitido" : "transicion_invalida";
-      expect(r).toEqual({ ok: false, error: { codigo, origen, evento } });
+      expect(r).toEqual({ ok: false, error: { codigo: "transicion_invalida", origen, evento } });
     }
   });
 
@@ -185,7 +184,7 @@ describe("aviso: motivo obligatorio al rechazar", () => {
 
   it("guarda el motivo sin espacios sobrantes", () => {
     const r = transicionarAviso("pendiente", "rechazar", ctxValido("premium", "backoffice", { motivo: "  Precio engañoso  " }));
-    expect(r).toEqual({ ok: true, estado: "rechazada", efectos: { motivoRechazo: "Precio engañoso" } });
+    expect(r).toEqual({ ok: true, estado: "rechazada", efectos: { motivoRechazo: "Precio engañoso", venceEn: null } });
   });
 });
 
@@ -213,26 +212,43 @@ describe("aviso: vencer solo cuando vence_en < ahora (job diario)", () => {
 describe("aviso: efectos de cada transición", () => {
   const masDuracion = (t: NombreTipo) => (t === "simple" ? MAS_15 : MAS_30);
 
-  it.each(["nuevo", "borrador"] as const)("publicar Simple desde %s: publicado_en = ahora, vence_en = hoy + 15", (origen) => {
-    expect(transicionarAviso(origen, "publicar", ctxValido("simple", "anunciante", { pago: null }))).toEqual({
-      ok: true,
-      estado: "activa",
-      efectos: { publicadoEn: AHORA, venceEn: MAS_15 },
-    });
-  });
+  it.each(["nuevo", "borrador"] as const)(
+    "publicar Simple desde %s: activa con enviado_en, publicado_en = ahora y vence_en = hoy + 15",
+    (origen) => {
+      expect(transicionarAviso(origen, "publicar", ctxValido("simple", "anunciante", { pago: null }))).toEqual({
+        ok: true,
+        estado: "activa",
+        efectos: { enviadoEn: AHORA, publicadoEn: AHORA, venceEn: MAS_15 },
+      });
+    },
+  );
 
-  it.each(DE_PAGO)("publicar %s desde nuevo: pendiente y crea un pago pendiente por el precio", (tipo) => {
-    expect(transicionarAviso("nuevo", "publicar", ctxValido(tipo, "anunciante", { pago: null }))).toEqual({
-      ok: true,
-      estado: "pendiente",
-      efectos: { crearPago: { estado: "pendiente", montoArs: TIPOS[tipo].precioArs } },
-    });
-  });
+  it.each(DE_PAGO.flatMap((t) => (["nuevo", "borrador"] as const).map((o) => [t, o] as const)))(
+    "publicar %s desde %s: pendiente, enviado_en = ahora, vence_en vacío y pago pendiente por el precio",
+    (tipo, origen) => {
+      expect(transicionarAviso(origen, "publicar", ctxValido(tipo, "anunciante", { pago: null }))).toEqual({
+        ok: true,
+        estado: "pendiente",
+        efectos: {
+          enviadoEn: AHORA,
+          venceEn: null,
+          crearPago: { estado: "pendiente", montoArs: TIPOS[tipo].precioArs },
+        },
+      });
+    },
+  );
 
-  it.each(NOMBRES_TIPO)("enviar (%s): crea pago solo si el tipo tiene precio", (tipo) => {
+  it.each(NOMBRES_TIPO)("enviar (%s): pendiente, enviado_en = ahora, vence_en vacío y pago solo si hay precio", (tipo) => {
     const r = transicionarAviso("borrador", "enviar", ctxValido(tipo, "anunciante", { pago: null }));
-    const efectos = tipo === "simple" ? {} : { crearPago: { estado: "pendiente", montoArs: TIPOS[tipo].precioArs } };
-    expect(r).toEqual({ ok: true, estado: "pendiente", efectos });
+    const pago = tipo === "simple" ? {} : { crearPago: { estado: "pendiente", montoArs: TIPOS[tipo].precioArs } };
+    expect(r).toEqual({ ok: true, estado: "pendiente", efectos: { enviadoEn: AHORA, venceEn: null, ...pago } });
+  });
+
+  it.each(NOMBRES_TIPO)("enviar desde nuevo (%s) sigue siendo inválido", (tipo) => {
+    expect(transicionarAviso("nuevo", "enviar", ctxValido(tipo, "anunciante"))).toEqual({
+      ok: false,
+      error: { codigo: "transicion_invalida", origen: "nuevo", evento: "enviar" },
+    });
   });
 
   it.each(NOMBRES_TIPO)("guardar_borrador (%s): sin cobro ni fechas", (tipo) => {
@@ -305,8 +321,8 @@ describe("aviso: efectos de cada transición", () => {
     // Precio vigente distinto del original: el pago nuevo usa el que llega por parámetro.
     const vigente: TipoAviso = { ...TIPOS[tipo], precioArs: tipo === "simple" ? 0 : TIPOS[tipo].precioArs + 2000 };
     const r = transicionarAviso("vencida", "republicar", { ...ctxValido(tipo, "anunciante"), tipo: vigente });
-    const efectos = tipo === "simple" ? {} : { crearPago: { estado: "pendiente", montoArs: vigente.precioArs } };
-    expect(r).toEqual({ ok: true, estado: "pendiente", efectos });
+    const pago = tipo === "simple" ? {} : { crearPago: { estado: "pendiente", montoArs: vigente.precioArs } };
+    expect(r).toEqual({ ok: true, estado: "pendiente", efectos: { venceEn: null, ...pago } });
   });
 
   it("la duración sale del tipo, no está fija en el código", () => {
@@ -322,6 +338,30 @@ describe("aviso: efectos de cada transición", () => {
   });
 });
 
+describe("aviso: vence_en (PRD §8.5)", () => {
+  it.each(VALIDAS.filter((v) => v.destino === "pendiente" || v.destino === "rechazada").map((v) => [v.origen, v.evento, v.destino, v.tipo] as const))(
+    "%s + %s → %s (%s) deja vence_en vacío",
+    (origen, evento, _destino, tipo) => {
+      const r = transicionarAviso(origen, evento, ctxValido(tipo, VALIDAS.find((v) => v.origen === origen && v.evento === evento && v.tipo === tipo)!.actores[0]!));
+      expect(r.ok && r.efectos.venceEn).toBeNull();
+    },
+  );
+
+  it("solo aprobar, renovar y publicar sin precio fijan vence_en", () => {
+    const fijan = VALIDAS.filter((v) => {
+      const r = transicionarAviso(v.origen, v.evento, ctxValido(v.tipo, v.actores[0]!));
+      return r.ok && r.efectos.venceEn instanceof Date;
+    }).map((v) => `${v.evento}:${v.tipo}`);
+    expect(new Set(fijan)).toEqual(
+      new Set([
+        "aprobar:simple", "aprobar:destacado", "aprobar:premium",
+        "renovar:simple", "renovar:destacado", "renovar:premium",
+        "publicar:simple",
+      ]),
+    );
+  });
+});
+
 describe("aviso: orden de validación (el primer error gana)", () => {
   it("actor antes que pago", () => {
     expect(transicionarAviso("pendiente", "aprobar", ctxValido("premium", "anunciante", { pago: null }))).toMatchObject({
@@ -329,10 +369,12 @@ describe("aviso: orden de validación (el primer error gana)", () => {
     });
   });
 
-  it("tipo antes que actor", () => {
-    expect(transicionarAviso("borrador", "publicar", ctxValido("premium", "sistema"))).toMatchObject({
-      error: { codigo: "tipo_no_permitido" },
-    });
+  it("transición antes que actor: activa → rechazada con precio es inválida para cualquier actor", () => {
+    for (const actor of CATEGORIAS_ACTOR) {
+      expect(transicionarAviso("activa", "rechazar", ctxValido("premium", actor))).toMatchObject({
+        error: { codigo: "transicion_invalida" },
+      });
+    }
   });
 
   it("motivo antes que pago", () => {

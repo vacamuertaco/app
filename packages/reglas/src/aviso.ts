@@ -57,6 +57,8 @@ export interface FilaTransicionAviso {
   readonly destino: EstadoAviso;
   readonly actores: readonly CategoriaActor[];
   readonly tipos: CondicionTipo;
+  /** Fija `enviado_en = ahora`. */
+  readonly fijaEnvio: boolean;
   /** Fija `publicado_en = ahora`. */
   readonly fijaPublicacion: boolean;
   readonly vencimiento: EfectoVencimiento;
@@ -72,7 +74,12 @@ export interface FilaTransicionAviso {
 type Opciones = Partial<
   Pick<
     FilaTransicionAviso,
-    "fijaPublicacion" | "vencimiento" | "creaPago" | "motivoObligatorio" | "requiereVencimientoCumplido"
+    | "fijaEnvio"
+    | "fijaPublicacion"
+    | "vencimiento"
+    | "creaPago"
+    | "motivoObligatorio"
+    | "requiereVencimientoCumplido"
   >
 >;
 
@@ -91,6 +98,7 @@ function fila(
     destino,
     actores: Object.freeze([...actores]),
     tipos,
+    fijaEnvio: false,
     fijaPublicacion: false,
     vencimiento: "mantener",
     creaPago: false,
@@ -107,6 +115,15 @@ const ANUNCIANTE_O_BACKOFFICE: readonly CategoriaActor[] = ["anunciante", "backo
 const SISTEMA: readonly CategoriaActor[] = ["sistema"];
 
 /**
+ * PRD §8.5: cualquier cambio a pendiente o rechazada deja `vence_en` vacío. Solo `aprobar`,
+ * `renovar` y `publicar` sin precio lo fijan.
+ */
+const ENVIO_A_REVISION: Opciones = { fijaEnvio: true, creaPago: true, vencimiento: "vaciar" };
+const PUBLICACION_DIRECTA: Opciones = { fijaEnvio: true, fijaPublicacion: true, vencimiento: "calcular" };
+/** Motivo obligatorio: [PROPUESTA] del PRD, aprobación pendiente (DA-29). */
+const RECHAZO: Opciones = { motivoObligatorio: true, vencimiento: "vaciar" };
+
+/**
  * Matriz del aviso como DATOS. Cada fila es una transición permitida; todo lo que no está
  * acá es inválido. T42 genera desde aquí la restricción en la base (ver `paresEstadosAviso`).
  *
@@ -116,27 +133,24 @@ const SISTEMA: readonly CategoriaActor[] = ["sistema"];
 export const TRANSICIONES_AVISO: readonly FilaTransicionAviso[] = Object.freeze([
   // Alta
   fila(NUEVO, "guardar_borrador", "borrador", ANUNCIANTE, "todos", "PRD §9.1"),
-  fila(NUEVO, "publicar", "pendiente", ANUNCIANTE, "con_precio", "PRD §9.1", { creaPago: true }),
-  fila(NUEVO, "publicar", "activa", ANUNCIANTE, "sin_precio", "D-08", {
-    fijaPublicacion: true,
-    vencimiento: "calcular",
-  }),
-  fila("borrador", "publicar", "activa", ANUNCIANTE, "sin_precio", "D-08", {
-    fijaPublicacion: true,
-    vencimiento: "calcular",
-  }),
-  fila("borrador", "enviar", "pendiente", ANUNCIANTE, "todos", "PRD §9.1", { creaPago: true }),
+  fila(NUEVO, "publicar", "pendiente", ANUNCIANTE, "con_precio", "PRD §9.1", ENVIO_A_REVISION),
+  fila(NUEVO, "publicar", "activa", ANUNCIANTE, "sin_precio", "D-08", PUBLICACION_DIRECTA),
+  fila("borrador", "publicar", "pendiente", ANUNCIANTE, "con_precio", "PRD §9.1", ENVIO_A_REVISION),
+  fila("borrador", "publicar", "activa", ANUNCIANTE, "sin_precio", "D-08", PUBLICACION_DIRECTA),
+  fila("borrador", "enviar", "pendiente", ANUNCIANTE, "todos", "PRD §9.1", ENVIO_A_REVISION),
 
   // Revisión
   fila("pendiente", "aprobar", "activa", BACKOFFICE, "todos", "PRD §9.1", {
     fijaPublicacion: true,
     vencimiento: "calcular",
   }),
-  fila("pendiente", "rechazar", "rechazada", BACKOFFICE, "todos", "PRD §9.1", { motivoObligatorio: true }),
-  // Revisión posterior del aviso sin precio, que se publicó directo.
-  fila("activa", "rechazar", "rechazada", BACKOFFICE, "sin_precio", "D-08", { motivoObligatorio: true }),
+  fila("pendiente", "rechazar", "rechazada", BACKOFFICE, "todos", "PRD §9.1", RECHAZO),
+  // Revisión posterior del aviso sin precio, que se publicó directo. Para bajar un aviso con
+  // precio activo (por ejemplo por una denuncia) se usa `pausar`.
+  fila("activa", "rechazar", "rechazada", BACKOFFICE, "sin_precio", "D-08", RECHAZO),
 
   // Reenvío: NO se cobra otra vez y vence_en queda vacío.
+  // Criterio provisorio: el aviso sin precio también vuelve a pendiente (PRD al pie de la letra).
   fila("rechazada", "reenviar", "pendiente", ANUNCIANTE, "todos", "PRD §9.1", { vencimiento: "vaciar" }),
   fila("rechazada", "restaurar", "pendiente", BACKOFFICE, "todos", "PRD §9.1", { vencimiento: "vaciar" }),
 
@@ -152,7 +166,11 @@ export const TRANSICIONES_AVISO: readonly FilaTransicionAviso[] = Object.freeze(
 
   // Después del vencimiento
   fila("vencida", "renovar", "activa", BACKOFFICE, "todos", "PRD §9.1", { vencimiento: "calcular" }),
-  fila("vencida", "republicar", "pendiente", ANUNCIANTE, "todos", "PRD §9.1", { creaPago: true }),
+  // Criterio provisorio: el aviso sin precio también vuelve a pendiente (PRD al pie de la letra).
+  fila("vencida", "republicar", "pendiente", ANUNCIANTE, "todos", "PRD §9.1", {
+    creaPago: true,
+    vencimiento: "vaciar",
+  }),
 ]);
 
 export interface ContextoAviso {
@@ -174,6 +192,7 @@ export interface ContextoAviso {
 
 /** Cambios que la transición pide aplicar. Lo que no aparece, no se toca. */
 export interface EfectosAviso {
+  readonly enviadoEn?: Date;
   readonly publicadoEn?: Date;
   /** null = vaciar. */
   readonly venceEn?: Date | null;
@@ -197,7 +216,7 @@ export function admiteTipo(condicion: CondicionTipo, tipo: TipoAviso): boolean {
  * sus efectos, o un error tipado. No escribe nada: aplicar los efectos es tarea de T42.
  *
  * Orden de validación (el primer error gana):
- * transicion_invalida → tipo_no_permitido → actor_no_permitido → motivo_obligatorio
+ * transicion_invalida → actor_no_permitido → motivo_obligatorio
  * → requiere_pago_acreditado → aun_vigente.
  */
 export function transicionarAviso(
@@ -207,18 +226,18 @@ export function transicionarAviso(
 ): ResultadoAviso {
   const error = (codigo: CodigoError): ResultadoAviso => ({ ok: false, error: { codigo, origen, evento } });
 
-  const candidatas = TRANSICIONES_AVISO.filter((f) => f.origen === origen && f.evento === evento);
-  if (candidatas.length === 0) return error("transicion_invalida");
-
-  const f = candidatas.find((c) => admiteTipo(c.tipos, ctx.tipo));
-  if (!f) return error("tipo_no_permitido");
+  const f = TRANSICIONES_AVISO.find(
+    (c) => c.origen === origen && c.evento === evento && admiteTipo(c.tipos, ctx.tipo),
+  );
+  if (!f) return error("transicion_invalida");
 
   if (!f.actores.includes(ctx.actor)) return error("actor_no_permitido");
 
   const motivo = ctx.motivo?.trim() ?? "";
   if (f.motivoObligatorio && motivo === "") return error("motivo_obligatorio");
 
-  // Invariante: un aviso con precio NUNCA queda activa sin pago acreditado.
+  // Invariante: un aviso con precio NUNCA queda activa sin pago acreditado. Que el moderador
+  // no apruebe con pago no acreditado es [PROPUESTA] del PRD (§9.4), aprobación pendiente (DA-29).
   if (f.destino === "activa" && requierePago(ctx.tipo) && ctx.pago !== "acreditado") {
     return error("requiere_pago_acreditado");
   }
@@ -232,12 +251,14 @@ export function transicionarAviso(
 
 function efectosDe(f: FilaTransicionAviso, ctx: ContextoAviso, motivo: string): EfectosAviso {
   const efectos: {
+    enviadoEn?: Date;
     publicadoEn?: Date;
     venceEn?: Date | null;
     motivoRechazo?: string;
     crearPago?: { readonly estado: "pendiente"; readonly montoArs: number };
   } = {};
 
+  if (f.fijaEnvio) efectos.enviadoEn = new Date(ctx.ahora.getTime());
   if (f.fijaPublicacion) efectos.publicadoEn = new Date(ctx.ahora.getTime());
 
   switch (f.vencimiento) {
