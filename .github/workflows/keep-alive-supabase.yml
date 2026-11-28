@@ -1,0 +1,100 @@
+name: Keep-alive Supabase
+
+# Consulta de solo lectura a staging y producción cada pocas horas para evitar la pausa por
+# inactividad del plan Free, y falla de forma visible si alguna base no responde.
+# Es una MITIGACIÓN, no una garantía: la solución definitiva es Supabase Pro antes del lanzamiento.
+# Procedimiento, secretos y alertas: docs/keep-alive-supabase.md
+#
+# Importante: los workflows con `schedule` solo corren desde la rama por defecto (main).
+
+on:
+  schedule:
+    # Cada 6 horas (UTC), en el minuto 23 para evitar el pico de las horas en punto.
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    name: Ping ${{ matrix.entorno }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      # Un entorno caído no debe ocultar el estado del otro.
+      fail-fast: false
+      matrix:
+        entorno: [STAGING, PRODUCTION]
+    env:
+      ENTORNO: ${{ matrix.entorno }}
+      SUPABASE_URL: ${{ secrets[format('SUPABASE_{0}_URL', matrix.entorno)] }}
+      SUPABASE_KEY: ${{ secrets[format('SUPABASE_{0}_ANON_KEY', matrix.entorno)] }}
+    steps:
+      - name: Consultar la base (solo lectura)
+        shell: bash
+        run: |
+          set -u
+
+          # 1) Los secretos tienen que existir: si faltan, la corrida falla (no pasa en silencio).
+          if [ -z "${SUPABASE_URL:-}" ]; then
+            echo "::error title=Falta un secreto::No está configurado el secreto SUPABASE_${ENTORNO}_URL. Ver docs/keep-alive-supabase.md"
+            exit 1
+          fi
+          if [ -z "${SUPABASE_KEY:-}" ]; then
+            echo "::error title=Falta un secreto::No está configurado el secreto SUPABASE_${ENTORNO}_ANON_KEY. Ver docs/keep-alive-supabase.md"
+            exit 1
+          fi
+
+          # 2) La clave solo se envía a un proyecto de Supabase: protege contra un secreto mal cargado.
+          url="${SUPABASE_URL%/}"
+          if ! [[ "$url" =~ ^https://[a-z0-9]{20}\.supabase\.co$ ]]; then
+            echo "::error title=URL inválida::SUPABASE_${ENTORNO}_URL no tiene la forma https://<ref>.supabase.co"
+            exit 1
+          fi
+
+          # 3) Consulta de solo lectura: `limit=0` ejecuta la consulta pero no devuelve filas, y con la
+          #    clave pública la RLS de `waitlist` no deja leer nada igual. No se escribe ni se muestra nada.
+          #    Se reintenta dos veces por cortes de red momentáneos; una pausa es persistente y igual falla.
+          cuerpo="${RUNNER_TEMP}/respuesta-${ENTORNO}.json"
+          resultado=$(curl -sS --max-time 20 --retry 2 --retry-delay 10 --retry-all-errors \
+            -o "$cuerpo" -w '%{http_code} %{time_total}' \
+            -H "apikey: ${SUPABASE_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_KEY}" \
+            -H "Accept: application/json" \
+            "${url}/rest/v1/waitlist?select=id&limit=0") || {
+            echo "::error title=Supabase ${ENTORNO} no responde::No hubo respuesta HTTP. ¿Proyecto pausado? Ver docs/restaurar-proyecto-pausado.md"
+            exit 1
+          }
+          http="${resultado%% *}"
+          tiempo="${resultado##* }"
+
+          # 4) Se considera viva la base si devolvió una lista JSON, o si PostgREST respondió "permiso
+          #    denegado" (código 42501): eso también prueba que la API y la base contestan. Una clave
+          #    inválida o un 5xx del gateway NO cumplen ninguna de las dos y fallan.
+          vivo=0
+          if [[ "$http" =~ ^2 ]] && jq -e 'type == "array"' "$cuerpo" >/dev/null 2>&1; then
+            vivo=1
+          elif jq -e '.code? == "42501"' "$cuerpo" >/dev/null 2>&1; then
+            vivo=1
+          fi
+          rm -f "$cuerpo"
+
+          if [ "$vivo" -ne 1 ]; then
+            echo "::error title=Supabase ${ENTORNO} no respondió como se espera::HTTP ${http}. ¿Proyecto pausado o clave inválida? Ver docs/restaurar-proyecto-pausado.md"
+            exit 1
+          fi
+          echo "Supabase ${ENTORNO}: OK (HTTP ${http}, ${tiempo}s)"
+
+      - name: Resumen de la falla
+        if: failure()
+        shell: bash
+        run: |
+          {
+            echo "### ❌ Supabase ${ENTORNO}: la verificación falló"
+            echo
+            echo "Posibles causas: proyecto pausado por inactividad, secreto faltante o mal cargado, o caída de Supabase."
+            echo
+            echo "- Restaurar un proyecto pausado: \`docs/restaurar-proyecto-pausado.md\`"
+            echo "- Secretos y alertas: \`docs/keep-alive-supabase.md\`"
+          } >> "$GITHUB_STEP_SUMMARY"
