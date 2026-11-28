@@ -1,0 +1,31 @@
+{
+  "name": "@vm/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./next": "./src/next.ts",
+    "./admin": "./src/admin.ts"
+  },
+  "scripts": {
+    "lint": "eslint src",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.119.0",
+    "server-only": "^0.0.1"
+  },
+  "peerDependencies": { "next": "^16" },
+  "devDependencies": {
+    "@types/node": "^22.20.0",
+    "@vm/config": "workspace:*",
+    "eslint": "^9.39.0",
+    "next": "^16.4.6",
+    "react": "^19.2.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

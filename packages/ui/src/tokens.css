@@ -1,0 +1,140 @@
+/*
+ * Tokens base de vacamuerta.co.
+ * PROVISORIOS: la identidad visual está pendiente. Solo Deep Teal y Mint vienen
+ * del PRD; el resto son neutros de trabajo y se reemplazan cuando se defina la marca.
+ */
+:root {
+  /* Marca (PRD) */
+  --vm-color-deep-teal: #042f34;
+  --vm-color-mint: #b5f2db;
+
+  /* Semánticos */
+  --vm-color-fondo: #ffffff;
+  --vm-color-superficie: #f4f8f7; /* provisorio */
+  --vm-color-texto: #0b1f21; /* provisorio */
+  --vm-color-texto-suave: #4a5f61; /* provisorio */
+  --vm-color-borde: #d5e2e0; /* provisorio */
+  --vm-color-primario: var(--vm-color-deep-teal);
+  --vm-color-primario-texto: #ffffff;
+  --vm-color-acento: var(--vm-color-mint);
+  --vm-color-acento-texto: var(--vm-color-deep-teal);
+  --vm-color-foco: #1a8f7a; /* provisorio */
+
+  /* Espaciado (base 4px) */
+  --vm-espacio-1: 0.25rem;
+  --vm-espacio-2: 0.5rem;
+  --vm-espacio-3: 0.75rem;
+  --vm-espacio-4: 1rem;
+  --vm-espacio-6: 1.5rem;
+  --vm-espacio-8: 2rem;
+  --vm-espacio-12: 3rem;
+  --vm-espacio-16: 4rem;
+
+  /* Forma y tipografía */
+  --vm-radio: 0.5rem;
+  --vm-ancho-contenido: 72rem;
+  --vm-fuente: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--vm-fuente);
+  color: var(--vm-color-texto);
+  background: var(--vm-color-fondo);
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--vm-color-foco);
+  outline-offset: 2px;
+}
+
+.vm-contenedor {
+  width: 100%;
+  max-width: var(--vm-ancho-contenido);
+  margin-inline: auto;
+  padding-inline: var(--vm-espacio-4);
+}
+
+.vm-cabecera {
+  background: var(--vm-color-primario);
+  color: var(--vm-color-primario-texto);
+}
+.vm-cabecera__fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--vm-espacio-4);
+  min-height: 4rem;
+}
+.vm-cabecera__marca {
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+.vm-cabecera__marca span {
+  color: var(--vm-color-acento);
+}
+.vm-cabecera__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--vm-espacio-4);
+}
+.vm-cabecera__nav a {
+  text-decoration: none;
+  opacity: 0.9;
+}
+.vm-cabecera__nav a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+.vm-cabecera__sesion {
+  font-size: 0.875rem;
+}
+
+.vm-pie {
+  margin-top: var(--vm-espacio-16);
+  padding-block: var(--vm-espacio-8);
+  background: var(--vm-color-superficie);
+  border-top: 1px solid var(--vm-color-borde);
+  color: var(--vm-color-texto-suave);
+  font-size: 0.875rem;
+}
+.vm-pie__fila {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--vm-espacio-4);
+}
+
+.vm-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--vm-espacio-3) var(--vm-espacio-6);
+  border-radius: var(--vm-radio);
+  border: 2px solid var(--vm-color-primario);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.vm-boton--primario {
+  background: var(--vm-color-primario);
+  color: var(--vm-color-primario-texto);
+}
+.vm-boton--secundario {
+  background: var(--vm-color-acento);
+  color: var(--vm-color-acento-texto);
+  border-color: var(--vm-color-acento);
+}
