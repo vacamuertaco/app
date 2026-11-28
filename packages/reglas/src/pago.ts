@@ -1,5 +1,5 @@
 import type { Resultado } from "./errores";
-import { CATEGORIAS_ACTOR, type CategoriaActor } from "./tipos";
+import type { CategoriaActor } from "./tipos";
 
 /** Estados del pago (PRD §9.2). */
 export const ESTADOS_PAGO = ["pendiente", "acreditado", "rechazado", "reembolsado"] as const;
@@ -22,8 +22,6 @@ export interface FilaTransicionPago {
 /**
  * Matriz del pago como DATOS. Cada fila es una transición permitida; todo lo que no está
  * acá es inválido. T42/T66 generan desde aquí la restricción en la base.
- *
- * Donde la tabla del PRD no indica actor, no se restringe (ver dudas abiertas).
  */
 export const TRANSICIONES_PAGO: readonly FilaTransicionPago[] = [
   {
@@ -38,7 +36,7 @@ export const TRANSICIONES_PAGO: readonly FilaTransicionPago[] = [
     origen: "pendiente",
     evento: "rechazar",
     destino: "rechazado",
-    actores: CATEGORIAS_ACTOR, // el PRD no indica actor
+    actores: ["sistema", "backoffice"], // webhook o Finanzas rechazando un comprobante
     reutilizaPago: false,
     fuente: "PRD §9.2",
   },
@@ -46,8 +44,8 @@ export const TRANSICIONES_PAGO: readonly FilaTransicionPago[] = [
     origen: "rechazado",
     evento: "reintentar",
     destino: "pendiente",
-    actores: CATEGORIAS_ACTOR, // el PRD no indica actor
-    reutilizaPago: true,
+    actores: ["anunciante"], // "Reintentar pago"
+    reutilizaPago: true, // [PROPUESTA] del PRD: se reutiliza el mismo P-n
     fuente: "PRD §9.2",
   },
   {

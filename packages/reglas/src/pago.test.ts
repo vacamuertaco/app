@@ -19,8 +19,8 @@ const ESPERADO: Array<{
   reutilizaPago: boolean;
 }> = [
   { origen: "pendiente", evento: "acreditar", destino: "acreditado", actores: ["sistema", "backoffice"], reutilizaPago: false },
-  { origen: "pendiente", evento: "rechazar", destino: "rechazado", actores: ["anunciante", "backoffice", "sistema"], reutilizaPago: false },
-  { origen: "rechazado", evento: "reintentar", destino: "pendiente", actores: ["anunciante", "backoffice", "sistema"], reutilizaPago: true },
+  { origen: "pendiente", evento: "rechazar", destino: "rechazado", actores: ["sistema", "backoffice"], reutilizaPago: false },
+  { origen: "rechazado", evento: "reintentar", destino: "pendiente", actores: ["anunciante"], reutilizaPago: true },
   { origen: "acreditado", evento: "reembolsar", destino: "reembolsado", actores: ["backoffice"], reutilizaPago: false },
 ];
 
@@ -84,6 +84,17 @@ describe("pago: reglas del PRD §9.2", () => {
     expect(transicionarPago("acreditado", "reembolsar", { actor: "sistema" })).toMatchObject({
       error: { codigo: "actor_no_permitido" },
     });
+  });
+
+  it("solo el webhook o BackOffice rechazan; solo el anunciante reintenta", () => {
+    expect(transicionarPago("pendiente", "rechazar", { actor: "anunciante" })).toMatchObject({
+      error: { codigo: "actor_no_permitido" },
+    });
+    for (const actor of ["backoffice", "sistema"] as const) {
+      expect(transicionarPago("rechazado", "reintentar", { actor })).toMatchObject({
+        error: { codigo: "actor_no_permitido" },
+      });
+    }
   });
 
   it("el anunciante no puede acreditar su propio pago", () => {
