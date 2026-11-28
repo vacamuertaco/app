@@ -1,0 +1,67 @@
+# Entornos
+
+| Entorno     | Supabase (São Paulo)                    | Vercel                  |
+|-------------|-----------------------------------------|-------------------------|
+| Staging     | `owbxcrdiqkikqzrarugs`                  | Previews y desarrollo   |
+| Producción  | `pxiznlmghctygtxrctto`                  | Production (`main`)     |
+
+Los proyectos de us-east-1 (`xdpr…`, `lozd…`) están en desuso y **no se borran**.
+
+## Variables
+
+| Variable                               | Dónde            | Secreta |
+|----------------------------------------|------------------|---------|
+| `NEXT_PUBLIC_SUPABASE_URL`             | cliente/servidor | no      |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (o `NEXT_PUBLIC_SUPABASE_ANON_KEY`, legacy) | cliente/servidor | no |
+| `SUPABASE_SERVICE_ROLE_KEY`            | solo servidor    | **sí**  |
+
+Por entorno en Vercel: *Production* → proyecto de producción; *Preview* y *Development* → staging.
+La service role se carga como variable "sensitive", nunca con prefijo `NEXT_PUBLIC_` (el lint y
+`server-only` lo impiden) y nunca se commitea.
+
+## Cambios de esquema
+
+Todo cambio es una migración versionada en `supabase/migrations/`; no hay cambios manuales.
+1. Escribir la migración y probarla (pgTAP en CI).
+2. Aplicar **primero en staging** y verificar paridad.
+3. Aplicar en producción **solo con aprobación explícita**.
+
+Los datos iniciales (secciones, localidades, tipos de aviso, rubros) viajan en migraciones, por
+eso staging y producción quedan iguales. `lat`/`lng` de localidades están en NULL hasta tener una
+fuente (Georef).
+
+### Versiones de migración
+
+El MCP de Supabase registra cada migración con la hora de aplicación, que difiere entre proyectos.
+Para que el nombre de archivo coincida con lo registrado se reconcilia con `supabase migration repair`
+(o su equivalente sobre `supabase_migrations.schema_migrations`). Ver el registro al pie.
+
+## Registro de versiones de migración
+
+Aplicadas en **staging** (`owbxcrdiqkikqzrarugs`) con el MCP de Supabase; los archivos se
+renombraron a la versión que quedó registrada:
+
+| Archivo (versión)                              | Staging | Producción |
+|------------------------------------------------|---------|------------|
+| `20261117175508_create_waitlist` (baseline)    | registro reconciliado (ver abajo) | ya registrada |
+| `20261128174843_extensiones`                   | aplicada | pendiente de aprobación |
+| `20261128174906_funciones_base`                | aplicada | pendiente de aprobación |
+| `20261128174914_geografia`                     | aplicada | pendiente de aprobación |
+| `20261128174927_catalogo`                      | aplicada | pendiente de aprobación |
+| `20261128174937_tipo_aviso`                    | aplicada | pendiente de aprobación |
+| `20261128174945_auditoria`                     | aplicada | pendiente de aprobación |
+| `20261128174950_permisos_internos`             | aplicada | pendiente de aprobación |
+| `20261128175001_seed_secciones_y_geografia`    | aplicada | pendiente de aprobación |
+| `20261128175004_seed_tipos_aviso`              | aplicada | pendiente de aprobación |
+| `20261128175012_seed_rubros_servicios`         | aplicada | pendiente de aprobación |
+
+- **Baseline `create_waitlist`:** la tabla la creó la landing y existe en ambos proyectos con
+  versiones distintas (producción `20261117175508`, staging `20261117200133`). En staging se alineó
+  la fila de `supabase_migrations.schema_migrations` a `20261117175508` (equivale a
+  `supabase migration repair`; solo metadata, el esquema no se tocó). El archivo es solo para
+  local/CI y **no se aplica en remoto**.
+- **Producción:** al aplicar con el MCP cada migración se registra con la hora de aplicación, que no
+  coincide con el nombre del archivo. Después de aplicar hay que alinear el registro a las versiones
+  de la tabla (`supabase migration repair --status applied <versión>` o el `update` equivalente).
+  Se hace en el mismo paso aprobado, y se anota acá.
+- No hay CLI de Supabase ni token en el entorno de desarrollo remoto, por eso no se usó `db push`.
