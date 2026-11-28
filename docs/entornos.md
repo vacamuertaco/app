@@ -1,5 +1,31 @@
 # Entornos
 
+## Proyectos (conjunto cerrado)
+
+No se crean proyectos nuevos sin consultar. Los únicos que existen y se usan son:
+
+| Plataforma | Proyectos |
+|------------|-----------|
+| Vercel     | `landing` (no se toca, ni su dominio), `app` (`apps/web`), `app-admin` (`apps/admin`) |
+| Supabase   | `vacamuertaco-staging-sp`, `vacamuertaco-production-sp` |
+
+## Builds selectivos (Turborepo)
+
+Cada app define en su `vercel.json` un `ignoreCommand` con `turbo-ignore`, así un cambio que no la
+afecta no la redeploya:
+
+| El commit toca…                                   | `app` (web) | `app-admin` |
+|---------------------------------------------------|:-----------:|:-----------:|
+| solo `apps/web`                                   | compila     | omite       |
+| solo `apps/admin`                                 | omite       | compila     |
+| `packages/*` (`db`, `ui`, `reglas`, `validacion`) | compila     | compila     |
+| raíz: `turbo.json`, `package.json`, lockfile      | compila     | compila     |
+| solo `docs/`, `supabase/`, `.github/`             | omite       | omite       |
+
+`turbo-ignore` se fija a la misma versión que `turbo` (2.11.13). Si no puede comparar contra el
+deploy anterior, compila (falla hacia el lado seguro). Al subir la versión de `turbo`, subir también
+la de `turbo-ignore` en ambos `vercel.json`.
+
 | Entorno     | Supabase (São Paulo)                    | Vercel                  |
 |-------------|-----------------------------------------|-------------------------|
 | Staging     | `owbxcrdiqkikqzrarugs`                  | Previews y desarrollo   |
