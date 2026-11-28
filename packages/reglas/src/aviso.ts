@@ -1,5 +1,5 @@
 import type { CodigoError, Resultado } from "./errores";
-import type { EstadoPago } from "./pago";
+import type { PagoRef } from "./pago";
 import { POLITICA_PAUSA, vencimientoAlReactivar, type PoliticaPausa } from "./pausa";
 import { requierePago, sumarDias, type CategoriaActor, type TipoAviso } from "./tipos";
 
@@ -68,6 +68,12 @@ export interface FilaTransicionAviso {
   readonly motivoObligatorio: boolean;
   /** Solo procede si `vence_en < ahora`. */
   readonly requiereVencimientoCumplido: boolean;
+  /**
+   * Qué pago habilita llegar a `activa` cuando el tipo tiene precio:
+   * - vigente: el pago actual del aviso.
+   * - renovacion: un pago NUEVO de la renovación (PRD §9.4), distinto del del ciclo anterior.
+   */
+  readonly pagoHabilitante: "vigente" | "renovacion";
   readonly fuente: string;
 }
 
@@ -80,6 +86,7 @@ type Opciones = Partial<
     | "creaPago"
     | "motivoObligatorio"
     | "requiereVencimientoCumplido"
+    | "pagoHabilitante"
   >
 >;
 
@@ -104,6 +111,7 @@ function fila(
     creaPago: false,
     motivoObligatorio: false,
     requiereVencimientoCumplido: false,
+    pagoHabilitante: "vigente",
     fuente,
     ...opciones,
   });
@@ -165,7 +173,11 @@ export const TRANSICIONES_AVISO: readonly FilaTransicionAviso[] = Object.freeze(
   fila("pausada", "vencer", "vencida", SISTEMA, "todos", "PRD §9.1", { requiereVencimientoCumplido: true }),
 
   // Después del vencimiento
-  fila("vencida", "renovar", "activa", BACKOFFICE, "todos", "PRD §9.1", { vencimiento: "calcular" }),
+  // Con precio exige el pago de la renovación ya acreditado; no lo crea (lo crea el flujo de cobro).
+  fila("vencida", "renovar", "activa", BACKOFFICE, "todos", "PRD §9.1 + §9.4", {
+    vencimiento: "calcular",
+    pagoHabilitante: "renovacion",
+  }),
   // Criterio provisorio: el aviso sin precio también vuelve a pendiente (PRD al pie de la letra).
   fila("vencida", "republicar", "pendiente", ANUNCIANTE, "todos", "PRD §9.1", {
     creaPago: true,
@@ -175,8 +187,10 @@ export const TRANSICIONES_AVISO: readonly FilaTransicionAviso[] = Object.freeze(
 
 export interface ContextoAviso {
   readonly tipo: TipoAviso;
-  /** Estado del pago vigente del aviso (null si no hay). */
-  readonly pago: EstadoPago | null;
+  /** Pago vigente del aviso (null si no hay). En una renovación, es el del ciclo anterior. */
+  readonly pago: PagoRef | null;
+  /** Pago NUEVO de la renovación. Solo lo usa `renovar` cuando el tipo tiene precio. */
+  readonly pagoRenovacion?: PagoRef | null;
   readonly actor: CategoriaActor;
   /** Instante de la operación. Se pasa por parámetro para que la función sea pura. */
   readonly ahora: Date;
@@ -198,6 +212,8 @@ export interface EfectosAviso {
   readonly venceEn?: Date | null;
   readonly motivoRechazo?: string;
   readonly crearPago?: { readonly estado: "pendiente"; readonly montoArs: number };
+  /** El pago que pasa a ser el vigente del aviso (al renovar con precio, el de la renovación). */
+  readonly pagoVigenteId?: string;
 }
 
 export type ResultadoAviso = Resultado<
@@ -238,7 +254,7 @@ export function transicionarAviso(
 
   // Invariante: un aviso con precio NUNCA queda activa sin pago acreditado. Que el moderador
   // no apruebe con pago no acreditado es [PROPUESTA] del PRD (§9.4), aprobación pendiente (DA-29).
-  if (f.destino === "activa" && requierePago(ctx.tipo) && ctx.pago !== "acreditado") {
+  if (f.destino === "activa" && requierePago(ctx.tipo) && !pagoHabilita(f, ctx)) {
     return error("requiere_pago_acreditado");
   }
 
@@ -249,6 +265,15 @@ export function transicionarAviso(
   return { ok: true, estado: f.destino, efectos: efectosDe(f, ctx, motivo) };
 }
 
+/** ¿El pago que corresponde a esta fila está acreditado? */
+function pagoHabilita(f: FilaTransicionAviso, ctx: ContextoAviso): boolean {
+  if (f.pagoHabilitante === "renovacion") {
+    const nuevo = ctx.pagoRenovacion;
+    return !!nuevo && nuevo.estado === "acreditado" && nuevo.id !== ctx.pago?.id;
+  }
+  return ctx.pago?.estado === "acreditado";
+}
+
 function efectosDe(f: FilaTransicionAviso, ctx: ContextoAviso, motivo: string): EfectosAviso {
   const efectos: {
     enviadoEn?: Date;
@@ -256,6 +281,7 @@ function efectosDe(f: FilaTransicionAviso, ctx: ContextoAviso, motivo: string): 
     venceEn?: Date | null;
     motivoRechazo?: string;
     crearPago?: { readonly estado: "pendiente"; readonly montoArs: number };
+    pagoVigenteId?: string;
   } = {};
 
   if (f.fijaEnvio) efectos.enviadoEn = new Date(ctx.ahora.getTime());
@@ -285,6 +311,9 @@ function efectosDe(f: FilaTransicionAviso, ctx: ContextoAviso, motivo: string): 
   if (f.creaPago && requierePago(ctx.tipo)) {
     efectos.crearPago = { estado: "pendiente", montoArs: ctx.tipo.precioArs };
   }
+  if (f.pagoHabilitante === "renovacion" && requierePago(ctx.tipo) && ctx.pagoRenovacion) {
+    efectos.pagoVigenteId = ctx.pagoRenovacion.id;
+  }
   return efectos;
 }
 
@@ -302,7 +331,7 @@ export function listoParaRevision(
   ctx: Pick<ContextoAviso, "tipo" | "pago">,
 ): boolean {
   if (estado !== "pendiente") return false;
-  return !requierePago(ctx.tipo) || ctx.pago === "acreditado";
+  return !requierePago(ctx.tipo) || ctx.pago?.estado === "acreditado";
 }
 
 /**

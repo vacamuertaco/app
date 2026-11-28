@@ -10,7 +10,7 @@ import {
   type EventoAviso,
   type OrigenAviso,
 } from "./aviso";
-import type { EstadoPago } from "./pago";
+import type { EstadoPago, PagoRef } from "./pago";
 import { CATEGORIAS_ACTOR, type CategoriaActor, type TipoAviso } from "./tipos";
 
 // Los tres tipos reales (decisión aprobada). Solo viven en las pruebas: el código no los nombra.
@@ -57,13 +57,18 @@ const ESPERADO: Array<{
   { origen: "vencida", evento: "republicar", destino: "pendiente", actores: ["anunciante"], tipos: ["simple", "destacado", "premium"] },
 ];
 
+/** Pago del ciclo vigente (o anterior, en una renovación) y pago nuevo de la renovación. */
+const P_VIGENTE = (estado: EstadoPago): PagoRef => ({ id: "P-1", estado });
+const P_RENOVACION = (estado: EstadoPago): PagoRef => ({ id: "P-2", estado });
+
 const VALIDAS = ESPERADO.flatMap((fila) => fila.tipos.map((tipo) => ({ ...fila, tipo })));
 
 /** Contexto que satisface todas las guardas, para aislar la que se prueba. */
 function ctxValido(tipo: NombreTipo, actor: CategoriaActor, extra: Partial<ContextoAviso> = {}): ContextoAviso {
   return {
     tipo: TIPOS[tipo],
-    pago: "acreditado",
+    pago: P_VIGENTE("acreditado"),
+    pagoRenovacion: P_RENOVACION("acreditado"),
     actor,
     ahora: AHORA,
     motivo: "Las fotos no corresponden al aviso",
@@ -129,12 +134,17 @@ describe("aviso: un tipo con precio NUNCA queda activa sin pago acreditado", () 
   const haciaActiva = VALIDAS.filter((v) => v.destino === "activa");
   const pagosNoAcreditados: Array<EstadoPago | null> = [null, "pendiente", "rechazado", "reembolsado"];
 
+  // renovar se habilita con el pago de la renovación; el resto, con el pago vigente.
   const conPrecio = haciaActiva
     .filter((v) => DE_PAGO.includes(v.tipo))
-    .flatMap((v) => pagosNoAcreditados.map((pago) => [v.origen, v.evento, v.tipo, pago, v.actores[0]!] as const));
+    .flatMap((v) => pagosNoAcreditados.map((estado) => [v.origen, v.evento, v.tipo, estado, v.actores[0]!] as const));
 
-  it.each(conPrecio)("%s + %s (%s) con pago %s → requiere_pago_acreditado", (origen, evento, tipo, pago, actor) => {
-    expect(transicionarAviso(origen, evento, ctxValido(tipo, actor, { pago }))).toEqual({
+  it.each(conPrecio)("%s + %s (%s) con el pago que habilita en %s → requiere_pago_acreditado", (origen, evento, tipo, estado, actor) => {
+    const extra: Partial<ContextoAviso> =
+      evento === "renovar"
+        ? { pagoRenovacion: estado ? P_RENOVACION(estado) : null }
+        : { pago: estado ? P_VIGENTE(estado) : null };
+    expect(transicionarAviso(origen, evento, ctxValido(tipo, actor, extra))).toEqual({
       ok: false,
       error: { codigo: "requiere_pago_acreditado", origen, evento },
     });
@@ -142,8 +152,8 @@ describe("aviso: un tipo con precio NUNCA queda activa sin pago acreditado", () 
 
   it("el moderador no puede aprobar Destacado ni Premium con pago pendiente, rechazado o reembolsado", () => {
     for (const tipo of DE_PAGO) {
-      for (const pago of ["pendiente", "rechazado", "reembolsado"] as const) {
-        expect(transicionarAviso("pendiente", "aprobar", ctxValido(tipo, "backoffice", { pago }))).toMatchObject({
+      for (const estado of ["pendiente", "rechazado", "reembolsado"] as const) {
+        expect(transicionarAviso("pendiente", "aprobar", ctxValido(tipo, "backoffice", { pago: P_VIGENTE(estado) }))).toMatchObject({
           error: { codigo: "requiere_pago_acreditado" },
         });
       }
@@ -152,7 +162,9 @@ describe("aviso: un tipo con precio NUNCA queda activa sin pago acreditado", () 
 
   it("sin precio no exige pago para llegar a activa", () => {
     for (const v of haciaActiva.filter((x) => x.tipo === "simple")) {
-      expect(transicionarAviso(v.origen, v.evento, ctxValido("simple", v.actores[0]!, { pago: null })).ok).toBe(true);
+      expect(
+        transicionarAviso(v.origen, v.evento, ctxValido("simple", v.actores[0]!, { pago: null, pagoRenovacion: null })).ok,
+      ).toBe(true);
     }
   });
 
@@ -164,6 +176,67 @@ describe("aviso: un tipo con precio NUNCA queda activa sin pago acreditado", () 
           if (r.ok) expect(r.estado).not.toBe("activa");
         }
       }
+    }
+  });
+});
+
+describe("aviso: renovar exige un pago NUEVO acreditado si el tipo tiene precio (PRD §9.4)", () => {
+  const renovar = (tipo: NombreTipo, extra: Partial<ContextoAviso>) =>
+    transicionarAviso("vencida", "renovar", ctxValido(tipo, "backoffice", extra));
+  const falla = { ok: false, error: { codigo: "requiere_pago_acreditado", origen: "vencida", evento: "renovar" } };
+
+  it.each(DE_PAGO)("%s: con solo el pago viejo acreditado falla", (tipo) => {
+    expect(renovar(tipo, { pago: P_VIGENTE("acreditado"), pagoRenovacion: undefined })).toEqual(falla);
+    expect(renovar(tipo, { pago: P_VIGENTE("acreditado"), pagoRenovacion: null })).toEqual(falla);
+  });
+
+  it.each(DE_PAGO)("%s: pasar el pago viejo como si fuera el de la renovación falla", (tipo) => {
+    expect(renovar(tipo, { pago: P_VIGENTE("acreditado"), pagoRenovacion: { id: "P-1", estado: "acreditado" } })).toEqual(falla);
+  });
+
+  it.each(DE_PAGO.flatMap((t) => (["pendiente", "rechazado", "reembolsado"] as const).map((e) => [t, e] as const)))(
+    "%s: con el pago nuevo en %s falla",
+    (tipo, estado) => {
+      expect(renovar(tipo, { pagoRenovacion: P_RENOVACION(estado) })).toEqual(falla);
+    },
+  );
+
+  it.each(DE_PAGO)("%s: con el pago nuevo acreditado pasa, y ese pago queda como vigente", (tipo) => {
+    expect(renovar(tipo, { pago: P_VIGENTE("acreditado"), pagoRenovacion: P_RENOVACION("acreditado") })).toEqual({
+      ok: true,
+      estado: "activa",
+      efectos: { venceEn: MAS_30, pagoVigenteId: "P-2" },
+    });
+  });
+
+  it.each(DE_PAGO)("%s: el estado del pago viejo no importa (por ejemplo, reembolsado)", (tipo) => {
+    expect(renovar(tipo, { pago: P_VIGENTE("reembolsado"), pagoRenovacion: P_RENOVACION("acreditado") }).ok).toBe(true);
+  });
+
+  it("Simple: no exige pago de renovación y no asigna ninguno", () => {
+    expect(renovar("simple", { pago: null, pagoRenovacion: null })).toEqual({
+      ok: true,
+      estado: "activa",
+      efectos: { venceEn: MAS_15 },
+    });
+  });
+
+  it("renovar no crea el pago ni pasa por pendiente", () => {
+    for (const tipo of NOMBRES_TIPO) {
+      const r = renovar(tipo, {});
+      expect(r.ok && r.estado).toBe("activa");
+      expect(r.ok && r.efectos.crearPago).toBeUndefined();
+    }
+  });
+
+  it("aprobar y reactivar siguen usando el pago vigente, no el de la renovación", () => {
+    for (const evento of ["aprobar", "reactivar"] as const) {
+      const origen = evento === "aprobar" ? "pendiente" : "pausada";
+      const r = transicionarAviso(origen, evento, ctxValido("premium", "backoffice", {
+        pago: P_VIGENTE("pendiente"),
+        pagoRenovacion: P_RENOVACION("acreditado"),
+      }));
+      expect(r).toMatchObject({ ok: false, error: { codigo: "requiere_pago_acreditado" } });
     }
   });
 });
@@ -310,10 +383,11 @@ describe("aviso: efectos de cada transición", () => {
   });
 
   it.each(NOMBRES_TIPO)("renovar (%s): vence_en = hoy + duración del tipo, sin tocar publicado_en", (tipo) => {
+    const pago = tipo === "simple" ? {} : { pagoVigenteId: "P-2" };
     expect(transicionarAviso("vencida", "renovar", ctxValido(tipo, "backoffice"))).toEqual({
       ok: true,
       estado: "activa",
-      efectos: { venceEn: masDuracion(tipo) },
+      efectos: { venceEn: masDuracion(tipo), ...pago },
     });
   });
 
@@ -393,9 +467,9 @@ describe("aviso: visibilidad y cola de revisión", () => {
   it("Destacado y Premium entran a revisión recién con el pago acreditado", () => {
     for (const tipo of DE_PAGO) {
       expect(listoParaRevision("pendiente", { tipo: TIPOS[tipo], pago: null })).toBe(false);
-      expect(listoParaRevision("pendiente", { tipo: TIPOS[tipo], pago: "pendiente" })).toBe(false);
-      expect(listoParaRevision("pendiente", { tipo: TIPOS[tipo], pago: "rechazado" })).toBe(false);
-      expect(listoParaRevision("pendiente", { tipo: TIPOS[tipo], pago: "acreditado" })).toBe(true);
+      expect(listoParaRevision("pendiente", { tipo: TIPOS[tipo], pago: P_VIGENTE("pendiente") })).toBe(false);
+      expect(listoParaRevision("pendiente", { tipo: TIPOS[tipo], pago: P_VIGENTE("rechazado") })).toBe(false);
+      expect(listoParaRevision("pendiente", { tipo: TIPOS[tipo], pago: P_VIGENTE("acreditado") })).toBe(true);
     }
   });
 

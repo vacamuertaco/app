@@ -31,7 +31,7 @@ describe("matriz del aviso: consistencia", () => {
       expect(EVENTOS_AVISO).toContain(f.evento);
       expect(f.actores.length).toBeGreaterThan(0);
       for (const a of f.actores) expect(CATEGORIAS_ACTOR).toContain(a);
-      expect(f.fuente).toMatch(/PRD §9\.1|D-08/);
+      expect(f.fuente).toMatch(/PRD §9\.[14]|D-08/);
     }
   });
 
@@ -105,6 +105,12 @@ describe("matriz del aviso: consistencia", () => {
   it("publicar y enviar fijan enviado_en", () => {
     for (const f of TRANSICIONES_AVISO) {
       expect(f.fijaEnvio, `${f.origen}+${f.evento}`).toBe(f.evento === "publicar" || f.evento === "enviar");
+    }
+  });
+
+  it("solo renovar se habilita con el pago de la renovación", () => {
+    for (const f of TRANSICIONES_AVISO) {
+      expect(f.pagoHabilitante, `${f.origen}+${f.evento}`).toBe(f.evento === "renovar" ? "renovacion" : "vigente");
     }
   });
 

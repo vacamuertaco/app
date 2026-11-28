@@ -5,6 +5,12 @@ import type { CategoriaActor } from "./tipos";
 export const ESTADOS_PAGO = ["pendiente", "acreditado", "rechazado", "reembolsado"] as const;
 export type EstadoPago = (typeof ESTADOS_PAGO)[number];
 
+/** Referencia a un pago: identidad (P-n) y estado. */
+export interface PagoRef {
+  readonly id: string;
+  readonly estado: EstadoPago;
+}
+
 /** Eventos del pago (PRD §9.2). */
 export const EVENTOS_PAGO = ["acreditar", "rechazar", "reintentar", "reembolsar"] as const;
 export type EventoPago = (typeof EVENTOS_PAGO)[number];
