@@ -3,7 +3,7 @@ select plan(11);
 
 -- DA-06 (decidida el 28/11/2026): `publico` de los rubros de Servicios, por slug.
 -- Si un seed futuro se desvía de esta lista, esta prueba falla.
-create temp function pg_temp.publico_de(p_slug text) returns text
+create function pg_temp.publico_de(p_slug text) returns text
 language sql stable as $$
   select c.publico::text from public.categoria c
   join public.seccion s on s.id = c.seccion_id
