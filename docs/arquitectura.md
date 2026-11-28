@@ -40,24 +40,45 @@ Otros comandos: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm verificar` (to
 
 ## Máquinas de estado (`packages/reglas`, VM1-T21)
 
-Fuente: PRD §9.1 (aviso), §9.2 (pago) y D-08. Las dos máquinas son **matrices de datos**
-(`TRANSICIONES_AVISO`, `TRANSICIONES_PAGO`) y cada una tiene una función única y pura:
+Fuente: PRD §9.1 (aviso), §9.2 (pago), §9.4 (cobro), §8.5 y D-08. Las dos máquinas son
+**matrices de datos** (`TRANSICIONES_AVISO`, `TRANSICIONES_PAGO`) con una función única y pura:
 
 ```ts
-transicionarAviso(estado, evento, { tipo, pago, actor, ahora, motivo?, venceEn? })
+transicionarAviso(estado, evento, {
+  tipo,            // { precioArs, duracionDias }: por datos, nunca por nombre
+  pago,            // { id, estado } | null: pago vigente (en una renovación, el del ciclo anterior)
+  pagoRenovacion,  // { id, estado } | null: pago nuevo de la renovación
+  actor,           // "anunciante" | "backoffice" | "sistema"
+  ahora, motivo?, venceEn?,
+})
   // → { ok: true, estado, efectos } | { ok: false, error: { codigo, origen, evento } }
 transicionarPago(estado, evento, { actor })
 ```
 
-- **El tipo se describe por datos** (`precioArs`, `duracionDias`), nunca por nombre.
-- **Los efectos** (`publicadoEn`, `venceEn`, `motivoRechazo`, `crearPago`) se devuelven y no
-  se aplican. Aplicarlos y persistirlos es T42.
-- **Errores tipados:** `transicion_invalida`, `tipo_no_permitido`, `actor_no_permitido`,
-  `motivo_obligatorio`, `requiere_pago_acreditado`, `aun_vigente`.
-- **Invariante:** un tipo con precio nunca queda `activa` sin pago `acreditado`.
-- **Actor:** se valida solo por categoría (anunciante, backoffice, sistema). La matriz por rol
-  es DA-29 y sigue abierta.
-- **Pausa:** la política del reloj está aislada en `pausa.ts`, **pendiente de aprobación DA-17**.
+- **Efectos que se devuelven sin aplicar** (aplicarlos y persistirlos es T42):
+  - `enviadoEn`: en `publicar` y `enviar`.
+  - `publicadoEn`.
+  - `venceEn`: `null` significa vaciar.
+  - `motivoRechazo`.
+  - `crearPago`: pago pendiente por el precio vigente.
+  - `pagoVigenteId`: al renovar con precio, el pago de la renovación pasa a ser el vigente.
+- **`vence_en` (PRD §8.5):** entrar a `pendiente` o `rechazada` lo deja vacío. Solo `aprobar`,
+  `renovar` y `publicar` sin precio lo fijan, con la duración del tipo. Es `timestamptz`; el corte
+  de día lo define el job de T45.
+- **Renovar con precio (PRD §9.4):** exige un pago nuevo acreditado, distinto del del ciclo
+  anterior. No lo crea; lo crea el flujo de cobro.
+- **Invariante:** un tipo con precio nunca queda `activa` sin pago acreditado vigente.
+- **Errores tipados:** `transicion_invalida`, `actor_no_permitido`, `motivo_obligatorio`,
+  `requiere_pago_acreditado`, `aun_vigente`.
+- **Actor:** se valida solo por categoría. La matriz por rol es DA-29 y sigue abierta.
+- **[PROPUESTA] del PRD, aprobación pendiente (DA-29):** el motivo obligatorio al rechazar y
+  que el moderador no apruebe con pago no acreditado.
+- **Pausa:** la política del reloj está en `pausa.ts`, **pendiente de aprobación DA-17**.
+- **Criterio provisorio:** `republicar` y `reenviar` llevan también al aviso sin precio a
+  `pendiente`, al pie de la letra del PRD.
+- **`activa → rechazada`:** solo sin precio (revisión posterior, D-08). Para bajar un aviso con
+  precio activo se usa `pausar`.
+- **Fuera de la máquina:** editar un aviso `activa` (DA-16, sin aprobar), el cambio de tipo o
+  plan desde BackOffice (T42) y el efecto de un reembolso sobre el aviso (DA-28).
 - **Para la base:** `paresEstadosAviso()` da los pares (origen, destino) con los que T42 genera
-  la restricción.
-- **Prueba de independencia:** el código de `reglas` no nombra secciones ni planes.
+  la restricción. El código de `reglas` no nombra secciones ni planes.
