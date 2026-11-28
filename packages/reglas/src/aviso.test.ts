@@ -1,154 +1,364 @@
 import { describe, expect, it } from "vitest";
 import {
-  ESTADOS_AVISO,
-  ErrorTransicion,
-  puedeTransicionarAviso,
+  EVENTOS_AVISO,
+  ORIGENES_AVISO,
+  esPublico,
+  listoParaRevision,
   transicionarAviso,
   type ContextoAviso,
   type EstadoAviso,
-} from "./index";
+  type EventoAviso,
+  type OrigenAviso,
+} from "./aviso";
+import type { EstadoPago } from "./pago";
+import { CATEGORIAS_ACTOR, type CategoriaActor, type TipoAviso } from "./tipos";
+
+// Los tres tipos reales (decisión aprobada). Solo viven en las pruebas: el código no los nombra.
+const SIMPLE: TipoAviso = { precioArs: 0, duracionDias: 15 };
+const DESTACADO: TipoAviso = { precioArs: 18000, duracionDias: 30 };
+const PREMIUM: TipoAviso = { precioArs: 45000, duracionDias: 30 };
+type NombreTipo = "simple" | "destacado" | "premium";
+const TIPOS: Record<NombreTipo, TipoAviso> = { simple: SIMPLE, destacado: DESTACADO, premium: PREMIUM };
+const NOMBRES_TIPO = Object.keys(TIPOS) as NombreTipo[];
+const DE_PAGO: NombreTipo[] = ["destacado", "premium"];
+
+const AHORA = new Date("2026-12-01T12:00:00.000Z");
+const YA_VENCIO = new Date("2026-11-30T12:00:00.000Z");
+const MAS_15 = new Date("2026-12-16T12:00:00.000Z");
+const MAS_30 = new Date("2026-12-31T12:00:00.000Z");
 
 /**
- * Tabla ESPERADA, escrita a mano e independiente de TRANSICIONES_AVISO.
- * Si alguien cambia la máquina sin tocar el negocio, esta matriz falla.
+ * Tabla ESPERADA (PRD §9.1 + D-08), escrita a mano e independiente de TRANSICIONES_AVISO.
+ * Si alguien cambia la matriz sin cambiar el negocio, estas pruebas fallan.
  */
-const ESPERADO: Record<EstadoAviso, EstadoAviso[]> = {
-  borrador: ["pendiente", "activa"],
-  pendiente: ["activa", "rechazada"],
-  activa: ["pausada", "vencida", "rechazada"],
-  pausada: ["activa", "vencida"],
-  vencida: ["activa", "pendiente"],
-  rechazada: ["pendiente"],
-};
+const ESPERADO: Array<{
+  origen: OrigenAviso;
+  evento: EventoAviso;
+  destino: EstadoAviso;
+  actores: CategoriaActor[];
+  tipos: NombreTipo[];
+}> = [
+  { origen: "nuevo", evento: "guardar_borrador", destino: "borrador", actores: ["anunciante"], tipos: ["simple", "destacado", "premium"] },
+  { origen: "nuevo", evento: "publicar", destino: "pendiente", actores: ["anunciante"], tipos: ["destacado", "premium"] },
+  { origen: "nuevo", evento: "publicar", destino: "activa", actores: ["anunciante"], tipos: ["simple"] },
+  { origen: "borrador", evento: "publicar", destino: "activa", actores: ["anunciante"], tipos: ["simple"] },
+  { origen: "borrador", evento: "enviar", destino: "pendiente", actores: ["anunciante"], tipos: ["simple", "destacado", "premium"] },
+  { origen: "pendiente", evento: "aprobar", destino: "activa", actores: ["backoffice"], tipos: ["simple", "destacado", "premium"] },
+  { origen: "pendiente", evento: "rechazar", destino: "rechazada", actores: ["backoffice"], tipos: ["simple", "destacado", "premium"] },
+  { origen: "activa", evento: "rechazar", destino: "rechazada", actores: ["backoffice"], tipos: ["simple"] },
+  { origen: "rechazada", evento: "reenviar", destino: "pendiente", actores: ["anunciante"], tipos: ["simple", "destacado", "premium"] },
+  { origen: "rechazada", evento: "restaurar", destino: "pendiente", actores: ["backoffice"], tipos: ["simple", "destacado", "premium"] },
+  { origen: "activa", evento: "pausar", destino: "pausada", actores: ["anunciante", "backoffice"], tipos: ["simple", "destacado", "premium"] },
+  { origen: "pausada", evento: "reactivar", destino: "activa", actores: ["anunciante", "backoffice"], tipos: ["simple", "destacado", "premium"] },
+  { origen: "activa", evento: "vencer", destino: "vencida", actores: ["sistema"], tipos: ["simple", "destacado", "premium"] },
+  { origen: "pausada", evento: "vencer", destino: "vencida", actores: ["sistema"], tipos: ["simple", "destacado", "premium"] },
+  { origen: "vencida", evento: "renovar", destino: "activa", actores: ["backoffice"], tipos: ["simple", "destacado", "premium"] },
+  { origen: "vencida", evento: "republicar", destino: "pendiente", actores: ["anunciante"], tipos: ["simple", "destacado", "premium"] },
+];
 
-const SIMPLE: ContextoAviso = { requierePago: false, pago: null };
-const DE_PAGO_SIN_PAGO: ContextoAviso = { requierePago: true, pago: null };
-const DE_PAGO_ACREDITADO: ContextoAviso = { requierePago: true, pago: "acreditado" };
+const VALIDAS = ESPERADO.flatMap((fila) => fila.tipos.map((tipo) => ({ ...fila, tipo })));
 
-describe("aviso: matriz completa de transiciones (6x6)", () => {
-  const pares = ESTADOS_AVISO.flatMap((de) => ESTADOS_AVISO.map((a) => [de, a] as const));
+/** Contexto que satisface todas las guardas, para aislar la que se prueba. */
+function ctxValido(tipo: NombreTipo, actor: CategoriaActor, extra: Partial<ContextoAviso> = {}): ContextoAviso {
+  return {
+    tipo: TIPOS[tipo],
+    pago: "acreditado",
+    actor,
+    ahora: AHORA,
+    motivo: "Las fotos no corresponden al aviso",
+    venceEn: YA_VENCIO,
+    ...extra,
+  };
+}
 
-  it("cubre los 36 pares", () => {
-    expect(pares).toHaveLength(36);
+describe("aviso: matriz completa (7 orígenes × 12 eventos × 3 tipos)", () => {
+  const casos = ORIGENES_AVISO.flatMap((o) =>
+    EVENTOS_AVISO.flatMap((e) => NOMBRES_TIPO.map((t) => [o, e, t] as const)),
+  );
+
+  it("cubre los 252 casos", () => {
+    expect(casos).toHaveLength(252);
   });
 
-  // Contexto que satisface todas las guardas posibles para cada arista permitida.
-  const ctxPara = (de: EstadoAviso, a: EstadoAviso): ContextoAviso =>
-    de === "borrador" && a === "pendiente" ? DE_PAGO_SIN_PAGO : DE_PAGO_ACREDITADO;
+  it.each(casos)("%s + %s (%s)", (origen, evento, tipo) => {
+    const valida = VALIDAS.find((v) => v.origen === origen && v.evento === evento && v.tipo === tipo);
+    const existeParaOtroTipo = ESPERADO.some((v) => v.origen === origen && v.evento === evento);
+    const actor = valida?.actores[0] ?? "backoffice";
+    const r = transicionarAviso(origen, evento, ctxValido(tipo, actor));
 
-  it.each(pares)("%s -> %s", (de, a) => {
-    const permitido = ESPERADO[de].includes(a);
-    // Simple vale para borrador->activa; el resto de aristas se prueban con su contexto válido.
-    const ctx = de === "borrador" && a === "activa" ? SIMPLE : ctxPara(de, a);
-    const r = puedeTransicionarAviso(de, a, ctx);
-    if (permitido) {
-      expect(r).toEqual({ ok: true });
+    if (valida) {
+      expect(r).toMatchObject({ ok: true, estado: valida.destino });
     } else {
-      expect(r).toEqual({ ok: false, motivo: "transicion_no_permitida" });
+      const codigo = existeParaOtroTipo ? "tipo_no_permitido" : "transicion_invalida";
+      expect(r).toEqual({ ok: false, error: { codigo, origen, evento } });
     }
   });
 
-  it("ningún estado transiciona a sí mismo", () => {
-    for (const e of ESTADOS_AVISO) {
-      expect(puedeTransicionarAviso(e, e, DE_PAGO_ACREDITADO).ok).toBe(false);
-    }
-  });
-
-  it("todo estado es alcanzable desde borrador", () => {
-    const vistos = new Set<EstadoAviso>(["borrador"]);
-    const cola: EstadoAviso[] = ["borrador"];
-    while (cola.length) {
-      const e = cola.shift()!;
-      for (const s of ESPERADO[e]) {
-        if (!vistos.has(s)) {
-          vistos.add(s);
-          cola.push(s);
+  it("transiciones prohibidas explícitamente: rechazada → borrador y vencida → borrador", () => {
+    for (const e of EVENTOS_AVISO) {
+      for (const t of NOMBRES_TIPO) {
+        for (const origen of ["rechazada", "vencida"] as const) {
+          const r = transicionarAviso(origen, e, ctxValido(t, "backoffice"));
+          if (r.ok) expect(r.estado).not.toBe("borrador");
         }
       }
     }
-    expect([...vistos].sort()).toEqual([...ESTADOS_AVISO].sort());
   });
 });
 
-describe("aviso: reglas aprobadas (guardas)", () => {
-  it("Simple se publica directo: borrador -> activa", () => {
-    expect(puedeTransicionarAviso("borrador", "activa", SIMPLE)).toEqual({ ok: true });
-  });
+describe("aviso: actor (categoría)", () => {
+  const casos = VALIDAS.flatMap((v) =>
+    CATEGORIAS_ACTOR.filter((a) => !v.actores.includes(a)).map((actor) => [v.origen, v.evento, v.tipo, actor] as const),
+  );
 
-  it("Simple no pasa por pendiente al enviar", () => {
-    expect(puedeTransicionarAviso("borrador", "pendiente", SIMPLE)).toEqual({
+  it.each(casos)("%s + %s (%s) por %s → actor_no_permitido", (origen, evento, tipo, actor) => {
+    expect(transicionarAviso(origen, evento, ctxValido(tipo, actor))).toEqual({
       ok: false,
-      motivo: "no_requiere_pago",
+      error: { codigo: "actor_no_permitido", origen, evento },
     });
   });
 
-  it("Destacado/Premium no se publican directo desde borrador", () => {
-    expect(puedeTransicionarAviso("borrador", "activa", DE_PAGO_SIN_PAGO)).toEqual({
+  it.each(VALIDAS.flatMap((v) => v.actores.map((a) => [v.origen, v.evento, v.tipo, a] as const)))(
+    "%s + %s (%s) por %s → permitido",
+    (origen, evento, tipo, actor) => {
+      expect(transicionarAviso(origen, evento, ctxValido(tipo, actor)).ok).toBe(true);
+    },
+  );
+});
+
+describe("aviso: un tipo con precio NUNCA queda activa sin pago acreditado", () => {
+  const haciaActiva = VALIDAS.filter((v) => v.destino === "activa");
+  const pagosNoAcreditados: Array<EstadoPago | null> = [null, "pendiente", "rechazado", "reembolsado"];
+
+  const conPrecio = haciaActiva
+    .filter((v) => DE_PAGO.includes(v.tipo))
+    .flatMap((v) => pagosNoAcreditados.map((pago) => [v.origen, v.evento, v.tipo, pago, v.actores[0]!] as const));
+
+  it.each(conPrecio)("%s + %s (%s) con pago %s → requiere_pago_acreditado", (origen, evento, tipo, pago, actor) => {
+    expect(transicionarAviso(origen, evento, ctxValido(tipo, actor, { pago }))).toEqual({
       ok: false,
-      motivo: "requiere_pago",
-    });
-    expect(puedeTransicionarAviso("borrador", "activa", DE_PAGO_ACREDITADO)).toEqual({
-      ok: false,
-      motivo: "requiere_pago",
+      error: { codigo: "requiere_pago_acreditado", origen, evento },
     });
   });
 
-  it("Destacado/Premium quedan pendientes: borrador -> pendiente", () => {
-    expect(puedeTransicionarAviso("borrador", "pendiente", DE_PAGO_SIN_PAGO)).toEqual({ ok: true });
+  it("el moderador no puede aprobar Destacado ni Premium con pago pendiente, rechazado o reembolsado", () => {
+    for (const tipo of DE_PAGO) {
+      for (const pago of ["pendiente", "rechazado", "reembolsado"] as const) {
+        expect(transicionarAviso("pendiente", "aprobar", ctxValido(tipo, "backoffice", { pago }))).toMatchObject({
+          error: { codigo: "requiere_pago_acreditado" },
+        });
+      }
+    }
   });
 
-  it.each(["pendiente", "rechazado", "reembolsado", null] as const)(
-    "de pago con pago=%s no pasa de pendiente a activa",
-    (pago) => {
-      expect(puedeTransicionarAviso("pendiente", "activa", { requierePago: true, pago })).toEqual({
+  it("sin precio no exige pago para llegar a activa", () => {
+    for (const v of haciaActiva.filter((x) => x.tipo === "simple")) {
+      expect(transicionarAviso(v.origen, v.evento, ctxValido("simple", v.actores[0]!, { pago: null })).ok).toBe(true);
+    }
+  });
+
+  it("Destacado y Premium nunca van directo a activa desde nuevo o borrador", () => {
+    for (const tipo of DE_PAGO) {
+      for (const origen of ["nuevo", "borrador"] as const) {
+        for (const evento of EVENTOS_AVISO) {
+          const r = transicionarAviso(origen, evento, ctxValido(tipo, "anunciante"));
+          if (r.ok) expect(r.estado).not.toBe("activa");
+        }
+      }
+    }
+  });
+});
+
+describe("aviso: motivo obligatorio al rechazar", () => {
+  const rechazos = VALIDAS.filter((v) => v.evento === "rechazar");
+  const vacios = [undefined, null, "", "   "] as const;
+
+  it.each(rechazos.flatMap((v) => vacios.map((m) => [v.origen, v.tipo, m] as const)))(
+    "%s + rechazar (%s) con motivo %j → motivo_obligatorio",
+    (origen, tipo, motivo) => {
+      expect(transicionarAviso(origen, "rechazar", ctxValido(tipo, "backoffice", { motivo }))).toEqual({
         ok: false,
-        motivo: "pago_no_acreditado",
+        error: { codigo: "motivo_obligatorio", origen, evento: "rechazar" },
       });
     },
   );
 
-  it("de pago con pago acreditado sí pasa de pendiente a activa", () => {
-    expect(puedeTransicionarAviso("pendiente", "activa", DE_PAGO_ACREDITADO)).toEqual({ ok: true });
-  });
-
-  it("pendiente -> rechazada no depende del pago", () => {
-    expect(puedeTransicionarAviso("pendiente", "rechazada", DE_PAGO_SIN_PAGO)).toEqual({ ok: true });
-  });
-
-  it("revisión posterior del Simple: activa -> rechazada (D-08)", () => {
-    expect(puedeTransicionarAviso("activa", "rechazada", SIMPLE)).toEqual({ ok: true });
-  });
-
-  it("rechazada -> pendiente (y no a borrador)", () => {
-    expect(puedeTransicionarAviso("rechazada", "pendiente", SIMPLE)).toEqual({ ok: true });
-    expect(puedeTransicionarAviso("rechazada", "borrador", SIMPLE).ok).toBe(false);
-  });
-
-  it("vencida -> activa (renovar, BO) y vencida -> pendiente (republicar)", () => {
-    expect(puedeTransicionarAviso("vencida", "activa", DE_PAGO_ACREDITADO)).toEqual({ ok: true });
-    expect(puedeTransicionarAviso("vencida", "pendiente", DE_PAGO_SIN_PAGO)).toEqual({ ok: true });
-    expect(puedeTransicionarAviso("vencida", "borrador", SIMPLE).ok).toBe(false);
-  });
-
-  it("nada vuelve a borrador", () => {
-    for (const de of ESTADOS_AVISO) {
-      expect(puedeTransicionarAviso(de, "borrador", DE_PAGO_ACREDITADO).ok).toBe(false);
-    }
+  it("guarda el motivo sin espacios sobrantes", () => {
+    const r = transicionarAviso("pendiente", "rechazar", ctxValido("premium", "backoffice", { motivo: "  Precio engañoso  " }));
+    expect(r).toEqual({ ok: true, estado: "rechazada", efectos: { motivoRechazo: "Precio engañoso" } });
   });
 });
 
-describe("transicionarAviso", () => {
-  it("devuelve el estado destino si es válida", () => {
-    expect(transicionarAviso("activa", "pausada", SIMPLE)).toBe("pausada");
+describe("aviso: vencer solo cuando vence_en < ahora (job diario)", () => {
+  const casos = (["activa", "pausada"] as const).flatMap((o) => NOMBRES_TIPO.map((t) => [o, t] as const));
+
+  it.each(casos)("%s (%s): sin vence_en, igual a ahora o futuro → aun_vigente", (origen, tipo) => {
+    for (const venceEn of [null, undefined, AHORA, MAS_15]) {
+      expect(transicionarAviso(origen, "vencer", ctxValido(tipo, "sistema", { venceEn }))).toEqual({
+        ok: false,
+        error: { codigo: "aun_vigente", origen, evento: "vencer" },
+      });
+    }
   });
 
-  it("lanza ErrorTransicion con el motivo si no lo es", () => {
-    expect(() => transicionarAviso("vencida", "pausada", SIMPLE)).toThrow(ErrorTransicion);
-    try {
-      transicionarAviso("pendiente", "activa", DE_PAGO_SIN_PAGO);
-    } catch (e) {
-      expect(e).toBeInstanceOf(ErrorTransicion);
-      expect((e as ErrorTransicion).motivo).toBe("pago_no_acreditado");
+  it.each(casos)("%s (%s): vence_en pasado → vencida", (origen, tipo) => {
+    expect(transicionarAviso(origen, "vencer", ctxValido(tipo, "sistema", { venceEn: YA_VENCIO }))).toEqual({
+      ok: true,
+      estado: "vencida",
+      efectos: {},
+    });
+  });
+});
+
+describe("aviso: efectos de cada transición", () => {
+  const masDuracion = (t: NombreTipo) => (t === "simple" ? MAS_15 : MAS_30);
+
+  it.each(["nuevo", "borrador"] as const)("publicar Simple desde %s: publicado_en = ahora, vence_en = hoy + 15", (origen) => {
+    expect(transicionarAviso(origen, "publicar", ctxValido("simple", "anunciante", { pago: null }))).toEqual({
+      ok: true,
+      estado: "activa",
+      efectos: { publicadoEn: AHORA, venceEn: MAS_15 },
+    });
+  });
+
+  it.each(DE_PAGO)("publicar %s desde nuevo: pendiente y crea un pago pendiente por el precio", (tipo) => {
+    expect(transicionarAviso("nuevo", "publicar", ctxValido(tipo, "anunciante", { pago: null }))).toEqual({
+      ok: true,
+      estado: "pendiente",
+      efectos: { crearPago: { estado: "pendiente", montoArs: TIPOS[tipo].precioArs } },
+    });
+  });
+
+  it.each(NOMBRES_TIPO)("enviar (%s): crea pago solo si el tipo tiene precio", (tipo) => {
+    const r = transicionarAviso("borrador", "enviar", ctxValido(tipo, "anunciante", { pago: null }));
+    const efectos = tipo === "simple" ? {} : { crearPago: { estado: "pendiente", montoArs: TIPOS[tipo].precioArs } };
+    expect(r).toEqual({ ok: true, estado: "pendiente", efectos });
+  });
+
+  it.each(NOMBRES_TIPO)("guardar_borrador (%s): sin cobro ni fechas", (tipo) => {
+    expect(transicionarAviso("nuevo", "guardar_borrador", ctxValido(tipo, "anunciante", { pago: null }))).toEqual({
+      ok: true,
+      estado: "borrador",
+      efectos: {},
+    });
+  });
+
+  it.each(NOMBRES_TIPO)("aprobar (%s): publicado_en = ahora y vence_en = ahora + duración del tipo", (tipo) => {
+    expect(transicionarAviso("pendiente", "aprobar", ctxValido(tipo, "backoffice"))).toEqual({
+      ok: true,
+      estado: "activa",
+      efectos: { publicadoEn: AHORA, venceEn: masDuracion(tipo) },
+    });
+  });
+
+  it.each(NOMBRES_TIPO.flatMap((t) => (["reenviar", "restaurar"] as const).map((e) => [e, t] as const)))(
+    "%s (%s): vuelve a pendiente, vence_en vacío y NO cobra otra vez",
+    (evento, tipo) => {
+      const actor = evento === "reenviar" ? "anunciante" : "backoffice";
+      expect(transicionarAviso("rechazada", evento, ctxValido(tipo, actor))).toEqual({
+        ok: true,
+        estado: "pendiente",
+        efectos: { venceEn: null },
+      });
+    },
+  );
+
+  it.each(NOMBRES_TIPO)("pausar (%s): no toca fechas", (tipo) => {
+    expect(transicionarAviso("activa", "pausar", ctxValido(tipo, "anunciante"))).toEqual({
+      ok: true,
+      estado: "pausada",
+      efectos: {},
+    });
+  });
+
+  it.each(NOMBRES_TIPO)("reactivar (%s): no recalcula vence_en (pendiente de aprobación DA-17)", (tipo) => {
+    const venceEn = new Date("2026-12-20T00:00:00.000Z");
+    expect(transicionarAviso("pausada", "reactivar", ctxValido(tipo, "anunciante", { venceEn }))).toEqual({
+      ok: true,
+      estado: "activa",
+      efectos: {},
+    });
+  });
+
+  it("reactivar con la política alternativa corre vence_en lo que duró la pausa", () => {
+    const r = transicionarAviso(
+      "pausada",
+      "reactivar",
+      ctxValido("destacado", "backoffice", {
+        venceEn: new Date("2026-12-20T00:00:00.000Z"),
+        pausadaEn: new Date("2026-11-26T12:00:00.000Z"),
+        politicaPausa: "reloj_detenido",
+      }),
+    );
+    expect(r).toEqual({ ok: true, estado: "activa", efectos: { venceEn: new Date("2026-12-25T00:00:00.000Z") } });
+  });
+
+  it.each(NOMBRES_TIPO)("renovar (%s): vence_en = hoy + duración del tipo, sin tocar publicado_en", (tipo) => {
+    expect(transicionarAviso("vencida", "renovar", ctxValido(tipo, "backoffice"))).toEqual({
+      ok: true,
+      estado: "activa",
+      efectos: { venceEn: masDuracion(tipo) },
+    });
+  });
+
+  it.each(NOMBRES_TIPO)("republicar (%s): pendiente y, si tiene precio, un pago NUEVO por el precio vigente", (tipo) => {
+    // Precio vigente distinto del original: el pago nuevo usa el que llega por parámetro.
+    const vigente: TipoAviso = { ...TIPOS[tipo], precioArs: tipo === "simple" ? 0 : TIPOS[tipo].precioArs + 2000 };
+    const r = transicionarAviso("vencida", "republicar", { ...ctxValido(tipo, "anunciante"), tipo: vigente });
+    const efectos = tipo === "simple" ? {} : { crearPago: { estado: "pendiente", montoArs: vigente.precioArs } };
+    expect(r).toEqual({ ok: true, estado: "pendiente", efectos });
+  });
+
+  it("la duración sale del tipo, no está fija en el código", () => {
+    const tipo: TipoAviso = { precioArs: 0, duracionDias: 7 };
+    const r = transicionarAviso("nuevo", "publicar", { ...ctxValido("simple", "anunciante"), tipo });
+    expect(r).toMatchObject({ ok: true, efectos: { venceEn: new Date("2026-12-08T12:00:00.000Z") } });
+  });
+
+  it("no muta las fechas de entrada", () => {
+    const ahora = new Date(AHORA.getTime());
+    transicionarAviso("pendiente", "aprobar", { ...ctxValido("premium", "backoffice"), ahora });
+    expect(ahora.toISOString()).toBe(AHORA.toISOString());
+  });
+});
+
+describe("aviso: orden de validación (el primer error gana)", () => {
+  it("actor antes que pago", () => {
+    expect(transicionarAviso("pendiente", "aprobar", ctxValido("premium", "anunciante", { pago: null }))).toMatchObject({
+      error: { codigo: "actor_no_permitido" },
+    });
+  });
+
+  it("tipo antes que actor", () => {
+    expect(transicionarAviso("borrador", "publicar", ctxValido("premium", "sistema"))).toMatchObject({
+      error: { codigo: "tipo_no_permitido" },
+    });
+  });
+
+  it("motivo antes que pago", () => {
+    expect(transicionarAviso("pendiente", "rechazar", ctxValido("premium", "backoffice", { motivo: "", pago: null }))).toMatchObject({
+      error: { codigo: "motivo_obligatorio" },
+    });
+  });
+});
+
+describe("aviso: visibilidad y cola de revisión", () => {
+  it("solo activa es pública", () => {
+    const estados: EstadoAviso[] = ["borrador", "pendiente", "activa", "pausada", "vencida", "rechazada"];
+    expect(estados.filter(esPublico)).toEqual(["activa"]);
+  });
+
+  it("Destacado y Premium entran a revisión recién con el pago acreditado", () => {
+    for (const tipo of DE_PAGO) {
+      expect(listoParaRevision("pendiente", { tipo: TIPOS[tipo], pago: null })).toBe(false);
+      expect(listoParaRevision("pendiente", { tipo: TIPOS[tipo], pago: "pendiente" })).toBe(false);
+      expect(listoParaRevision("pendiente", { tipo: TIPOS[tipo], pago: "rechazado" })).toBe(false);
+      expect(listoParaRevision("pendiente", { tipo: TIPOS[tipo], pago: "acreditado" })).toBe(true);
     }
+  });
+
+  it("sin precio, pendiente ya está en revisión; fuera de pendiente nunca", () => {
+    expect(listoParaRevision("pendiente", { tipo: SIMPLE, pago: null })).toBe(true);
+    expect(listoParaRevision("activa", { tipo: SIMPLE, pago: null })).toBe(false);
   });
 });
