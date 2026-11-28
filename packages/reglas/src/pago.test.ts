@@ -1,36 +1,99 @@
 import { describe, expect, it } from "vitest";
-import { ESTADOS_PAGO, maquinaPago, puedeTransicionarPago, type EstadoPago } from "./index";
+import {
+  ESTADOS_PAGO,
+  EVENTOS_PAGO,
+  TRANSICIONES_PAGO,
+  esFinalPago,
+  transicionarPago,
+  type EstadoPago,
+  type EventoPago,
+} from "./pago";
+import { CATEGORIAS_ACTOR, type CategoriaActor } from "./tipos";
 
-/** Tabla ESPERADA a mano, independiente de TRANSICIONES_PAGO. PROVISORIA hasta PRD §9.2. */
-const ESPERADO: Record<EstadoPago, EstadoPago[]> = {
-  pendiente: ["acreditado", "rechazado"],
-  acreditado: ["reembolsado"],
-  rechazado: [],
-  reembolsado: [],
-};
+/** Tabla ESPERADA del PRD §9.2, escrita a mano e independiente de TRANSICIONES_PAGO. */
+const ESPERADO: Array<{
+  origen: EstadoPago;
+  evento: EventoPago;
+  destino: EstadoPago;
+  actores: CategoriaActor[];
+  reutilizaPago: boolean;
+}> = [
+  { origen: "pendiente", evento: "acreditar", destino: "acreditado", actores: ["sistema", "backoffice"], reutilizaPago: false },
+  { origen: "pendiente", evento: "rechazar", destino: "rechazado", actores: ["anunciante", "backoffice", "sistema"], reutilizaPago: false },
+  { origen: "rechazado", evento: "reintentar", destino: "pendiente", actores: ["anunciante", "backoffice", "sistema"], reutilizaPago: true },
+  { origen: "acreditado", evento: "reembolsar", destino: "reembolsado", actores: ["backoffice"], reutilizaPago: false },
+];
 
-describe("pago: matriz completa de transiciones (4x4)", () => {
-  const pares = ESTADOS_PAGO.flatMap((de) => ESTADOS_PAGO.map((a) => [de, a] as const));
+const buscar = (o: EstadoPago, e: EventoPago) => ESPERADO.find((x) => x.origen === o && x.evento === e);
 
-  it("cubre los 16 pares", () => {
-    expect(pares).toHaveLength(16);
+describe("pago: matriz completa (4 estados × 4 eventos × 3 actores)", () => {
+  const casos = ESTADOS_PAGO.flatMap((o) =>
+    EVENTOS_PAGO.flatMap((e) => CATEGORIAS_ACTOR.map((a) => [o, e, a] as const)),
+  );
+
+  it("cubre los 48 casos", () => {
+    expect(casos).toHaveLength(48);
   });
 
-  it.each(pares)("%s -> %s", (de, a) => {
-    const r = puedeTransicionarPago(de, a);
-    if (ESPERADO[de].includes(a)) expect(r).toEqual({ ok: true });
-    else expect(r).toEqual({ ok: false, motivo: "transicion_no_permitida" });
+  it.each(casos)("%s + %s por %s", (origen, evento, actor) => {
+    const esperado = buscar(origen, evento);
+    const r = transicionarPago(origen, evento, { actor });
+    if (!esperado) {
+      expect(r).toEqual({ ok: false, error: { codigo: "transicion_invalida", origen, evento } });
+    } else if (!esperado.actores.includes(actor)) {
+      expect(r).toEqual({ ok: false, error: { codigo: "actor_no_permitido", origen, evento } });
+    } else {
+      expect(r).toEqual({ ok: true, estado: esperado.destino, reutilizaPago: esperado.reutilizaPago });
+    }
   });
 
-  it("rechazado y reembolsado son finales", () => {
-    expect(maquinaPago.esFinal("rechazado")).toBe(true);
-    expect(maquinaPago.esFinal("reembolsado")).toBe(true);
-    expect(maquinaPago.esFinal("pendiente")).toBe(false);
-    expect(maquinaPago.esFinal("acreditado")).toBe(false);
+  it("la matriz exportada coincide con la tabla esperada", () => {
+    const norm = (f: { origen: string; evento: string; destino: string; actores: readonly string[] }) =>
+      `${f.origen}|${f.evento}|${f.destino}|${[...f.actores].sort().join(",")}`;
+    expect(TRANSICIONES_PAGO.map(norm).sort()).toEqual(ESPERADO.map(norm).sort());
+  });
+});
+
+describe("pago: reglas del PRD §9.2", () => {
+  it("no se puede acreditar dos veces", () => {
+    expect(transicionarPago("acreditado", "acreditar", { actor: "backoffice" })).toMatchObject({
+      ok: false,
+      error: { codigo: "transicion_invalida" },
+    });
   });
 
-  it("no se puede reembolsar un pago que no se acreditó", () => {
-    expect(puedeTransicionarPago("pendiente", "reembolsado").ok).toBe(false);
-    expect(puedeTransicionarPago("rechazado", "reembolsado").ok).toBe(false);
+  it("reembolsado es final: no tiene salidas", () => {
+    expect(esFinalPago("reembolsado")).toBe(true);
+    for (const e of EVENTOS_PAGO) {
+      expect(transicionarPago("reembolsado", e, { actor: "backoffice" }).ok).toBe(false);
+    }
+  });
+
+  it("rechazado NO es final: el reintento lo vuelve a pendiente reutilizando el mismo pago", () => {
+    expect(esFinalPago("rechazado")).toBe(false);
+    expect(transicionarPago("rechazado", "reintentar", { actor: "anunciante" })).toEqual({
+      ok: true,
+      estado: "pendiente",
+      reutilizaPago: true,
+    });
+  });
+
+  it("solo se reembolsa lo acreditado, y solo desde BackOffice", () => {
+    expect(transicionarPago("pendiente", "reembolsar", { actor: "backoffice" }).ok).toBe(false);
+    expect(transicionarPago("rechazado", "reembolsar", { actor: "backoffice" }).ok).toBe(false);
+    expect(transicionarPago("acreditado", "reembolsar", { actor: "sistema" })).toMatchObject({
+      error: { codigo: "actor_no_permitido" },
+    });
+  });
+
+  it("el anunciante no puede acreditar su propio pago", () => {
+    expect(transicionarPago("pendiente", "acreditar", { actor: "anunciante" })).toMatchObject({
+      error: { codigo: "actor_no_permitido" },
+    });
+  });
+
+  it("no hay filas duplicadas (origen, evento)", () => {
+    const claves = TRANSICIONES_PAGO.map((f) => `${f.origen}|${f.evento}`);
+    expect(new Set(claves).size).toBe(claves.length);
   });
 });
