@@ -91,3 +91,12 @@ renombraron a la versión que quedó registrada:
   de la tabla (`supabase migration repair --status applied <versión>` o el `update` equivalente).
   Se hace en el mismo paso aprobado, y se anota acá.
 - No hay CLI de Supabase ni token en el entorno de desarrollo remoto, por eso no se usó `db push`.
+
+### Probar el filtro localmente
+
+Desde el directorio de la app, simulando el deploy anterior con `VERCEL_GIT_PREVIOUS_SHA`
+(salida `0` = omite el build, `1` = compila):
+
+```bash
+cd apps/web && VERCEL_GIT_PREVIOUS_SHA=<sha-anterior> npx turbo-ignore@2.11.13 @vm/web; echo $?
+```
