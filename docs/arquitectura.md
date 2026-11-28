@@ -38,11 +38,26 @@ Otros comandos: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm verificar` (to
 - **Paquetes como fuente.** Los paquetes internos exportan TypeScript sin paso de build y las
   apps los transpilan (`transpilePackages`).
 
-## Máquinas de estado
+## Máquinas de estado (`packages/reglas`, VM1-T21)
 
-Aviso: `borrador, pendiente, activa, pausada, vencida, rechazada`.
-Pago: `pendiente, acreditado, rechazado, reembolsado`.
+Fuente: PRD §9.1 (aviso), §9.2 (pago) y D-08. Las dos máquinas son **matrices de datos**
+(`TRANSICIONES_AVISO`, `TRANSICIONES_PAGO`) y cada una tiene una función única y pura:
 
-Aristas, guardas y estados finales están en `packages/reglas/src/{aviso,pago}.ts` y se prueban
-exhaustivamente (matrices 6×6 y 4×4). **Provisorias** hasta contrastarlas con PRD §9.1 y §9.2.
-"En revisión" no es un estado: es `pendiente` con pago acreditado (o sin pago requerido).
+```ts
+transicionarAviso(estado, evento, { tipo, pago, actor, ahora, motivo?, venceEn? })
+  // → { ok: true, estado, efectos } | { ok: false, error: { codigo, origen, evento } }
+transicionarPago(estado, evento, { actor })
+```
+
+- **El tipo se describe por datos** (`precioArs`, `duracionDias`), nunca por nombre.
+- **Los efectos** (`publicadoEn`, `venceEn`, `motivoRechazo`, `crearPago`) se devuelven y no
+  se aplican. Aplicarlos y persistirlos es T42.
+- **Errores tipados:** `transicion_invalida`, `tipo_no_permitido`, `actor_no_permitido`,
+  `motivo_obligatorio`, `requiere_pago_acreditado`, `aun_vigente`.
+- **Invariante:** un tipo con precio nunca queda `activa` sin pago `acreditado`.
+- **Actor:** se valida solo por categoría (anunciante, backoffice, sistema). La matriz por rol
+  es DA-29 y sigue abierta.
+- **Pausa:** la política del reloj está aislada en `pausa.ts`, **pendiente de aprobación DA-17**.
+- **Para la base:** `paresEstadosAviso()` da los pares (origen, destino) con los que T42 genera
+  la restricción.
+- **Prueba de independencia:** el código de `reglas` no nombra secciones ni planes.
