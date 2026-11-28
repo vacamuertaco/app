@@ -92,6 +92,19 @@ renombraron a la versión que quedó registrada:
   Se hace en el mismo paso aprobado, y se anota acá.
 - No hay CLI de Supabase ni token en el entorno de desarrollo remoto, por eso no se usó `db push`.
 
+### Cómo decide `turbo-ignore` (verificado en Vercel)
+
+- Compara contra el **último deploy exitoso de esa rama**, no contra el commit inmediato anterior.
+  Si entre ese deploy y el commit nuevo hubo cambios que afectan a la app, compila aunque el último
+  commit sea solo de documentación. Es el comportamiento correcto, pero tenerlo presente al probar.
+- Un deploy que Vercel cancela en cola porque llegó un commit más nuevo figura como `CANCELED`,
+  igual que uno omitido por el filtro; la diferencia es que el omitido sí tiene eventos de build con
+  la salida de `turbo-ignore`.
+- **Deprecación:** `turbo-ignore` imprime que está deprecado a favor del salto de proyectos no
+  afectados que trae Vercel (`enableAffectedProjectsDeployments`, "Skip deployments when there are no
+  changes to the root directory or its dependencies"). Hoy funciona y se mantiene porque el requisito
+  es el filtro de Turborepo. Cambiar al mecanismo nativo es una decisión pendiente.
+
 ### Probar el filtro localmente
 
 Desde el directorio de la app, simulando el deploy anterior con `VERCEL_GIT_PREVIOUS_SHA`
