@@ -1,0 +1,42 @@
+begin;
+select plan(17);
+
+select results_eq($$select slug from public.seccion order by orden$$,
+  $$values ('empleos'), ('inmuebles'), ('vehiculos'), ('servicios')$$, 'cuatro secciones, en orden');
+
+select is((select count(*)::int from public.provincia), 4, 'cuatro provincias');
+select is((select count(*)::int from public.localidad), 27, '27 localidades en total');
+select results_eq($$
+  select p.slug, count(*)::int from public.localidad l join public.provincia p on p.id = l.provincia_id
+  group by p.slug order by p.slug$$,
+  $$values ('la-pampa', 2), ('mendoza', 2), ('neuquen', 15), ('rio-negro', 8)$$,
+  '15 Neuquén, 8 Río Negro, 2 Mendoza, 2 La Pampa');
+select is((select count(*)::int from public.localidad where lat is not null or lng is not null), 0,
+  'lat/lng en NULL hasta tener fuente (Georef)');
+
+select results_eq($$select codigo, precio_ars, duracion_dias from public.tipo_aviso order by orden$$,
+  $$values ('simple', 0, 15::smallint), ('destacado', 18000, 30::smallint), ('premium', 45000, 30::smallint)$$,
+  'tipos de aviso: Simple $0/15d, Destacado $18.000/30d, Premium $45.000/30d');
+
+select is((select count(*)::int from public.categoria c join public.seccion s on s.id = c.seccion_id where s.slug = 'servicios'), 8,
+  'ocho rubros de Servicios');
+select is((select count(*)::int from public.categoria c join public.seccion s on s.id = c.seccion_id where s.slug <> 'servicios'), 0,
+  'sin rubros en Empleos, Inmuebles ni Vehículos (pendientes)');
+select is((select count(*)::int from public.subcategoria), 0, 'sin subrubros por ahora');
+select results_eq($$select nombre from public.categoria order by orden$$,
+  $$values ('Mantenimiento industrial'), ('Transporte de personal'), ('Transporte de cargas'),
+           ('Gastronomía y catering'), ('Seguridad'), ('Limpieza'), ('Talleres'), ('Alquiler de equipos')$$,
+  'los ocho rubros de Servicios');
+select results_eq($$select nombre from public.categoria where publico = 'empresas' order by orden$$,
+  $$values ('Mantenimiento industrial'), ('Transporte de personal'), ('Transporte de cargas')$$,
+  'publico=empresas (provisorio)');
+select is((select count(*)::int from public.categoria where publico = 'ambos'), 5, 'publico=ambos para el resto (provisorio)');
+select is((select count(*)::int from public.categoria where publico is null), 0, 'todos los rubros de Servicios tienen publico');
+
+select is((select count(*)::int from public.localidad where slug = 'anelo'), 1, 'slug de Añelo sin tilde ni eñe');
+select is((select count(*)::int from public.localidad where slug = '25-de-mayo'), 1, 'slug de 25 de Mayo');
+select is((select count(*)::int from public.localidad where slug = 'malargue'), 1, 'slug de Malargüe');
+select is((select count(*)::int from pg_extension where extname in ('unaccent','pg_trgm','pg_jsonschema','pg_cron','pgmq')), 5, 'las cinco extensiones están instaladas');
+
+select * from finish();
+rollback;

@@ -1,0 +1,28 @@
+# Configuración para Supabase local (CI y desarrollo). Los proyectos remotos
+# (staging y producción) se gestionan por migraciones versionadas en ./migrations.
+project_id = "vacamuertaco"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 17
+
+[db.seed]
+# Los datos iniciales viven en migraciones, no en seed.sql: así staging y
+# producción quedan idénticos por construcción.
+enabled = false
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/auth/callback", "http://localhost:3001/auth/callback"]
