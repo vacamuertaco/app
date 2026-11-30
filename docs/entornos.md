@@ -100,6 +100,49 @@ renombraron a la versión que quedó registrada:
   Se hace en el mismo paso aprobado, y se anota acá.
 - No hay CLI de Supabase ni token en el entorno de desarrollo remoto, por eso no se usó `db push`.
 
+### Reconciliación de versiones (VM1-T25, 30/11/2026)
+
+Se comparó el repositorio contra el registro de migraciones de **staging**: 13 archivos en
+`supabase/migrations/` y 13 filas registradas, con **las mismas versiones y los mismos nombres**,
+en orden cronológico y sin versiones duplicadas. No hubo que renombrar ningún archivo.
+
+- La comparación se hizo con el listado de migraciones de staging (`list_migrations` del MCP de
+  Supabase) y los nombres de archivo, porque la CLI de Supabase (`supabase migration list`) no está
+  instalada ni hay token en el entorno de desarrollo remoto. Equivale a ese comando contra staging.
+- Para repetirla con la CLI: `supabase migration list --linked` (staging) y comparar la columna
+  *Local* contra *Remote*; no deben aparecer diferencias.
+
+### Producción: estado esperado y plan (VM1-T23)
+
+**Producción (`vacamuertaco-production-sp`) no se toca en este ticket ni se le aplica nada.**
+
+- **Estado esperado hoy:** una única migración registrada, la baseline de la landing,
+  `20261117175508_create_waitlist`, y una única tabla en `public`, `waitlist`. No existe nada del
+  marketplace. Es el estado que se observó el 28/11/2026; **no se volvió a consultar** al hacer
+  esta reconciliación, así que antes de aplicar hay que verificarlo de nuevo.
+- **Qué se aplicará más adelante (ticket VM1-T23, solo con aprobación explícita del fundador),
+  en este orden y sin la baseline:**
+  1. `20261128174843_extensiones`
+  2. `20261128174906_funciones_base`
+  3. `20261128174914_geografia`
+  4. `20261128174927_catalogo`
+  5. `20261128174937_tipo_aviso`
+  6. `20261128174945_auditoria`
+  7. `20261128174950_permisos_internos`
+  8. `20261128175001_seed_secciones_y_geografia`
+  9. `20261128175004_seed_tipos_aviso`
+  10. `20261128175012_seed_rubros_servicios`
+  11. `20261128203314_fix_publico_rubros_servicios`
+  12. `20261128204156_seed_taxonomia_da06`
+
+  A esa lista se sumarán las migraciones que se agreguen antes (por ejemplo, las coordenadas de las
+  localidades de VM1-T25, cuando haya datos de Georef, y la función de ping de VM1-T24).
+- **Cómo se aplicará:** en ese orden, una por una, verificando cada paso. Al terminar, alinear el
+  registro de versiones con los nombres de archivo (las versiones que registra el MCP son la hora de
+  aplicación y difieren de las del repo), igual que se hizo en staging. Después, comparar el esquema y
+  los datos contra staging.
+- **Qué no cambia:** `waitlist` no se recrea ni se altera, y los 2 correos existentes no se tocan.
+
 ### Cómo decide `turbo-ignore` (verificado en Vercel)
 
 - Compara contra el **último deploy exitoso de esa rama**, no contra el commit inmediato anterior.
