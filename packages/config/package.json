@@ -1,0 +1,17 @@
+{
+  "name": "@vm/config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./eslint": "./eslint.base.mjs",
+    "./eslint-next": "./eslint.next.mjs"
+  },
+  "dependencies": {
+    "@eslint/js": "^9.39.0",
+    "eslint-config-next": "^16.4.6",
+    "globals": "^16.4.0",
+    "typescript-eslint": "^8.46.0"
+  },
+  "peerDependencies": { "eslint": "^9" }
+}
