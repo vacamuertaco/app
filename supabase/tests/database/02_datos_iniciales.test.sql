@@ -11,8 +11,8 @@ select results_eq($$
   group by p.slug order by p.slug$$,
   $$values ('la-pampa', 2), ('mendoza', 2), ('neuquen', 15), ('rio-negro', 8)$$,
   '15 Neuquén, 8 Río Negro, 2 Mendoza, 2 La Pampa');
-select is((select count(*)::int from public.localidad where lat is not null or lng is not null), 0,
-  'lat/lng en NULL hasta tener fuente (Georef)');
+select is((select count(*)::int from public.localidad where lat is null or lng is null), 0,
+  'las 27 localidades tienen lat y lng (Georef, VM1-T25)');
 
 select results_eq($$select codigo, precio_ars, duracion_dias from public.tipo_aviso order by orden$$,
   $$values ('simple', 0, 15::smallint), ('destacado', 18000, 30::smallint), ('premium', 45000, 30::smallint)$$,

@@ -16,7 +16,7 @@ select throws_ok($$insert into public.localidad (provincia_id, slug, nombre)
 
 -- Validaciones de datos.
 select throws_ok($$update public.localidad set lat = 95, lng = 0 where slug = 'anelo'$$, '23514', null, 'lat fuera de rango');
-select throws_ok($$update public.localidad set lat = -38.35 where slug = 'anelo'$$,       '23514', null, 'lat y lng van juntas');
+select throws_ok($$update public.localidad set lng = null where slug = 'anelo'$$,        '23514', null, 'lat y lng van juntas');
 select throws_ok($$update public.tipo_aviso set precio_ars = -1 where codigo = 'simple'$$, '23514', null, 'precio no negativo');
 
 -- Máximo dos niveles de rubro: ni categoria ni subcategoria referencian a su propia tabla.
