@@ -59,8 +59,9 @@ Todo cambio es una migración versionada en `supabase/migrations/`; no hay cambi
 3. Aplicar en producción **solo con aprobación explícita**.
 
 Los datos iniciales (secciones, localidades, tipos de aviso, rubros) viajan en migraciones, por
-eso staging y producción quedan iguales. `lat`/`lng` de localidades están en NULL hasta tener una
-fuente (Georef).
+eso staging y producción quedan iguales. Las coordenadas (`lat`/`lng`) de las 27 localidades vienen de
+Georef (consulta del 2026-11-30, VM1-T25); `campo-grande` es el centroide del municipio, porque no existe
+como localidad en Georef.
 
 ### Versiones de migración
 
@@ -88,6 +89,7 @@ renombraron a la versión que quedó registrada:
 | `20261128175012_seed_rubros_servicios`         | aplicada | pendiente de aprobación |
 | `20261128203314_fix_publico_rubros_servicios`  | aplicada | pendiente de aprobación (se aplica después del seed; corrige `publico` según DA-06) |
 | `20261128204156_seed_taxonomia_da06`           | aplicada | pendiente de aprobación (rubros de Empleos, tipos de Vehículos, rubros del hogar y listas de Empleos, según DA-06) |
+| `20261130185136_coordenadas_localidades`       | aplicada | pendiente de aprobación (`lat`/`lng` de las 27 localidades, fuente Georef del 2026-11-30) |
 
 - **Baseline `create_waitlist`:** la tabla la creó la landing y existe en ambos proyectos con
   versiones distintas (producción `20261117175508`, staging `20261117200133`). En staging se alineó
@@ -106,6 +108,10 @@ Se comparó el repositorio contra el registro de migraciones de **staging**: 13 
 `supabase/migrations/` y 13 filas registradas, con **las mismas versiones y los mismos nombres**,
 en orden cronológico y sin versiones duplicadas. No hubo que renombrar ningún archivo.
 
+Después de aplicar las coordenadas (`20261130185136_coordenadas_localidades`) se repitió la comparación:
+**14 de 14**, sin diferencias. Staging queda con **14 migraciones** registradas; el archivo se renombró a
+la versión que registró el MCP, como en las anteriores.
+
 - La comparación se hizo con el listado de migraciones de staging (`list_migrations` del MCP de
   Supabase) y los nombres de archivo, porque la CLI de Supabase (`supabase migration list`) no está
   instalada ni hay token en el entorno de desarrollo remoto. Equivale a ese comando contra staging.
@@ -121,7 +127,7 @@ en orden cronológico y sin versiones duplicadas. No hubo que renombrar ningún 
   marketplace. Es el estado que se observó el 28/11/2026; **no se volvió a consultar** al hacer
   esta reconciliación, así que antes de aplicar hay que verificarlo de nuevo.
 - **Qué se aplicará más adelante (ticket VM1-T23, solo con aprobación explícita del fundador),
-  en este orden y sin la baseline:**
+  en este orden y sin la baseline (13 migraciones):**
   1. `20261128174843_extensiones`
   2. `20261128174906_funciones_base`
   3. `20261128174914_geografia`
@@ -134,9 +140,10 @@ en orden cronológico y sin versiones duplicadas. No hubo que renombrar ningún 
   10. `20261128175012_seed_rubros_servicios`
   11. `20261128203314_fix_publico_rubros_servicios`
   12. `20261128204156_seed_taxonomia_da06`
+  13. `20261130185136_coordenadas_localidades`
 
-  A esa lista se sumarán las migraciones que se agreguen antes (por ejemplo, las coordenadas de las
-  localidades de VM1-T25, cuando haya datos de Georef, y la función de ping de VM1-T24).
+  A esa lista se sumarán las migraciones que se agreguen antes (por ejemplo, la función de ping
+  dedicada que VM1-T24 dejó para VM1-T23).
 - **Cómo se aplicará:** en ese orden, una por una, verificando cada paso. Al terminar, alinear el
   registro de versiones con los nombres de archivo (las versiones que registra el MCP son la hora de
   aplicación y difieren de las del repo), igual que se hizo en staging. Después, comparar el esquema y
