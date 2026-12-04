@@ -18,10 +18,10 @@ Estas decisiones **reemplazan** a lo que digan el PRD (`prd-vacamuerta-co.md`), 
 - **F-07. Mercado Pago por API es el medio de pago principal.** Cuando el pago queda aprobado, el aviso o el destaque queda publicado automáticamente (webhook de Mercado Pago, sin intervención de nadie). Sin acreditación manual para este medio.
 - **F-08. Variable de configuración de duración del destaque** (`destacado_duracion_dias`, `premium_duracion_dias`), en la misma tabla de configuración que F-05.
 
-### Pendiente de confirmación del fundador (no implementar hasta que confirme)
-
-- **P-1. Al vencer un destaque pago, el aviso vuelve a Simple y sigue publicado** (no pasa a "Vencido"). Así el stock de avisos no baja. Se propone avisar por email 3 días antes, con botón "Renovar destaque".
-- **P-2. Transferencia bancaria.** Las pantallas diseñadas incluyen transferencia con comprobante y acreditación manual. Con Mercado Pago como medio principal, hay que decidir si se conserva (requiere trabajo manual, contrario a F-03), se oculta o se elimina.
+- **F-14 (confirmada 04/12/2026). Vencimiento del destaque.** Al vencer un destaque pago (Destacado o Premium), el aviso **vuelve a Simple y sigue publicado**; no pasa a "Vencido". El stock de avisos no baja. Se avisa por email 3 días antes con botón "Renovar destaque" (nuevo pago por Mercado Pago). El aviso conserva su código e historial.
+- **F-15 (confirmada 04/12/2026). Medios de pago: solo los de Mercado Pago, al principio.** Dinero en cuenta de Mercado Pago, tarjeta de débito y tarjeta de crédito. **No hay transferencia bancaria**: se eliminan del diseño el alias/CBU, la referencia VM-xxxx, la carga de comprobante y la acreditación manual. Se recomienda **Checkout Pro** (el pago se completa en Mercado Pago, sin que los datos de tarjeta pasen por nuestros servidores) y confirmación **solo por webhook firmado**, nunca por la vuelta del navegador. El webhook debe ser idempotente.
+- **Estados de pago:** `pendiente`, `aprobado`, `rechazado`, `reembolsado`. Un pago aprobado publica el aviso y activa el destaque; un reembolso lo vuelve a Simple.
+- **Facturas:** siguen siendo manuales al principio.
 
 ## 3. Pie del aviso: código y "Denunciar"
 
@@ -40,6 +40,7 @@ Estas decisiones **reemplazan** a lo que digan el PRD (`prd-vacamuerta-co.md`), 
 ## 6. Consecuencias sobre lo ya diseñado
 
 - Textos a corregir en las pantallas: «Lo revisamos en las próximas horas», «Se publica cuando lo aprobamos», «los 30 días cuentan desde ese momento», el estado «Pendiente de revisión».
+- Quitar de Publicar tipo y de Revisar y publicar todo lo de transferencia y comprobante; el pago pasa a un botón "Pagar con Mercado Pago".
 - Quitar el cartel de duración "15 días" del Simple en Publicar y Publicar tipo.
 - Modales: reemplazar por slide-over cualquier diálogo del diseño.
 - Estados de aviso del anunciante: `borrador`, `activa`, `pausada`, `vencida` (solo avisos con vencimiento), `eliminada`. Estado de pago: `pendiente`, `aprobado`, `rechazado`, `reembolsado`.
