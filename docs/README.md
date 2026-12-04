@@ -10,6 +10,7 @@
 - `prd-extractos-estados-y-pagos.md`: extractos del PRD sobre estados del aviso y pagos.
 - `decisiones-arquitectura.md`: decisiones de arquitectura D-01 a D-12 e infraestructura vigente.
 - `decisiones-complementarias-2026-11-28.md`: decisiones complementarias del fundador del 28/11/2026.
+- `decisiones-complementarias-2026-12-04.md`: decisiones del fundador del 03 y 04/12/2026 (publicación al instante, Simple sin vencimiento, Mercado Pago, slide-over, sin modales). Prevalece sobre el PRD donde difiera.
 - `plan-de-ejecucion-mvp.md`: plan de ejecución del MVP por fases (propuesta del 23/11/2026; el seguimiento vigente está en los tickets de Zoho, prefijo VM1-T#).
 - `arquitectura.md`: arquitectura técnica del monorepo.
 - `entornos.md`: entornos (producción, staging, previews) y sus variables.
