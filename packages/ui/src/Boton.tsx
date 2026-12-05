@@ -1,19 +1,44 @@
-import type { ReactNode } from "react";
+import type { ButtonHTMLAttributes, ReactNode } from "react";
 
-type Variante = "primario" | "secundario";
+/** "secundario" se mantiene por compatibilidad: equivale a "contorno". */
+export type VarianteBoton = "primario" | "oscuro" | "contorno" | "claro" | "peligro" | "enlace" | "secundario";
 
-export function Boton({
-  href,
-  variante = "primario",
-  children,
-}: {
-  href: string;
-  variante?: Variante;
+interface Comunes {
+  variante?: VarianteBoton;
+  grande?: boolean;
+  bloque?: boolean;
+  className?: string;
   children: ReactNode;
-}) {
+}
+
+export function clasesBoton({ variante = "primario", grande, bloque, className }: Omit<Comunes, "children">) {
+  const v = variante === "secundario" ? "contorno" : variante;
+  return ["vm-boton", `vm-boton--${v}`, grande && "vm-boton--grande", bloque && "vm-boton--bloque", className]
+    .filter(Boolean)
+    .join(" ");
+}
+
+type ComoEnlace = Comunes & { href: string; type?: never; onClick?: never; disabled?: never };
+type ComoBoton = Comunes &
+  Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className" | "children"> & { href?: undefined };
+
+/** Botón o enlace con aspecto de botón. Con `href` renderiza <a>; sin él, <button> (type="button" por defecto). */
+export function Boton(props: ComoEnlace | ComoBoton) {
+  const { variante, grande, bloque, className, children } = props;
+  const clases = clasesBoton({ variante, grande, bloque, className });
+  if (typeof props.href === "string") {
+    return (
+      <a className={clases} href={props.href}>
+        {children}
+      </a>
+    );
+  }
+  const resto: Partial<ComoBoton> = { ...(props as ComoBoton) };
+  for (const k of ["variante", "grande", "bloque", "className", "children", "href", "type"] as const) delete resto[k];
+  const type = (props as ComoBoton).type ?? "button";
   return (
-    <a className={`vm-boton vm-boton--${variante}`} href={href}>
+    <button {...resto} type={type} className={clases}>
       {children}
-    </a>
+    </button>
   );
 }

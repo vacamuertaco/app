@@ -1,4 +1,13 @@
 export { Contenedor } from "./Contenedor";
-export { Boton } from "./Boton";
-export { Cabecera, type EnlaceNav } from "./Cabecera";
+export { Boton, clasesBoton, type VarianteBoton } from "./Boton";
+export { Logo } from "./Logo";
+export { Cabecera, CabeceraSimple, type EnlaceNav } from "./Cabecera";
 export { Pie } from "./Pie";
+export { Campo, type PropsCampo } from "./Campo";
+export { CampoContrasena } from "./CampoContrasena";
+export { Casilla } from "./Casilla";
+export { SelectorSegmentado, type OpcionSelector } from "./SelectorSegmentado";
+export { Aviso, type TipoAviso } from "./Aviso";
+export { Pasos } from "./Pasos";
+export { Tarjeta } from "./Tarjeta";
+export { EstructuraCuenta, iniciales, type ItemMenuCuenta } from "./EstructuraCuenta";
