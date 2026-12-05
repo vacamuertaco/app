@@ -1,39 +1,79 @@
 /*
- * Tokens base de vacamuerta.co.
- * PROVISORIOS: la identidad visual está pendiente. Solo Deep Teal y Mint vienen
- * del PRD; el resto son neutros de trabajo y se reemplazan cuando se defina la marca.
+ * Tokens de vacamuerta.co extraídos de los diseños de docs/design/cuenta (Claude Design).
+ * Reemplazan a los provisorios de la Fase 1. Las tipografías las carga cada app con next/font y
+ * las expone como variables (--font-archivo, --font-public-sans, --font-plex-mono); si faltan,
+ * se usan las de respaldo.
  */
 :root {
-  /* Marca (PRD) */
-  --vm-color-deep-teal: #042f34;
-  --vm-color-mint: #b5f2db;
+  /* Marca */
+  --vm-color-marca: #042f34; /* Deep Teal: cabecera, botones oscuros, títulos de acento */
+  --vm-color-marca-2: #0b555f; /* enlaces y hover */
+  --vm-color-acento: #fdc732; /* amarillo: botón principal, detalles */
+  --vm-color-acento-hover: #ffd75a;
+  --vm-color-menta: #b3f0d9; /* Mint: estados cumplidos, numeración */
 
-  /* Semánticos */
+  /* Texto y superficies */
+  --vm-color-texto: #16232b;
+  --vm-color-texto-suave: #41565e;
   --vm-color-fondo: #ffffff;
-  --vm-color-superficie: #f4f8f7; /* provisorio */
-  --vm-color-texto: #0b1f21; /* provisorio */
-  --vm-color-texto-suave: #4a5f61; /* provisorio */
-  --vm-color-borde: #d5e2e0; /* provisorio */
-  --vm-color-primario: var(--vm-color-deep-teal);
-  --vm-color-primario-texto: #ffffff;
-  --vm-color-acento: var(--vm-color-mint);
-  --vm-color-acento-texto: var(--vm-color-deep-teal);
-  --vm-color-foco: #1a8f7a; /* provisorio */
+  --vm-color-fondo-suave: #e4eef0; /* fondo de la cuenta, pestañas */
+  --vm-color-superficie: #f4f8f9;
+  --vm-color-superficie-2: #f1f6f7;
+  --vm-color-borde: #d5e2e5;
+  --vm-color-borde-control: #b9cdd2;
+  --vm-color-borde-campo: #9fb8be;
 
-  /* Espaciado (base 4px) */
-  --vm-espacio-1: 0.25rem;
-  --vm-espacio-2: 0.5rem;
-  --vm-espacio-3: 0.75rem;
-  --vm-espacio-4: 1rem;
-  --vm-espacio-6: 1.5rem;
-  --vm-espacio-8: 2rem;
-  --vm-espacio-12: 3rem;
-  --vm-espacio-16: 4rem;
+  /* Estados */
+  --vm-color-error: #a3261b;
+  --vm-color-error-fondo: #fdf3f1;
+  --vm-color-error-borde: #f1c4bd;
+  --vm-color-error-suave: #fde6e3;
+  --vm-color-error-campo: #fffafa;
+  --vm-color-advertencia: #6b4e00;
+  --vm-color-advertencia-fondo: #fdf3cf;
+  --vm-color-info: #0b4a7a;
+  --vm-color-info-fondo: #e1effa;
 
-  /* Forma y tipografía */
-  --vm-radio: 0.5rem;
-  --vm-ancho-contenido: 72rem;
-  --vm-fuente: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Tipografía */
+  --vm-fuente-texto: var(--font-public-sans), "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --vm-fuente-titulos: var(--font-archivo), Archivo, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --vm-fuente-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, Consolas, monospace;
+
+  /* Espaciado (escala de los diseños) */
+  --vm-espacio-1: 4px;
+  --vm-espacio-2: 6px;
+  --vm-espacio-3: 8px;
+  --vm-espacio-4: 10px;
+  --vm-espacio-5: 12px;
+  --vm-espacio-6: 14px;
+  --vm-espacio-7: 16px;
+  --vm-espacio-8: 18px;
+  --vm-espacio-9: 24px;
+  --vm-espacio-10: 28px;
+  --vm-espacio-11: 32px;
+  --vm-espacio-12: 40px;
+  --vm-espacio-13: 48px;
+  --vm-espacio-14: 56px;
+  --vm-espacio-15: 64px;
+
+  /* Radios */
+  --vm-radio-sm: 6px;
+  --vm-radio: 8px; /* controles y botones */
+  --vm-radio-md: 10px;
+  --vm-radio-lg: 12px; /* avisos, tarjetas */
+  --vm-radio-xl: 16px; /* tarjeta de acceso */
+  --vm-radio-pill: 999px;
+
+  /* Sombras */
+  --vm-sombra-tarjeta: 0 10px 40px rgba(4, 47, 52, 0.1);
+  --vm-sombra-elevada: 0 10px 32px rgba(4, 47, 52, 0.12);
+  --vm-sombra-pestana: 0 2px 8px rgba(4, 47, 52, 0.12);
+
+  /* Medidas */
+  --vm-ancho-contenido: 1268px;
+  --vm-alto-control: 48px;
+  --vm-alto-control-grande: 52px;
+  --vm-objetivo-tactil: 44px;
 }
 
 *,
@@ -42,44 +82,100 @@
   box-sizing: border-box;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
-  font-family: var(--vm-fuente);
+  font-family: var(--vm-fuente-texto);
+  font-size: 16px;
+  line-height: 1.5;
   color: var(--vm-color-texto);
   background: var(--vm-color-fondo);
-  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
 }
 
 a {
-  color: inherit;
+  color: var(--vm-color-marca-2);
+}
+a:hover {
+  color: var(--vm-color-marca);
 }
 
+/* Foco visible y con contraste sobre fondos claros y oscuros (aro doble). */
 :focus-visible {
-  outline: 3px solid var(--vm-color-foco);
+  outline: 2px solid var(--vm-color-marca-2);
   outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--vm-color-acento);
+}
+
+.vm-sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.vm-num {
+  font-variant-numeric: tabular-nums;
 }
 
 .vm-contenedor {
   width: 100%;
   max-width: var(--vm-ancho-contenido);
   margin-inline: auto;
-  padding-inline: var(--vm-espacio-4);
+  padding-inline: var(--vm-espacio-9);
+}
+
+/* ---------------------------------------------------------------- logo y cabecera */
+.vm-logo {
+  font-family: var(--vm-fuente-titulos);
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--vm-objetivo-tactil);
+}
+.vm-logo:hover {
+  color: #ffffff;
+}
+.vm-logo span {
+  color: var(--vm-color-acento);
 }
 
 .vm-cabecera {
-  background: var(--vm-color-primario);
-  color: var(--vm-color-primario-texto);
+  background: var(--vm-color-marca);
+  color: #ffffff;
 }
 .vm-cabecera__fila {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--vm-espacio-4);
-  min-height: 4rem;
+  gap: var(--vm-espacio-7);
+  min-height: 64px;
 }
+/* Compatibilidad: la marca de apps/admin. */
 .vm-cabecera__marca {
-  font-weight: 700;
-  font-size: 1.25rem;
+  font-family: var(--vm-fuente-titulos);
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  color: #ffffff;
   text-decoration: none;
 }
 .vm-cabecera__marca span {
@@ -88,53 +184,558 @@ a {
 .vm-cabecera__nav {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--vm-espacio-4);
+  gap: var(--vm-espacio-7);
 }
-.vm-cabecera__nav a {
+.vm-cabecera__nav a,
+.vm-cabecera__enlace {
+  color: #ffffff;
   text-decoration: none;
-  opacity: 0.9;
+  opacity: 0.86;
+  font-size: 15px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vm-espacio-2);
+  min-height: var(--vm-objetivo-tactil);
 }
-.vm-cabecera__nav a:hover {
+.vm-cabecera__nav a:hover,
+.vm-cabecera__enlace:hover {
   opacity: 1;
+  color: #ffffff;
   text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--vm-color-acento);
 }
 .vm-cabecera__sesion {
-  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: var(--vm-espacio-5);
+  font-size: 14px;
 }
 
+/* ---------------------------------------------------------------- pie */
 .vm-pie {
-  margin-top: var(--vm-espacio-16);
-  padding-block: var(--vm-espacio-8);
+  padding-block: var(--vm-espacio-11);
   background: var(--vm-color-superficie);
   border-top: 1px solid var(--vm-color-borde);
   color: var(--vm-color-texto-suave);
-  font-size: 0.875rem;
+  font-size: 13px;
 }
 .vm-pie__fila {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--vm-espacio-4);
+  align-items: center;
+  gap: var(--vm-espacio-7);
+}
+.vm-pie a {
+  color: var(--vm-color-texto-suave);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--vm-objetivo-tactil);
+}
+.vm-pie a:hover {
+  color: var(--vm-color-marca);
+  text-decoration: underline;
 }
 
+/* ---------------------------------------------------------------- botones */
 .vm-boton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: var(--vm-espacio-3) var(--vm-espacio-6);
+  gap: var(--vm-espacio-3);
+  min-height: var(--vm-alto-control);
+  padding: 0 22px;
+  border: 0;
   border-radius: var(--vm-radio);
-  border: 2px solid var(--vm-color-primario);
   font: inherit;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
+  transition: background 0.15s;
+}
+.vm-boton--grande {
+  min-height: var(--vm-alto-control-grande);
+  font-size: 16px;
+}
+.vm-boton--bloque {
+  width: 100%;
 }
 .vm-boton--primario {
-  background: var(--vm-color-primario);
-  color: var(--vm-color-primario-texto);
-}
-.vm-boton--secundario {
   background: var(--vm-color-acento);
-  color: var(--vm-color-acento-texto);
-  border-color: var(--vm-color-acento);
+  color: var(--vm-color-texto);
+}
+.vm-boton--primario:hover {
+  background: var(--vm-color-acento-hover);
+  color: var(--vm-color-texto);
+}
+.vm-boton--oscuro {
+  background: var(--vm-color-marca);
+  color: #ffffff;
+}
+.vm-boton--oscuro:hover {
+  background: var(--vm-color-marca-2);
+  color: #ffffff;
+}
+.vm-boton--contorno {
+  background: #ffffff;
+  color: var(--vm-color-marca);
+  border: 1.5px solid var(--vm-color-marca);
+}
+.vm-boton--contorno:hover {
+  background: var(--vm-color-fondo-suave);
+  color: var(--vm-color-marca);
+}
+.vm-boton--claro {
+  background: #ffffff;
+  color: var(--vm-color-texto);
+  border: 1px solid var(--vm-color-borde-control);
+  font-weight: 600;
+}
+.vm-boton--claro:hover {
+  background: var(--vm-color-fondo-suave);
+  color: var(--vm-color-texto);
+}
+.vm-boton--peligro {
+  background: #ffffff;
+  color: var(--vm-color-error);
+  border: 1.5px solid var(--vm-color-error);
+  min-height: var(--vm-objetivo-tactil);
+}
+.vm-boton--enlace {
+  min-height: var(--vm-objetivo-tactil);
+  padding: 0;
+  background: none;
+  color: var(--vm-color-marca-2);
+  text-decoration: underline;
+}
+.vm-boton--enlace:hover {
+  color: var(--vm-color-marca);
+}
+.vm-boton[disabled],
+.vm-boton[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Enlace de texto con objetivo táctil de 44 px. */
+.vm-enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--vm-objetivo-tactil);
+  color: var(--vm-color-marca-2);
+  font-weight: 600;
+}
+.vm-enlace:hover {
+  color: var(--vm-color-marca);
+}
+
+/* ---------------------------------------------------------------- campos */
+.vm-campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vm-espacio-2);
+}
+.vm-campo__etiqueta {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--vm-color-texto);
+}
+.vm-campo__opcional {
+  font-weight: 400;
+  color: var(--vm-color-texto-suave);
+}
+.vm-campo__control {
+  position: relative;
+}
+.vm-input {
+  width: 100%;
+  min-height: var(--vm-alto-control);
+  padding: 0 14px;
+  border: 1px solid var(--vm-color-borde-campo);
+  border-radius: var(--vm-radio);
+  font: inherit;
+  font-size: 16px; /* evita el zoom automático en iOS */
+  font-weight: 400;
+  color: var(--vm-color-texto);
+  background: #ffffff;
+}
+.vm-input:focus,
+.vm-input:focus-visible {
+  outline: 2px solid var(--vm-color-marca-2);
+  outline-offset: 1px;
+  border-color: var(--vm-color-marca-2);
+  box-shadow: none;
+}
+.vm-input[aria-invalid="true"] {
+  border: 2px solid var(--vm-color-error);
+  background: var(--vm-color-error-campo);
+}
+.vm-input--con-accion {
+  padding-right: 52px;
+}
+.vm-campo__accion {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: var(--vm-objetivo-tactil);
+  height: var(--vm-objetivo-tactil);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--vm-radio);
+  background: transparent;
+  color: var(--vm-color-texto-suave);
+  cursor: pointer;
+}
+.vm-campo__accion:hover {
+  color: var(--vm-color-marca);
+}
+.vm-campo__ayuda {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--vm-color-texto-suave);
+}
+.vm-campo__error {
+  display: flex;
+  gap: var(--vm-espacio-2);
+  align-items: flex-start;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--vm-color-error);
+}
+
+/* Casilla con texto */
+.vm-casilla {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--vm-espacio-4);
+  font-size: 14px;
+  line-height: 1.45;
+  cursor: pointer;
+  min-height: var(--vm-objetivo-tactil);
+}
+.vm-casilla input {
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--vm-color-marca);
+  flex: 0 0 auto;
+}
+
+/* ---------------------------------------------------------------- selector segmentado */
+.vm-selector {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.vm-selector__leyenda {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: var(--vm-espacio-3);
+  padding: 0;
+}
+.vm-selector__opciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--vm-espacio-4);
+}
+.vm-selector__opcion {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 64px;
+  padding: var(--vm-espacio-5) var(--vm-espacio-6);
+  border: 1px solid var(--vm-color-borde-control);
+  border-radius: var(--vm-radio-md);
+  background: #ffffff;
+  cursor: pointer;
+}
+.vm-selector__opcion input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.vm-selector__opcion:has(input:checked) {
+  border: 2px solid var(--vm-color-marca);
+  background: var(--vm-color-fondo-suave);
+}
+.vm-selector__opcion:has(input:focus-visible) {
+  outline: 2px solid var(--vm-color-marca-2);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--vm-color-acento);
+}
+.vm-selector__titulo {
+  font-size: 15px;
+  font-weight: 700;
+}
+.vm-selector__detalle {
+  font-size: 13px;
+  color: var(--vm-color-texto-suave);
+}
+
+/* Pestañas (navegación entre Ingresar y Crear cuenta) */
+.vm-pestanas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 4px;
+  border-radius: var(--vm-radio-md);
+  background: var(--vm-color-fondo-suave);
+}
+.vm-pestanas a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--vm-objetivo-tactil);
+  border-radius: var(--vm-radio);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--vm-color-texto-suave);
+  text-decoration: none;
+}
+.vm-pestanas a[aria-current="page"] {
+  background: #ffffff;
+  color: var(--vm-color-marca);
+  box-shadow: var(--vm-sombra-pestana);
+}
+
+/* ---------------------------------------------------------------- avisos (alertas) */
+.vm-aviso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--vm-espacio-4) var(--vm-espacio-6);
+  padding: var(--vm-espacio-6) var(--vm-espacio-7);
+  border-radius: var(--vm-radio-lg);
+  border: 1px solid transparent;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.vm-aviso__texto {
+  flex: 1 1 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.vm-aviso__titulo {
+  font-weight: 700;
+}
+.vm-aviso--error {
+  background: var(--vm-color-error-fondo);
+  border-color: var(--vm-color-error-borde);
+  color: var(--vm-color-error);
+}
+.vm-aviso--error .vm-aviso__texto p:not(.vm-aviso__titulo) {
+  color: var(--vm-color-texto);
+}
+.vm-aviso--exito {
+  background: #eafaf3;
+  border-color: var(--vm-color-menta);
+  color: var(--vm-color-marca);
+}
+.vm-aviso--info {
+  background: var(--vm-color-info-fondo);
+  border-color: #c6dff3;
+  color: var(--vm-color-info);
+}
+.vm-aviso--advertencia {
+  background: var(--vm-color-advertencia-fondo);
+  border-color: #f1dd96;
+  color: var(--vm-color-advertencia);
+}
+
+/* ---------------------------------------------------------------- pasos */
+.vm-pasos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--vm-espacio-5);
+}
+.vm-pasos li {
+  display: flex;
+  align-items: center;
+  gap: var(--vm-espacio-3);
+  padding-top: var(--vm-espacio-4);
+  border-top: 4px solid var(--vm-color-borde);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--vm-color-marca);
+}
+.vm-pasos li[data-estado="hecho"] {
+  border-top-color: var(--vm-color-marca);
+}
+.vm-pasos li[data-estado="actual"] {
+  border-top-color: var(--vm-color-acento);
+}
+.vm-pasos__marca {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  border-radius: 50%;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--vm-color-menta);
+  color: var(--vm-color-marca);
+}
+.vm-pasos li[data-estado="actual"] .vm-pasos__marca {
+  background: var(--vm-color-acento);
+  color: var(--vm-color-texto);
+}
+
+/* ---------------------------------------------------------------- tarjeta y estructura de acceso */
+.vm-tarjeta {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--vm-color-borde);
+  border-radius: var(--vm-radio-xl);
+  box-shadow: var(--vm-sombra-tarjeta);
+  padding: var(--vm-espacio-11);
+  display: flex;
+  flex-direction: column;
+  gap: var(--vm-espacio-8);
+}
+.vm-titulo {
+  font-family: var(--vm-fuente-titulos);
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--vm-color-texto);
+}
+.vm-titulo--chico {
+  font-size: 26px;
+  letter-spacing: -0.01em;
+}
+.vm-texto-suave {
+  color: var(--vm-color-texto-suave);
+}
+.vm-icono-estado {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+/* ---------------------------------------------------------------- estructura de la cuenta (panel) */
+.vm-cuenta {
+  display: flex;
+  min-height: 100vh;
+  background: var(--vm-color-fondo-suave);
+}
+.vm-cuenta__lateral {
+  flex: 0 0 260px;
+  background: var(--vm-color-marca);
+  color: #ffffff;
+  padding: var(--vm-espacio-9) var(--vm-espacio-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--vm-espacio-9);
+}
+.vm-cuenta__perfil {
+  display: flex;
+  align-items: center;
+  gap: var(--vm-espacio-5);
+}
+.vm-cuenta__avatar {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 50%;
+  background: var(--vm-color-menta);
+  color: var(--vm-color-marca);
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.vm-cuenta__menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.vm-cuenta__menu a,
+.vm-cuenta__menu button {
+  display: flex;
+  align-items: center;
+  min-height: var(--vm-objetivo-tactil);
+  padding: 0 var(--vm-espacio-5);
+  border: 0;
+  border-radius: var(--vm-radio);
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.86);
+  text-decoration: none;
+  cursor: pointer;
+  text-align: left;
+}
+.vm-cuenta__menu a:hover,
+.vm-cuenta__menu button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+.vm-cuenta__menu a[aria-current="page"] {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+.vm-cuenta__principal {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: var(--vm-espacio-12) var(--vm-espacio-9);
+}
+
+@media (max-width: 860px) {
+  .vm-cuenta {
+    flex-direction: column;
+  }
+  .vm-cuenta__lateral {
+    flex: 0 0 auto;
+    padding: var(--vm-espacio-7);
+    gap: var(--vm-espacio-5);
+  }
+  .vm-cuenta__principal {
+    padding: var(--vm-espacio-9) var(--vm-espacio-7);
+  }
+}
+
+@media (max-width: 560px) {
+  .vm-contenedor {
+    padding-inline: var(--vm-espacio-7);
+  }
+  .vm-tarjeta {
+    padding: var(--vm-espacio-9) var(--vm-espacio-7);
+  }
+  .vm-titulo {
+    font-size: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }
