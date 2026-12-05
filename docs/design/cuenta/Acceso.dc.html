@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>vacamuerta.co · Ingresar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Public+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0b555f}a:hover{color:#042f34}
+.vm *{box-sizing:border-box}
+.vm h1,.vm h2,.vm h3,.vm p{margin:0}
+.vm .num{font-variant-numeric:tabular-nums}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vm a:focus-visible,.vm button:focus-visible,.vm input:focus-visible,.vm select:focus-visible{outline:2px solid #fdc732;outline-offset:2px}
+.vm .navl{color:#ffffff;text-decoration:none;opacity:.86}
+.vm .navl:hover{opacity:1;color:#ffffff;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#fdc732}
+.vm .btn-y{transition:background .15s}
+.vm .btn-y:hover{background:#ffd75a !important}
+.vm .btn-d:hover{background:#0b555f !important}
+.vm .btn-g:hover{background:#042f34 !important;color:#ffffff !important}
+.vm .card{transition:box-shadow .18s, transform .18s}
+.vm .card:hover{box-shadow:0 10px 32px rgba(4,47,52,.12) !important;transform:translateY(-1px)}
+.vm .card{position:relative;cursor:pointer}
+.vm .stretch::after{content:"";position:absolute;inset:0;border-radius:12px;z-index:1}
+.vm .lift{position:relative;z-index:2}
+.vm .ttl{color:#042f34;text-decoration:none}
+.vm .ttl:hover{text-decoration:underline;text-underline-offset:3px}
+.vm .lnk{color:#0b555f;font-weight:600}
+.vm .lnk:hover{color:#042f34}
+.vm .flink{color:#41565e;text-decoration:none}
+.vm .flink:hover{color:#042f34;text-decoration:underline}
+.vm .hero-bg{background-color:#042f34;background-image:url(/_blob/c1b67d2e0cdeb9f0f9115ce139cd7e0a);background-size:cover;background-position:center 64%}
+.vm .hero-txt{text-shadow:0 2px 18px rgba(2,24,27,.45)}
+.vm .opt{display:flex;align-items:center;gap:10px;min-height:32px;font-size:14px;color:#16232b;cursor:pointer}
+.vm .opt input{width:18px;height:18px;margin:0;accent-color:#042f34;flex:0 0 auto}
+.vm .btn-l:hover{background:#e4eef0 !important}
+.vm textarea:focus-visible{outline:2px solid #fdc732;outline-offset:2px}
+.vm .save:hover{background:#e4eef0 !important}
+@container (max-width:1100px){.vm .provrow{grid-template-columns:72px minmax(0,1fr) !important}.vm .provside{grid-column:1 / -1;flex-direction:row !important;flex-wrap:wrap}.vm .provside > *{flex:1 1 160px}.vm .g3{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .ubi{grid-template-columns:minmax(0,1fr) !important}.vm .proprow{grid-template-columns:200px minmax(0,1fr) !important}.vm .propside{grid-column:1 / -1;flex-direction:row !important;align-items:center !important;justify-content:space-between}.vm .g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .jobrow{grid-template-columns:56px minmax(0,1fr) !important}.vm .jobside{grid-column:1 / -1;flex-direction:row !important;align-items:center !important;justify-content:space-between}}
+@container (max-width:700px){.vm .g2{grid-template-columns:minmax(0,1fr) !important}.vm .g3{grid-template-columns:minmax(0,1fr) !important}.vm .gal{grid-template-columns:minmax(0,1fr) !important;grid-template-rows:240px !important}.vm .gal > div:not(:first-child){display:none !important}.vm .proprow{grid-template-columns:minmax(0,1fr) !important}.vm .g4{grid-template-columns:minmax(0,1fr) !important}.vm .nav-links{display:none !important}.vm .srch{flex-direction:column !important;align-items:stretch !important}.vm .h1{font-size:32px !important}}
+.vm{container-type:inline-size}
+.vm .only-mob{display:none !important}
+.vm .mnav{position:relative}
+.vm .mnav summary{list-style:none;cursor:pointer}
+.vm .mnav summary::-webkit-details-marker{display:none}
+.vm .mnav-panel{position:absolute;right:0;top:54px;z-index:40;min-width:260px;background:#042f34;border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px;display:flex;flex-direction:column;box-shadow:0 18px 48px rgba(0,0,0,.35)}
+.vm .mnav-panel a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:8px;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px}
+.vm .mnav-panel a:hover{background:#0b555f}
+@container (max-width:860px){
+.vm .nav-links,.vm .hide-tab{display:none !important}
+.vm .only-mob{display:block !important}
+.vm .filters{display:none !important;max-width:none !important;flex-basis:100% !important}
+.vm .filters.open{display:flex !important}
+.vm aside[style*="sticky"]{position:static !important;max-width:none !important;flex-basis:100% !important}
+.vm .hdr-r{gap:10px !important}
+}
+@container (max-width:700px){
+.vm .hide-mob{display:none !important}
+.vm .logo{font-size:20px !important}
+.vm .srch{flex-direction:column !important;align-items:stretch !important}
+.vm .srch > *{flex:0 0 auto !important;width:100% !important}
+.vm .h1{font-size:30px !important}
+.vm [style*="justify-content: space-between"]{flex-wrap:wrap}
+.vm [style*="max-width: 1268px"]{padding-left:16px !important;padding-right:16px !important}
+.vm .pad-mob{padding:32px 22px !important}
+.vm .tabs{overflow-x:auto;flex-wrap:nowrap}
+.vm .tabs > *{flex:0 0 auto}
+.vm #inicio{padding:48px 0 56px !important}
+.vm dl.g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.vm dl.g4 > div{border-right:0 !important;border-bottom:1px solid #d5e2e5}
+.vm .jobrow,.vm .proprow,.vm .provrow{padding:16px !important;gap:14px !important}
+.vm .provrow > span:first-child{width:56px !important;height:56px !important;font-size:19px !important}
+.vm .provrow{grid-template-columns:56px minmax(0,1fr) !important}
+}
+.vm .umenu{position:relative}
+.vm .umenu summary{list-style:none}
+.vm .umenu summary::-webkit-details-marker{display:none}
+.vm .umenu .mnav-panel{top:54px}
+@container (max-width:860px){
+.vm .brand{flex-basis:100% !important}
+.vm .brand-in{padding:32px 20px !important}
+.vm .brand-list{display:none !important}
+.vm .split{min-height:0 !important}
+}
+@container (max-width:700px){
+.vm .brand .h1{font-size:26px !important}
+.vm main{padding-top:28px !important}
+}
+
+.vm .g5{display:grid}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@container (max-width:1100px){.vm .g5{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+@container (max-width:700px){.vm .g5{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .g5 > :first-child{grid-column:1 / -1}}
+@container (max-width:860px){.vm .filters.open{display:none !important}}
+.vm .sk{background:linear-gradient(90deg,#e4eef0 0%,#f1f6f7 50%,#e4eef0 100%);background-size:200% 100%;border-radius:6px;animation:vmsk 1.4s ease-in-out infinite}
+@keyframes vmsk{from{background-position:100% 0}to{background-position:-100% 0}}
+.vm .sheet{animation:vmsheet .26s cubic-bezier(.32,.72,0,1)}
+@keyframes vmsheet{from{transform:translateY(100%)}to{transform:none}}
+.vm .scrim{animation:vmfade .2s ease-out}
+@keyframes vmfade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.vm .sk,.vm .sheet,.vm .scrim{animation:none}}
+.vm .chipx{height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 6px 0 12px;border-radius:999px;border:1px solid #9fb8be;background:#ffffff;color:#042f34;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.vm .chipx:hover{border-color:#042f34;background:#e4eef0}
+.vm .chipx span{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.vm .linkbtn{border:0;background:none;padding:0 4px;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:#0b555f;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vm .linkbtn:hover{color:#042f34}
+
+</style>
+</helmet>
+<div class="vm" style="width: 100%; min-height: 100%; font-family: 'Public Sans', system-ui, sans-serif; color: #16232b; background: #e4eef0">
+<div class="demo-flag" role="note" style="background: #fdc732; color: #16232b; padding: 7px 16px; font-size: 13px; line-height: 1.4; text-align: center"><strong>Datos de ejemplo.</strong> Avisos, empresas, personas y cifras de esta pantalla son ilustrativos.</div>
+
+<header style="background: #042f34">
+<div style="max-width: 1268px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main.dc.html" class="logo" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; color: #ffffff; text-decoration: none">vacamuerta<span style="color: #fdc732">.co</span></a>
+<a href="Main.dc.html" class="navl" style="display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Volver al sitio</a>
+</div>
+</header>
+
+<div class="split" style="display: flex; flex-wrap: wrap; min-height: 900px">
+
+<!-- PANEL DE MARCA -->
+<section class="hero-bg brand" style="flex: 1 1 520px; position: relative; color: #ffffff; display: flex; align-items: center; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,47,52,.94) 0%, rgba(4,47,52,.9) 55%, rgba(4,47,52,.82) 100%)"></div>
+<div class="brand-in" style="position: relative; padding: 64px; max-width: 620px">
+<p style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #b3f0d9"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #fdc732"></span>Cuenta de anunciante</p>
+<h1 class="h1 hero-txt" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 46px; line-height: 1.06; letter-spacing: -0.02em; margin-top: 16px">Publicá y gestioná tus avisos en un solo lugar.</h1>
+<p class="hero-txt" style="font-size: 17px; line-height: 1.55; color: rgba(255,255,255,.92); margin-top: 16px">Con tu cuenta administrás tus avisos de todas las categorías, recibís a los interesados y llevás el control de tus pagos.</p>
+<ol class="brand-list" style="list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-direction: column; gap: 16px">
+<li style="display: flex; gap: 14px; align-items: flex-start; font-size: 15px; line-height: 1.5"><span class="num" style="flex: 0 0 28px; height: 28px; border-radius: 50%; background: #b3f0d9; color: #042f34; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; justify-content: center">1</span>Publicá en Empleos, Inmuebles, Vehículos o Servicios.</li>
+<li style="display: flex; gap: 14px; align-items: flex-start; font-size: 15px; line-height: 1.5"><span class="num" style="flex: 0 0 28px; height: 28px; border-radius: 50%; background: #b3f0d9; color: #042f34; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; justify-content: center">2</span>Mirá el estado de cada aviso: pendiente, activo, pausado o vencido.</li>
+<li style="display: flex; gap: 14px; align-items: flex-start; font-size: 15px; line-height: 1.5"><span class="num" style="flex: 0 0 28px; height: 28px; border-radius: 50%; background: #b3f0d9; color: #042f34; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; justify-content: center">3</span>Respondé a los interesados por email o WhatsApp desde tu panel.</li>
+<li style="display: flex; gap: 14px; align-items: flex-start; font-size: 15px; line-height: 1.5"><span class="num" style="flex: 0 0 28px; height: 28px; border-radius: 50%; background: #b3f0d9; color: #042f34; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; justify-content: center">4</span>Los avisos Simple son gratis. Destacado y Premium se pagan una sola vez por aviso.</li>
+</ol>
+<p class="brand-list" style="margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.2); font-size: 15px; color: rgba(255,255,255,.92)">¿Solo querés buscar o consultar avisos? <strong style="color: #ffffff">No necesitás cuenta.</strong> <a href="Main.dc.html" style="color: #fdc732; font-weight: 600">Ir a buscar</a></p>
+</div>
+</section>
+
+<!-- FORMULARIO -->
+<section style="flex: 1 1 520px; display: flex; align-items: flex-start; justify-content: center; padding: 56px 24px">
+<div style="width: 100%; max-width: 460px; background: #ffffff; border: 1px solid #d5e2e5; border-radius: 16px; box-shadow: 0 10px 40px rgba(4,47,52,.10); padding: 28px">
+
+<div role="tablist" aria-label="Acceso" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; border-radius: 10px; background: #e4eef0">
+<button type="button" role="tab" aria-selected="{{loginSel}}" onClick="{{toLogin}}" style="{{loginTab}}">Ingresar</button>
+<button type="button" role="tab" aria-selected="{{regSel}}" onClick="{{toReg}}" style="{{regTab}}">Crear cuenta</button>
+</div>
+
+<!-- INGRESAR -->
+<sc-if value="{{isLogin}}" hint-placeholder-val="{{ true }}">
+<form style="margin-top: 24px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -0.01em">Ingresá a tu cuenta</h2>
+<a href="Activacion.dc.html" class="btn-l" style="height: 48px; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 8px; border: 1px solid #b9cdd2; color: #16232b; font-weight: 600; font-size: 15px; text-decoration: none; background: #ffffff"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7z"></path><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"></path><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1z"></path><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"></path></svg>Continuar con Google</a>
+<div aria-hidden="true" style="display: flex; align-items: center; gap: 12px; font-size: 13px; color: #41565e"><span style="flex: 1; height: 1px; background: #d5e2e5"></span>o con tu email<span style="flex: 1; height: 1px; background: #d5e2e5"></span></div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Email
+<input type="email" autocomplete="email" placeholder="nombre@empresa.com" style="height: 48px; padding: 0 14px; border: 1px solid #b9cdd2; border-radius: 8px; font: inherit; font-size: 16px; font-weight: 400">
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Contraseña
+<span style="position: relative; display: block">
+<input type="{{pwType}}" autocomplete="current-password" style="width: 100%; height: 48px; padding: 0 52px 0 14px; border: 1px solid #b9cdd2; border-radius: 8px; font: inherit; font-size: 16px; font-weight: 400; box-sizing: border-box">
+<button type="button" onClick="{{togglePw}}" aria-label="{{pwLabel}}" style="position: absolute; right: 2px; top: 2px; width: 44px; height: 44px; border: 0; background: transparent; color: #41565e; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+</span>
+</label>
+<a href="RecuperarContrasena.dc.html" class="lnk" style="font-size: 14px; align-self: flex-start">¿Olvidaste tu contraseña?</a>
+<a href="Panel.dc.html" class="btn-d" style="height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: #042f34; color: #ffffff; font-weight: 700; font-size: 16px; text-decoration: none">Ingresar</a>
+<p style="font-size: 14px; color: #41565e; text-align: center">¿No tenés cuenta? <button type="button" onClick="{{toReg}}" style="border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: #0b555f; text-decoration: underline; cursor: pointer">Creá una gratis</button></p>
+</form>
+</sc-if>
+
+<!-- CREAR CUENTA -->
+<sc-if value="{{isReg}}" hint-placeholder-val="{{ false }}">
+<form style="margin-top: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; gap: 12px; padding: 14px 16px; border-radius: 10px; background: #fdf3cf; color: #16232b">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6b4e00" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg>
+<p style="font-size: 14px; line-height: 1.5">Para publicar necesitás una <strong>cuenta validada</strong>. Es gratis y lleva unos minutos: creás la cuenta y la activás desde el link que te mandamos por email.</p>
+</div>
+<ol aria-label="Pasos" class="num" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; font-size: 12px; font-weight: 700">
+<li style="padding-top: 8px; border-top: 3px solid #042f34; color: #042f34">1 · Tus datos</li>
+<li style="padding-top: 8px; border-top: 3px solid #d5e2e5; color: #41565e">2 · Activar email</li>
+</ol>
+<h2 style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -0.01em">Creá tu cuenta</h2>
+<a href="Activacion.dc.html" class="btn-l" style="height: 48px; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 8px; border: 1px solid #b9cdd2; color: #16232b; font-weight: 600; font-size: 15px; text-decoration: none; background: #ffffff"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7z"></path><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"></path><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1z"></path><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"></path></svg>Registrarme con Google</a>
+<div aria-hidden="true" style="display: flex; align-items: center; gap: 12px; font-size: 13px; color: #41565e"><span style="flex: 1; height: 1px; background: #d5e2e5"></span>o con tu email<span style="flex: 1; height: 1px; background: #d5e2e5"></span></div>
+
+<fieldset style="border: 0; margin: 0; padding: 0">
+<legend style="font-size: 14px; font-weight: 600; margin-bottom: 8px; padding: 0">Vas a publicar como</legend>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button type="button" aria-pressed="{{perSel}}" onClick="{{toPer}}" style="{{perStyle}}"><strong style="display: block; font-size: 15px">Particular</strong><span style="display: block; font-size: 13px; font-weight: 400; margin-top: 2px">Un auto, un alquiler</span></button>
+<button type="button" aria-pressed="{{empSel}}" onClick="{{toEmp}}" style="{{empStyle}}"><strong style="display: block; font-size: 15px">Empresa</strong><span style="display: block; font-size: 13px; font-weight: 400; margin-top: 2px">Inmobiliaria, concesionaria, proveedor</span></button>
+</div>
+</fieldset>
+
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Nombre y apellido
+<input type="text" autocomplete="name" style="height: 48px; padding: 0 14px; border: 1px solid #b9cdd2; border-radius: 8px; font: inherit; font-size: 16px; font-weight: 400">
+</label>
+<sc-if value="{{isEmp}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 10px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Razón social
+<input type="text" autocomplete="organization" style="height: 48px; padding: 0 14px; border: 1px solid #b9cdd2; border-radius: 8px; font: inherit; font-size: 16px; font-weight: 400; min-width: 0">
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">CUIT <span style="font-weight: 400; font-size: 12px; color: #41565e; margin-top: -4px">(opcional)</span>
+<input type="text" inputmode="numeric" placeholder="30-12345678-9" style="height: 48px; padding: 0 12px; border: 1px solid #b9cdd2; border-radius: 8px; font: inherit; font-size: 16px; font-weight: 400; min-width: 0">
+</label>
+</div>
+</sc-if>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Email
+<input type="email" autocomplete="email" placeholder="nombre@empresa.com" style="height: 48px; padding: 0 14px; border: 1px solid #b9cdd2; border-radius: 8px; font: inherit; font-size: 16px; font-weight: 400">
+<span style="font-size: 13px; font-weight: 400; color: #41565e">Te mandamos un link para activar la cuenta.</span>
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Contraseña
+<span style="position: relative; display: block">
+<input type="{{pwType}}" autocomplete="new-password" style="width: 100%; height: 48px; padding: 0 52px 0 14px; border: 1px solid #b9cdd2; border-radius: 8px; font: inherit; font-size: 16px; font-weight: 400; box-sizing: border-box">
+<button type="button" onClick="{{togglePw}}" aria-label="{{pwLabel}}" style="position: absolute; right: 2px; top: 2px; width: 44px; height: 44px; border: 0; background: transparent; color: #41565e; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+</span>
+<span style="font-size: 13px; font-weight: 400; color: #41565e">Mínimo 8 caracteres, con al menos un número.</span>
+</label>
+<label style="display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.45; cursor: pointer">
+<input type="checkbox" style="width: 20px; height: 20px; margin: 1px 0 0; accent-color: #042f34; flex: 0 0 auto">
+<span>Acepto los <a href="Terminos.dc.html" style="color: #0b555f; font-weight: 600">Términos y condiciones</a> y la <a href="Privacidad.dc.html" style="color: #0b555f; font-weight: 600">Política de privacidad</a>.</span>
+</label>
+<a href="Activacion.dc.html" class="btn-d" style="height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: #042f34; color: #ffffff; font-weight: 700; font-size: 16px; text-decoration: none">Crear cuenta</a>
+<p style="font-size: 14px; color: #41565e; text-align: center">¿Ya tenés cuenta? <button type="button" onClick="{{toLogin}}" style="border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: #0b555f; text-decoration: underline; cursor: pointer">Ingresá</button></p>
+</form>
+</sc-if>
+
+</div>
+</section>
+</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"modo":{"editor":"enum","options":["ingresar","crear"],"default":"ingresar"},"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: null, emp: false, pw: false };
+  }
+  renderVals() {
+    var self = this;
+    var tab = this.state.tab || this.props.modo || 'ingresar';
+    var isLogin = tab !== 'crear';
+    function tabStyle(on) {
+      return 'height: 44px; border: 0; border-radius: 8px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; background: ' + (on ? '#ffffff' : 'transparent') + '; color: ' + (on ? '#042f34' : '#41565e') + '; box-shadow: ' + (on ? '0 2px 8px rgba(4,47,52,.12)' : 'none') + ';';
+    }
+    function typeStyle(on) {
+      return 'text-align: left; padding: 12px 14px; min-height: 64px; border-radius: 10px; font: inherit; color: #16232b; cursor: pointer; border: ' + (on ? '2px solid #042f34' : '1px solid #b9cdd2') + '; background: ' + (on ? '#e4eef0' : '#ffffff') + ';';
+    }
+    var emp = this.state.emp;
+    return {
+      isLogin: isLogin, isReg: !isLogin,
+      loginSel: isLogin ? 'true' : 'false', regSel: isLogin ? 'false' : 'true',
+      loginTab: tabStyle(isLogin), regTab: tabStyle(!isLogin),
+      toLogin: function () { self.setState({ tab: 'ingresar' }); },
+      toReg: function () { self.setState({ tab: 'crear' }); },
+      isEmp: emp, perSel: emp ? 'false' : 'true', empSel: emp ? 'true' : 'false',
+      perStyle: typeStyle(!emp), empStyle: typeStyle(emp),
+      toPer: function () { self.setState({ emp: false }); },
+      toEmp: function () { self.setState({ emp: true }); },
+      pwType: this.state.pw ? 'text' : 'password',
+      pwLabel: this.state.pw ? 'Ocultar contraseña' : 'Mostrar contraseña',
+      togglePw: function () { self.setState({ pw: !self.state.pw }); }
+    };
+  }
+}
+</script>
+</body>
+</html>
