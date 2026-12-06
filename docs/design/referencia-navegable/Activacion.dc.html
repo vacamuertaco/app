@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>vacamuerta.co · Activar cuenta</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Public+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0b555f}a:hover{color:#042f34}
+.vm *{box-sizing:border-box}
+.vm h1,.vm h2,.vm h3,.vm p{margin:0}
+.vm .num{font-variant-numeric:tabular-nums}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vm a:focus-visible,.vm button:focus-visible,.vm input:focus-visible,.vm select:focus-visible{outline:2px solid #fdc732;outline-offset:2px}
+.vm .navl{color:#ffffff;text-decoration:none;opacity:.86}
+.vm .navl:hover{opacity:1;color:#ffffff;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#fdc732}
+.vm .btn-y{transition:background .15s}
+.vm .btn-y:hover{background:#ffd75a !important}
+.vm .btn-d:hover{background:#0b555f !important}
+.vm .btn-g:hover{background:#042f34 !important;color:#ffffff !important}
+.vm .card{transition:box-shadow .18s, transform .18s}
+.vm .card:hover{box-shadow:0 10px 32px rgba(4,47,52,.12) !important;transform:translateY(-1px)}
+.vm .card{position:relative;cursor:pointer}
+.vm .stretch::after{content:"";position:absolute;inset:0;border-radius:12px;z-index:1}
+.vm .lift{position:relative;z-index:2}
+.vm .ttl{color:#042f34;text-decoration:none}
+.vm .ttl:hover{text-decoration:underline;text-underline-offset:3px}
+.vm .lnk{color:#0b555f;font-weight:600}
+.vm .lnk:hover{color:#042f34}
+.vm .flink{color:#41565e;text-decoration:none}
+.vm .flink:hover{color:#042f34;text-decoration:underline}
+.vm .hero-bg{background-color:#042f34;background-image:url(./assets/c1b67d2e0cdeb9f0f9115ce139cd7e0a.jpg);background-size:cover;background-position:center 64%}
+.vm .hero-txt{text-shadow:0 2px 18px rgba(2,24,27,.45)}
+.vm .opt{display:flex;align-items:center;gap:10px;min-height:32px;font-size:14px;color:#16232b;cursor:pointer}
+.vm .opt input{width:18px;height:18px;margin:0;accent-color:#042f34;flex:0 0 auto}
+.vm .btn-l:hover{background:#e4eef0 !important}
+.vm textarea:focus-visible{outline:2px solid #fdc732;outline-offset:2px}
+.vm .save:hover{background:#e4eef0 !important}
+@container (max-width:1100px){.vm .provrow{grid-template-columns:72px minmax(0,1fr) !important}.vm .provside{grid-column:1 / -1;flex-direction:row !important;flex-wrap:wrap}.vm .provside > *{flex:1 1 160px}.vm .g3{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .ubi{grid-template-columns:minmax(0,1fr) !important}.vm .proprow{grid-template-columns:200px minmax(0,1fr) !important}.vm .propside{grid-column:1 / -1;flex-direction:row !important;align-items:center !important;justify-content:space-between}.vm .g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .jobrow{grid-template-columns:56px minmax(0,1fr) !important}.vm .jobside{grid-column:1 / -1;flex-direction:row !important;align-items:center !important;justify-content:space-between}}
+@container (max-width:700px){.vm .g2{grid-template-columns:minmax(0,1fr) !important}.vm .g3{grid-template-columns:minmax(0,1fr) !important}.vm .gal{grid-template-columns:minmax(0,1fr) !important;grid-template-rows:240px !important}.vm .gal > div:not(:first-child){display:none !important}.vm .proprow{grid-template-columns:minmax(0,1fr) !important}.vm .g4{grid-template-columns:minmax(0,1fr) !important}.vm .nav-links{display:none !important}.vm .srch{flex-direction:column !important;align-items:stretch !important}.vm .h1{font-size:32px !important}}
+.vm{container-type:inline-size}
+.vm .only-mob{display:none !important}
+.vm .mnav{position:relative}
+.vm .mnav summary{list-style:none;cursor:pointer}
+.vm .mnav summary::-webkit-details-marker{display:none}
+.vm .mnav-panel{position:absolute;right:0;top:54px;z-index:40;min-width:260px;background:#042f34;border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px;display:flex;flex-direction:column;box-shadow:0 18px 48px rgba(0,0,0,.35)}
+.vm .mnav-panel a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:8px;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px}
+.vm .mnav-panel a:hover{background:#0b555f}
+@container (max-width:860px){
+.vm .nav-links,.vm .hide-tab{display:none !important}
+.vm .only-mob{display:block !important}
+.vm .filters{display:none !important;max-width:none !important;flex-basis:100% !important}
+.vm .filters.open{display:flex !important}
+.vm aside[style*="sticky"]{position:static !important;max-width:none !important;flex-basis:100% !important}
+.vm .hdr-r{gap:10px !important}
+}
+@container (max-width:700px){
+.vm .hide-mob{display:none !important}
+.vm .logo{font-size:20px !important}
+.vm .srch{flex-direction:column !important;align-items:stretch !important}
+.vm .srch > *{flex:0 0 auto !important;width:100% !important}
+.vm .h1{font-size:30px !important}
+.vm [style*="justify-content: space-between"]{flex-wrap:wrap}
+.vm [style*="max-width: 1268px"]{padding-left:16px !important;padding-right:16px !important}
+.vm .pad-mob{padding:32px 22px !important}
+.vm .tabs{overflow-x:auto;flex-wrap:nowrap}
+.vm .tabs > *{flex:0 0 auto}
+.vm #inicio{padding:48px 0 56px !important}
+.vm dl.g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.vm dl.g4 > div{border-right:0 !important;border-bottom:1px solid #d5e2e5}
+.vm .jobrow,.vm .proprow,.vm .provrow{padding:16px !important;gap:14px !important}
+.vm .provrow > span:first-child{width:56px !important;height:56px !important;font-size:19px !important}
+.vm .provrow{grid-template-columns:56px minmax(0,1fr) !important}
+}
+.vm .umenu{position:relative}
+.vm .umenu summary{list-style:none}
+.vm .umenu summary::-webkit-details-marker{display:none}
+.vm .umenu .mnav-panel{top:54px}
+@container (max-width:860px){
+.vm .brand{flex-basis:100% !important}
+.vm .brand-in{padding:32px 20px !important}
+.vm .brand-list{display:none !important}
+.vm .split{min-height:0 !important}
+}
+@container (max-width:700px){
+.vm .brand .h1{font-size:26px !important}
+.vm main{padding-top:28px !important}
+.vm .amain [style*="padding: 28px 32px"],.vm .amain [style*="padding: 20px 32px"]{padding-left:20px !important;padding-right:20px !important}
+}
+
+.vm .g5{display:grid}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@container (max-width:1100px){.vm .g5{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+@container (max-width:700px){.vm .g5{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .g5 > :first-child{grid-column:1 / -1}}
+@container (max-width:860px){.vm .filters.open{display:none !important}}
+.vm .sk{background:linear-gradient(90deg,#e4eef0 0%,#f1f6f7 50%,#e4eef0 100%);background-size:200% 100%;border-radius:6px;animation:vmsk 1.4s ease-in-out infinite}
+@keyframes vmsk{from{background-position:100% 0}to{background-position:-100% 0}}
+.vm .sheet{animation:vmsheet .26s cubic-bezier(.32,.72,0,1)}
+@keyframes vmsheet{from{transform:translateY(100%)}to{transform:none}}
+.vm .scrim{animation:vmfade .2s ease-out}
+@keyframes vmfade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.vm .sk,.vm .sheet,.vm .scrim{animation:none}}
+.vm .chipx{height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 6px 0 12px;border-radius:999px;border:1px solid #9fb8be;background:#ffffff;color:#042f34;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.vm .chipx:hover{border-color:#042f34;background:#e4eef0}
+.vm .chipx span{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.vm .linkbtn{border:0;background:none;padding:0 4px;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:#0b555f;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vm .linkbtn:hover{color:#042f34}
+
+</style>
+</helmet>
+<div class="vm" style="width: 100%; min-height: 100vh; display: flex; flex-direction: column; font-family: 'Public Sans', system-ui, sans-serif; color: #16232b; background: #e4eef0">
+<div class="demo-flag" role="note" style="background: #fdc732; color: #16232b; padding: 7px 16px; font-size: 13px; line-height: 1.4; text-align: center"><strong>Datos de ejemplo.</strong> Avisos, empresas, personas y cifras de esta pantalla son ilustrativos.</div>
+
+<!-- ENCABEZADO: SIN SESIÓN (pasos 1 y 2) -->
+<sc-if value="{{notDone}}" hint-placeholder-val="{{ true }}">
+<header style="background: #042f34">
+<div style="max-width: 1268px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main.dc.html" class="logo" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; color: #ffffff; text-decoration: none">vacamuerta<span style="color: #fdc732">.co</span></a>
+<a href="Main.dc.html" class="navl" style="font-size: 15px; font-weight: 600">Volver al sitio</a>
+</div>
+</header>
+</sc-if>
+
+<!-- ENCABEZADO: CON SESIÓN (paso 3) -->
+<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+<header style="background: #042f34; border-bottom: 1px solid rgba(255,255,255,.08)">
+<div style="max-width: 1268px; margin: 0 auto; padding: 0 24px; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<div style="display: flex; align-items: center; gap: 48px">
+<a href="Main.dc.html" class="logo" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; color: #ffffff; text-decoration: none">vacamuerta<span style="color: #fdc732">.co</span></a>
+<nav aria-label="Categorías" class="nav-links" style="display: flex; gap: 28px; font-size: 15px; font-weight: 500">
+<a class="navl" href="Empleos.dc.html">Empleos</a>
+<a class="navl" href="Inmuebles.dc.html">Inmuebles</a>
+<a class="navl" href="Vehiculos.dc.html">Vehículos</a>
+<a class="navl" href="Proveedores.dc.html">Servicios</a>
+</nav>
+</div>
+<div class="hdr-r" style="display: flex; align-items: center; gap: 16px">
+<details class="umenu">
+<summary aria-label="Menú de tu cuenta" style="height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 10px 0 4px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); color: #ffffff; cursor: pointer">
+<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 50%; background: #b3f0d9; color: #042f34; font-family: Archivo, sans-serif; font-weight: 800; font-size: 14px; display: inline-flex; align-items: center; justify-content: center">MG</span>
+<span class="hide-mob" style="font-size: 15px; font-weight: 600">Martín</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+</summary>
+<nav class="mnav-panel" aria-label="Tu cuenta">
+<p style="padding: 10px 14px 12px; color: rgba(255,255,255,.85); font-size: 13px; border-bottom: 1px solid rgba(255,255,255,.14); margin-bottom: 4px">Martín Gómez<br><span style="color: #b3f0d9; font-weight: 700">Cuenta validada</span></p>
+<a href="Panel.dc.html">Mi panel</a>
+<a href="Panel.dc.html">Mis avisos</a>
+<a href="#mensajes">Mensajes</a>
+<a href="#pagos">Pagos</a>
+<a href="#datos">Mis datos</a>
+<a href="Main.dc.html" style="border-top: 1px solid rgba(255,255,255,.14); border-radius: 0; margin-top: 4px">Salir</a>
+</nav>
+</details>
+<a class="btn-y" href="Publicar.dc.html" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 8px; background: #fdc732; color: #16232b; font-weight: 700; font-size: 15px; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Publicar<span class="hide-mob"> aviso</span></a>
+</div>
+</div>
+</header>
+</sc-if>
+
+<main class="amain" style="flex: 1 1 auto; padding: 48px 24px 64px; display: flex; justify-content: center; align-items: flex-start">
+<div style="width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 16px">
+
+<div style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 16px; box-shadow: 0 10px 40px rgba(4,47,52,.10); overflow: hidden">
+
+<!-- PASOS -->
+<div style="padding: 20px 32px 0">
+<p class="num" style="font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #41565e">{{stepOf}}</p>
+<ol aria-label="Pasos" class="num" style="list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="2">
+<li aria-current="{{s.current}}" style="{{s.style}}"><span aria-hidden="true" style="{{s.dot}}">{{s.mark}}</span>{{s.label}}</li>
+</sc-for>
+</ol>
+</div>
+
+<!-- REVISÁ TU EMAIL -->
+<sc-if value="{{isEmail}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 28px 32px 32px; display: flex; flex-direction: column; gap: 18px">
+<div aria-hidden="true" style="position: relative; width: 72px; height: 72px">
+<span style="position: absolute; inset: 0; border-radius: 18px; background: #e4eef0; color: #042f34; display: inline-flex; align-items: center; justify-content: center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></span>
+<span style="position: absolute; right: -6px; top: -6px; width: 26px; height: 26px; border-radius: 50%; background: #fdc732; border: 3px solid #ffffff; color: #16232b; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center">1</span>
+</div>
+<div>
+<h1 class="h1" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 32px; letter-spacing: -0.015em">Activá tu cuenta desde tu email</h1>
+<p style="font-size: 16px; line-height: 1.6; color: #16232b; margin-top: 8px">Te mandamos un link de activación. Abrilo desde el mismo dispositivo o desde otro: esta página se actualiza sola cuando actives la cuenta.</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-radius: 12px; border: 1px solid #d5e2e5; background: #f4f8f9">
+<div style="min-width: 0">
+<p style="font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #41565e">Lo enviamos a</p>
+<p style="font-size: 16px; font-weight: 700; margin-top: 2px; overflow-wrap: anywhere">martin.gomez@gmail.com</p>
+</div>
+<a href="CrearCuenta.dc.html" class="lnk" style="font-size: 14px; min-height: 44px; display: inline-flex; align-items: center">Corregir email</a>
+</div>
+
+<a href="EmailActivacion.dc.html" class="btn-d" style="height: 52px; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 8px; background: #042f34; color: #ffffff; font-weight: 700; font-size: 16px; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M10 14L21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"></path></svg>Abrir Gmail</a>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 14px; color: #41565e">
+<span>¿No te llegó?</span>
+<sc-if value="{{canResend}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{resend}}" style="min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: #0b555f; text-decoration: underline; cursor: pointer">Reenviar el email</button>
+</sc-if>
+<sc-if value="{{resent}}" hint-placeholder-val="{{ false }}">
+<span class="num" role="status" style="min-height: 44px; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: #042f34"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg>Reenviado. Podés pedirlo de nuevo en {{secs}} s.</span>
+</sc-if>
+</div>
+
+<details style="border-top: 1px solid #d5e2e5; padding-top: 14px">
+<summary style="min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 700; color: #042f34; cursor: pointer">¿No lo encontrás? Revisá esto</summary>
+<ul style="margin: 6px 0 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.5; color: #16232b">
+<li>Buscá en Spam o en la pestaña Promociones.</li>
+<li>Llega desde <strong>no-responder@vacamuerta.co</strong>. Agregalo a tus contactos.</li>
+<li>Puede tardar hasta 5 minutos.</li>
+<li>El link vence en 24 horas. Si venció, pedí uno nuevo con «Reenviar el email» (podés pedirlo cada 60 segundos).</li>
+</ul>
+</details>
+
+<button type="button" onClick="{{toDone}}" style="height: 40px; border: 1px dashed #9fb8be; border-radius: 8px; background: #f4f8f9; color: #41565e; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Prototipo: simular que abrí el link de activación</button>
+</div>
+</sc-if>
+
+<!-- LINK DE ACTIVACIÓN VENCIDO -->
+<sc-if value="{{isVencido}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 28px 32px 32px; display: flex; flex-direction: column; gap: 18px">
+<span aria-hidden="true" style="width: 72px; height: 72px; border-radius: 18px; background: #fdf3cf; color: #6b4e00; display: inline-flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
+<div><h1 class="h1" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 32px; letter-spacing: -0.015em">El link de activación venció</h1><p style="font-size: 16px; line-height: 1.6; margin-top: 8px">Los links de activación duran 24 horas. Pedí uno nuevo: te lo mandamos al mismo email y tu borrador sigue guardado.</p></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-radius: 12px; border: 1px solid #d5e2e5; background: #f4f8f9"><div style="min-width: 0"><p style="font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #41565e">Tu email</p><p style="font-size: 16px; font-weight: 700; margin-top: 2px; overflow-wrap: anywhere">martin.gomez@gmail.com</p></div><a href="CrearCuenta.dc.html" class="lnk" style="font-size: 14px; min-height: 44px; display: inline-flex; align-items: center">Corregir email</a></div>
+<sc-if value="{{resendErr}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid #f1c4bd; background: #fdf3f1">
+<span style="color: #a3261b; display: inline-flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg></span>
+<div style="flex: 1 1 220px; min-width: 0"><p style="font-size: 15px; font-weight: 700; color: #16232b">No pudimos reenviar el email</p><p style="font-size: 14px; line-height: 1.5; color: #41565e; margin-top: 2px">Probá de nuevo en unos segundos.</p></div>
+<button type="button" onClick="{{resend}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 44px; border-color: #a3261b; color: #a3261b">Reintentar</button>
+</div>
+</sc-if>
+<button type="button" onClick="{{resend}}" disabled="{{coolingOn}}" aria-describedby="cool" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border: 0; border-radius: 8px; background: #fdc732; color: #16232b; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; height: 52px; font-size: 16px; opacity: {{resendOpacity}}">{{resendLabel}}</button>
+<sc-if value="{{cooling}}" hint-placeholder-val="{{ false }}"><p id="cool" role="status" class="num" style="font-size: 14px; font-weight: 600; color: #042f34">Te mandamos un link nuevo. Podés pedir otro en {{secs}} s.</p></sc-if>
+<a href="EmailActivacion.dc.html" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; height: 48px">Abrir Gmail</a>
+<p style="font-size: 14px; color: #41565e">¿Ya activaste la cuenta? <a class="lnk" href="Acceso.dc.html">Ingresar</a></p>
+</div>
+</sc-if>
+
+<!-- CUENTA ACTIVADA -->
+<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 28px 32px 32px; display: flex; flex-direction: column; gap: 16px">
+<span aria-hidden="true" style="width: 72px; height: 72px; border-radius: 50%; background: #b3f0d9; color: #042f34; display: inline-flex; align-items: center; justify-content: center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"></path></svg></span>
+<h1 class="h1" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 32px; letter-spacing: -0.015em">¡Listo, Martín! Tu cuenta está activa</h1>
+<p style="font-size: 16px; line-height: 1.6">Ya podés publicar en todas las categorías. Las consultas de los interesados te llegan por email y las ves en tu panel.</p>
+<a class="btn-y" href="Publicar.dc.html" style="height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: #fdc732; color: #16232b; font-weight: 700; font-size: 16px; text-decoration: none">Publicar mi primer aviso</a>
+<a class="btn-g" href="Panel.dc.html" style="height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 8px; border: 1.5px solid #042f34; color: #042f34; font-weight: 700; font-size: 15px; text-decoration: none">Ir a mi panel</a>
+<button type="button" onClick="{{restart}}" style="height: 40px; border: 1px dashed #9fb8be; border-radius: 8px; background: #f4f8f9; color: #41565e; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Prototipo: volver a «Activá tu cuenta»</button>
+</div>
+</sc-if>
+</div>
+
+<!-- BORRADOR GUARDADO / COMPLETAR MI EMPRESA -->
+<sc-if value="{{isEmail}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; border-radius: 12px; background: #ffffff; border: 1px solid #d5e2e5">
+<span aria-hidden="true" style="flex: 0 0 40px; height: 40px; border-radius: 10px; background: #b3f0d9; color: #042f34; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><path d="M17 21v-8H7v8M7 3v5h8"></path></svg></span>
+<div>
+<p style="font-size: 15px; font-weight: 700">Tu aviso quedó guardado como borrador</p>
+<p style="font-size: 14px; line-height: 1.5; color: #41565e; margin-top: 4px">«Toyota Hilux 2.8 SRX 4x4» se publica apenas actives la cuenta. No tenés que cargarlo de nuevo.</p>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; border-radius: 12px; background: #ffffff; border: 1px solid #d5e2e5">
+<span aria-hidden="true" style="flex: 0 0 40px; height: 40px; border-radius: 10px; background: #e4eef0; color: #042f34; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></span>
+<div><p style="font-size: 15px; font-weight: 700">¿Publicás como empresa?</p><p style="font-size: 14px; line-height: 1.5; color: #41565e; margin-top: 4px">Completá Mi empresa con tu logo, la descripción y los datos de contacto.</p><a class="lnk" href="MiEmpresa.dc.html" style="display: inline-block; margin-top: 6px; font-size: 14px">Ir a Mi empresa</a></div>
+</div>
+</sc-if>
+
+<p style="text-align: center; font-size: 14px; color: #41565e">¿Necesitás ayuda? <a href="PreguntasFrecuentes.dc.html" class="lnk">Escribinos</a></p>
+</div>
+</main>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"paso":{"editor":"enum","options":["email","vencido","vencido-reenviado","vencido-error-servidor","listo"],"default":"email"},"$preview":{"width":1440,"height":1040}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: null, t: false, secs: 0 };
+  }
+  componentWillUnmount() { clearInterval(this._iv); }
+  renderVals() {
+    var self = this;
+    var pp = this.props.paso || 'email';
+    var step = this.state.step || (pp.indexOf('vencido') === 0 ? 'vencido' : pp);
+    var done = step === 'listo';
+    var secs = this.state.t ? (this.state.secs || 0) : (pp === 'vencido-reenviado' ? 54 : 0);
+    var rErr = this.state.t ? !!this.state.rErr : pp === 'vencido-error-servidor';
+    function tick() { clearInterval(self._iv); self._iv = setInterval(function () { var x = self.state.secs || 0; if (x <= 1) { clearInterval(self._iv); self.setState({ secs: 0 }); } else self.setState({ secs: x - 1 }); }, 1000); }
+    var defs = [{ label: 'Tus datos', done: true, cur: false }, { label: 'Activar email', done: done, cur: !done }];
+    var steps = defs.map(function (d) {
+      var col = d.cur ? '#fdc732' : (d.done ? '#042f34' : '#d5e2e5');
+      return {
+        label: d.label, current: d.cur ? 'step' : 'false', mark: d.done ? '✓' : '2',
+        style: 'display: flex; align-items: center; gap: 8px; padding-top: 10px; border-top: 4px solid ' + col + '; font-size: 14px; font-weight: 700; color: #042f34;',
+        dot: 'width: 22px; height: 22px; border-radius: 50%; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; ' + (d.done ? 'background: #b3f0d9; color: #042f34;' : 'background: #fdc732; color: #16232b;')
+      };
+    });
+    return {
+      steps: steps, stepOf: done ? 'Cuenta creada' : 'Paso 2 de 2',
+      isEmail: step === 'email', isVencido: step === 'vencido', isDone: done, notDone: !done,
+      canResend: secs === 0, resent: secs > 0, cooling: secs > 0, coolingOn: secs > 0, secs: secs,
+      resendOpacity: secs > 0 ? '.55' : '1', resendLabel: secs > 0 ? 'Reenviar email (' + secs + ' s)' : 'Reenviar email', resendErr: rErr,
+      resend: function () { if (secs > 0) return; if (pp === 'vencido-error-servidor' && !self._failed) { self._failed = true; self.setState({ t: true, rErr: true }); return; } self.setState({ t: true, rErr: false, secs: 60 }); tick(); },
+      toDone: function () { self.setState({ step: 'listo' }); },
+      restart: function () { self.setState({ step: 'email', t: true, secs: 0 }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>vacamuerta.co · Recuperar contraseña</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Public+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0b555f}a:hover{color:#042f34}
+.vm *{box-sizing:border-box}
+.vm h1,.vm h2,.vm h3,.vm p{margin:0}
+.vm .num{font-variant-numeric:tabular-nums}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vm a:focus-visible,.vm button:focus-visible,.vm input:focus-visible,.vm select:focus-visible{outline:2px solid #fdc732;outline-offset:2px}
+.vm .navl{color:#ffffff;text-decoration:none;opacity:.86}
+.vm .navl:hover{opacity:1;color:#ffffff;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#fdc732}
+.vm .btn-y{transition:background .15s}
+.vm .btn-y:hover{background:#ffd75a !important}
+.vm .btn-d:hover{background:#0b555f !important}
+.vm .btn-g:hover{background:#042f34 !important;color:#ffffff !important}
+.vm .card{transition:box-shadow .18s, transform .18s}
+.vm .card:hover{box-shadow:0 10px 32px rgba(4,47,52,.12) !important;transform:translateY(-1px)}
+.vm .card{position:relative;cursor:pointer}
+.vm .stretch::after{content:"";position:absolute;inset:0;border-radius:12px;z-index:1}
+.vm .lift{position:relative;z-index:2}
+.vm .ttl{color:#042f34;text-decoration:none}
+.vm .ttl:hover{text-decoration:underline;text-underline-offset:3px}
+.vm .lnk{color:#0b555f;font-weight:600}
+.vm .lnk:hover{color:#042f34}
+.vm .flink{color:#41565e;text-decoration:none}
+.vm .flink:hover{color:#042f34;text-decoration:underline}
+.vm .hero-bg{background-color:#042f34;background-image:url(./assets/c1b67d2e0cdeb9f0f9115ce139cd7e0a.jpg);background-size:cover;background-position:center 64%}
+.vm .hero-txt{text-shadow:0 2px 18px rgba(2,24,27,.45)}
+.vm .opt{display:flex;align-items:center;gap:10px;min-height:32px;font-size:14px;color:#16232b;cursor:pointer}
+.vm .opt input{width:18px;height:18px;margin:0;accent-color:#042f34;flex:0 0 auto}
+.vm .btn-l:hover{background:#e4eef0 !important}
+.vm textarea:focus-visible{outline:2px solid #fdc732;outline-offset:2px}
+.vm .save:hover{background:#e4eef0 !important}
+@container (max-width:1100px){.vm .provrow{grid-template-columns:72px minmax(0,1fr) !important}.vm .provside{grid-column:1 / -1;flex-direction:row !important;flex-wrap:wrap}.vm .provside > *{flex:1 1 160px}.vm .g3{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .ubi{grid-template-columns:minmax(0,1fr) !important}.vm .proprow{grid-template-columns:200px minmax(0,1fr) !important}.vm .propside{grid-column:1 / -1;flex-direction:row !important;align-items:center !important;justify-content:space-between}.vm .g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .jobrow{grid-template-columns:56px minmax(0,1fr) !important}.vm .jobside{grid-column:1 / -1;flex-direction:row !important;align-items:center !important;justify-content:space-between}}
+@container (max-width:700px){.vm .g2{grid-template-columns:minmax(0,1fr) !important}.vm .g3{grid-template-columns:minmax(0,1fr) !important}.vm .gal{grid-template-columns:minmax(0,1fr) !important;grid-template-rows:240px !important}.vm .gal > div:not(:first-child){display:none !important}.vm .proprow{grid-template-columns:minmax(0,1fr) !important}.vm .g4{grid-template-columns:minmax(0,1fr) !important}.vm .nav-links{display:none !important}.vm .srch{flex-direction:column !important;align-items:stretch !important}.vm .h1{font-size:32px !important}}
+.vm{container-type:inline-size}
+.vm .only-mob{display:none !important}
+.vm .mnav{position:relative}
+.vm .mnav summary{list-style:none;cursor:pointer}
+.vm .mnav summary::-webkit-details-marker{display:none}
+.vm .mnav-panel{position:absolute;right:0;top:54px;z-index:40;min-width:260px;background:#042f34;border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px;display:flex;flex-direction:column;box-shadow:0 18px 48px rgba(0,0,0,.35)}
+.vm .mnav-panel a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:8px;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px}
+.vm .mnav-panel a:hover{background:#0b555f}
+@container (max-width:860px){
+.vm .nav-links,.vm .hide-tab{display:none !important}
+.vm .only-mob{display:block !important}
+.vm .filters{display:none !important;max-width:none !important;flex-basis:100% !important}
+.vm .filters.open{display:flex !important}
+.vm aside[style*="sticky"]{position:static !important;max-width:none !important;flex-basis:100% !important}
+.vm .hdr-r{gap:10px !important}
+}
+@container (max-width:700px){
+.vm .hide-mob{display:none !important}
+.vm .logo{font-size:20px !important}
+.vm .srch{flex-direction:column !important;align-items:stretch !important}
+.vm .srch > *{flex:0 0 auto !important;width:100% !important}
+.vm .h1{font-size:30px !important}
+.vm [style*="justify-content: space-between"]{flex-wrap:wrap}
+.vm [style*="max-width: 1268px"]{padding-left:16px !important;padding-right:16px !important}
+.vm .pad-mob{padding:32px 22px !important}
+.vm .tabs{overflow-x:auto;flex-wrap:nowrap}
+.vm .tabs > *{flex:0 0 auto}
+.vm #inicio{padding:48px 0 56px !important}
+.vm dl.g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.vm dl.g4 > div{border-right:0 !important;border-bottom:1px solid #d5e2e5}
+.vm .jobrow,.vm .proprow,.vm .provrow{padding:16px !important;gap:14px !important}
+.vm .provrow > span:first-child{width:56px !important;height:56px !important;font-size:19px !important}
+.vm .provrow{grid-template-columns:56px minmax(0,1fr) !important}
+}
+.vm .umenu{position:relative}
+.vm .umenu summary{list-style:none}
+.vm .umenu summary::-webkit-details-marker{display:none}
+.vm .umenu .mnav-panel{top:54px}
+@container (max-width:860px){
+.vm .brand{flex-basis:100% !important}
+.vm .brand-in{padding:32px 20px !important}
+.vm .brand-list{display:none !important}
+.vm .split{min-height:0 !important}
+}
+@container (max-width:700px){
+.vm .brand .h1{font-size:26px !important}
+.vm main{padding-top:28px !important}
+.vm .amain [style*="padding: 28px 32px"],.vm .amain [style*="padding: 20px 32px"]{padding-left:20px !important;padding-right:20px !important}
+}
+
+.vm .g5{display:grid}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@container (max-width:1100px){.vm .g5{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+@container (max-width:700px){.vm .g5{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .g5 > :first-child{grid-column:1 / -1}}
+@container (max-width:860px){.vm .filters.open{display:none !important}}
+.vm .sk{background:linear-gradient(90deg,#e4eef0 0%,#f1f6f7 50%,#e4eef0 100%);background-size:200% 100%;border-radius:6px;animation:vmsk 1.4s ease-in-out infinite}
+@keyframes vmsk{from{background-position:100% 0}to{background-position:-100% 0}}
+.vm .sheet{animation:vmsheet .26s cubic-bezier(.32,.72,0,1)}
+@keyframes vmsheet{from{transform:translateY(100%)}to{transform:none}}
+.vm .scrim{animation:vmfade .2s ease-out}
+@keyframes vmfade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.vm .sk,.vm .sheet,.vm .scrim{animation:none}}
+.vm .chipx{height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 6px 0 12px;border-radius:999px;border:1px solid #9fb8be;background:#ffffff;color:#042f34;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.vm .chipx:hover{border-color:#042f34;background:#e4eef0}
+.vm .chipx span{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.vm .linkbtn{border:0;background:none;padding:0 4px;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:#0b555f;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vm .linkbtn:hover{color:#042f34}
+
+
+.vm .fld{width:100%;box-sizing:border-box;min-height:48px;padding:0 14px;border:1px solid #9fb8be;border-radius:8px;font:inherit;font-size:16px;color:#16232b;background:#ffffff}
+.vm textarea.fld{padding:12px 14px;min-height:120px;resize:vertical;line-height:1.5}
+.vm .fld:focus{outline:2px solid #0b555f;outline-offset:1px;border-color:#0b555f}
+.vm .fld[aria-invalid="true"]{border:2px solid #a3261b;background:#fffafa}
+.vm .lbl{font-size:15px;font-weight:600;color:#16232b}
+.vm .req{color:#a3261b;font-weight:700}
+.vm .hint{font-size:13px;line-height:1.45;color:#41565e}
+.vm .ferr{font-size:14px;line-height:1.4;color:#a3261b;font-weight:600;display:flex;gap:6px;align-items:flex-start}
+.vm .sk{background:linear-gradient(90deg,#e4eef0 0%,#f1f6f7 50%,#e4eef0 100%);background-size:200% 100%;border-radius:6px;animation:vmsk 1.4s ease-in-out infinite}
+@keyframes vmsk{from{background-position:100% 0}to{background-position:-100% 0}}
+.vm .so{animation:vmso .28s cubic-bezier(.32,.72,0,1)}
+@keyframes vmso{from{transform:translateX(100%)}to{transform:none}}
+.vm .scrim{animation:vmfade .2s ease-out}
+@keyframes vmfade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.vm .sk,.vm .so,.vm .scrim{animation:none}}
+.vm .linkbtn{border:0;background:none;padding:0 4px;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:#0b555f;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vm .linkbtn:hover{color:#042f34}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vm .tgl{position:relative;flex:0 0 52px;width:52px;height:30px;border-radius:999px;border:0;padding:0;cursor:pointer;transition:background-color .2s ease-out}
+.vm .tgl span{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s ease-out}
+.vm .tgl[aria-checked="true"]{background:#042f34}.vm .tgl[aria-checked="false"]{background:#9fb8be}
+.vm .tgl[aria-checked="true"] span{transform:translateX(22px)}
+
+</style>
+</helmet>
+<div class="vm" style="width: 100%; min-height: 100vh; display: flex; flex-direction: column; font-family: 'Public Sans', system-ui, sans-serif; color: #16232b; background: #e4eef0">
+<div class="demo-flag" role="note" style="background: #fdc732; color: #16232b; padding: 7px 16px; font-size: 13px; line-height: 1.4; text-align: center"><strong>Datos de ejemplo.</strong> Avisos, empresas, personas y cifras de esta pantalla son ilustrativos.</div>
+<header style="background: #042f34">
+<div style="max-width: 1268px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main.dc.html" class="logo" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; color: #ffffff; text-decoration: none">vacamuerta<span style="color: #fdc732">.co</span></a>
+<a href="Main.dc.html" class="navl" style="font-size: 15px; font-weight: 600">Volver al sitio</a>
+</div>
+</header>
+<main class="amain" style="flex: 1 1 auto; padding: 48px 20px 64px; display: flex; justify-content: center; align-items: flex-start">
+<div style="width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 16px">
+<sc-if value="{{isPedir}}" hint-placeholder-val="{{ true }}">
+<section style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 16px; box-shadow: 0 10px 40px rgba(4,47,52,.10); padding: 32px; display: flex; flex-direction: column; gap: 18px" aria-labelledby="t-pedir">
+<span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #e4eef0; color: #042f34; display: inline-flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M11 12l9-9M16 7l3 3"></path></svg></span><div><h1 id="t-pedir" class="h1" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.15; letter-spacing: -0.015em; margin: 0">Recuperá tu contraseña</h1><p style="font-size: 16px; line-height: 1.6; margin: 0; margin-top: 8px; color: #41565e">Escribí el email de tu cuenta y te mandamos un link para crear una contraseña nueva.</p></div>
+<sc-if value="{{srvErr}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid #f1c4bd; background: #fdf3f1">
+<span style="color: #a3261b; display: inline-flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg></span>
+<div style="flex: 1 1 220px; min-width: 0"><p style="font-size: 15px; font-weight: 700; color: #16232b">No pudimos enviar el link</p><p style="font-size: 14px; line-height: 1.5; color: #41565e; margin-top: 2px">Puede ser un problema de conexión. Probá de nuevo en unos segundos.</p></div>
+<button type="button" onClick="{{send}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 44px; border-color: #a3261b; color: #a3261b">Reintentar</button>
+</div>
+</sc-if>
+<form onSubmit="{{send}}" noValidate="{{ true }}" style="display: flex; flex-direction: column; gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">Email <span class="req" aria-hidden="true">*</span><span class="sr"> (obligatorio)</span></span><input class="fld" type="email" autocomplete="email" inputMode="email" value="{{email}}" onChange="{{onEmail}}" aria-invalid="{{aEmail}}" aria-describedby="e-email" placeholder="tu@email.com" required="{{ true }}"><sc-if value="{{eEmail}}" hint-placeholder-val="{{ false }}"><p id="e-email" class="ferr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg><span>{{eEmailMsg}}</span></p></sc-if></label>
+<button type="submit" aria-busy="{{busy}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border: 0; border-radius: 8px; background: #fdc732; color: #16232b; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; height: 52px; font-size: 16px">{{sendLabel}}</button>
+</form>
+<p style="font-size: 14px; color: #41565e; margin: 0">¿Te acordaste? <a class="lnk" href="Acceso.dc.html">Ingresar</a> · ¿Entrás con Google? Recuperá el acceso desde tu cuenta de Google.</p>
+</section>
+</sc-if>
+<sc-if value="{{isEnviado}}" hint-placeholder-val="{{ false }}">
+<section role="status" style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 16px; box-shadow: 0 10px 40px rgba(4,47,52,.10); padding: 32px; display: flex; flex-direction: column; gap: 18px" aria-labelledby="t-env">
+<span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #b3f0d9; color: #042f34; display: inline-flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></span><div><h1 id="t-env" class="h1" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.15; letter-spacing: -0.015em; margin: 0">Revisá tu email</h1><p style="font-size: 16px; line-height: 1.6; margin: 0; margin-top: 8px">Si <strong style="overflow-wrap: anywhere">{{email}}</strong> tiene una cuenta en vacamuerta.co, te enviamos un link para crear una contraseña nueva. El link vence en 1 hora.</p></div>
+<a href="EmailRecuperarContrasena.dc.html" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border: 0; border-radius: 8px; background: #042f34; color: #ffffff; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; height: 52px">Abrir Gmail</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 14px; color: #41565e"><span>¿No te llegó?</span><sc-if value="{{canResend}}" hint-placeholder-val="{{ true }}"><button type="button" class="linkbtn" onClick="{{resend}}">Reenviar el link</button></sc-if><sc-if value="{{cooling}}" hint-placeholder-val="{{ false }}"><span class="num" role="status" style="min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; color: #042f34">Reenviado. Podés pedirlo de nuevo en {{secs}} s.</span></sc-if><a class="linkbtn" href="RecuperarContrasena.dc.html" onClick="{{toPedir}}" style="display: inline-flex; align-items: center">Usar otro email</a></div>
+<ul style="margin: 0; padding: 14px 16px 14px 34px; border-radius: 10px; background: #f4f8f9; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.5"><li>Buscá en Spam o en Promociones. Llega desde <strong>no-responder@vacamuerta.co</strong>.</li><li>Puede tardar hasta 5 minutos.</li><li>Por seguridad, no te decimos si el email tiene cuenta.</li></ul>
+<button type="button" onClick="{{toNueva}}" style="height: 40px; border: 1px dashed #9fb8be; border-radius: 8px; background: #f4f8f9; color: #41565e; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Prototipo: simular que abrí el link del email</button>
+</section>
+</sc-if>
+<sc-if value="{{isNueva}}" hint-placeholder-val="{{ false }}">
+<section style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 16px; box-shadow: 0 10px 40px rgba(4,47,52,.10); padding: 32px; display: flex; flex-direction: column; gap: 18px" aria-labelledby="t-nueva">
+<div><h1 id="t-nueva" class="h1" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.15; letter-spacing: -0.015em; margin: 0">Creá una contraseña nueva</h1><p style="font-size: 16px; line-height: 1.6; margin: 0; margin-top: 8px; color: #41565e">Para la cuenta <strong style="color: #16232b">martin.gomez@gmail.com</strong>.</p></div>
+<sc-if value="{{srvErr}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid #f1c4bd; background: #fdf3f1">
+<span style="color: #a3261b; display: inline-flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg></span>
+<div style="flex: 1 1 220px; min-width: 0"><p style="font-size: 15px; font-weight: 700; color: #16232b">No pudimos guardar la contraseña</p><p style="font-size: 14px; line-height: 1.5; color: #41565e; margin-top: 2px">Tu link sigue vigente. Probá de nuevo en unos segundos.</p></div>
+<button type="button" onClick="{{save}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 44px; border-color: #a3261b; color: #a3261b">Reintentar</button>
+</div>
+</sc-if>
+<sc-if value="{{pwBad}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; padding: 12px 14px; border-radius: 10px; background: #fdf3f1; border: 1px solid #f1c4bd; font-size: 14px; font-weight: 600; color: #a3261b">Revisá los campos marcados.</p></sc-if>
+<form onSubmit="{{save}}" noValidate="{{ true }}" style="display: flex; flex-direction: column; gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">Contraseña nueva <span class="req" aria-hidden="true">*</span><span class="sr"> (obligatorio)</span></span><span style="position: relative; display: block"><input class="fld" type="{{pwType}}" autocomplete="new-password" value="{{pw}}" onChange="{{onPw}}" aria-invalid="{{aPw}}" aria-describedby="reglas" style="padding-right: 52px"><button type="button" onClick="{{toggleShow}}" aria-label="{{showLabel}}" aria-pressed="{{showPressed}}" style="position: absolute; right: 2px; top: 2px; width: 44px; height: 44px; border: 0; background: none; color: #0b555f; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></span></label>
+<ul id="reglas" aria-label="Requisitos de la contraseña" style="list-style: none; margin: -4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px"><sc-for list="{{rules}}" as="r" hint-placeholder-count="3"><li style="{{r.style}}"><span aria-hidden="true" style="{{r.dot}}">{{r.mark}}</span>{{r.label}}<span class="sr">{{r.sr}}</span></li></sc-for></ul>
+<label style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">Repetí la contraseña <span class="req" aria-hidden="true">*</span><span class="sr"> (obligatorio)</span></span><input class="fld" type="{{pwType}}" autocomplete="new-password" value="{{pw2}}" onChange="{{onPw2}}" aria-invalid="{{aPw2}}" aria-describedby="e-pw2"><sc-if value="{{ePw2}}" hint-placeholder-val="{{ false }}"><p id="e-pw2" class="ferr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg><span>Las contraseñas no coinciden.</span></p></sc-if></label>
+<button type="submit" aria-busy="{{busy}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border: 0; border-radius: 8px; background: #fdc732; color: #16232b; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; height: 52px; font-size: 16px">{{saveLabel}}</button>
+</form>
+</section>
+</sc-if>
+<sc-if value="{{isVencido}}" hint-placeholder-val="{{ false }}">
+<section style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 16px; box-shadow: 0 10px 40px rgba(4,47,52,.10); padding: 32px; display: flex; flex-direction: column; gap: 18px" aria-labelledby="t-venc">
+<span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #fdf3cf; color: #6b4e00; display: inline-flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><div><h1 id="t-venc" class="h1" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.15; letter-spacing: -0.015em; margin: 0">Este link venció o no es válido</h1><p style="font-size: 16px; line-height: 1.6; margin: 0; margin-top: 8px">Los links para cambiar la contraseña duran 1 hora y sirven una sola vez. Pedí uno nuevo y usalo apenas te llegue.</p></div>
+<button type="button" onClick="{{toPedir}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border: 0; border-radius: 8px; background: #fdc732; color: #16232b; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; height: 52px; font-size: 16px">Pedir otro link</button>
+<a class="lnk" href="Acceso.dc.html" style="font-size: 14px; align-self: flex-start">Volver a Ingresar</a>
+</section>
+</sc-if>
+<sc-if value="{{isExito}}" hint-placeholder-val="{{ false }}">
+<section role="status" style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 16px; box-shadow: 0 10px 40px rgba(4,47,52,.10); padding: 32px; display: flex; flex-direction: column; gap: 18px" aria-labelledby="t-ok">
+<span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #b3f0d9; color: #042f34; display: inline-flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><div><h1 id="t-ok" class="h1" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.15; letter-spacing: -0.015em; margin: 0">Listo, cambiaste tu contraseña</h1><p style="font-size: 16px; line-height: 1.6; margin: 0; margin-top: 8px">Ya podés ingresar con la contraseña nueva. Por seguridad, cerramos la sesión en tus otros dispositivos.</p></div>
+<a href="Acceso.dc.html" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border: 0; border-radius: 8px; background: #fdc732; color: #16232b; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; height: 52px; font-size: 16px">Ingresar</a>
+</section>
+</sc-if>
+<p style="text-align: center; font-size: 14px; color: #41565e; margin: 0">¿Necesitás ayuda? <a href="Contacto.dc.html" class="lnk">Escribinos</a></p>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"vista":{"editor":"enum","options":["pedir","pedir-error-validacion","pedir-cargando","pedir-error-servidor","enviado","nueva","nueva-error-validacion","nueva-cargando","nueva-error-servidor","vencido","exito"],"default":"pedir"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  componentWillUnmount() { clearInterval(this._iv); }
+  renderVals() {
+    var self = this, st = this.state || {};
+    var V = this.props.vista || 'pedir';
+    var init = {
+      pedir: ['pedir', '', false, false], 'pedir-error-validacion': ['pedir', 'martin.gomez@', true, false], 'pedir-cargando': ['pedir', 'martin.gomez@gmail.com', false, false, true],
+      'pedir-error-servidor': ['pedir', 'martin.gomez@gmail.com', false, true], enviado: ['enviado', 'martin.gomez@gmail.com'],
+      nueva: ['nueva'], 'nueva-error-validacion': ['nueva', '', true, false], 'nueva-error-servidor': ['nueva', '', false, true], 'nueva-cargando': ['nueva', '', false, false, true],
+      vencido: ['vencido'], exito: ['exito']
+    }[V] || ['pedir'];
+    var t = st.t;
+    var step = t ? st.step : init[0];
+    var email = t ? st.email : (init[1] || '');
+    var tried = t ? st.tried : !!init[2];
+    var srv = t ? st.srv : !!init[3];
+    var busy = t ? st.busy : !!init[4];
+    var pw = t ? st.pw : (V === 'nueva-error-validacion' ? 'clave' : ((V === 'nueva-error-servidor' || V === 'nueva-cargando') ? 'Neuquen2026' : ''));
+    var pw2 = t ? st.pw2 : (V === 'nueva-error-validacion' ? 'clave1' : ((V === 'nueva-error-servidor' || V === 'nueva-cargando') ? 'Neuquen2026' : ''));
+    function set(x) { var cur = self.state && self.state.t ? self.state : { t: true, step: step, email: email, tried: tried, srv: srv, busy: busy, pw: pw, pw2: pw2, show: false, secs: 0 }; self.setState(Object.assign({}, cur, { t: true }, x)); }
+    var okEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+    var r1 = pw.length >= 8, r2 = /\d/.test(pw), r3 = /[A-Za-zÁÉÍÓÚáéíóúñÑ]/.test(pw), same = pw.length > 0 && pw === pw2;
+    function rule(ok, label) {
+      var bad = tried && !ok;
+      return { label: label, mark: ok ? '✓' : (bad ? '!' : '•'), sr: ok ? ' (cumplido)' : ' (pendiente)',
+        style: 'display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: ' + (ok ? '#042f34' : (bad ? '#a3261b' : '#41565e')) + ';',
+        dot: 'flex: 0 0 22px; height: 22px; border-radius: 50%; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; ' + (ok ? 'background: #b3f0d9; color: #042f34;' : (bad ? 'background: #fde6e3; color: #a3261b;' : 'background: #e4eef0; color: #41565e;')) };
+    }
+    function tick() {
+      clearInterval(self._iv);
+      self._iv = setInterval(function () { var s2 = (self.state && self.state.secs) || 0; if (s2 <= 1) { clearInterval(self._iv); set({ secs: 0 }); } else set({ secs: s2 - 1 }); }, 1000);
+    }
+    var secs = t ? (st.secs || 0) : 0;
+    var willFail = V === 'pedir-error-servidor' || V === 'nueva-error-servidor';
+    return {
+      isPedir: step === 'pedir', isEnviado: step === 'enviado', isNueva: step === 'nueva', isVencido: step === 'vencido', isExito: step === 'exito',
+      email: email, onEmail: function (e) { set({ email: e.target.value, srv: false }); },
+      eEmail: tried && !okEmail, aEmail: tried && !okEmail ? 'true' : 'false',
+      eEmailMsg: email ? 'Revisá el email: parece incompleto. Ejemplo: nombre@gmail.com' : 'Escribí el email de tu cuenta.',
+      srvErr: srv, busy: busy ? 'true' : 'false',
+      sendLabel: busy ? 'Enviando…' : 'Enviar link',
+      send: function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        if (!okEmail) { set({ tried: true }); return; }
+        set({ busy: true, srv: false, tried: false });
+        setTimeout(function () { if (willFail && !self._failed) { self._failed = true; set({ busy: false, srv: true }); } else set({ busy: false, step: 'enviado', secs: 0 }); }, 900);
+      },
+      canResend: secs === 0, cooling: secs > 0, secs: secs,
+      resend: function () { set({ secs: 60 }); tick(); },
+      toPedir: function (e) { if (e && e.preventDefault) e.preventDefault(); set({ step: 'pedir', tried: false, srv: false, busy: false }); },
+      toNueva: function () { set({ step: 'nueva', tried: false, srv: false, pw: '', pw2: '' }); },
+      pw: pw, pw2: pw2, onPw: function (e) { set({ pw: e.target.value, srv: false }); }, onPw2: function (e) { set({ pw2: e.target.value, srv: false }); },
+      pwType: (t && st.show) ? 'text' : 'password', showLabel: (t && st.show) ? 'Ocultar contraseña' : 'Mostrar contraseña', showPressed: (t && st.show) ? 'true' : 'false',
+      toggleShow: function () { set({ show: !(self.state && self.state.show) }); },
+      rules: [rule(r1, 'Al menos 8 caracteres'), rule(r2, 'Al menos un número'), rule(r3, 'Al menos una letra')],
+      aPw: tried && !(r1 && r2 && r3) ? 'true' : 'false', ePw2: tried && !same, aPw2: tried && !same ? 'true' : 'false',
+      pwBad: tried && !(r1 && r2 && r3 && same),
+      saveLabel: busy ? 'Guardando…' : 'Guardar contraseña',
+      save: function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        if (!(r1 && r2 && r3 && same)) { set({ tried: true }); return; }
+        set({ busy: true, srv: false });
+        setTimeout(function () { if (willFail && !self._failed) { self._failed = true; set({ busy: false, srv: true }); } else set({ busy: false, step: 'exito' }); }, 900);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

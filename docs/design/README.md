@@ -6,7 +6,10 @@ Prototipos hechos en Claude Design. Son **la fuente de verdad visual y de conten
 - `vacamuerta-diseno/` es el export completo de Claude Design del 05/12/2026 (133 pantallas, tokens, inventario, rutas, reglas de negocio, componentes). **Empezá por `vacamuerta-diseno/CLAUDE.md` y `vacamuerta-diseno/docs/`.** Tokens listos para usar en `vacamuerta-diseno/tokens/`.
 - Cada archivo `.dc.html` es un componente con estados (propiedad `estado`/`modo` en `data-props`). Abrirlo como texto: ahí están los textos exactos, los campos, las validaciones visibles y los estados. Sintaxis en `vacamuerta-diseno/docs/FORMATO-DC.md`.
 - Los envoltorios `Mobile*` (390 px) solo envuelven al componente de escritorio; el responsive está en las reglas `@container` del componente.
-- El export no incluye el runtime del prototipo: no se puede abrir en un navegador. La referencia son los valores de los archivos y los tokens.
+- **Versión navegable:** `referencia-navegable/` es el mismo diseño con su runtime y sus imágenes, para abrirlo en un navegador y comparar. Servirla por HTTP (por ejemplo `cd docs/design/referencia-navegable && python3 -m http.server 8765`) y abrir `http://localhost:8765/Acceso.dc.html` (escritorio, 1440 px) o `http://localhost:8765/MobileAcceso.dc.html` (celular, 390 px). Cada componente se ve en su estado por defecto; los demás estados se leen del archivo (`data-props` y `renderVals()`).
+- **Capturas:** `capturas/cuenta/` tiene capturas de referencia de las pantallas del bloque Cuenta (1440, 390 y emails a 600 px). Se agregan carpetas por bloque a medida que se implementan.
+- **Comparación pixel a pixel:** renderizar la implementación y la referencia en el mismo navegador, con el mismo viewport, y comparar las capturas (por ejemplo con pixelmatch); las diferencias se corrigen o se declaran en el PR.
+- Nota: el diseño original tiene la franja «Datos de ejemplo» arriba; en la implementación no va.
 - **Rutas:** `vacamuerta-diseno/docs/RUTAS.md` es solo una sugerencia. Mandan el PRD y las decisiones del fundador (por ejemplo `/cuenta/…` y la URL de ficha `{slug}-{id}` de DA-37).
 - Decisiones del diseño aún abiertas: `vacamuerta-diseno/docs/PENDIENTES.md` (no implementar la parte afectada sin confirmar).
 

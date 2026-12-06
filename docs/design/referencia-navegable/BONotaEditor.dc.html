@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>vacamuerta.co · BackOffice · Editor de notas</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Public+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0b555f}a:hover{color:#042f34}
+.vm *{box-sizing:border-box}
+.vm h1,.vm h2,.vm h3,.vm p{margin:0}
+.vm .num{font-variant-numeric:tabular-nums}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vm a:focus-visible,.vm button:focus-visible,.vm input:focus-visible,.vm select:focus-visible{outline:2px solid #fdc732;outline-offset:2px}
+.vm .navl{color:#ffffff;text-decoration:none;opacity:.86}
+.vm .navl:hover{opacity:1;color:#ffffff;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#fdc732}
+.vm .btn-y{transition:background .15s}
+.vm .btn-y:hover{background:#ffd75a !important}
+.vm .btn-d:hover{background:#0b555f !important}
+.vm .btn-g:hover{background:#042f34 !important;color:#ffffff !important}
+.vm .card{transition:box-shadow .18s, transform .18s}
+.vm .card:hover{box-shadow:0 10px 32px rgba(4,47,52,.12) !important;transform:translateY(-1px)}
+.vm .card{position:relative;cursor:pointer}
+.vm .stretch::after{content:"";position:absolute;inset:0;border-radius:12px;z-index:1}
+.vm .lift{position:relative;z-index:2}
+.vm .ttl{color:#042f34;text-decoration:none}
+.vm .ttl:hover{text-decoration:underline;text-underline-offset:3px}
+.vm .lnk{color:#0b555f;font-weight:600}
+.vm .lnk:hover{color:#042f34}
+.vm .flink{color:#41565e;text-decoration:none}
+.vm .flink:hover{color:#042f34;text-decoration:underline}
+.vm .hero-bg{background-color:#042f34;background-image:url(./assets/c1b67d2e0cdeb9f0f9115ce139cd7e0a.jpg);background-size:cover;background-position:center 64%}
+.vm .hero-txt{text-shadow:0 2px 18px rgba(2,24,27,.45)}
+.vm .opt{display:flex;align-items:center;gap:10px;min-height:32px;font-size:14px;color:#16232b;cursor:pointer}
+.vm .opt input{width:18px;height:18px;margin:0;accent-color:#042f34;flex:0 0 auto}
+.vm .btn-l:hover{background:#e4eef0 !important}
+.vm textarea:focus-visible{outline:2px solid #fdc732;outline-offset:2px}
+.vm .save:hover{background:#e4eef0 !important}
+@container (max-width:1100px){.vm .provrow{grid-template-columns:72px minmax(0,1fr) !important}.vm .provside{grid-column:1 / -1;flex-direction:row !important;flex-wrap:wrap}.vm .provside > *{flex:1 1 160px}.vm .g3{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .ubi{grid-template-columns:minmax(0,1fr) !important}.vm .proprow{grid-template-columns:200px minmax(0,1fr) !important}.vm .propside{grid-column:1 / -1;flex-direction:row !important;align-items:center !important;justify-content:space-between}.vm .g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .jobrow{grid-template-columns:56px minmax(0,1fr) !important}.vm .jobside{grid-column:1 / -1;flex-direction:row !important;align-items:center !important;justify-content:space-between}}
+@container (max-width:700px){.vm .g2{grid-template-columns:minmax(0,1fr) !important}.vm .g3{grid-template-columns:minmax(0,1fr) !important}.vm .gal{grid-template-columns:minmax(0,1fr) !important;grid-template-rows:240px !important}.vm .gal > div:not(:first-child){display:none !important}.vm .proprow{grid-template-columns:minmax(0,1fr) !important}.vm .g4{grid-template-columns:minmax(0,1fr) !important}.vm .nav-links{display:none !important}.vm .srch{flex-direction:column !important;align-items:stretch !important}.vm .h1{font-size:32px !important}}
+.vm{container-type:inline-size}
+.vm .only-mob{display:none !important}
+.vm .mnav{position:relative}
+.vm .mnav summary{list-style:none;cursor:pointer}
+.vm .mnav summary::-webkit-details-marker{display:none}
+.vm .mnav-panel{position:absolute;right:0;top:54px;z-index:40;min-width:260px;background:#042f34;border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px;display:flex;flex-direction:column;box-shadow:0 18px 48px rgba(0,0,0,.35)}
+.vm .mnav-panel a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:8px;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px}
+.vm .mnav-panel a:hover{background:#0b555f}
+@container (max-width:860px){
+.vm .nav-links,.vm .hide-tab{display:none !important}
+.vm .only-mob{display:block !important}
+.vm .filters{display:none !important;max-width:none !important;flex-basis:100% !important}
+.vm .filters.open{display:flex !important}
+.vm aside[style*="sticky"]{position:static !important;max-width:none !important;flex-basis:100% !important}
+.vm .hdr-r{gap:10px !important}
+}
+@container (max-width:700px){
+.vm .hide-mob{display:none !important}
+.vm .logo{font-size:20px !important}
+.vm .srch{flex-direction:column !important;align-items:stretch !important}
+.vm .srch > *{flex:0 0 auto !important;width:100% !important}
+.vm .h1{font-size:30px !important}
+.vm [style*="justify-content: space-between"]{flex-wrap:wrap}
+.vm [style*="max-width: 1268px"]{padding-left:16px !important;padding-right:16px !important}
+.vm .pad-mob{padding:32px 22px !important}
+.vm .tabs{overflow-x:auto;flex-wrap:nowrap}
+.vm .tabs > *{flex:0 0 auto}
+.vm #inicio{padding:48px 0 56px !important}
+.vm dl.g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.vm dl.g4 > div{border-right:0 !important;border-bottom:1px solid #d5e2e5}
+.vm .jobrow,.vm .proprow,.vm .provrow{padding:16px !important;gap:14px !important}
+.vm .provrow > span:first-child{width:56px !important;height:56px !important;font-size:19px !important}
+.vm .provrow{grid-template-columns:56px minmax(0,1fr) !important}
+}
+.vm .umenu{position:relative}
+.vm .umenu summary{list-style:none}
+.vm .umenu summary::-webkit-details-marker{display:none}
+.vm .umenu .mnav-panel{top:54px}
+@container (max-width:860px){
+.vm .brand{flex-basis:100% !important}
+.vm .brand-in{padding:32px 20px !important}
+.vm .brand-list{display:none !important}
+.vm .split{min-height:0 !important}
+}
+@container (max-width:700px){
+.vm .brand .h1{font-size:26px !important}
+.vm main{padding-top:28px !important}
+.vm .amain [style*="padding: 28px 32px"],.vm .amain [style*="padding: 20px 32px"]{padding-left:20px !important;padding-right:20px !important}
+}
+
+.vm .g5{display:grid}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@container (max-width:1100px){.vm .g5{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+@container (max-width:700px){.vm .g5{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .g5 > :first-child{grid-column:1 / -1}}
+@container (max-width:860px){.vm .filters.open{display:none !important}}
+.vm .sk{background:linear-gradient(90deg,#e4eef0 0%,#f1f6f7 50%,#e4eef0 100%);background-size:200% 100%;border-radius:6px;animation:vmsk 1.4s ease-in-out infinite}
+@keyframes vmsk{from{background-position:100% 0}to{background-position:-100% 0}}
+.vm .sheet{animation:vmsheet .26s cubic-bezier(.32,.72,0,1)}
+@keyframes vmsheet{from{transform:translateY(100%)}to{transform:none}}
+.vm .scrim{animation:vmfade .2s ease-out}
+@keyframes vmfade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.vm .sk,.vm .sheet,.vm .scrim{animation:none}}
+.vm .chipx{height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 6px 0 12px;border-radius:999px;border:1px solid #9fb8be;background:#ffffff;color:#042f34;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.vm .chipx:hover{border-color:#042f34;background:#e4eef0}
+.vm .chipx span{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.vm .linkbtn{border:0;background:none;padding:0 4px;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:#0b555f;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vm .linkbtn:hover{color:#042f34}
+
+
+.vm .fld{width:100%;box-sizing:border-box;min-height:48px;padding:0 14px;border:1px solid #9fb8be;border-radius:8px;font:inherit;font-size:16px;color:#16232b;background:#ffffff}
+.vm textarea.fld{padding:12px 14px;min-height:120px;resize:vertical;line-height:1.5}
+.vm .fld:focus{outline:2px solid #0b555f;outline-offset:1px;border-color:#0b555f}
+.vm .fld[aria-invalid="true"]{border:2px solid #a3261b;background:#fffafa}
+.vm .lbl{font-size:15px;font-weight:600;color:#16232b}
+.vm .req{color:#a3261b;font-weight:700}
+.vm .hint{font-size:13px;line-height:1.45;color:#41565e}
+.vm .ferr{font-size:14px;line-height:1.4;color:#a3261b;font-weight:600;display:flex;gap:6px;align-items:flex-start}
+.vm .sk{background:linear-gradient(90deg,#e4eef0 0%,#f1f6f7 50%,#e4eef0 100%);background-size:200% 100%;border-radius:6px;animation:vmsk 1.4s ease-in-out infinite}
+@keyframes vmsk{from{background-position:100% 0}to{background-position:-100% 0}}
+.vm .so{animation:vmso .28s cubic-bezier(.32,.72,0,1)}
+@keyframes vmso{from{transform:translateX(100%)}to{transform:none}}
+.vm .scrim{animation:vmfade .2s ease-out}
+@keyframes vmfade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.vm .sk,.vm .so,.vm .scrim{animation:none}}
+.vm .linkbtn{border:0;background:none;padding:0 4px;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:#0b555f;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vm .linkbtn:hover{color:#042f34}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vm .tgl{position:relative;flex:0 0 52px;width:52px;height:30px;border-radius:999px;border:0;padding:0;cursor:pointer;transition:background-color .2s ease-out}
+.vm .tgl span{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s ease-out}
+.vm .tgl[aria-checked="true"]{background:#042f34}.vm .tgl[aria-checked="false"]{background:#9fb8be}
+.vm .tgl[aria-checked="true"] span{transform:translateX(22px)}
+
+
+.vm .fld{width:100%;box-sizing:border-box;min-height:48px;padding:0 14px;border:1px solid #9fb8be;border-radius:8px;font:inherit;font-size:16px;color:#16232b;background:#ffffff}
+.vm textarea.fld{padding:12px 14px;min-height:120px;resize:vertical;line-height:1.5}
+.vm .fld:focus{outline:2px solid #0b555f;outline-offset:1px;border-color:#0b555f}
+.vm .fld[aria-invalid="true"]{border:2px solid #a3261b;background:#fffafa}
+.vm .lbl{font-size:15px;font-weight:600;color:#16232b}
+.vm .req{color:#a3261b;font-weight:700}
+.vm .hint{font-size:13px;line-height:1.45;color:#41565e}
+.vm .ferr{font-size:14px;line-height:1.4;color:#a3261b;font-weight:600;display:flex;gap:6px;align-items:flex-start}
+.vm .sk{background:linear-gradient(90deg,#e4eef0 0%,#f1f6f7 50%,#e4eef0 100%);background-size:200% 100%;border-radius:6px;animation:vmsk 1.4s ease-in-out infinite}
+@keyframes vmsk{from{background-position:100% 0}to{background-position:-100% 0}}
+.vm .so{animation:vmso .28s cubic-bezier(.32,.72,0,1)}
+@keyframes vmso{from{transform:translateX(100%)}to{transform:none}}
+.vm .scrim{animation:vmfade .2s ease-out}
+@keyframes vmfade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.vm .sk,.vm .so,.vm .scrim{animation:none}}
+.vm .linkbtn{border:0;background:none;padding:0 4px;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:#0b555f;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vm .linkbtn:hover{color:#042f34}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vm .tgl{position:relative;flex:0 0 52px;width:52px;height:30px;border-radius:999px;border:0;padding:0;cursor:pointer;transition:background-color .2s ease-out}
+.vm .tgl span{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s ease-out}
+.vm .tgl[aria-checked="true"]{background:#042f34}.vm .tgl[aria-checked="false"]{background:#9fb8be}
+.vm .tgl[aria-checked="true"] span{transform:translateX(22px)}
+
+.vm .fld{min-height:44px;font-size:15px}
+.vm .lbl{font-size:14px}
+.vm .bonav a{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;border-radius:6px;color:#d5e2e5;text-decoration:none;font-size:14px;font-weight:600}
+.vm .bonav a:hover{background:rgba(255,255,255,.08);color:#ffffff}
+.vm .bonav a[aria-current="page"]{background:#b3f0d9;color:#042f34}
+.vm .bonav a:focus-visible{outline:2px solid #fdc732;outline-offset:1px}
+.vm .bogrp{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9fb8be;padding:14px 12px 6px;font-weight:700}
+.vm .botop{display:none}
+.vm .tbl{width:100%;border-collapse:collapse;font-size:14px}
+.vm .tbl th{text-align:left;padding:10px 12px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#41565e;font-weight:700;background:#f4f8f9;border-bottom:1px solid #d5e2e5;white-space:nowrap}
+.vm .tbl td{padding:10px 12px;border-bottom:1px solid #eef3f4;vertical-align:top}
+.vm .tbl tr:hover td{background:#fafcfc}
+.vm .cellbtn{border:0;background:none;padding:0;font:inherit;font-weight:700;color:#042f34;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:#b9cdd2;text-underline-offset:3px;min-height:24px}
+.vm .cellbtn:hover{text-decoration-color:#042f34}
+.vm details.bomenu>summary{list-style:none}
+.vm details.bomenu>summary::-webkit-details-marker{display:none}
+@container (max-width: 900px){.vm .bowrap{grid-template-columns:minmax(0,1fr) !important}.vm .boside{display:none !important}.vm .botop{display:block}.vm .bomain{padding:16px !important}.vm .g2b,.vm .g3b{grid-template-columns:minmax(0,1fr) !important}.vm .g6b{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+
+</style>
+</helmet>
+<div class="vm" style="width: 100%; min-height: 1500px; display: flex; flex-direction: column; font-family: 'Public Sans', system-ui, sans-serif; color: #16232b; background: #f4f8f9">
+<div class="demo-flag" role="note" style="background: #fdc732; color: #16232b; padding: 7px 16px; font-size: 13px; line-height: 1.4; text-align: center"><strong>Datos de ejemplo.</strong> Avisos, empresas, personas y cifras de esta pantalla son ilustrativos.</div>
+<div class="botop" style="background: #16232b; color: #ffffff; padding: 8px 16px"><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><div style="display: flex; align-items: center; gap: 8px"><a href="BOPanel.dc.html" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; color: #ffffff; text-decoration: none">vacamuerta<span style="color: #fdc732">.co</span></a><span style="height: 22px; padding: 0 8px; border-radius: 4px; background: rgba(255,255,255,.12); color: #ffffff; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; display: inline-flex; align-items: center">BackOffice</span></div><details class="bomenu" style="position: relative"><summary style="min-height: 44px; padding: 0 14px; border-radius: 6px; border: 1px solid rgba(255,255,255,.35); display: inline-flex; align-items: center; font-weight: 700; font-size: 14px; cursor: pointer">Menú</summary><nav class="bonav" aria-label="Secciones" style="position: absolute; right: 0; top: 52px; z-index: 70; width: 260px; padding: 8px; border-radius: 10px; background: #16232b; box-shadow: 0 16px 40px rgba(0,0,0,.35)"><p class="bogrp">Operación</p><a href="BOPanel.dc.html"><span>Panel</span></a><a href="BOPublicaciones.dc.html"><span>Publicaciones</span></a><a href="BOReportes.dc.html"><span>Reportes</span><span class="num" aria-label="3 pendientes" style="min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #fdc732; color: #16232b; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center">3</span></a><a href="BOContactos.dc.html"><span>Contactos</span></a><a href="BOAnunciantes.dc.html"><span>Anunciantes</span></a><p class="bogrp">Ingresos</p><a href="BOPagos.dc.html"><span>Pagos recibidos</span></a><p class="bogrp">Soporte</p><a href="BOContacto.dc.html"><span>Bandeja de contacto</span><span class="num" aria-label="2 pendientes" style="min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #fdc732; color: #16232b; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center">2</span></a><p class="bogrp">Contenido</p><a href="BONotas.dc.html" aria-current="page"><span>Notas</span></a><a href="BORubros.dc.html"><span>Rubros y subrubros</span></a><p class="bogrp">Sistema</p><a href="BOConfiguracion.dc.html"><span>Configuración</span></a><a href="BOUsuarios.dc.html"><span>Usuarios BO</span></a><a href="BOLogin.dc.html"><span>Cerrar sesión</span></a></nav></details></div></div>
+<div class="bowrap" style="flex: 1 1 auto; display: grid; grid-template-columns: 236px minmax(0, 1fr)">
+<aside class="boside" aria-label="Menú del BackOffice" style="background: #16232b; color: #ffffff; padding: 18px 12px; display: flex; flex-direction: column; gap: 4px"><div style="padding: 0 12px 12px; display: flex; flex-direction: column; gap: 8px"><a href="BOPanel.dc.html" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; color: #ffffff; text-decoration: none">vacamuerta<span style="color: #fdc732">.co</span></a><span style="height: 22px; padding: 0 8px; border-radius: 4px; background: rgba(255,255,255,.12); color: #ffffff; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; display: inline-flex; align-items: center">BackOffice</span></div><nav class="bonav" aria-label="Secciones"><p class="bogrp">Operación</p><a href="BOPanel.dc.html"><span>Panel</span></a><a href="BOPublicaciones.dc.html"><span>Publicaciones</span></a><a href="BOReportes.dc.html"><span>Reportes</span><span class="num" aria-label="3 pendientes" style="min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #fdc732; color: #16232b; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center">3</span></a><a href="BOContactos.dc.html"><span>Contactos</span></a><a href="BOAnunciantes.dc.html"><span>Anunciantes</span></a><p class="bogrp">Ingresos</p><a href="BOPagos.dc.html"><span>Pagos recibidos</span></a><p class="bogrp">Soporte</p><a href="BOContacto.dc.html"><span>Bandeja de contacto</span><span class="num" aria-label="2 pendientes" style="min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #fdc732; color: #16232b; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center">2</span></a><p class="bogrp">Contenido</p><a href="BONotas.dc.html" aria-current="page"><span>Notas</span></a><a href="BORubros.dc.html"><span>Rubros y subrubros</span></a><p class="bogrp">Sistema</p><a href="BOConfiguracion.dc.html"><span>Configuración</span></a><a href="BOUsuarios.dc.html"><span>Usuarios BO</span></a></nav><div style="margin-top: auto; padding: 16px 12px 0; border-top: 1px solid rgba(255,255,255,.12); font-size: 13px; color: #d5e2e5"><p style="margin: 0; font-weight: 700; color: #ffffff">Ana Rivas</p><p style="margin: 2px 0 8px">SuperAdmin</p><a href="BOLogin.dc.html" style="color: #b3f0d9; font-weight: 700; min-height: 44px; display: inline-flex; align-items: center">Cerrar sesión</a></div></aside>
+<main class="bomain" style="padding: 24px 28px 48px; display: flex; flex-direction: column; gap: 18px; min-width: 0">
+<p style="margin: 0"><a class="lnk" href="BONotas.dc.html">← Volver a Notas</a></p><div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px"><div style="min-width: 0"><h1 style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 28px; letter-spacing: -0.01em; margin: 0">{{pageTitle}}</h1><p style="font-size: 14px; color: #41565e; margin: 2px 0 0">Los campos con <span class="req">*</span> son obligatorios para publicar. Para guardar como borrador alcanza con el título.</p></div><div style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" onClick="{{save}}" aria-busy="{{busy}}" style="min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 14px; border-radius: 6px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none; white-space: nowrap; border: 0; background: #042f34; color: #ffffff;">{{saveLbl}}</button></div></div>
+<sc-if value="{{srvErr}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid #f1c4bd; background: #fdf3f1">
+<span style="color: #a3261b; display: inline-flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg></span>
+<div style="flex: 1 1 220px; min-width: 0"><p style="font-size: 15px; font-weight: 700; color: #16232b">No pudimos guardar la nota</p><p style="font-size: 14px; line-height: 1.5; color: #41565e; margin-top: 2px">Tu texto sigue acá. Probá de nuevo en unos segundos.</p></div>
+<button type="button" onClick="{{save}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 44px; border-color: #a3261b; color: #a3261b">Reintentar</button>
+</div>
+</sc-if>
+<sc-if value="{{saved}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 14px; border-radius: 8px; background: #b3f0d9; color: #042f34; font-size: 14px; font-weight: 600">{{savedTxt}} <a class="lnk" href="FichaNota.dc.html">Ver en el sitio</a></div></sc-if>
+<sc-if value="{{errSum}}" hint-placeholder-val="{{ false }}"><div role="alert" style="padding: 12px 14px; border-radius: 8px; background: #fde6e3; color: #a3261b; font-size: 14px"><strong>Faltan datos para publicar:</strong> {{errList}}</div></sc-if>
+<sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}"><div aria-busy="true" style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 14px"><p class="sr" role="status">Cargando la nota…</p><span class="sk" style="height: 44px"></span><span class="sk" style="height: 44px"></span><span class="sk" style="height: 44px"></span><span class="sk" style="height: 220px"></span></div></sc-if>
+<sc-if value="{{showForm}}" hint-placeholder-val="{{ true }}"><div class="g2b" style="display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; align-items: start"><section aria-label="Contenido" style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 16px"><div style="display: flex; flex-direction: column; gap: 4px"><label class="lbl" for="ne-title">Título <span class="req" aria-hidden="true">*</span><span class="sr"> (obligatorio)</span></label><input id="ne-title" class="fld" value="{{v_title}}" onChange="{{on_title}}" aria-invalid="{{a_title}}" aria-describedby="h-title e-title" placeholder="Por ejemplo: Cuánto cobra un operario petrolero en 2026"><span id="h-title" class="hint num">{{c_title}}</span><sc-if value="{{e_title}}" hint-placeholder-val="{{ false }}"><p id="e-title" class="ferr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg><span>{{m_title}}</span></p></sc-if></div><div style="display: flex; flex-direction: column; gap: 4px"><label class="lbl" for="ne-lead">Bajada <span class="req" aria-hidden="true">*</span><span class="sr"> (obligatorio)</span></label><textarea id="ne-lead" class="fld" value="{{v_lead}}" onChange="{{on_lead}}" aria-invalid="{{a_lead}}" aria-describedby="h-lead e-lead" placeholder="Una o dos oraciones que resuman la nota" style="min-height: 80px"></textarea><span id="h-lead" class="hint num">{{c_lead}}</span><sc-if value="{{e_lead}}" hint-placeholder-val="{{ false }}"><p id="e-lead" class="ferr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg><span>{{m_lead}}</span></p></sc-if></div><div style="display: flex; flex-direction: column; gap: 4px"><label class="lbl" for="ne-cat">Tema <span class="req" aria-hidden="true">*</span><span class="sr"> (obligatorio)</span></label><select id="ne-cat" class="fld" value="{{v_cat}}" onChange="{{on_cat}}" aria-invalid="{{a_cat}}" aria-describedby="e-cat"><option>Elegí un tema</option><option>Empleo</option><option>Vivienda</option><option>Vehículos</option><option>Servicios</option></select><sc-if value="{{e_cat}}" hint-placeholder-val="{{ false }}"><p id="e-cat" class="ferr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg><span>{{m_cat}}</span></p></sc-if></div><div style="display: flex; flex-direction: column; gap: 4px"><label class="lbl" for="ne-body">Cuerpo <span class="req" aria-hidden="true">*</span><span class="sr"> (obligatorio)</span></label><textarea id="ne-body" class="fld" value="{{v_body}}" onChange="{{on_body}}" aria-invalid="{{a_body}}" aria-describedby="h-body e-body" placeholder="Escribí la nota. Separá los párrafos con una línea en blanco." style="min-height: 260px"></textarea><span id="h-body" class="hint num">{{c_body}}</span><sc-if value="{{e_body}}" hint-placeholder-val="{{ false }}"><p id="e-body" class="ferr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg><span>{{m_body}}</span></p></sc-if></div></section><div style="display: flex; flex-direction: column; gap: 16px"><section aria-labelledby="h-img" style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 12px"><h2 id="h-img" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 18px; margin: 0">Imagen principal</h2><sc-if value="{{hasImg}}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 10px; align-items: center"><div aria-hidden="true" style="width: 96px; height: 64px; border-radius: 6px; background: linear-gradient(135deg, #0b555f, #042f34)"></div><div style="min-width: 0"><p class="num" style="margin: 0; font-size: 13px; font-weight: 700">operarios-yacimiento.jpg</p><p class="hint" style="margin: 0">1600 × 900 · 420 KB</p></div><button type="button" onClick="{{rmImg}}" style="min-height: 44px; padding: 0 12px; border-radius: 6px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; border: 1px solid #9fb8be; background: #ffffff; color: #042f34;; margin-left: auto">Quitar</button></div></sc-if><sc-if value="{{noImg}}" hint-placeholder-val="{{ false }}"><label style="padding: 18px; border: 2px dashed #9fb8be; border-radius: 8px; background: #f4f8f9; text-align: center; cursor: pointer; display: flex; flex-direction: column; gap: 6px; align-items: center"><span style="font-size: 14px; font-weight: 700">Elegí una imagen</span><span class="hint">JPG o PNG · mínimo 1200 px de ancho · hasta 5 MB</span><input type="file" accept="image/*" onChange="{{addImg}}" style="position: absolute; width: 1px; height: 1px; opacity: 0"><span style="min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 14px; border-radius: 6px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none; white-space: nowrap; border: 1px solid #9fb8be; background: #ffffff; color: #042f34;">Subir imagen</span></label></sc-if><div style="display: flex; flex-direction: column; gap: 4px"><label class="lbl" for="ne-alt">Texto alternativo <span class="req" aria-hidden="true">*</span><span class="sr"> (obligatorio)</span></label><input id="ne-alt" class="fld" value="{{v_alt}}" onChange="{{on_alt}}" aria-invalid="{{a_alt}}" aria-describedby="h-alt e-alt" placeholder="Qué se ve en la imagen, para quien no puede verla"><span id="h-alt" class="hint num">{{c_alt}}</span><sc-if value="{{e_alt}}" hint-placeholder-val="{{ false }}"><p id="e-alt" class="ferr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg><span>{{m_alt}}</span></p></sc-if></div><div style="display: flex; flex-direction: column; gap: 4px"><label class="lbl" for="ne-credit">Crédito de la imagen <span style="font-weight: 500; color: #41565e">(opcional)</span></label><input id="ne-credit" class="fld" value="{{v_credit}}" onChange="{{on_credit}}" aria-invalid="{{a_credit}}" aria-describedby="h-credit e-credit" placeholder="Por ejemplo: Foto: Archivo vacamuerta.co"><span id="h-credit" class="hint num">Se muestra debajo de la imagen.</span><sc-if value="{{e_credit}}" hint-placeholder-val="{{ false }}"><p id="e-credit" class="ferr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg><span>{{m_credit}}</span></p></sc-if></div></section><section aria-labelledby="h-src" style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 12px"><h2 id="h-src" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 18px; margin: 0">Fuente</h2><div style="display: flex; flex-direction: column; gap: 4px"><label class="lbl" for="ne-src">Nombre de la fuente <span class="req" aria-hidden="true">*</span><span class="sr"> (obligatorio)</span></label><input id="ne-src" class="fld" value="{{v_src}}" onChange="{{on_src}}" aria-invalid="{{a_src}}" aria-describedby="h-src e-src" placeholder="Organismo, empresa o relevamiento"><span id="h-src" class="hint num">Se muestra al pie de la nota.</span><sc-if value="{{e_src}}" hint-placeholder-val="{{ false }}"><p id="e-src" class="ferr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg><span>{{m_src}}</span></p></sc-if></div><div style="display: flex; flex-direction: column; gap: 4px"><label class="lbl" for="ne-url">Enlace a la fuente <span style="font-weight: 500; color: #41565e">(opcional)</span></label><input id="ne-url" class="fld" value="{{v_url}}" onChange="{{on_url}}" aria-invalid="{{a_url}}" aria-describedby="h-url e-url" type="url" placeholder="https://"><span id="h-url" class="hint num">Si lo completás, tiene que empezar con https://</span><sc-if value="{{e_url}}" hint-placeholder-val="{{ false }}"><p id="e-url" class="ferr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg><span>{{m_url}}</span></p></sc-if></div></section><section aria-labelledby="h-pub" style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 12px"><h2 id="h-pub" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 18px; margin: 0">Publicación</h2><fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px"><legend class="lbl" style="margin-bottom: 6px">Estado <span class="req" aria-hidden="true">*</span><span class="sr"> (obligatorio)</span></legend><label style="min-height: 44px; display: flex; align-items: center; gap: 10px; font-size: 15px; cursor: pointer"><input type="radio" name="ne-st" checked="{{isDraft}}" onChange="{{toDraft}}" style="width: 20px; height: 20px; accent-color: #042f34">Borrador · no se ve en el sitio</label><label style="min-height: 44px; display: flex; align-items: center; gap: 10px; font-size: 15px; cursor: pointer"><input type="radio" name="ne-st" checked="{{isPub}}" onChange="{{toPub}}" style="width: 20px; height: 20px; accent-color: #042f34">Publicada · se ve en Notas</label></fieldset><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><span id="l-feat" style="font-size: 15px; font-weight: 700">Destacada en la Home</span><button type="button" role="switch" class="tgl" aria-checked="{{featOn}}" aria-labelledby="l-feat" onClick="{{toggleFeat}}"><span></span></button></div><sc-if value="{{isFeat}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 4px"><label class="lbl" for="ne-ord">Orden en la Home <span class="req" aria-hidden="true">*</span><span class="sr"> (obligatorio)</span></label><select id="ne-ord" class="fld" value="{{v_ord}}" onChange="{{on_ord}}" aria-invalid="{{a_ord}}" aria-describedby="h-ord e-ord" style="max-width: 200px"><option>Elegí el orden</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select><span id="h-ord" class="hint">{{ordHint}}</span><sc-if value="{{e_ord}}" hint-placeholder-val="{{ false }}"><p id="e-ord" class="ferr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg><span>{{m_ord}}</span></p></sc-if></div></sc-if><div style="display: flex; flex-direction: column; gap: 4px"><label class="lbl" for="ne-date">Fecha de publicación</label><input id="ne-date" class="fld" type="date" value="{{v_date}}" onChange="{{on_date}}" style="max-width: 200px"><span class="hint">Si elegís una fecha futura, se publica sola ese día.</span></div></section></div></div></sc-if>
+
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["nueva","con-datos","cargando","error-validacion","error-servidor","exito"],"default":"nueva"},"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var self = this, st = this.state || {};
+    var E = this.props.estado || 'nueva';
+    var FULL = { title: 'Cuánto cobra un operario petrolero en 2026', lead: 'Repasamos los salarios de convenio, adicionales por diagrama y viandas para los puestos más pedidos en los yacimientos.', cat: 'Empleo',
+      body: 'Los salarios del sector se rigen por el convenio colectivo de petroleros privados, que fija escalas por categoría y adicionales por zona, horas de viaje y diagrama de trabajo.\n\nEn esta nota repasamos cómo se arma un recibo típico y qué conceptos conviene revisar antes de aceptar una propuesta. Los valores son de referencia y cambian con cada acuerdo paritario.',
+      img: true, alt: 'Dos operarios con casco y ropa de trabajo junto a un equipo de perforación', credit: 'Foto: Archivo vacamuerta.co', src: 'Sindicato de Petroleros Privados', url: 'https://example.com/convenio', st: 'Publicada', feat: true, ord: '1', date: '2026-12-01' };
+    var EMPTY = { title: '', lead: '', cat: 'Elegí un tema', body: '', img: false, alt: '', credit: '', src: '', url: '', st: 'Borrador', feat: false, ord: 'Elegí el orden', date: '2026-12-05' };
+    var BAD = Object.assign({}, EMPTY, { title: 'Guía para proveedores', lead: 'Corta', img: true, alt: '', st: 'Publicada', feat: true, ord: 'Elegí el orden', url: 'www.ejemplo' });
+    var base0 = { t: true, v: E === 'nueva' ? EMPTY : (E === 'error-validacion' ? BAD : FULL), tried: E === 'error-validacion', busy: false, srv: E === 'error-servidor', saved: E === 'exito', loading: E === 'cargando', isNew: E === 'nueva' || E === 'error-validacion' };
+    function set(x) { var b = self.state && self.state.t ? self.state : base0; self.setState(Object.assign({}, b, { t: true }, x)); }
+    var S = st.t ? st : base0, v = S.v, pub = v.st === 'Publicada';
+    function len(k) { return String(v[k] || '').trim().length; }
+    var E2 = {
+      title: len('title') < 10 ? 'El título tiene que tener entre 10 y 120 caracteres.' : (len('title') > 120 ? 'Máximo 120 caracteres.' : ''),
+      lead: pub && (len('lead') < 20 || len('lead') > 220) ? 'La bajada tiene que tener entre 20 y 220 caracteres.' : '',
+      cat: pub && v.cat === 'Elegí un tema' ? 'Elegí un tema.' : '',
+      body: pub && len('body') < 300 ? 'El cuerpo tiene que tener al menos 300 caracteres.' : '',
+      alt: v.img && len('alt') < 10 ? 'Describí la imagen en al menos 10 caracteres. Es obligatorio cuando hay imagen.' : '',
+      credit: '', src: pub && len('src') < 3 ? 'Indicá la fuente de la nota.' : '',
+      url: len('url') && !/^https:\/\/\S+\.\S+/.test(String(v.url).trim()) ? 'El enlace tiene que empezar con https://' : '',
+      ord: v.feat && v.ord === 'Elegí el orden' ? 'Elegí en qué lugar aparece en la Home.' : ''
+    };
+    var NAMES = { title: 'título', lead: 'bajada', cat: 'tema', body: 'cuerpo', alt: 'texto alternativo', src: 'fuente', url: 'enlace a la fuente', ord: 'orden en la Home' };
+    var bad = Object.keys(E2).filter(function (k) { return E2[k]; });
+    var r = {
+      pageTitle: S.isNew ? 'Nueva nota' : 'Editar nota', isLoading: !!S.loading, showForm: !S.loading,
+      srvErr: !!S.srv && !S.busy, saved: !!S.saved, savedTxt: pub ? 'Guardamos y publicamos la nota.' : 'Guardamos la nota como borrador.',
+      errSum: S.tried && bad.length > 0, errList: bad.map(function (k) { return NAMES[k]; }).join(', ') + '.',
+      busy: S.busy ? 'true' : 'false', saveLbl: S.busy ? 'Guardando…' : (pub ? 'Guardar y publicar' : 'Guardar borrador'),
+      save: function () { if (bad.length) { set({ tried: true, saved: false }); return; } set({ busy: true, srv: false }); setTimeout(function () { var fail = E === 'error-servidor' && !self._f; self._f = true; if (fail) set({ busy: false, srv: true }); else set({ busy: false, saved: true, tried: false, isNew: false }); }, 900); },
+      hasImg: !!v.img, noImg: !v.img, rmImg: function () { set({ v: Object.assign({}, v, { img: false, alt: '' }), saved: false }); }, addImg: function () { set({ v: Object.assign({}, v, { img: true }), saved: false }); },
+      isDraft: !pub, isPub: pub, toDraft: function () { set({ v: Object.assign({}, v, { st: 'Borrador' }), saved: false }); }, toPub: function () { set({ v: Object.assign({}, v, { st: 'Publicada' }), saved: false }); },
+      featOn: v.feat ? 'true' : 'false', isFeat: !!v.feat, toggleFeat: function () { set({ v: Object.assign({}, v, { feat: !v.feat }), saved: false }); },
+      ordHint: v.ord === '1' && S.isNew ? '«Cuánto cobra un operario petrolero en 2026» está en el orden 1: la corremos al 2.' : 'La Home muestra hasta 5 notas destacadas, de 1 a 5.',
+      v_date: v.date, on_date: function (e) { set({ v: Object.assign({}, v, { date: e.target.value }) }); },
+      c_alt: v.img ? 'Obligatorio porque la nota tiene imagen.' : 'Se pide cuando subís una imagen.'
+    };
+    ['title', 'lead', 'cat', 'body', 'alt', 'credit', 'src', 'url', 'ord'].forEach(function (k) { var b = S.tried && !!E2[k];
+      r['v_' + k] = v[k]; r['on_' + k] = function (e) { var o = Object.assign({}, v); o[k] = e.target.value; set({ v: o, saved: false }); };
+      r['a_' + k] = b ? 'true' : 'false'; r['e_' + k] = b; r['m_' + k] = E2[k] || ''; r['c_' + k] = String(v[k] || '').length + ({ title: ' de 120 caracteres', lead: ' de 220 caracteres', body: ' caracteres · mínimo 300 para publicar' }[k] || ''); });
+    r.c_alt = v.img ? 'Obligatorio porque la nota tiene imagen.' : 'Se pide cuando subís una imagen.';
+    return r;
+  }
+}
+</script>
+</body>
+</html>
