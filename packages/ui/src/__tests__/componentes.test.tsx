@@ -89,7 +89,7 @@ describe("Casilla y Pasos", () => {
   });
 
   it("marca el paso actual", () => {
-    render(<Pasos pasos={["1 · Tus datos", "2 · Activar email"]} actual={1} />);
+    render(<Pasos pasos={["Tus datos", "Activar email"]} actual={1} />);
     expect(screen.getByText("2 · Activar email").closest("li")?.getAttribute("aria-current")).toBe("step");
   });
 });

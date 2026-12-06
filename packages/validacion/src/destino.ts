@@ -32,3 +32,19 @@ export function destinoSeguro(valor: unknown, porDefecto: string = DESTINO_POR_D
   if (!PERMITIDO.test(ruta)) return porDefecto;
   return ruta.length > 1 && ruta.endsWith("/") ? ruta.slice(0, -1) : ruta;
 }
+
+/** ¿La ruta es parte del área privada de la cuenta (requiere sesión)? Usa la misma lista blanca. */
+export function esRutaProtegida(ruta: string): boolean {
+  return PERMITIDO.test(ruta);
+}
+
+/**
+ * Pantallas a las que vuelven los links de los emails (activación y recuperación), además de la
+ * lista blanca de la cuenta. Cualquier otro `next` en /auth/callback va al panel.
+ */
+const RETORNOS_DE_EMAIL = new Set(["/cuenta/activada", "/cuenta/nueva-contrasena"]);
+
+export function destinoCallback(valor: unknown): string {
+  if (typeof valor === "string" && RETORNOS_DE_EMAIL.has(valor)) return valor;
+  return destinoSeguro(valor);
+}

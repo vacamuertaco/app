@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DESTINO_POR_DEFECTO, destinoSeguro } from "./destino";
+import { DESTINO_POR_DEFECTO, destinoCallback, destinoSeguro, esRutaProtegida } from "./destino";
 
 describe("destino seguro después de ingresar (lista blanca, sin open redirect)", () => {
   it.each([
@@ -36,5 +36,26 @@ describe("destino seguro después de ingresar (lista blanca, sin open redirect)"
     expect(destinoSeguro(undefined)).toBe(DESTINO_POR_DEFECTO);
     expect(destinoSeguro(null)).toBe(DESTINO_POR_DEFECTO);
     expect(destinoSeguro(["/cuenta"])).toBe(DESTINO_POR_DEFECTO);
+  });
+});
+
+describe("rutas protegidas", () => {
+  it("el panel y sus secciones requieren sesión; las pantallas de acceso no", () => {
+    expect(esRutaProtegida("/cuenta")).toBe(true);
+    expect(esRutaProtegida("/cuenta/avisos")).toBe(true);
+    for (const r of ["/cuenta/ingresar", "/cuenta/crear", "/cuenta/activar", "/cuenta/activar/vencido", "/cuenta/activada", "/cuenta/recuperar", "/cuenta/nueva-contrasena", "/cuenta/sesion-expirada", "/"]) {
+      expect(esRutaProtegida(r)).toBe(false);
+    }
+  });
+});
+
+describe("destino de /auth/callback", () => {
+  it("acepta las pantallas de los emails y la lista blanca; descarta el resto", () => {
+    expect(destinoCallback("/cuenta/activada")).toBe("/cuenta/activada");
+    expect(destinoCallback("/cuenta/nueva-contrasena")).toBe("/cuenta/nueva-contrasena");
+    expect(destinoCallback("/cuenta/avisos")).toBe("/cuenta/avisos");
+    expect(destinoCallback("https://malicioso.example/cuenta")).toBe(DESTINO_POR_DEFECTO);
+    expect(destinoCallback("//malicioso.example")).toBe(DESTINO_POR_DEFECTO);
+    expect(destinoCallback("/cuenta/activada?x=https://malicioso.example")).toBe(DESTINO_POR_DEFECTO);
   });
 });

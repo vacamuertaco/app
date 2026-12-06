@@ -41,9 +41,9 @@ export function Campo({ id, name, etiqueta, opcional, ayuda, error, accion, clas
         </p>
       )}
       {ayuda && (
-        <p className="vm-campo__ayuda" id={idAyuda}>
+        <div className="vm-campo__ayuda" id={idAyuda}>
           {ayuda}
-        </p>
+        </div>
       )}
     </div>
   );

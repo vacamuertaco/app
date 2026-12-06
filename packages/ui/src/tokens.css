@@ -422,6 +422,11 @@ a:hover {
   cursor: pointer;
   min-height: var(--vm-objetivo-tactil);
 }
+/* Enlaces dentro de una oración: en línea (WCAG 2.5.8 los exceptúa del tamaño mínimo). */
+.vm-casilla .vm-enlace {
+  display: inline;
+  min-height: 0;
+}
 .vm-casilla input {
   width: 20px;
   height: 20px;
@@ -864,6 +869,10 @@ ul.vm-cuenta__menu {
 }
 
 @media (max-width: 860px) {
+  /* En pantallas angostas, el formulario va primero y el panel de marca después. */
+  .vm-acceso__formulario {
+    order: -1;
+  }
   .vm-cuenta {
     flex-direction: column;
   }

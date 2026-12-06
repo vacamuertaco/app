@@ -70,11 +70,21 @@ export function tieneCookieDeSesion(nombres: readonly string[]): boolean {
   return nombres.some((n) => n.startsWith("sb-") && n.includes("-auth-token"));
 }
 
+export interface ResultadoRefresco {
+  respuesta: NextResponse;
+  /** Usuario validado con getUser(); null si no hay sesión válida. */
+  usuario: { id: string; activado: boolean } | null;
+}
+
 /**
- * Para proxy.ts: refresca el token y reescribe las cookies de sesión (HttpOnly) en la respuesta.
- * `encabezados` permite reenviar encabezados de la request (por ejemplo, la CSP con su nonce).
+ * Para proxy.ts: refresca el token, reescribe las cookies de sesión (HttpOnly) en la respuesta y
+ * devuelve el usuario validado. `encabezados` permite reenviar encabezados de la request (por
+ * ejemplo, la CSP con su nonce).
  */
-export async function refrescarSesion(request: NextRequest, encabezados?: Headers): Promise<NextResponse> {
+export async function refrescarSesionConUsuario(
+  request: NextRequest,
+  encabezados?: Headers,
+): Promise<ResultadoRefresco> {
   const siguiente = () => {
     if (!encabezados) return NextResponse.next({ request });
     // Las cookies renovadas se escriben en request.cookies: hay que reflejarlas en la copia.
@@ -83,7 +93,7 @@ export async function refrescarSesion(request: NextRequest, encabezados?: Header
   };
   let respuesta = siguiente();
   const env = entornoPublico();
-  if (!env) return respuesta;
+  if (!env) return { respuesta, usuario: null };
 
   const supabase = createServerClient<Database>(env.url, env.clavePublicable, {
     cookies: {
@@ -98,6 +108,13 @@ export async function refrescarSesion(request: NextRequest, encabezados?: Header
     },
   });
   // getUser() valida el token contra Auth y, si hace falta, lo renueva.
-  await supabase.auth.getUser();
-  return respuesta;
+  const { data, error } = await supabase.auth.getUser();
+  const usuario =
+    !error && data.user ? { id: data.user.id, activado: Boolean(data.user.email_confirmed_at) } : null;
+  return { respuesta, usuario };
+}
+
+/** Compatibilidad (apps/admin): refresca la sesión y devuelve solo la respuesta. */
+export async function refrescarSesion(request: NextRequest, encabezados?: Headers): Promise<NextResponse> {
+  return (await refrescarSesionConUsuario(request, encabezados)).respuesta;
 }
