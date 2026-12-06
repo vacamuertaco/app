@@ -78,7 +78,7 @@ editó a mano con la misma forma que genera Supabase).
 3. **Authentication → URL Configuration:**
    - *Site URL*: el dominio del entorno (producción: `https://vacamuerta.co`).
    - *Redirect URLs*: `https://<dominio>/auth/callback**` y, en staging, los previews:
-     `https://*-vacamuertaco.vercel.app/auth/callback**` (ajustar al patrón real del equipo en Vercel).
+     `https://app-*-vaca-muerta.vercel.app/auth/callback**` (previews del proyecto `app` en Vercel).
 4. **Authentication → Emails → Templates:**
    - *Confirm signup*: asunto «Activá tu cuenta de vacamuerta.co», cuerpo = `supabase/templates/confirmacion.html`.
    - *Reset password*: asunto «Cambiá tu contraseña de vacamuerta.co», cuerpo = `supabase/templates/recuperacion.html`.
