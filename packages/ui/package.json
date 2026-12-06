@@ -5,7 +5,10 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./tokens.css": "./src/tokens.css"
+    "./diseno": "./src/diseno/index.ts",
+    "./tokens.css": "./src/tokens.css",
+    "./diseno/tokens.css": "./src/diseno/tokens.css",
+    "./diseno/estilos.css": "./src/diseno/estilos.css"
   },
   "scripts": {
     "lint": "eslint src",

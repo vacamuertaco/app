@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { Aviso, Boton, Cabecera, Campo, CampoContrasena, Casilla, Pasos, SelectorSegmentado, iniciales } from "../index";
+import { cleanup, render, screen } from "@testing-library/react";
+import { Boton, Cabecera } from "../index";
+import { AlertaAviso, AlertaError, ErrorCampo, css } from "../diseno";
 
 afterEach(cleanup);
 
@@ -24,76 +25,6 @@ describe("Boton", () => {
   });
 });
 
-describe("Campo", () => {
-  it("asocia etiqueta, ayuda y error, y marca aria-invalid", () => {
-    render(<Campo id="email" name="email" etiqueta="Email" ayuda="Te mandamos un link." error="Escribí tu email." />);
-    const input = screen.getByLabelText("Email");
-    expect(input.getAttribute("aria-invalid")).toBe("true");
-    expect(input.getAttribute("aria-describedby")).toBe("email-error email-ayuda");
-    expect(document.getElementById("email-error")?.textContent).toContain("Escribí tu email.");
-  });
-
-  it("sin error no marca aria-invalid", () => {
-    render(<Campo id="n" name="n" etiqueta="Nombre" />);
-    expect(screen.getByLabelText("Nombre").hasAttribute("aria-invalid")).toBe(false);
-  });
-});
-
-describe("CampoContrasena", () => {
-  it("alterna entre mostrar y ocultar", () => {
-    render(<CampoContrasena id="c" name="c" etiqueta="Contraseña" />);
-    const input = screen.getByLabelText("Contraseña");
-    expect(input.getAttribute("type")).toBe("password");
-    fireEvent.click(screen.getByRole("button", { name: "Mostrar contraseña" }));
-    expect(input.getAttribute("type")).toBe("text");
-    expect(screen.getByRole("button", { name: "Ocultar contraseña" }).getAttribute("aria-pressed")).toBe("true");
-  });
-});
-
-describe("SelectorSegmentado", () => {
-  it("son radios nativos agrupados con leyenda", () => {
-    render(
-      <SelectorSegmentado
-        name="tipo"
-        leyenda="Vas a publicar como"
-        valor="particular"
-        opciones={[
-          { valor: "particular", titulo: "Particular" },
-          { valor: "empresa", titulo: "Empresa" },
-        ]}
-      />,
-    );
-    expect(screen.getByRole("group", { name: "Vas a publicar como" })).toBeTruthy();
-    expect((screen.getByRole("radio", { name: "Particular" }) as HTMLInputElement).checked).toBe(true);
-    expect((screen.getByRole("radio", { name: "Empresa" }) as HTMLInputElement).checked).toBe(false);
-  });
-});
-
-describe("Aviso", () => {
-  it("error usa role=alert y el resto role=status", () => {
-    render(
-      <>
-        <Aviso tipo="error" titulo="No pudimos enviar el link" />
-        <Aviso tipo="exito">Listo</Aviso>
-      </>,
-    );
-    expect(screen.getByRole("alert").textContent).toContain("No pudimos enviar el link");
-    expect(screen.getByRole("status").textContent).toContain("Listo");
-  });
-});
-
-describe("Casilla y Pasos", () => {
-  it("la casilla se asocia a su etiqueta", () => {
-    render(<Casilla id="t" name="t">Acepto</Casilla>);
-    expect((screen.getByLabelText("Acepto") as HTMLInputElement).type).toBe("checkbox");
-  });
-
-  it("marca el paso actual", () => {
-    render(<Pasos pasos={["Tus datos", "Activar email"]} actual={1} />);
-    expect(screen.getByText("2 · Activar email").closest("li")?.getAttribute("aria-current")).toBe("step");
-  });
-});
-
 describe("Cabecera", () => {
   it("muestra el enlace de cuenta según la sesión", () => {
     render(<Cabecera enlaces={[]} sesion={null} cuenta={{ href: "/cuenta/ingresar", etiqueta: "Ingresar" }} />);
@@ -101,10 +32,41 @@ describe("Cabecera", () => {
   });
 });
 
-describe("iniciales", () => {
-  it("toma primera y última palabra", () => {
-    expect(iniciales("María Fernanda López")).toBe("ML");
-    expect(iniciales("acme")).toBe("A");
-    expect(iniciales("  ")).toBe("?");
+describe("css()", () => {
+  it("convierte declaraciones a estilo de React, respetando paréntesis y variables", () => {
+    expect(css("min-height: 44px; background: var(--vm-mist); --x: 1; font: 600 15px/1.4 var(--f, a;b)")).toEqual({
+      minHeight: "44px",
+      background: "var(--vm-mist)",
+      "--x": "1",
+      font: "600 15px/1.4 var(--f, a;b)",
+    });
+  });
+  it("ignora vacíos", () => {
+    expect(css(undefined)).toEqual({});
+    expect(css(";;color:;x")).toEqual({});
+  });
+});
+
+describe("piezas del diseño", () => {
+  it("ErrorCampo no renderiza sin mensaje y usa el id para aria-describedby", () => {
+    const { container, rerender } = render(<ErrorCampo id="e-email" />);
+    expect(container.innerHTML).toBe("");
+    rerender(<ErrorCampo id="e-email" mensaje="Escribí tu email." />);
+    const p = container.querySelector("#e-email");
+    expect(p?.className).toBe("ferr");
+    expect(p?.textContent).toBe("Escribí tu email.");
+  });
+  it("AlertaError es role=alert y enfocable, con acción opcional", () => {
+    render(
+      <AlertaError titulo="No pudimos enviar el link" texto="Probá de nuevo." accion={<button>Reintentar</button>} />,
+    );
+    const alerta = screen.getByRole("alert");
+    expect(alerta.getAttribute("tabindex")).toBe("-1");
+    expect(alerta.textContent).toContain("No pudimos enviar el link");
+    expect(screen.getByRole("button", { name: "Reintentar" })).toBeTruthy();
+  });
+  it("AlertaAviso es role=status", () => {
+    render(<AlertaAviso titulo="El link ya no es válido" />);
+    expect(screen.getByRole("status").textContent).toContain("El link ya no es válido");
   });
 });

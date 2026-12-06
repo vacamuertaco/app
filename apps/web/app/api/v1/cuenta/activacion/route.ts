@@ -20,8 +20,6 @@ export async function GET() {
   if (!limite.permitido) return NextResponse.json({ activada: false }, { status: 429, headers: sinCache });
 
   const { data } = await crearClienteServicio().auth.admin.getUserById(pendiente.id);
-  const activada = Boolean(
-    data.user?.email_confirmed_at && data.user.email?.toLowerCase() === pendiente.email,
-  );
+  const activada = Boolean(data.user?.email_confirmed_at && data.user.email?.toLowerCase() === pendiente.email);
   return NextResponse.json({ activada }, { headers: sinCache });
 }

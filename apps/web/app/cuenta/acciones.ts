@@ -12,7 +12,13 @@ import {
   msg,
   validar,
 } from "@vm/validacion";
-import { borrarPendiente, borrarRecuperacion, guardarPendiente, leerPendiente, leerRecuperacion } from "@/lib/cuenta/cookies";
+import {
+  borrarPendiente,
+  borrarRecuperacion,
+  guardarPendiente,
+  leerPendiente,
+  leerRecuperacion,
+} from "@/lib/cuenta/cookies";
 import { ESPERA_REENVIO_SEGUNDOS, googleHabilitado } from "@/lib/cuenta/config";
 import { claveLimite, consumirLimite, consumirTodos, ipCliente, reiniciarLimite } from "@/lib/cuenta/limitador";
 import { urlRetorno } from "@/lib/cuenta/origen";
@@ -77,6 +83,8 @@ export async function registrar(_: EstadoFormulario, fd: FormData): Promise<Esta
       data: {
         tipo: d.tipo,
         nombre_visible: d.nombre,
+        // Solo para el saludo de los emails («Hola Martín»): las plantillas no pueden partir el nombre.
+        nombre: d.nombre.split(" ")[0],
         razon_social: d.razonSocial,
         cuit: d.cuit,
         acepta_terminos: "true",
@@ -98,7 +106,10 @@ export async function registrar(_: EstadoFormulario, fd: FormData): Promise<Esta
 // ------------------------------------------------------------------------------- ingresar
 export async function ingresar(_: EstadoFormulario, fd: FormData): Promise<EstadoFormulario> {
   const destino = destinoSeguro(texto(fd, "next"));
-  const entrada = { email: texto(fd, "email"), contrasena: texto(fd, "contrasena") };
+  const entrada = {
+    email: texto(fd, "email"),
+    contrasena: texto(fd, "contrasena"),
+  };
   const valores = { email: entrada.email };
   const v = validar(esquemaIngreso, entrada);
   if (!v.ok) return { errores: v.errores, error: msg("revisarCampos"), valores };
@@ -115,7 +126,10 @@ export async function ingresar(_: EstadoFormulario, fd: FormData): Promise<Estad
 
   const db = await crearClienteServidor();
   if (!db) return { error: msg("errorServidor"), valores };
-  const { error } = await db.auth.signInWithPassword({ email, password: contrasena });
+  const { error } = await db.auth.signInWithPassword({
+    email,
+    password: contrasena,
+  });
   if (error) {
     // Supabase solo informa "sin confirmar" si la contraseña es correcta: no enumera.
     if (error.code === "email_not_confirmed") {
@@ -151,7 +165,9 @@ export async function ingresarConGoogle(fd: FormData): Promise<void> {
 export async function reenviarActivacion(_: EstadoEnvio, fd: FormData): Promise<EstadoEnvio> {
   // Desde /cuenta/activar el email sale de la cookie firmada; desde "link vencido", del formulario.
   const pendiente = await leerPendiente();
-  const v = validar(esquemaReenvio, { email: texto(fd, "email") || pendiente?.email || "" });
+  const v = validar(esquemaReenvio, {
+    email: texto(fd, "email") || pendiente?.email || "",
+  });
   if (!v.ok) return { estado: "inicial", errores: v.errores };
   const { email } = v.datos;
 
@@ -212,8 +228,16 @@ export async function guardarNuevaContrasena(_: EstadoNuevaContrasena, fd: FormD
   const recuperacion = await leerRecuperacion();
   if (!usuario || !recuperacion || recuperacion !== usuario.id) return { estado: "vencido" };
 
-  const v = validar(esquemaNuevaContrasena, { contrasena: texto(fd, "contrasena"), repetir: texto(fd, "repetir") });
-  if (!v.ok) return { estado: "inicial", errores: v.errores, error: msg("revisarCampos") };
+  const v = validar(esquemaNuevaContrasena, {
+    contrasena: texto(fd, "contrasena"),
+    repetir: texto(fd, "repetir"),
+  });
+  if (!v.ok)
+    return {
+      estado: "inicial",
+      errores: v.errores,
+      error: msg("revisarCampos"),
+    };
 
   const limite = await consumirLimite("contrasena_usuario", claveLimite(usuario.id));
   if (!limite.permitido) return { estado: "inicial", error: msg("demasiadosIntentos") };
@@ -223,10 +247,18 @@ export async function guardarNuevaContrasena(_: EstadoNuevaContrasena, fd: FormD
   const { error } = await db.auth.updateUser({ password: v.datos.contrasena });
   if (error) {
     if (error.code === "same_password") {
-      return { estado: "inicial", errores: { contrasena: msg("contrasenaIgualAnterior") }, error: msg("revisarCampos") };
+      return {
+        estado: "inicial",
+        errores: { contrasena: msg("contrasenaIgualAnterior") },
+        error: msg("revisarCampos"),
+      };
     }
     if (error.code === "weak_password") {
-      return { estado: "inicial", errores: { contrasena: msg("contrasenaReglas") }, error: msg("revisarCampos") };
+      return {
+        estado: "inicial",
+        errores: { contrasena: msg("contrasenaReglas") },
+        error: msg("revisarCampos"),
+      };
     }
     console.error("cuenta.guardarNuevaContrasena", error.code ?? error.status);
     return { estado: "error" };

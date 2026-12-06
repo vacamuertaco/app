@@ -14,7 +14,10 @@ export const dynamic = "force-dynamic";
  */
 export async function GET(request: NextRequest) {
   const params = request.nextUrl.searchParams;
-  const ir = (ruta: string) => NextResponse.redirect(new URL(ruta, request.nextUrl.origin), { status: 303 });
+  const ir = (ruta: string) =>
+    NextResponse.redirect(new URL(ruta, request.nextUrl.origin), {
+      status: 303,
+    });
   const tokenHash = params.get("token_hash");
   const tipo = params.get("type");
   const code = params.get("code");
@@ -24,7 +27,10 @@ export async function GET(request: NextRequest) {
   if (!db) return ir("/cuenta/ingresar?aviso=enlace");
 
   if (tokenHash && tipo === "recovery") {
-    const { data, error } = await db.auth.verifyOtp({ type: "recovery", token_hash: tokenHash });
+    const { data, error } = await db.auth.verifyOtp({
+      type: "recovery",
+      token_hash: tokenHash,
+    });
     // Supabase tiene un único vencimiento para todos los emails (24 h, el de la activación): la
     // hora del link de recuperación se controla acá con recovery_sent_at.
     const enviado = data.user?.recovery_sent_at ? Date.parse(data.user.recovery_sent_at) : NaN;
@@ -40,7 +46,10 @@ export async function GET(request: NextRequest) {
   }
 
   if (tokenHash && (tipo === "email" || tipo === "signup")) {
-    const { error } = await db.auth.verifyOtp({ type: "email", token_hash: tokenHash });
+    const { error } = await db.auth.verifyOtp({
+      type: "email",
+      token_hash: tokenHash,
+    });
     if (error) return ir("/cuenta/activar/vencido");
     const respuesta = ir("/cuenta/activada");
     respuesta.cookies.delete(COOKIE_PENDIENTE);

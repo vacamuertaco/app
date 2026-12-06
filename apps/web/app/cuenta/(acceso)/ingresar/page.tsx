@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { PantallaAcceso } from "../../_componentes/PantallaAcceso";
+import { PaginaAcceso } from "../../_vistas/PaginaAcceso";
 
 export const metadata: Metadata = { title: "Ingresar" };
 
 export default function Ingresar({ searchParams }: PageProps<"/cuenta/ingresar">) {
-  return <PantallaAcceso modo="ingresar" parametros={searchParams} />;
+  return <PaginaAcceso modo="ingresar" parametros={searchParams} />;
 }

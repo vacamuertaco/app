@@ -13,6 +13,9 @@ export async function GET() {
   }
   return NextResponse.json(
     { estado: base === "error" ? "degradado" : "ok", base },
-    { status: base === "error" ? 503 : 200, headers: { "Cache-Control": "no-store" } },
+    {
+      status: base === "error" ? 503 : 200,
+      headers: { "Cache-Control": "no-store" },
+    },
   );
 }

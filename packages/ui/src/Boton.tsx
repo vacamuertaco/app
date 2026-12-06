@@ -18,9 +18,16 @@ export function clasesBoton({ variante = "primario", grande, bloque, className }
     .join(" ");
 }
 
-type ComoEnlace = Comunes & { href: string; type?: never; onClick?: never; disabled?: never };
+type ComoEnlace = Comunes & {
+  href: string;
+  type?: never;
+  onClick?: never;
+  disabled?: never;
+};
 type ComoBoton = Comunes &
-  Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className" | "children"> & { href?: undefined };
+  Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className" | "children"> & {
+    href?: undefined;
+  };
 
 /** Botón o enlace con aspecto de botón. Con `href` renderiza <a>; sin él, <button> (type="button" por defecto). */
 export function Boton(props: ComoEnlace | ComoBoton) {

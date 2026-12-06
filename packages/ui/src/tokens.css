@@ -1,4 +1,8 @@
+@import "./diseno/tokens.css";
 /*
+ * Capa heredada (la usa apps/admin): alias en español sobre los tokens reales del diseño
+ * (./diseno/tokens.css) y las clases vm-* de la Fase 1. apps/web no la carga: usa solo
+ * @vm/ui/diseno/tokens.css y @vm/ui/diseno/estilos.css.
  * Tokens de vacamuerta.co extraídos de los diseños de docs/design/cuenta (Claude Design).
  * Reemplazan a los provisorios de la Fase 1. Las tipografías las carga cada app con next/font y
  * las expone como variables (--font-archivo, --font-public-sans, --font-plex-mono); si faltan,
@@ -6,33 +10,33 @@
  */
 :root {
   /* Marca */
-  --vm-color-marca: #042f34; /* Deep Teal: cabecera, botones oscuros, títulos de acento */
-  --vm-color-marca-2: #0b555f; /* enlaces y hover */
-  --vm-color-acento: #fdc732; /* amarillo: botón principal, detalles */
-  --vm-color-acento-hover: #ffd75a;
-  --vm-color-menta: #b3f0d9; /* Mint: estados cumplidos, numeración */
+  --vm-color-marca: var(--vm-deep-teal); /* Deep Teal: cabecera, botones oscuros, títulos de acento */
+  --vm-color-marca-2: var(--vm-teal); /* enlaces y hover */
+  --vm-color-acento: var(--vm-yellow); /* amarillo: botón principal, detalles */
+  --vm-color-acento-hover: var(--vm-yellow-hover);
+  --vm-color-menta: var(--vm-mint); /* Mint: estados cumplidos, numeración */
 
   /* Texto y superficies */
-  --vm-color-texto: #16232b;
-  --vm-color-texto-suave: #41565e;
-  --vm-color-fondo: #ffffff;
-  --vm-color-fondo-suave: #e4eef0; /* fondo de la cuenta, pestañas */
-  --vm-color-superficie: #f4f8f9;
-  --vm-color-superficie-2: #f1f6f7;
-  --vm-color-borde: #d5e2e5;
-  --vm-color-borde-control: #b9cdd2;
-  --vm-color-borde-campo: #9fb8be;
+  --vm-color-texto: var(--vm-ink);
+  --vm-color-texto-suave: var(--vm-slate);
+  --vm-color-fondo: var(--vm-on-dark);
+  --vm-color-fondo-suave: var(--vm-mist); /* fondo de la cuenta, pestañas */
+  --vm-color-superficie: var(--vm-surface-alt);
+  --vm-color-superficie-2: var(--vm-skeleton-shine);
+  --vm-color-borde: var(--vm-on-dark-muted);
+  --vm-color-borde-control: var(--vm-line-accent);
+  --vm-color-borde-campo: var(--vm-line-strong);
 
   /* Estados */
-  --vm-color-error: #a3261b;
-  --vm-color-error-fondo: #fdf3f1;
-  --vm-color-error-borde: #f1c4bd;
-  --vm-color-error-suave: #fde6e3;
-  --vm-color-error-campo: #fffafa;
-  --vm-color-advertencia: #6b4e00;
-  --vm-color-advertencia-fondo: #fdf3cf;
-  --vm-color-info: #0b4a7a;
-  --vm-color-info-fondo: #e1effa;
+  --vm-color-error: var(--vm-danger);
+  --vm-color-error-fondo: var(--vm-danger-soft);
+  --vm-color-error-borde: var(--vm-danger-border);
+  --vm-color-error-suave: var(--vm-danger-bg);
+  --vm-color-error-campo: var(--vm-danger-field);
+  --vm-color-advertencia: var(--vm-warning);
+  --vm-color-advertencia-fondo: var(--vm-warning-bg);
+  --vm-color-info: var(--vm-info);
+  --vm-color-info-fondo: var(--vm-info-bg);
 
   /* Tipografía */
   --vm-fuente-texto: var(--font-public-sans), "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -145,14 +149,14 @@ a:hover {
   font-weight: 800;
   font-size: 24px;
   letter-spacing: -0.02em;
-  color: #ffffff;
+  color: var(--vm-on-dark);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   min-height: var(--vm-objetivo-tactil);
 }
 .vm-logo:hover {
-  color: #ffffff;
+  color: var(--vm-on-dark);
 }
 .vm-logo span {
   color: var(--vm-color-acento);
@@ -160,7 +164,7 @@ a:hover {
 
 .vm-cabecera {
   background: var(--vm-color-marca);
-  color: #ffffff;
+  color: var(--vm-on-dark);
 }
 .vm-cabecera__fila {
   display: flex;
@@ -175,7 +179,7 @@ a:hover {
   font-weight: 800;
   font-size: 24px;
   letter-spacing: -0.02em;
-  color: #ffffff;
+  color: var(--vm-on-dark);
   text-decoration: none;
 }
 .vm-cabecera__marca span {
@@ -188,7 +192,7 @@ a:hover {
 }
 .vm-cabecera__nav a,
 .vm-cabecera__enlace {
-  color: #ffffff;
+  color: var(--vm-on-dark);
   text-decoration: none;
   opacity: 0.86;
   font-size: 15px;
@@ -201,7 +205,7 @@ a:hover {
 .vm-cabecera__nav a:hover,
 .vm-cabecera__enlace:hover {
   opacity: 1;
-  color: #ffffff;
+  color: var(--vm-on-dark);
   text-decoration: underline;
   text-underline-offset: 6px;
   text-decoration-color: var(--vm-color-acento);
@@ -276,14 +280,14 @@ a:hover {
 }
 .vm-boton--oscuro {
   background: var(--vm-color-marca);
-  color: #ffffff;
+  color: var(--vm-on-dark);
 }
 .vm-boton--oscuro:hover {
   background: var(--vm-color-marca-2);
-  color: #ffffff;
+  color: var(--vm-on-dark);
 }
 .vm-boton--contorno {
-  background: #ffffff;
+  background: var(--vm-on-dark);
   color: var(--vm-color-marca);
   border: 1.5px solid var(--vm-color-marca);
 }
@@ -292,7 +296,7 @@ a:hover {
   color: var(--vm-color-marca);
 }
 .vm-boton--claro {
-  background: #ffffff;
+  background: var(--vm-on-dark);
   color: var(--vm-color-texto);
   border: 1px solid var(--vm-color-borde-control);
   font-weight: 600;
@@ -302,7 +306,7 @@ a:hover {
   color: var(--vm-color-texto);
 }
 .vm-boton--peligro {
-  background: #ffffff;
+  background: var(--vm-on-dark);
   color: var(--vm-color-error);
   border: 1.5px solid var(--vm-color-error);
   min-height: var(--vm-objetivo-tactil);
@@ -363,7 +367,7 @@ a:hover {
   font-size: 16px; /* evita el zoom automático en iOS */
   font-weight: 400;
   color: var(--vm-color-texto);
-  background: #ffffff;
+  background: var(--vm-on-dark);
 }
 .vm-input:focus,
 .vm-input:focus-visible {
@@ -463,7 +467,7 @@ a:hover {
   padding: var(--vm-espacio-5) var(--vm-espacio-6);
   border: 1px solid var(--vm-color-borde-control);
   border-radius: var(--vm-radio-md);
-  background: #ffffff;
+  background: var(--vm-on-dark);
   cursor: pointer;
 }
 .vm-selector__opcion input {
@@ -511,7 +515,7 @@ a:hover {
   text-decoration: none;
 }
 .vm-pestanas a[aria-current="page"] {
-  background: #ffffff;
+  background: var(--vm-on-dark);
   color: var(--vm-color-marca);
   box-shadow: var(--vm-sombra-pestana);
 }
@@ -606,7 +610,7 @@ a:hover {
 /* ---------------------------------------------------------------- tarjeta y estructura de acceso */
 .vm-tarjeta {
   width: 100%;
-  background: #ffffff;
+  background: var(--vm-on-dark);
   border: 1px solid var(--vm-color-borde);
   border-radius: var(--vm-radio-xl);
   box-shadow: var(--vm-sombra-tarjeta);
@@ -650,7 +654,7 @@ a:hover {
 .vm-cuenta__lateral {
   flex: 0 0 260px;
   background: var(--vm-color-marca);
-  color: #ffffff;
+  color: var(--vm-on-dark);
   padding: var(--vm-espacio-9) var(--vm-espacio-7);
   display: flex;
   flex-direction: column;
@@ -698,11 +702,11 @@ a:hover {
 .vm-cuenta__menu a:hover,
 .vm-cuenta__menu button:hover {
   background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
+  color: var(--vm-on-dark);
 }
 .vm-cuenta__menu a[aria-current="page"] {
   background: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
+  color: var(--vm-on-dark);
 }
 .vm-cuenta__principal {
   flex: 1 1 auto;
@@ -730,7 +734,7 @@ a:hover {
   display: flex;
   align-items: center;
   background: var(--vm-color-marca);
-  color: #ffffff;
+  color: var(--vm-on-dark);
 }
 .vm-acceso__marca-texto {
   padding: var(--vm-espacio-12);

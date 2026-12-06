@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { obtenerUsuario } from "@vm/db/next";
 import { leerRecuperacion } from "@/lib/cuenta/cookies";
-import { LinkVencido, NuevaContrasena } from "../../_componentes/NuevaContrasena";
-import { MAILTO_SOPORTE } from "../../_componentes/enlaces";
+import { MAILTO_SOPORTE, URL_GMAIL } from "../../_lib/enlaces";
+import { RecuperarContrasena } from "../../_vistas/RecuperarContrasena";
 
 export const metadata: Metadata = { title: "Creá una contraseña nueva" };
 
@@ -12,16 +12,11 @@ export default async function NuevaContrasenaPagina() {
   const recuperacion = await leerRecuperacion();
   const vigente = Boolean(usuario && recuperacion === usuario.id);
   return (
-    <div className="vm-estado">
-      <div className="vm-estado__columna">
-        {vigente && usuario ? <NuevaContrasena email={usuario.email ?? ""} /> : <LinkVencido />}
-        <p>
-          ¿Necesitás ayuda?{" "}
-          <a className="vm-enlace" href={MAILTO_SOPORTE}>
-            Escribinos
-          </a>
-        </p>
-      </div>
-    </div>
+    <RecuperarContrasena
+      vista={vigente ? "nueva" : "vencido"}
+      emailCuenta={vigente ? (usuario?.email ?? "") : undefined}
+      urlGmail={URL_GMAIL}
+      mailtoAyuda={MAILTO_SOPORTE}
+    />
   );
 }
