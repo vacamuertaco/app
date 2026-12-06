@@ -1,25 +1,29 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Cabecera, Pie } from "@vm/ui";
-import { obtenerSesion } from "@vm/db/next";
-import "@vm/ui/tokens.css";
+import { headers } from "next/headers";
+import { clasesFuentes } from "./fuentes";
+import "@vm/ui/diseno/tokens.css";
+import "@vm/ui/diseno/estilos.css";
+import "./globales.css";
 
 export const metadata: Metadata = {
   title: { default: "vacamuerta.co", template: "%s · vacamuerta.co" },
   description: "Marketplace regional de Vaca Muerta: empleos, inmuebles, vehículos y servicios.",
 };
 
-export default async function RootLayout({ children }: { children: ReactNode }) {
-  // La sesión se resuelve en servidor: el HTML inicial ya trae el estado correcto.
-  const sesion = await obtenerSesion();
+export const viewport: Viewport = {
+  themeColor: "#042f34",
+  width: "device-width",
+  initialScale: 1,
+};
 
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  // Leer los encabezados vuelve dinámicas todas las páginas: es lo que permite el nonce de la CSP
+  // (una página prerenderizada no tendría el nonce de la request y sus scripts se bloquearían).
+  await headers();
   return (
-    <html lang="es-AR">
-      <body>
-        <Cabecera enlaces={[]} sesion={sesion} />
-        <main>{children}</main>
-        <Pie anio={new Date().getFullYear()} />
-      </body>
+    <html lang="es-AR" className={clasesFuentes}>
+      <body>{children}</body>
     </html>
   );
 }

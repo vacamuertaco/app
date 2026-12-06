@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<title>Cambiá tu contraseña de vacamuerta.co</title>
+<!--
+  Plantilla de Supabase Auth (recovery). Copia de docs/design/vacamuerta-diseno/pantallas/
+  EmailRecuperarContrasena.dc.html (tablas, estilos en línea, 600 px, Arial). Los colores son
+  literales a propósito: los clientes de correo no entienden variables CSS.
+  El link lleva a /auth/callback con token_hash (verifyOtp en el servidor, 1 hora, un solo uso).
+-->
+</head>
+<body style="margin: 0; padding: 0; background: #e4eef0">
+<span style="display: none; max-height: 0; overflow: hidden; mso-hide: all">Tocá el botón para crear una contraseña nueva. El link vence en 1 hora.</span>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#e4eef0" style="background: #e4eef0">
+<tr>
+<td align="center" style="padding: 32px 0 48px">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" align="center" bgcolor="#ffffff" style="width: 600px; margin: 0 auto; border-collapse: collapse; background: #ffffff; border-radius: 12px; overflow: hidden; color: #16232b; font-family: Arial, Helvetica, sans-serif">
+<tr>
+<td bgcolor="#042f34" style="padding: 22px 40px; background: #042f34">
+<p style="margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 24px; font-weight: bold; color: #ffffff">vacamuerta<span style="color: #fdc732">.co</span></p>
+</td>
+</tr>
+<tr>
+<td style="padding: 36px 40px 0">
+<p style="margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; color: #0b555f">Recuperar contraseña</p>
+<h1 style="margin: 10px 0 0; font-family: Arial, Helvetica, sans-serif; font-size: 28px; line-height: 34px; font-weight: bold; color: #16232b">{{ if .Data.nombre }}Hola {{ .Data.nombre }}, creá{{ else }}Hola, creá{{ end }} una contraseña nueva</h1>
+</td>
+</tr>
+<tr>
+<td style="padding: 16px 40px 0">
+<p style="margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 25px; color: #16232b">Recibimos un pedido para cambiar la contraseña de tu cuenta. Tocá el botón para elegir una nueva.</p>
+</td>
+</tr>
+<tr>
+<td style="padding: 28px 40px 8px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse">
+<tr>
+<td align="center" bgcolor="#fdc732" style="border-radius: 8px; background: #fdc732">
+<a href="{{ .RedirectTo }}&amp;token_hash={{ .TokenHash }}&amp;type=recovery" style="display: block; padding: 16px 24px; font-family: Arial, Helvetica, sans-serif; font-size: 17px; font-weight: bold; color: #16232b; text-decoration: none">Crear contraseña nueva</a>
+</td>
+</tr>
+</table>
+<p style="margin: 12px 0 0; font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 20px; color: #41565e; text-align: center">El link vence en 1 hora y sirve una sola vez.</p>
+</td>
+</tr>
+<tr>
+<td style="padding: 24px 40px 0">
+<p style="margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 21px; color: #41565e">¿El botón no funciona? Copiá y pegá este link en tu navegador:</p>
+<p style="margin: 6px 0 0; padding: 10px 12px; background: #f4f8f9; border: 1px solid #d5e2e5; border-radius: 6px; font-family: 'Courier New', monospace; font-size: 13px; color: #0b555f; word-break: break-all">{{ .RedirectTo }}&amp;token_hash={{ .TokenHash }}&amp;type=recovery</p>
+</td>
+</tr>
+<tr>
+<td style="padding: 28px 40px 0">
+<p style="margin: 0; padding-top: 20px; border-top: 1px solid #d5e2e5; font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 21px; color: #41565e">¿No lo pediste vos? Ignorá este email: tu contraseña no cambia. Si te llegan varios que no pediste, escribinos desde Ayuda.</p>
+</td>
+</tr>
+<tr>
+<td bgcolor="#f4f8f9" style="padding: 22px 40px 26px; background: #f4f8f9; border-top: 1px solid #d5e2e5; font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 20px; color: #41565e">
+<p style="margin: 0"><a href="{{ .SiteURL }}" style="color: #0b555f; font-weight: bold">vacamuerta.co</a> · <a href="mailto:soporte@vacamuerta.co" style="color: #0b555f; font-weight: bold">Ayuda</a> · <a href="{{ .SiteURL }}/privacidad" style="color: #0b555f; font-weight: bold">Privacidad</a></p>
+<p style="margin: 8px 0 0">Recibiste este email porque alguien pidió cambiar la contraseña de {{ .Email }}.</p>
+<p style="margin: 8px 0 0">Este email se envía desde una casilla que no recibe respuestas. © 2026 Dibrand LLC.</p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</body>
+</html>

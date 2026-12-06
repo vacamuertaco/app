@@ -7,9 +7,9 @@ export function Pie({ enlaces = [], anio }: { enlaces?: readonly EnlaceNav[]; an
       <Contenedor className="vm-pie__fila">
         <small>© {anio} vacamuerta.co</small>
         {enlaces.length > 0 && (
-          <nav aria-label="Pie">
+          <nav aria-label="Pie" className="vm-pie__nav">
             {enlaces.map((e) => (
-              <a key={e.href} href={e.href} style={{ marginInlineStart: "1rem" }}>
+              <a key={e.href} href={e.href}>
                 {e.etiqueta}
               </a>
             ))}

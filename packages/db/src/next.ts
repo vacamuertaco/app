@@ -10,6 +10,13 @@ export interface SesionServidor {
   email: string | null;
 }
 
+export interface UsuarioServidor {
+  id: string;
+  email: string | null;
+  /** La cuenta confirmó su email (activación). */
+  activado: boolean;
+}
+
 /** Cliente de servidor ligado a las cookies de la request (Server Components, route handlers, actions). */
 export async function crearClienteServidor(): Promise<ClienteDb | null> {
   // Se lee SIEMPRE antes de mirar el entorno: eso marca la ruta como dinámica. Si dependiera de
@@ -34,36 +41,80 @@ export async function crearClienteServidor(): Promise<ClienteDb | null> {
 }
 
 /**
- * Sesión resuelta en servidor, validando la firma del JWT (getClaims), no la cookie a ciegas.
- * Devuelve null si no hay sesión o si falta configuración.
+ * Usuario autenticado, validado contra el servidor de Auth con getUser() (nunca getSession(), que
+ * confía en la cookie sin verificarla). Devuelve null si no hay sesión válida.
  */
-export async function obtenerSesion(): Promise<SesionServidor | null> {
+export async function obtenerUsuario(): Promise<UsuarioServidor | null> {
   const db = await crearClienteServidor();
   if (!db) return null;
-  const { data, error } = await db.auth.getClaims();
-  if (error || !data?.claims) return null;
-  const email = data.claims["email"];
-  return { email: typeof email === "string" ? email : null };
+  const { data, error } = await db.auth.getUser();
+  if (error || !data.user) return null;
+  return {
+    id: data.user.id,
+    email: data.user.email ?? null,
+    activado: Boolean(data.user.email_confirmed_at),
+  };
 }
 
-/** Para proxy.ts: refresca el token y reescribe las cookies de sesión (HttpOnly) en la respuesta. */
-export async function refrescarSesion(request: NextRequest): Promise<NextResponse> {
-  let respuesta = NextResponse.next({ request });
+/** Compatibilidad (cabecera de apps/admin): solo el email del usuario autenticado. */
+export async function obtenerSesion(): Promise<SesionServidor | null> {
+  const usuario = await obtenerUsuario();
+  return usuario ? { email: usuario.email } : null;
+}
+
+/**
+ * ¿La request trae cookies de sesión de Supabase (válidas o no)? Sirve para distinguir "nunca
+ * ingresó" de "la sesión venció" sin leer su contenido.
+ */
+export function tieneCookieDeSesion(nombres: readonly string[]): boolean {
+  return nombres.some((n) => n.startsWith("sb-") && n.includes("-auth-token"));
+}
+
+export interface ResultadoRefresco {
+  respuesta: NextResponse;
+  /** Usuario validado con getUser(); null si no hay sesión válida. */
+  usuario: { id: string; activado: boolean } | null;
+}
+
+/**
+ * Para proxy.ts: refresca el token, reescribe las cookies de sesión (HttpOnly) en la respuesta y
+ * devuelve el usuario validado. `encabezados` permite reenviar encabezados de la request (por
+ * ejemplo, la CSP con su nonce).
+ */
+export async function refrescarSesionConUsuario(
+  request: NextRequest,
+  encabezados?: Headers,
+): Promise<ResultadoRefresco> {
+  const siguiente = () => {
+    if (!encabezados) return NextResponse.next({ request });
+    // Las cookies renovadas se escriben en request.cookies: hay que reflejarlas en la copia.
+    encabezados.set("cookie", request.cookies.toString());
+    return NextResponse.next({ request: { headers: encabezados } });
+  };
+  let respuesta = siguiente();
   const env = entornoPublico();
-  if (!env) return respuesta;
+  if (!env) return { respuesta, usuario: null };
 
   const supabase = createServerClient<Database>(env.url, env.clavePublicable, {
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll: (lista) => {
         for (const { name, value } of lista) request.cookies.set(name, value);
-        respuesta = NextResponse.next({ request });
+        respuesta = siguiente();
         for (const { name, value, options } of lista) {
           respuesta.cookies.set(name, value, opcionesCookie(options));
         }
       },
     },
   });
-  await supabase.auth.getClaims();
-  return respuesta;
+  // getUser() valida el token contra Auth y, si hace falta, lo renueva.
+  const { data, error } = await supabase.auth.getUser();
+  const usuario =
+    !error && data.user ? { id: data.user.id, activado: Boolean(data.user.email_confirmed_at) } : null;
+  return { respuesta, usuario };
+}
+
+/** Compatibilidad (apps/admin): refresca la sesión y devuelve solo la respuesta. */
+export async function refrescarSesion(request: NextRequest, encabezados?: Headers): Promise<NextResponse> {
+  return (await refrescarSesionConUsuario(request, encabezados)).respuesta;
 }

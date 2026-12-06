@@ -5,19 +5,29 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./tokens.css": "./src/tokens.css"
+    "./diseno": "./src/diseno/index.ts",
+    "./tokens.css": "./src/tokens.css",
+    "./diseno/tokens.css": "./src/diseno/tokens.css",
+    "./diseno/estilos.css": "./src/diseno/estilos.css"
   },
   "scripts": {
     "lint": "eslint src",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run --passWithNoTests"
   },
-  "peerDependencies": { "react": "^19" },
+  "peerDependencies": {
+    "react": "^19"
+  },
   "devDependencies": {
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
     "@types/react": "^19.2.0",
+    "@types/react-dom": "19.2.3",
     "@vm/config": "workspace:*",
     "eslint": "^9.39.0",
+    "jsdom": "31.0.1",
     "react": "^19.2.0",
+    "react-dom": "19.3.1",
     "typescript": "^5.9.3",
     "vitest": "^3.2.4"
   }

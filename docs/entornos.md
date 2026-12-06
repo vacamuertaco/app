@@ -46,10 +46,20 @@ Los proyectos de us-east-1 (`xdpr…`, `lozd…`) están en desuso y **no se bor
 | `NEXT_PUBLIC_SUPABASE_URL`             | cliente/servidor | no      |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (o `NEXT_PUBLIC_SUPABASE_ANON_KEY`, legacy) | cliente/servidor | no |
 | `SUPABASE_SERVICE_ROLE_KEY`            | solo servidor    | **sí**  |
+| `NEXT_PUBLIC_SITE_URL` (opcional)      | servidor (links de los emails) | no |
+| `AUTH_GOOGLE` (opcional, `true` para activar; T36) | servidor | no |
 
 Por entorno en Vercel: *Production* → proyecto de producción; *Preview* y *Development* → staging.
 La service role se carga como variable "sensitive", nunca con prefijo `NEXT_PUBLIC_` (el lint y
-`server-only` lo impiden) y nunca se commitea.
+`server-only` lo impiden) y nunca se commitea. En apps/web también firma las cookies propias de los
+flujos de cuenta y las claves del limitador (se deriva una clave con HMAC; ver
+[cuentas-y-acceso.md](cuentas-y-acceso.md)): sin ella, en producción el registro y el ingreso no
+se atienden (fallan cerrados).
+
+`NEXT_PUBLIC_SITE_URL` fija el origen de los links de los emails (por ejemplo
+`https://vacamuerta.co`). Si falta, se usa `VERCEL_PROJECT_PRODUCTION_URL` en producción y
+`VERCEL_BRANCH_URL`/`VERCEL_URL` en preview (variables del sistema de Vercel). Nunca se usa el
+encabezado `Host` de la request.
 
 ## Cambios de esquema
 
@@ -90,6 +100,7 @@ renombraron a la versión que quedó registrada:
 | `20261128203314_fix_publico_rubros_servicios`  | aplicada | pendiente de aprobación (se aplica después del seed; corrige `publico` según DA-06) |
 | `20261128204156_seed_taxonomia_da06`           | aplicada | pendiente de aprobación (rubros de Empleos, tipos de Vehículos, rubros del hogar y listas de Empleos, según DA-06) |
 | `20261130185136_coordenadas_localidades`       | aplicada | pendiente de aprobación (`lat`/`lng` de las 27 localidades, fuente Georef del 2026-11-30) |
+| `20261205120000_cuentas_anunciante`            | **pendiente** (VM1-T28; la aplica la coordinación) | pendiente de aprobación (anunciante, alta automática, roles de BackOffice, limitador, limpieza con pg_cron) |
 
 - **Baseline `create_waitlist`:** la tabla la creó la landing y existe en ambos proyectos con
   versiones distintas (producción `20261117175508`, staging `20261117200133`). En staging se alineó
