@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>vacamuerta.co · Servicios</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Public+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0b555f}a:hover{color:#042f34}
+.vm *{box-sizing:border-box}
+.vm h1,.vm h2,.vm h3,.vm p{margin:0}
+.vm .num{font-variant-numeric:tabular-nums}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vm a:focus-visible,.vm button:focus-visible,.vm input:focus-visible,.vm select:focus-visible{outline:2px solid #fdc732;outline-offset:2px}
+.vm .navl{color:#ffffff;text-decoration:none;opacity:.86}
+.vm .navl:hover{opacity:1;color:#ffffff;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#fdc732}
+.vm .btn-y{transition:background .15s}
+.vm .btn-y:hover{background:#ffd75a !important}
+.vm .btn-d:hover{background:#0b555f !important}
+.vm .btn-g:hover{background:#042f34 !important;color:#ffffff !important}
+.vm .card{transition:box-shadow .18s, transform .18s}
+.vm .card:hover{box-shadow:0 10px 32px rgba(4,47,52,.12) !important;transform:translateY(-1px)}
+.vm .card{position:relative;cursor:pointer}
+.vm .stretch::after{content:"";position:absolute;inset:0;border-radius:12px;z-index:1}
+.vm .lift{position:relative;z-index:2}
+.vm .ttl{color:#042f34;text-decoration:none}
+.vm .ttl:hover{text-decoration:underline;text-underline-offset:3px}
+.vm .lnk{color:#0b555f;font-weight:600}
+.vm .lnk:hover{color:#042f34}
+.vm .flink{color:#41565e;text-decoration:none}
+.vm .flink:hover{color:#042f34;text-decoration:underline}
+.vm .hero-bg{background-color:#042f34;background-image:url(/_blob/c1b67d2e0cdeb9f0f9115ce139cd7e0a);background-size:cover;background-position:center 64%}
+.vm .hero-txt{text-shadow:0 2px 18px rgba(2,24,27,.45)}
+.vm .opt{display:flex;align-items:center;gap:10px;min-height:32px;font-size:14px;color:#16232b;cursor:pointer}
+.vm .opt input{width:18px;height:18px;margin:0;accent-color:#042f34;flex:0 0 auto}
+.vm .btn-l:hover{background:#e4eef0 !important}
+.vm textarea:focus-visible{outline:2px solid #fdc732;outline-offset:2px}
+.vm .save:hover{background:#e4eef0 !important}
+@container (max-width:1100px){.vm .provrow{grid-template-columns:64px minmax(0,1fr) !important}.vm .provside{grid-column:1 / -1;flex-direction:row !important;flex-wrap:wrap}.vm .provside > *{flex:1 1 160px}.vm .g3{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .ubi{grid-template-columns:minmax(0,1fr) !important}.vm .proprow{grid-template-columns:200px minmax(0,1fr) !important}.vm .propside{grid-column:1 / -1;flex-direction:row !important;align-items:center !important;justify-content:space-between}.vm .g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .jobrow{grid-template-columns:56px minmax(0,1fr) !important}.vm .jobside{grid-column:1 / -1;flex-direction:row !important;align-items:center !important;justify-content:space-between}}
+@container (max-width:700px){.vm .g2{grid-template-columns:minmax(0,1fr) !important}.vm .g3{grid-template-columns:minmax(0,1fr) !important}.vm .gal{grid-template-columns:minmax(0,1fr) !important;grid-template-rows:240px !important}.vm .gal > div:not(:first-child){display:none !important}.vm .proprow{grid-template-columns:minmax(0,1fr) !important}.vm .g4{grid-template-columns:minmax(0,1fr) !important}.vm .nav-links{display:none !important}.vm .srch{flex-direction:column !important;align-items:stretch !important}.vm .h1{font-size:32px !important}}
+.vm{container-type:inline-size}
+.vm .only-mob{display:none !important}
+.vm .mnav{position:relative}
+.vm .mnav summary{list-style:none;cursor:pointer}
+.vm .mnav summary::-webkit-details-marker{display:none}
+.vm .mnav-panel{position:absolute;right:0;top:54px;z-index:40;min-width:260px;background:#042f34;border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px;display:flex;flex-direction:column;box-shadow:0 18px 48px rgba(0,0,0,.35)}
+.vm .mnav-panel a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:8px;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px}
+.vm .mnav-panel a:hover{background:#0b555f}
+@container (max-width:860px){
+.vm .nav-links,.vm .hide-tab{display:none !important}
+.vm .only-mob{display:block !important}
+.vm .filters{display:none !important;max-width:none !important;flex-basis:100% !important}
+.vm .filters.open{display:flex !important}
+.vm aside[style*="sticky"]{position:static !important;max-width:none !important;flex-basis:100% !important}
+.vm .hdr-r{gap:10px !important}
+}
+@container (max-width:700px){
+.vm .hide-mob{display:none !important}
+.vm .logo{font-size:20px !important}
+.vm .srch{flex-direction:column !important;align-items:stretch !important}
+.vm .srch > *{flex:0 0 auto !important;width:100% !important}
+.vm .h1{font-size:30px !important}
+.vm [style*="justify-content: space-between"]{flex-wrap:wrap}
+.vm [style*="max-width: 1268px"]{padding-left:16px !important;padding-right:16px !important}
+.vm .pad-mob{padding:32px 22px !important}
+.vm .tabs{overflow-x:auto;flex-wrap:nowrap}
+.vm .tabs > *{flex:0 0 auto}
+.vm #inicio{padding:48px 0 56px !important}
+.vm dl.g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.vm dl.g4 > div{border-right:0 !important;border-bottom:1px solid #d5e2e5}
+.vm .jobrow,.vm .proprow,.vm .provrow{padding:16px !important;gap:14px !important}
+.vm .provrow > span:first-child{width:56px !important;height:56px !important;font-size:19px !important}
+.vm .provrow{grid-template-columns:56px minmax(0,1fr) !important}
+}
+
+.vm .g5{display:grid}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@container (max-width:1100px){.vm .g5{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+@container (max-width:700px){.vm .g5{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .g5 > :first-child{grid-column:1 / -1}}
+@container (max-width:860px){.vm .filters.open{display:none !important}}
+.vm .sk{background:linear-gradient(90deg,#e4eef0 0%,#f1f6f7 50%,#e4eef0 100%);background-size:200% 100%;border-radius:6px;animation:vmsk 1.4s ease-in-out infinite}
+@keyframes vmsk{from{background-position:100% 0}to{background-position:-100% 0}}
+.vm .sheet{animation:vmsheet .26s cubic-bezier(.32,.72,0,1)}
+@keyframes vmsheet{from{transform:translateY(100%)}to{transform:none}}
+.vm .scrim{animation:vmfade .2s ease-out}
+@keyframes vmfade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.vm .sk,.vm .sheet,.vm .scrim{animation:none}}
+.vm .chipx{height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 6px 0 12px;border-radius:999px;border:1px solid #9fb8be;background:#ffffff;color:#042f34;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.vm .chipx:hover{border-color:#042f34;background:#e4eef0}
+.vm .chipx span{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.vm .linkbtn{border:0;background:none;padding:0 4px;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:#0b555f;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vm .linkbtn:hover{color:#042f34}
+
+.vm .so{animation:vmso .28s cubic-bezier(.32,.72,0,1)}
+@keyframes vmso{from{transform:translateX(100%)}to{transform:none}}
+@media (prefers-reduced-motion: reduce){.vm .so{animation:none}}
+</style>
+</helmet>
+<div class="vm" style="width: 100%; font-family: 'Public Sans', system-ui, sans-serif; color: #16232b; background: #ffffff">
+<div class="demo-flag" role="note" style="background: #fdc732; color: #16232b; padding: 7px 16px; font-size: 13px; line-height: 1.4; text-align: center"><strong>Datos de ejemplo.</strong> Avisos, empresas, personas y cifras de esta pantalla son ilustrativos.</div>
+<sc-if value="{{sheetOpen}}" hint-placeholder-val="{{ false }}">
+<div class="only-mob" style="position: sticky; top: 0; z-index: 60; height: 0">
+<button type="button" class="scrim" aria-label="Cerrar filtros" onClick="{{closeSheet}}" style="position: absolute; left: 0; right: 0; top: 0; height: 100vh; border: 0; padding: 0; background: rgba(4,47,52,.55); cursor: pointer"></button>
+<div id="hoja-filtros" class="so" role="dialog" aria-labelledby="hoja-tit" style="position: absolute; top: 0; right: 0; height: 100vh; width: min(420px, 100%); box-sizing: border-box; display: flex; flex-direction: column; background: #ffffff; box-shadow: -16px 0 48px rgba(4,47,52,.28)">
+<div style="flex: 0 0 auto; padding: 10px 16px 8px; border-bottom: 1px solid #d5e2e5">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h2 id="hoja-tit" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 20px">Filtros</h2>
+<div style="display: flex; align-items: center; gap: 4px"><button type="button" class="linkbtn" onClick="{{clearAll}}">Borrar filtros</button><button type="button" aria-label="Cerrar filtros" onClick="{{closeSheet}}" style="width: 44px; height: 44px; border: 0; border-radius: 8px; background: #e4eef0; color: #042f34; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+</div>
+</div>
+<div style="flex: 1 1 auto; overflow-y: auto; padding: 4px 16px 16px; display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="6">
+<fieldset style="border: 0; margin: 0; padding: 20px 0 0; border-top: 1px solid #c9dade; display: flex; flex-direction: column; gap: 2px">
+<legend style="padding: 0; font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #042f34; margin-bottom: 10px; float: left; width: 100%">{{g.title}}</legend>
+<sc-for list="{{g.opts}}" as="o" hint-placeholder-count="4">
+<label class="opt" style="{{o.style}}">
+<input type="{{g.kind}}" name="{{g.name}}" defaultChecked="{{o.checked}}" disabled="{{o.disabled}}">
+<span style="flex: 1; line-height: 1.35">{{o.label}}</span>
+<span class="num" style="font-size: 13px; color: #41565e">{{o.count}}</span>
+</label>
+</sc-for>
+<sc-if value="{{g.more}}" hint-placeholder-val="{{ false }}"><a href="#mas" class="lnk" style="font-size: 14px; margin-top: 6px">{{g.more}}</a></sc-if>
+</fieldset>
+</sc-for>
+</div>
+<div style="flex: 0 0 auto; padding: 12px 16px 16px; border-top: 1px solid #d5e2e5">
+<button type="button" class="btn-y" onClick="{{closeSheet}}" style="height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0 22px; border: 0; border-radius: 8px; background: #fdc732; color: #16232b; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; width: 100%; height: 52px; font-size: 16px">{{sheetCta}}</button>
+</div>
+</div>
+</div>
+</sc-if>
+<!-- HEADER -->
+<header style="background: #042f34; border-bottom: 1px solid rgba(255,255,255,.08)">
+<div style="max-width: 1268px; margin: 0 auto; padding: 0 24px; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<div style="display: flex; align-items: center; gap: 48px">
+<a href="Main.dc.html" class="logo" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; color: #ffffff; text-decoration: none">vacamuerta<span style="color: #fdc732">.co</span></a>
+<nav aria-label="Categorías" class="nav-links" style="display: flex; gap: 28px; font-size: 15px; font-weight: 500; height: 72px; align-items: stretch">
+<a class="navl" href="Empleos.dc.html" style="display: inline-flex; align-items: center">Empleos</a>
+<a class="navl" href="Inmuebles.dc.html" style="display: inline-flex; align-items: center">Inmuebles</a>
+<a class="navl" href="Vehiculos.dc.html" style="display: inline-flex; align-items: center">Vehículos</a>
+<a class="navl" href="Proveedores.dc.html" aria-current="page" style="display: inline-flex; align-items: center; opacity: 1; font-weight: 700; box-shadow: inset 0 -3px 0 #fdc732">Servicios</a>
+</nav>
+</div>
+<div class="hdr-r" style="display: flex; align-items: center; gap: 20px">
+<a class="navl hide-tab" href="Acceso.dc.html" style="font-size: 15px; font-weight: 600">Ingresar</a>
+<a class="btn-y" href="CrearCuenta.dc.html" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 8px; background: #fdc732; color: #16232b; font-weight: 700; font-size: 15px; text-decoration: none">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Publicar<span class="hide-mob"> aviso</span></a>
+<details class="mnav only-mob">
+<summary aria-label="Abrir menú" style="width: 44px; height: 44px; border-radius: 8px; border: 1px solid rgba(255,255,255,.35); color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
+<nav class="mnav-panel" aria-label="Menú">
+<a href="Empleos.dc.html">Empleos</a>
+<a href="Inmuebles.dc.html">Inmuebles</a>
+<a href="Vehiculos.dc.html">Vehículos</a>
+<a href="Proveedores.dc.html">Servicios</a>
+<a href="Acceso.dc.html" style="border-top: 1px solid rgba(255,255,255,.14); border-radius: 0; margin-top: 4px">Ingresar</a>
+<a href="CrearCuenta.dc.html">Crear cuenta</a>
+</nav>
+</details>
+</div>
+</div>
+</header>
+
+<!-- BANDA DE BÚSQUEDA -->
+<section class="hero-bg" style="position: relative; color: #ffffff; padding: 36px 0 32px; overflow: visible">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(4,47,52,.96) 0%, rgba(4,47,52,.9) 45%, rgba(4,47,52,.7) 75%, rgba(4,47,52,.55) 100%)"></div>
+<div style="position: relative; max-width: 1268px; margin: 0 auto; padding: 0 24px">
+<nav aria-label="Ruta" style="font-size: 14px; color: rgba(255,255,255,.9); display: flex; gap: 8px; align-items: center">
+<a href="Main.dc.html" style="color: #ffffff">Inicio</a><span aria-hidden="true">›</span><span aria-current="page">Servicios</span>
+</nav>
+<h1 class="h1 hero-txt" style="margin-top: 14px; font-family: Archivo, sans-serif; font-weight: 800; font-size: 40px; line-height: 1.08; letter-spacing: -0.02em">Servicios en Vaca Muerta</h1>
+<p class="hero-txt" style="font-size: 17px; color: rgba(255,255,255,.94); margin-top: 8px">Oficios, profesionales y empresas de la cuenca: del plomero y la nutricionista a la logística y el mantenimiento industrial.</p>
+<form role="search" class="srch" style="margin-top: 22px; max-width: 1000px; background: #ffffff; border-radius: 12px; padding: 10px; display: flex; align-items: center; gap: 10px; box-shadow: 0 18px 48px rgba(0,0,0,.28)">
+<div style="flex: 1 1 auto; position: relative; min-width: 0">
+<label style="display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 16px; border: 1px solid #d5e2e5; border-radius: 8px; color: #5c7780">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+<span class="sr">Qué necesitás</span>
+<input type="search" role="combobox" aria-expanded="{{acOpen}}" aria-controls="ac-list" autocomplete="off" value="{{q}}" onChange="{{onQ}}" placeholder="¿Qué necesitás? Plomero, electricista, flete, catering…" style="flex: 1; border: 0; font: inherit; font-size: 16px; color: #16232b; background: transparent; min-width: 0">
+</label>
+<sc-if value="{{hasAc}}" hint-placeholder-val="{{ false }}">
+<ul id="ac-list" role="listbox" style="position: absolute; left: 0; right: 0; top: 58px; z-index: 30; list-style: none; margin: 0; padding: 6px; border-radius: 10px; border: 1px solid #d5e2e5; background: #ffffff; box-shadow: 0 14px 36px rgba(4,47,52,.2)">
+<sc-for list="{{ac}}" as="m" hint-placeholder-count="4">
+<li role="option" aria-selected="false"><button type="button" onClick="{{m.pick}}" style="width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border: 0; border-radius: 8px; background: #ffffff; font: inherit; text-align: left; cursor: pointer"><span style="font-size: 15px; font-weight: 600; color: #16232b">{{m.name}}</span><span style="font-size: 13px; color: #41565e">{{m.group}}</span></button></li>
+</sc-for>
+</ul>
+</sc-if>
+</div>
+<label style="flex: 0 0 240px; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 14px; border: 1px solid #d5e2e5; border-radius: 8px; color: #5c7780">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+<span class="sr">Dónde</span>
+<select style="flex: 1; border: 0; font: inherit; font-size: 16px; color: #16232b; background: transparent; min-width: 0"><option>Toda la cuenca</option><optgroup label="Neuquén"><option>Añelo (NQ)</option><option>Rincón de los Sauces (NQ)</option><option>San Patricio del Chañar (NQ)</option><option>Neuquén Capital (NQ)</option><option>Centenario (NQ)</option><option>Plottier (NQ)</option><option>Senillosa (NQ)</option><option>Cutral Co (NQ)</option><option>Plaza Huincul (NQ)</option><option>Aguada San Roque (NQ)</option><option>Octavio Pico (NQ)</option><option>Buta Ranquil (NQ)</option><option>Barrancas (NQ)</option><option>Chos Malal (NQ)</option><option>Zapala (NQ)</option></optgroup><optgroup label="Río Negro"><option>Catriel (RN)</option><option>Cinco Saltos (RN)</option><option>Contralmirante Cordero (RN)</option><option>Barda del Medio (RN)</option><option>Cipolletti (RN)</option><option>Allen (RN)</option><option>General Roca (RN)</option><option>Campo Grande (RN)</option></optgroup><optgroup label="Mendoza"><option>Malargüe (MZ)</option><option>San Rafael (MZ)</option></optgroup><optgroup label="La Pampa"><option>25 de Mayo (LP)</option><option>Puelén (LP)</option></optgroup></select>
+</label>
+<button type="submit" class="btn-y" style="flex: 0 0 auto; height: 52px; padding: 0 30px; border: 0; border-radius: 8px; background: #fdc732; color: #16232b; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Buscar</button>
+</form>
+<div style="margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span style="font-size: 14px; font-weight: 600; margin-right: 4px">Más buscados:</span>
+<sc-for list="{{popular}}" as="p" hint-placeholder-count="6"><button type="button" class="chip" onClick="{{p.pick}}" style="height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); color: #ffffff; font: inherit; font-size: 14px; cursor: pointer">{{p.name}}</button></sc-for>
+</div>
+</div>
+</section>
+
+<!-- PÚBLICO -->
+<div style="background: #ffffff; border-bottom: 1px solid #d5e2e5">
+<div role="tablist" aria-label="Para quién" class="tabs" style="max-width: 1268px; margin: 0 auto; padding: 0 24px; display: flex; gap: 4px">
+<sc-for list="{{auds}}" as="a" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{a.sel}}" onClick="{{a.pick}}" style="{{a.style}}">{{a.label}} <span class="num" style="font-weight: 500; color: #41565e">({{a.count}})</span></button></sc-for>
+</div>
+</div>
+
+<!-- CUERPO -->
+<main style="max-width: 1268px; margin: 0 auto; padding: 32px 24px 80px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px">
+
+<button type="button" class="only-mob" onClick="{{openSheet}}" aria-expanded="{{sheetExp}}" aria-controls="hoja-filtros" style="flex: 1 1 100%; height: 48px; border: 1.5px solid #042f34; border-radius: 8px; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{filterBtnLabel}}</button>
+<aside id="filtros" class="filters {{filtersClass}}" aria-label="Filtrar servicios" style="flex: 1 1 300px; max-width: 300px; display: flex; flex-direction: column; gap: 24px">
+<div style="background: #e4eef0; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<h2 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 20px">Filtrar servicios</h2>
+<button type="button" class="linkbtn" onClick="{{clearAll}}">Borrar filtros</button>
+</div>
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="6">
+<fieldset style="border: 0; margin: 0; padding: 20px 0 0; border-top: 1px solid #c9dade; display: flex; flex-direction: column; gap: 2px">
+<legend style="padding: 0; font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #042f34; margin-bottom: 10px; float: left; width: 100%">{{g.title}}</legend>
+<sc-for list="{{g.opts}}" as="o" hint-placeholder-count="4">
+<label class="opt" style="{{o.style}}">
+<input type="{{g.kind}}" name="{{g.name}}" defaultChecked="{{o.checked}}" disabled="{{o.disabled}}">
+<span style="flex: 1; line-height: 1.35">{{o.label}}</span>
+<span class="num" style="font-size: 13px; color: #41565e">{{o.count}}</span>
+</label>
+</sc-for>
+<sc-if value="{{g.more}}" hint-placeholder-val="{{ false }}"><a href="#mas" class="lnk" style="font-size: 14px; margin-top: 6px">{{g.more}}</a></sc-if>
+</fieldset>
+</sc-for>
+</div>
+<div class="hide-tab" style="width: 300px; height: 250px; border-radius: 16px; border: 1px dashed #b9cdd2; background: #f4f8f9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #41565e">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase">Publicidad</span>
+<span class="num" style="font-size: 13px">300 × 250</span>
+</div>
+</aside>
+
+<section aria-label="Resultados" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div>
+<h2 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.01em">{{heading}}</h2>
+<p class="num" style="font-size: 14px; color: #41565e; margin-top: 4px">Mostrando {{shown}} · toda la cuenca</p>
+</div>
+<label style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: #41565e">Ordenar por
+<select style="height: 44px; padding: 0 12px; border: 1px solid #d5e2e5; border-radius: 8px; font: inherit; font-size: 14px; font-weight: 600; color: #16232b; background: #ffffff"><option>Más relevantes</option><option>Responden más rápido</option><option>Más cerca</option></select>
+</label>
+</div>
+<sc-if value="{{hasChips}}" hint-placeholder-val="{{ false }}">
+<div aria-label="Filtros activos" role="group" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<sc-for list="{{chips}}" as="f" hint-placeholder-count="2">
+<button type="button" class="chipx" onClick="{{f.remove}}" aria-label="Quitar filtro {{f.label}}">{{f.label}}<span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></span></button>
+</sc-for>
+<button type="button" class="linkbtn" onClick="{{clearAll}}">Borrar filtros</button>
+</div>
+</sc-if>
+<sc-if value="{{showList}}" hint-placeholder-val="{{ true }}">
+
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 12px; background: #b3f0d9; color: #042f34">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 1px"><path d="M9 11l3 3 8-8"></path><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"></path></svg>
+<p style="font-size: 15px; line-height: 1.5"><strong>Pedí presupuesto a varios a la vez.</strong> Sumá hasta 3 con «Sumar al pedido» y mandá una sola consulta.</p>
+</div>
+
+<sc-for list="{{items}}" as="p" hint-placeholder-count="6">
+<article class="card provrow" style="{{p.cardStyle}}">
+<span aria-hidden="true" style="{{p.avatar}}">{{p.ini}}</span>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<sc-if value="{{p.premium}}" hint-placeholder-val="{{ false }}"><span style="height: 24px; padding: 0 9px; border-radius: 999px; background: #fdc732; color: #16232b; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center">Premium</span></sc-if>
+<sc-if value="{{p.destacado}}" hint-placeholder-val="{{ false }}"><span style="height: 24px; padding: 0 9px; border-radius: 999px; background: #042f34; color: #ffffff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center">Destacado</span></sc-if>
+<span style="font-size: 13px; font-weight: 600; color: #0b555f">{{p.rubro}}</span>
+<sc-if value="{{p.urg}}" hint-placeholder-val="{{ false }}"><span style="height: 22px; padding: 0 8px; border-radius: 999px; background: #fdf3cf; color: #6b4e00; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center">Urgencias</span></sc-if>
+</div>
+<h3 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 20px; line-height: 1.25"><a class="ttl stretch" href="FichaProveedor.dc.html">{{p.title}}</a></h3>
+<p style="font-size: 14px; color: #16232b; display: flex; flex-wrap: wrap; align-items: center; gap: 8px">{{p.who}}
+<sc-if value="{{p.badge}}" hint-placeholder-val="{{ false }}"><span style="height: 22px; padding: 0 8px; border-radius: 999px; background: #b3f0d9; color: #042f34; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg>{{p.badge}}</span></sc-if>
+</p>
+<p style="font-size: 15px; line-height: 1.5; color: #41565e">{{p.desc}}</p>
+<p class="num" style="font-size: 12px; color: #41565e">{{p.dates}}</p>
+<ul class="num" style="list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: #41565e">
+<li style="display: inline-flex; align-items: center; gap: 6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0b555f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path></svg>{{p.mode}}</li>
+<li style="display: inline-flex; align-items: center; gap: 6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0b555f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>{{p.zone}}</li>
+<li style="display: inline-flex; align-items: center; gap: 6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0b555f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{p.reply}}</li>
+</ul>
+</div>
+<div class="lift provside" style="display: flex; flex-direction: column; align-items: stretch; gap: 8px; min-width: 190px">
+<p class="num" style="font-size: 15px; font-weight: 700; color: #042f34; text-align: right">{{p.price}}</p>
+<a class="btn-d" href="FichaProveedor.dc.html" style="height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 16px; border-radius: 8px; background: #042f34; color: #ffffff; font-weight: 700; font-size: 15px; text-decoration: none">Ver servicio</a>
+<button type="button" aria-pressed="{{p.inSel}}" onClick="{{p.toggle}}" style="{{p.selStyle}}">{{p.selLabel}}</button>
+</div>
+</article>
+</sc-for>
+
+<div style="margin-top: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<a class="btn-g" href="#mas" style="height: 48px; display: inline-flex; align-items: center; padding: 0 28px; border-radius: 8px; border: 1.5px solid #042f34; color: #042f34; font-weight: 700; font-size: 15px; text-decoration: none">Mostrar más servicios</a>
+</div>
+</sc-if>
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="padding: 48px 24px; border: 1px dashed #9fb8be; border-radius: 12px; background: #f4f8f9; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<span style="width: 56px; height: 56px; border-radius: 50%; background: #e4eef0; color: #042f34; display: inline-flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path><path d="M8 11h6"></path></svg></span>
+<h3 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 22px; color: #16232b">No encontramos servicios con estos filtros</h3>
+<p style="font-size: 15px; line-height: 1.55; color: #41565e; max-width: 480px">Probá quitar algún filtro o buscar en toda la cuenca. Si ofrecés lo que buscás, publicalo y que te encuentren.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 4px">
+<button type="button" class="btn-g" onClick="{{clearAll}}" style="height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer">Borrar filtros</button>
+<a class="btn-y" href="CrearCuenta.dc.html" style="height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0 22px; border: 0; border-radius: 8px; background: #fdc732; color: #16232b; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer">Publicar un aviso</a>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}">
+<div aria-busy="true" style="display: flex; flex-direction: column; gap: 16px">
+<p class="sr" role="status">Cargando avisos…</p>
+<div style="padding: 24px; border: 1px solid #d5e2e5; border-radius: 12px; background: #ffffff; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 20px"><span class="sk" style="width: 56px; height: 56px; border-radius: 12px"></span><div style="display: flex; flex-direction: column; gap: 10px"><span class="sk" style="width: 30%; height: 14px"></span><span class="sk" style="width: 70%; height: 22px"></span><span class="sk" style="width: 45%; height: 14px"></span><span class="sk" style="width: 60%; height: 14px"></span></div></div>
+<div style="padding: 24px; border: 1px solid #d5e2e5; border-radius: 12px; background: #ffffff; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 20px"><span class="sk" style="width: 56px; height: 56px; border-radius: 12px"></span><div style="display: flex; flex-direction: column; gap: 10px"><span class="sk" style="width: 30%; height: 14px"></span><span class="sk" style="width: 70%; height: 22px"></span><span class="sk" style="width: 45%; height: 14px"></span><span class="sk" style="width: 60%; height: 14px"></span></div></div>
+<div style="padding: 24px; border: 1px solid #d5e2e5; border-radius: 12px; background: #ffffff; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 20px"><span class="sk" style="width: 56px; height: 56px; border-radius: 12px"></span><div style="display: flex; flex-direction: column; gap: 10px"><span class="sk" style="width: 30%; height: 14px"></span><span class="sk" style="width: 70%; height: 22px"></span><span class="sk" style="width: 45%; height: 14px"></span><span class="sk" style="width: 60%; height: 14px"></span></div></div>
+</div>
+</sc-if>
+<sc-if value="{{isError}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="padding: 40px 24px; border-radius: 12px; border: 1px solid #f1c4bd; background: #fdf3f1; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<span style="width: 56px; height: 56px; border-radius: 50%; background: #fde6e3; color: #a3261b; display: inline-flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg></span>
+<h3 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 22px; color: #16232b">No pudimos cargar los avisos</h3>
+<p style="font-size: 15px; line-height: 1.55; color: #41565e; max-width: 460px">Revisá tu conexión y probá de nuevo. Tus filtros se mantienen.</p>
+<button type="button" class="btn-y" onClick="{{retry}}" style="height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0 22px; border: 0; border-radius: 8px; background: #fdc732; color: #16232b; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer">Reintentar</button>
+</div>
+</sc-if>
+</section>
+</main>
+
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}">
+<div style="position: sticky; bottom: 0; z-index: 35; background: #042f34; color: #ffffff; box-shadow: 0 -8px 24px rgba(4,47,52,.25)">
+<div style="max-width: 1268px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<p class="num" style="font-size: 15px"><strong>{{selCount}}</strong> · {{selNames}}</p>
+<div style="display: flex; gap: 10px; align-items: center">
+<button type="button" onClick="{{clearSel}}" style="height: 44px; padding: 0 14px; border: 0; background: transparent; color: #ffffff; font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; cursor: pointer">Vaciar</button>
+<a class="btn-y" href="FichaProveedor.dc.html" style="height: 48px; display: inline-flex; align-items: center; padding: 0 22px; border-radius: 8px; background: #fdc732; color: #16232b; font-weight: 700; font-size: 16px; text-decoration: none">Pedir presupuesto</a>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- FOOTER -->
+<footer style="background: #e4eef0">
+<div class="g5" style="max-width: 1268px; margin: 0 auto; padding: 64px 24px 48px; display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; color: #042f34">vacamuerta.co</p>
+<p style="font-size: 14px; line-height: 1.6; color: #41565e">El hub de oportunidades de Vaca Muerta: empleo, inmuebles, vehículos y servicios en una sola búsqueda.</p>
+</div>
+<nav aria-label="Categorías" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<p style="font-weight: 700; font-size: 14px; color: #16232b; margin-bottom: 4px">Categorías</p>
+<a class="flink" href="Empleos.dc.html">Empleos</a>
+<a class="flink" href="Inmuebles.dc.html">Inmuebles</a>
+<a class="flink" href="Vehiculos.dc.html">Vehículos</a>
+<a class="flink" href="Proveedores.dc.html">Servicios</a>
+<a class="flink" href="Notas.dc.html">Notas</a>
+</nav>
+<nav aria-label="Localidades" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<p style="font-weight: 700; font-size: 14px; color: #16232b; margin-bottom: 4px">Localidades</p>
+<a class="flink" href="Empleos.dc.html">Neuquén Capital (NQ)</a>
+<a class="flink" href="Empleos.dc.html">Añelo (NQ)</a>
+<a class="flink" href="Empleos.dc.html">Cipolletti (RN)</a>
+<a class="flink" href="Empleos.dc.html">Rincón de los Sauces (NQ)</a>
+<a class="flink" href="Empleos.dc.html">San Patricio del Chañar (NQ)</a>
+</nav>
+<nav aria-label="Para anunciantes" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<p style="font-weight: 700; font-size: 14px; color: #16232b; margin-bottom: 4px">Para anunciantes</p>
+<a class="flink" href="ComoFunciona.dc.html">Planes</a>
+<a class="flink" href="CrearCuenta.dc.html">Publicar un aviso</a>
+<a class="flink" href="ComoFunciona.dc.html">Cómo funciona</a>
+</nav>
+<nav aria-label="Ayuda" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<p style="font-weight: 700; font-size: 14px; color: #16232b; margin-bottom: 4px">Ayuda</p>
+<a class="flink" href="PreguntasFrecuentes.dc.html">Preguntas frecuentes</a>
+<a class="flink" href="Contacto.dc.html">Contacto</a>
+<a class="flink" href="SobreNosotros.dc.html">Sobre vacamuerta.co</a>
+<a class="flink" href="ReportarAviso.dc.html">Reportar un aviso</a>
+</nav>
+</div>
+<div style="background: #042f34; color: rgba(255,255,255,.86)">
+<div style="max-width: 1268px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; font-size: 13px">
+<p>© 2026 Dibrand LLC · powered by <a href="https://dibrand.co" style="color: #ffffff">dibrand.co</a></p>
+<nav aria-label="Legales" style="display: flex; flex-wrap: wrap; gap: 4px 18px">
+<a href="Terminos.dc.html" style="color: #ffffff">Términos</a>
+<a href="Privacidad.dc.html" style="color: #ffffff">Privacidad</a>
+<a href="ReglasPublicacion.dc.html" style="color: #ffffff">Reglas de publicación</a>
+<a href="Cookies.dc.html" style="color: #ffffff">Cookies</a>
+</nav>
+</div>
+</div>
+</footer>
+
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["resultados","filtrado","vacio","cargando","error"],"default":"resultados"},"$preview":{"width":1440,"height":3750}}'>
+class Component extends DCLogic {
+  filterVals() {
+    var self = this;
+    var open = !!(this.state && this.state.filtersOpen);
+    return { filtersClass: open ? 'open' : '', filtersExp: open ? 'true' : 'false', filtersLabel: open ? 'Ocultar filtros' : 'Mostrar filtros',
+      toggleFilters: function () { self.setState({ filtersOpen: !open }); } };
+  }
+  baseVals() {
+    var self = this;
+    var st = this.state || {};
+    var sel = st.sel || [], aud = st.aud || 'todos', q = st.q || '';
+    function opts(list) {
+      return list.map(function (o) { var dis = o[1] === 0; return { label: o[0], count: '(' + o[1] + ')', checked: !!o[2], disabled: dis, style: dis ? 'color: #41565e; cursor: default' : '' }; });
+    }
+    var groups = [
+      { title: 'Rubro', name: 'rubro', kind: 'checkbox', more: 'Ver todos los rubros (86)', opts: opts([['Construcción y oficios', 96], ['Transporte, fletes y logística', 71], ['Mantenimiento industrial', 54], ['Salud y bienestar', 38], ['Arreglos y reparaciones', 33], ['Clases y capacitación', 24]]) },
+      { title: 'Cómo atiende', name: 'modo', kind: 'checkbox', more: '', opts: opts([['A domicilio', 188], ['En su local o consultorio', 92], ['En la empresa del cliente', 81], ['Online', 37]]) },
+      { title: 'Disponibilidad', name: 'disp', kind: 'checkbox', more: '', opts: opts([['Toma urgencias', 64], ['Fines de semana', 112], ['Responde en el día', 233]]) },
+      { title: 'Zona', name: 'zona', kind: 'checkbox', more: 'Ver más (22)', opts: opts([['Neuquén Capital (NQ)', 241], ['Añelo (NQ)', 118], ['Centenario (NQ)', 76], ['Plottier (NQ)', 69], ['Cipolletti (RN)', 52]]) },
+      { title: 'Precio', name: 'precio', kind: 'checkbox', more: '', opts: opts([['Presupuesto sin cargo', 198], ['Con precio publicado', 121]]) }
+    ];
+    var raw = [
+      { id: 'jb', a: 'hogar', tier: 'premium', ini: 'JB', person: true, rubro: 'Plomería y gas', urg: true, title: 'Plomero y gasista matriculado', who: 'Jorge Benítez', badge: '', desc: 'Pérdidas de agua y gas, destapaciones, termotanques y calefactores. Hago la conexión de gas con matrícula.', mode: 'A domicilio', zone: 'Neuquén, Plottier y Centenario', reply: 'Responde en 1 h', price: 'Presupuesto sin cargo' },
+      { id: 'lc', a: 'empresas', tier: 'destacado', ini: 'LC', rubro: 'Transporte de personal', title: 'Transporte de personal a yacimiento', who: 'Logística Confluencia', badge: '', desc: 'Combis y minibuses habilitados para cambios de turno, también de noche y fines de semana.', mode: 'En la empresa del cliente', zone: 'Neuquén, Añelo y Rincón de los Sauces', reply: 'Responde en 2 h', price: 'Presupuesto sin cargo' },
+      { id: 'ep', a: 'ambos', tier: 'destacado', ini: 'EP', rubro: 'Electricidad', urg: true, title: 'Electricista matriculado para casas y obras', who: 'Electro Patagonia', badge: '', desc: 'Instalaciones nuevas, tableros, puesta a tierra y certificados para conexión. También obras y bases operativas.', mode: 'A domicilio y en obra', zone: 'Neuquén y Añelo', reply: 'Responde en el día', price: 'Presupuesto sin cargo' },
+      { id: 'cr', a: 'hogar', ini: 'CR', person: true, rubro: 'Nutrición', title: 'Nutricionista: planes para turnos rotativos', who: 'Lic. Carolina Ríos', badge: '', desc: 'Planes de alimentación para quienes trabajan en diagrama, con seguimiento por videollamada.', mode: 'Consultorio y online', zone: 'Neuquén y online', reply: 'Responde en el día', price: 'Desde $ 25.000' },
+      { id: 'hs', a: 'hogar', ini: 'HS', person: true, rubro: 'Albañilería', title: 'Albañil: ampliaciones, revoques y contrapisos', who: 'Hugo Sepúlveda', badge: '', desc: 'Trabajos chicos y medianos, con presupuesto por escrito. Tengo herramientas y movilidad propia.', mode: 'A domicilio', zone: 'Añelo y San Patricio del Chañar', reply: 'Responde en el día', price: 'Presupuesto sin cargo' },
+      { id: 'cv', a: 'empresas', ini: 'CV', rubro: 'Catering', title: 'Catering y comedor para campamentos', who: 'Catering del Valle', badge: '', desc: 'Viandas y comedores para bases operativas, con menú para turnos rotativos.', mode: 'En la empresa del cliente', zone: 'Añelo y San Patricio del Chañar', reply: 'Responde en 4 h', price: 'Presupuesto sin cargo' },
+      { id: 'rm', a: 'hogar', ini: 'RM', person: true, rubro: 'Modista y arreglos', title: 'Arreglos de ropa y ropa de trabajo', who: 'Rosa Méndez', badge: '', desc: 'Ruedos, cierres, ajustes y arreglos de ropa de trabajo y mamelucos. Entrega en 48 h.', mode: 'En su taller', zone: 'Neuquén Capital', reply: 'Responde en el día', price: 'Desde $ 6.000' },
+      { id: 'fd', a: 'ambos', ini: 'FD', person: true, rubro: 'Fletes y mudanzas', title: 'Fletes y mudanzas en la cuenca', who: 'Fletes Daniel', badge: '', desc: 'Camión con caja cerrada y ayudante. Mudanzas, muebles y traslados a Añelo.', mode: 'A domicilio', zone: 'Neuquén y Añelo', reply: 'Responde en 1 h', price: '$ 35.000 /hora' },
+      { id: 'ms', a: 'empresas', ini: 'MS', rubro: 'Mantenimiento industrial', urg: true, title: 'Soldadura y mantenimiento en locación', who: 'Metalúrgica Sauces', badge: '', desc: 'Soldadura calificada, cañerías y guardias 24 h para paradas de planta.', mode: 'En la empresa del cliente', zone: 'Rincón de los Sauces y Catriel', reply: 'Responde en el día', price: 'Presupuesto sin cargo' },
+      { id: 'bc', a: 'hogar', ini: 'BC', rubro: 'Bicicletería', title: 'Service y reparación de bicicletas', who: 'Bici Confluencia', badge: '', desc: 'Service completo, frenos, cambios y cubiertas. Venta de repuestos.', mode: 'En su local', zone: 'Neuquén Capital', reply: 'Responde en el día', price: 'Desde $ 18.000' },
+      { id: 'lf', a: 'hogar', ini: 'LF', person: true, rubro: 'Clases particulares', title: 'Clases de matemática para secundaria', who: 'Prof. Lucía Ferrari', badge: '', desc: 'Apoyo escolar y preparación de exámenes. Primera clase de prueba sin cargo.', mode: 'A domicilio y online', zone: 'Neuquén y online', reply: 'Responde en 2 h', price: '$ 15.000 /hora' },
+      { id: 'ph', a: 'empresas', ini: 'PH', rubro: 'Seguridad e higiene', title: 'Técnicos HSE y capacitaciones', who: 'Prevenir HSE', badge: '', desc: 'Servicio externo de seguridad e higiene, capacitaciones y auditorías para contratistas.', mode: 'En la empresa del cliente', zone: 'Toda la cuenca', reply: 'Responde en el día', price: 'Presupuesto sin cargo' }
+    ];
+    var colors = [['#042f34', '#b3f0d9'], ['#0b555f', '#ffffff'], ['#fdc732', '#16232b'], ['#e4eef0', '#042f34']];
+    var counts = { todos: 375, hogar: 214, empresas: 189 };
+    var vis = raw.filter(function (p) { return aud === 'todos' || p.a === aud || p.a === 'ambos'; });
+    var base = 'display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 20px; align-items: start; padding: 22px 24px; border-radius: 12px; background: #ffffff; ';
+    var items = vis.map(function (p, i) {
+      var on = sel.indexOf(p.id) !== -1, full = !on && sel.length >= 3;
+      var c = colors[i % 4];
+      var border = p.tier === 'premium' ? 'border: 1.5px solid #fdc732; box-shadow: 0 4px 20px rgba(4,47,52,.08);' : (p.tier === 'destacado' ? 'border: 1px solid #9fb8be; box-shadow: 0 4px 20px rgba(4,47,52,.06);' : 'border: 1px solid #d5e2e5;');
+      return Object.assign({}, p, {
+        premium: p.tier === 'premium', destacado: p.tier === 'destacado', urg: !!p.urg,
+        cardStyle: base + border,
+        avatar: 'width: 64px; height: 64px; border-radius: ' + (p.person ? '50%' : '14px') + '; background: ' + c[0] + '; color: ' + c[1] + '; font-family: Archivo, sans-serif; font-weight: 800; font-size: 21px; display: inline-flex; align-items: center; justify-content: center',
+        inSel: on ? 'true' : 'false', selLabel: on ? '✓ En tu pedido' : (full ? 'Pedido completo (3)' : 'Sumar al pedido'),
+        selStyle: 'height: 44px; padding: 0 14px; border-radius: 8px; font: inherit; font-size: 14px; font-weight: 700; cursor: ' + (full ? 'default' : 'pointer') + '; border: 1.5px solid ' + (on ? '#0b555f' : '#b9cdd2') + '; background: ' + (on ? '#b3f0d9' : '#ffffff') + '; color: ' + (full ? '#41565e' : '#042f34') + ';',
+        toggle: function () { if (full) return; var n = sel.slice(); if (on) n.splice(n.indexOf(p.id), 1); else n.push(p.id); self.setState({ sel: n }); }
+      });
+    });
+    var auds = [['todos', 'Todos'], ['hogar', 'Para hogar y personas'], ['empresas', 'Para empresas e industria']].map(function (a) {
+      var s = aud === a[0];
+      return { label: a[1], count: counts[a[0]], sel: s ? 'true' : 'false', pick: function () { self.setState({ aud: a[0] }); },
+        style: 'height: 52px; padding: 0 16px; border: 0; background: none; font: inherit; font-size: 15px; font-weight: ' + (s ? '700' : '600') + '; color: ' + (s ? '#042f34' : '#41565e') + '; cursor: pointer; white-space: nowrap; box-shadow: ' + (s ? 'inset 0 -3px 0 #042f34' : 'none') + ';' };
+    });
+    var TAX = [['Plomería', 'Hogar y personas'], ['Plomería industrial', 'Empresas e industria'], ['Electricista matriculado', 'Hogar y empresas'], ['Albañilería', 'Hogar y personas'], ['Fletes y mudanzas', 'Hogar y empresas'], ['Nutricionista', 'Hogar y personas'], ['Modista y arreglos de ropa', 'Hogar y personas'], ['Catering para campamentos', 'Empresas e industria'], ['Clases particulares', 'Hogar y personas'], ['Transporte de personal', 'Empresas e industria'], ['Mantenimiento industrial', 'Empresas e industria'], ['Bicicletería', 'Hogar y personas'], ['Pintura', 'Hogar y personas'], ['Cerrajería', 'Hogar y personas']];
+    function norm(s) { return s.toLowerCase().replace(/[áä]/g, 'a').replace(/é/g, 'e').replace(/í/g, 'i').replace(/ó/g, 'o').replace(/[úü]/g, 'u'); }
+    var nq = norm(q.trim());
+    var ac = nq.length >= 2 ? TAX.filter(function (t) { return norm(t[0]).indexOf(nq) !== -1; }).slice(0, 5).map(function (t) { return { name: t[0], group: t[1], pick: function () { self.setState({ q: t[0] }); } }; }) : [];
+    if (ac.length === 1 && ac[0].name === q) ac = [];
+    var popular = ['Plomero', 'Electricista', 'Fletes', 'Albañil', 'Catering', 'Mantenimiento industrial'].map(function (n) { return { name: n, pick: function () { self.setState({ q: n }); } }; });
+    var names = raw.filter(function (p) { return sel.indexOf(p.id) !== -1; }).map(function (p) { return p.who; });
+    var headTxt = { todos: 'servicios en Vaca Muerta', hogar: 'servicios para hogar y personas', empresas: 'servicios para empresas e industria' }[aud];
+    return Object.assign(this.filterVals(), {
+      q: q, onQ: function (e) { self.setState({ q: e.target.value }); }, ac: ac, hasAc: ac.length > 0, acOpen: ac.length ? 'true' : 'false',
+      popular: popular, auds: auds, groups: groups, items: items,
+      heading: counts[aud] + ' ' + headTxt, shown: '1–' + items.length + ' de ' + counts[aud],
+      hasSel: sel.length > 0, selCount: sel.length === 1 ? '1 en tu pedido' : sel.length + ' en tu pedido', selNames: names.join(', '),
+      clearSel: function () { self.setState({ sel: [] }); }
+    });
+  }
+  renderVals() {
+    var b = this.baseVals();
+    return Object.assign(b, this.uxVals(b));
+  }
+  uxVals(b) {
+    var self = this, st = this.state || {};
+    var CFG = {"key": "items", "total": null, "filt": 9, "chips": ["Neuquén Capital (NQ)", "Atiende urgencias"]};
+    var total = CFG.total || parseInt(String(b.heading || '0'), 10) || 0;
+    var mode = st.lmode || this.props.estado || 'resultados';
+    var active = st.active ? st.active : ((mode === 'filtrado' || mode === 'vacio') ? CFG.chips.slice() : []);
+    if ((mode === 'filtrado' || mode === 'vacio') && !active.length) mode = 'resultados';
+    if (mode === 'resultados' && active.length) mode = 'filtrado';
+    var cnt = mode === 'vacio' ? 0 : (mode === 'filtrado' ? CFG.filt : total);
+    var list = b[CFG.key] || [];
+    var BASE = 20;
+    function dd(n) { var d = BASE - n, m = 11; if (d < 1) { d += 31; m = 10; } return (d < 10 ? '0' : '') + d + '/' + m + '/2026'; }
+    function ago(w, i) {
+      w = String(w || '');
+      if (/hoy/.test(w)) return 0; if (/ayer/.test(w)) return 1;
+      var m = w.match(/(\d+)\s*d/); if (m) return +m[1];
+      if (/semana/.test(w)) return 7;
+      return (i * 2) % 12;
+    }
+    var withDates = list.map(function (it, i) {
+      var a = ago(it.when, i), u = a > 1 ? a - 1 : a;
+      var txt = 'Publicado el ' + dd(a) + (u !== a ? ' · Actualizado el ' + dd(u) : ' · Actualizado el ' + dd(a));
+      return Object.assign({}, it, { dates: txt });
+    });
+    var out = {};
+    out[CFG.key] = withDates;
+    if (b.heading) out.heading = String(b.heading).replace(/^\d+/, String(cnt));
+    if (b.shown) out.shown = mode === 'filtrado' ? '1–' + Math.min(list.length, cnt) + ' de ' + cnt : b.shown;
+    function retry() { self.setState({ lmode: 'cargando' }); setTimeout(function () { self.setState({ lmode: 'resultados', active: [] }); }, 900); }
+    return Object.assign(out, {
+      countNow: cnt, shownNow: Math.min(list.length, cnt),
+      showList: mode === 'resultados' || mode === 'filtrado',
+      isEmpty: mode === 'vacio', isLoading: mode === 'cargando', isError: mode === 'error',
+      hasChips: active.length > 0 && (mode === 'filtrado' || mode === 'vacio'),
+      chips: active.map(function (c, i) {
+        return { label: c, remove: function () { var a = active.slice(); a.splice(i, 1); self.setState({ active: a, lmode: a.length ? (mode === 'vacio' ? 'filtrado' : mode) : 'resultados' }); } };
+      }),
+      clearAll: function () { self.setState({ active: [], lmode: 'resultados' }); },
+      retry: retry,
+      sheetOpen: !!st.sheet, sheetExp: st.sheet ? 'true' : 'false',
+      openSheet: function () { self.setState({ sheet: true }); },
+      closeSheet: function () { self.setState({ sheet: false }); },
+      filterBtnLabel: active.length ? 'Filtros (' + active.length + ')' : 'Filtros',
+      sheetCta: cnt === 1 ? 'Ver 1 resultado' : 'Ver ' + cnt + ' resultados'
+    });
+  }
+}
+</script>
+</body>
+</html>

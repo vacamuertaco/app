@@ -1,0 +1,2156 @@
+[
+ {
+  "file": "Acceso.dc.html",
+  "title": "Ingresar · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "1 · Cuenta",
+  "states": [
+   "modo: ingresar, crear"
+  ],
+  "wraps": "",
+  "links": [
+   "Activacion.dc.html",
+   "Main.dc.html",
+   "Panel.dc.html",
+   "Privacidad.dc.html",
+   "RecuperarContrasena.dc.html",
+   "Terminos.dc.html"
+  ],
+  "size": 25551
+ },
+ {
+  "file": "Activacion.dc.html",
+  "title": "Activar cuenta · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "1 · Cuenta",
+  "states": [
+   "paso: email, vencido, vencido-reenviado, vencido-error-servidor, listo"
+  ],
+  "wraps": "",
+  "links": [
+   "Acceso.dc.html",
+   "CrearCuenta.dc.html",
+   "EmailActivacion.dc.html",
+   "Empleos.dc.html",
+   "Inmuebles.dc.html",
+   "Main.dc.html",
+   "MiEmpresa.dc.html",
+   "Panel.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Proveedores.dc.html",
+   "Publicar.dc.html",
+   "Vehiculos.dc.html"
+  ],
+  "size": 28089
+ },
+ {
+  "file": "Ajustes.dc.html",
+  "title": "Ajustes de la cuenta · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "1 · Cuenta",
+  "states": [
+   "estado: con-datos, cargando, error-validacion, error-servidor, exito, eliminada"
+  ],
+  "wraps": "",
+  "links": [
+   "AyudaYConsultas.dc.html",
+   "Interesados.dc.html",
+   "Main.dc.html",
+   "MiEmpresa.dc.html",
+   "MisAvisos.dc.html",
+   "Notificaciones.dc.html",
+   "Pagos.dc.html",
+   "Panel.dc.html"
+  ],
+  "size": 46243
+ },
+ {
+  "file": "AvisoPublicado.dc.html",
+  "title": "Aviso publicado · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "2 · Panel del anunciante",
+  "states": [
+   "variante: simple, pago-aprobado, borrador, cargando, error-servidor"
+  ],
+  "wraps": "",
+  "links": [
+   "Ajustes.dc.html",
+   "AyudaYConsultas.dc.html",
+   "Interesados.dc.html",
+   "Main.dc.html",
+   "MiEmpresa.dc.html",
+   "MisAvisos.dc.html",
+   "Notificaciones.dc.html",
+   "Pagos.dc.html",
+   "Panel.dc.html"
+  ],
+  "size": 30916
+ },
+ {
+  "file": "AyudaYConsultas.dc.html",
+  "title": "Ayuda y consultas · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "2 · Panel del anunciante",
+  "states": [
+   "estado: con-datos, vacio, cargando, error-validacion, error-servidor, exito"
+  ],
+  "wraps": "",
+  "links": [
+   "Ajustes.dc.html",
+   "Interesados.dc.html",
+   "Main.dc.html",
+   "MiEmpresa.dc.html",
+   "MisAvisos.dc.html",
+   "Notificaciones.dc.html",
+   "Pagos.dc.html",
+   "Panel.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Publicar.dc.html"
+  ],
+  "size": 49635
+ },
+ {
+  "file": "BOAnunciantes.dc.html",
+  "title": "BO-06 · Anunciantes · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "3 · BackOffice",
+  "states": [
+   "estado: con-datos, vacio, cargando, error-servidor, exito"
+  ],
+  "wraps": "",
+  "links": [
+   "BOConfiguracion.dc.html",
+   "BOContacto.dc.html",
+   "BOContactos.dc.html",
+   "BOLogin.dc.html",
+   "BONotas.dc.html",
+   "BOPagos.dc.html",
+   "BOPanel.dc.html",
+   "BOPublicaciones.dc.html",
+   "BOReportes.dc.html",
+   "BORubros.dc.html",
+   "BOUsuarios.dc.html"
+  ],
+  "size": 48470
+ },
+ {
+  "file": "BOConfiguracion.dc.html",
+  "title": "BO-12 · Configuración · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "3 · BackOffice",
+  "states": [
+   "estado: con-datos, cargando, error-validacion, error-servidor, exito"
+  ],
+  "wraps": "",
+  "links": [
+   "BOAnunciantes.dc.html",
+   "BOContacto.dc.html",
+   "BOContactos.dc.html",
+   "BOLogin.dc.html",
+   "BONotas.dc.html",
+   "BOPagos.dc.html",
+   "BOPanel.dc.html",
+   "BOPublicaciones.dc.html",
+   "BOReportes.dc.html",
+   "BORubros.dc.html",
+   "BOUsuarios.dc.html"
+  ],
+  "size": 32537
+ },
+ {
+  "file": "BOContacto.dc.html",
+  "title": "BO-08 · Bandeja de contacto (C-xxxxx) · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "3 · BackOffice",
+  "states": [
+   "estado: con-datos, vacio, cargando, error-validacion, error-servidor, exito"
+  ],
+  "wraps": "",
+  "links": [
+   "BOAnunciantes.dc.html",
+   "BOConfiguracion.dc.html",
+   "BOContactos.dc.html",
+   "BOLogin.dc.html",
+   "BONotas.dc.html",
+   "BOPagos.dc.html",
+   "BOPanel.dc.html",
+   "BOPublicaciones.dc.html",
+   "BOReportes.dc.html",
+   "BORubros.dc.html",
+   "BOUsuarios.dc.html"
+  ],
+  "size": 50965
+ },
+ {
+  "file": "BOContactos.dc.html",
+  "title": "BO-05 · Contactos · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "3 · BackOffice",
+  "states": [
+   "estado: con-datos, vacio, cargando, error-servidor, exito"
+  ],
+  "wraps": "",
+  "links": [
+   "BOAnunciantes.dc.html",
+   "BOConfiguracion.dc.html",
+   "BOContacto.dc.html",
+   "BOLogin.dc.html",
+   "BONotas.dc.html",
+   "BOPagos.dc.html",
+   "BOPanel.dc.html",
+   "BOPublicaciones.dc.html",
+   "BOReportes.dc.html",
+   "BORubros.dc.html",
+   "BOUsuarios.dc.html"
+  ],
+  "size": 48096
+ },
+ {
+  "file": "BOLogin.dc.html",
+  "title": "BO-01 · Ingresar · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "3 · BackOffice",
+  "states": [
+   "estado: con-datos, error-validacion, credenciales-incorrectas, cargando, verificacion, error-servidor, exito"
+  ],
+  "wraps": "",
+  "links": [
+   "BOPanel.dc.html",
+   "RecuperarContrasena.dc.html"
+  ],
+  "size": 23081
+ },
+ {
+  "file": "BONotaEditor.dc.html",
+  "title": "BO-10 · Editor de notas · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "3 · BackOffice",
+  "states": [
+   "estado: nueva, con-datos, cargando, error-validacion, error-servidor, exito"
+  ],
+  "wraps": "",
+  "links": [
+   "BOAnunciantes.dc.html",
+   "BOConfiguracion.dc.html",
+   "BOContacto.dc.html",
+   "BOContactos.dc.html",
+   "BOLogin.dc.html",
+   "BONotas.dc.html",
+   "BOPagos.dc.html",
+   "BOPanel.dc.html",
+   "BOPublicaciones.dc.html",
+   "BOReportes.dc.html",
+   "BORubros.dc.html",
+   "BOUsuarios.dc.html",
+   "FichaNota.dc.html"
+  ],
+  "size": 40968
+ },
+ {
+  "file": "BONotas.dc.html",
+  "title": "BO-09 · Notas · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "3 · BackOffice",
+  "states": [
+   "estado: con-datos, vacio, cargando, error-servidor, exito"
+  ],
+  "wraps": "",
+  "links": [
+   "BOAnunciantes.dc.html",
+   "BOConfiguracion.dc.html",
+   "BOContacto.dc.html",
+   "BOContactos.dc.html",
+   "BOLogin.dc.html",
+   "BONotaEditor.dc.html",
+   "BOPagos.dc.html",
+   "BOPanel.dc.html",
+   "BOPublicaciones.dc.html",
+   "BOReportes.dc.html",
+   "BORubros.dc.html",
+   "BOUsuarios.dc.html"
+  ],
+  "size": 47776
+ },
+ {
+  "file": "BOPagos.dc.html",
+  "title": "BO-07 · Pagos recibidos · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "3 · BackOffice",
+  "states": [
+   "estado: con-datos, vacio, cargando, error-servidor, exito"
+  ],
+  "wraps": "",
+  "links": [
+   "BOAnunciantes.dc.html",
+   "BOConfiguracion.dc.html",
+   "BOContacto.dc.html",
+   "BOContactos.dc.html",
+   "BOLogin.dc.html",
+   "BONotas.dc.html",
+   "BOPanel.dc.html",
+   "BOPublicaciones.dc.html",
+   "BOReportes.dc.html",
+   "BORubros.dc.html",
+   "BOUsuarios.dc.html"
+  ],
+  "size": 48474
+ },
+ {
+  "file": "BOPanel.dc.html",
+  "title": "BO-02 · Panel con período · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "3 · BackOffice",
+  "states": [
+   "estado: con-datos, vacio, cargando, error-servidor"
+  ],
+  "wraps": "",
+  "links": [
+   "BOAnunciantes.dc.html",
+   "BOConfiguracion.dc.html",
+   "BOContacto.dc.html",
+   "BOContactos.dc.html",
+   "BOLogin.dc.html",
+   "BONotas.dc.html",
+   "BOPagos.dc.html",
+   "BOPublicaciones.dc.html",
+   "BOReportes.dc.html",
+   "BORubros.dc.html",
+   "BOUsuarios.dc.html"
+  ],
+  "size": 32733
+ },
+ {
+  "file": "BOPublicaciones.dc.html",
+  "title": "BO-03 · Publicaciones · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "3 · BackOffice",
+  "states": [
+   "estado: con-datos, vacio, cargando, error-servidor, exito"
+  ],
+  "wraps": "",
+  "links": [
+   "BOAnunciantes.dc.html",
+   "BOConfiguracion.dc.html",
+   "BOContacto.dc.html",
+   "BOContactos.dc.html",
+   "BOLogin.dc.html",
+   "BONotas.dc.html",
+   "BOPagos.dc.html",
+   "BOPanel.dc.html",
+   "BOReportes.dc.html",
+   "BORubros.dc.html",
+   "BOUsuarios.dc.html"
+  ],
+  "size": 51113
+ },
+ {
+  "file": "BOReportes.dc.html",
+  "title": "BO-04 · Bandeja de reportes (R-xxxx) · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "3 · BackOffice",
+  "states": [
+   "estado: con-datos, vacio, cargando, error-servidor, exito"
+  ],
+  "wraps": "",
+  "links": [
+   "BOAnunciantes.dc.html",
+   "BOConfiguracion.dc.html",
+   "BOContacto.dc.html",
+   "BOContactos.dc.html",
+   "BOLogin.dc.html",
+   "BONotas.dc.html",
+   "BOPagos.dc.html",
+   "BOPanel.dc.html",
+   "BOPublicaciones.dc.html",
+   "BORubros.dc.html",
+   "BOUsuarios.dc.html"
+  ],
+  "size": 48447
+ },
+ {
+  "file": "BORubros.dc.html",
+  "title": "BO-11 · Rubros y subrubros · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "3 · BackOffice",
+  "states": [
+   "estado: con-datos, vacio, cargando, error-validacion, error-servidor, exito"
+  ],
+  "wraps": "",
+  "links": [
+   "BOAnunciantes.dc.html",
+   "BOConfiguracion.dc.html",
+   "BOContacto.dc.html",
+   "BOContactos.dc.html",
+   "BOLogin.dc.html",
+   "BONotas.dc.html",
+   "BOPagos.dc.html",
+   "BOPanel.dc.html",
+   "BOPublicaciones.dc.html",
+   "BOReportes.dc.html",
+   "BOUsuarios.dc.html"
+  ],
+  "size": 42493
+ },
+ {
+  "file": "BOUsuarios.dc.html",
+  "title": "BO-13 · Usuarios BO · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "3 · BackOffice",
+  "states": [
+   "estado: con-datos, vacio, cargando, error-servidor, exito"
+  ],
+  "wraps": "",
+  "links": [
+   "BOAnunciantes.dc.html",
+   "BOConfiguracion.dc.html",
+   "BOContacto.dc.html",
+   "BOContactos.dc.html",
+   "BOLogin.dc.html",
+   "BONotas.dc.html",
+   "BOPagos.dc.html",
+   "BOPanel.dc.html",
+   "BOPublicaciones.dc.html",
+   "BOReportes.dc.html",
+   "BORubros.dc.html"
+  ],
+  "size": 54157
+ },
+ {
+  "file": "ComoFunciona.dc.html",
+  "title": "Cómo funciona y planes · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: sitio público",
+  "states": [],
+  "wraps": "",
+  "links": [
+   "Acceso.dc.html",
+   "Contacto.dc.html",
+   "Cookies.dc.html",
+   "CrearCuenta.dc.html",
+   "Empleos.dc.html",
+   "Inmuebles.dc.html",
+   "Main.dc.html",
+   "Notas.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Privacidad.dc.html",
+   "Proveedores.dc.html",
+   "ReglasPublicacion.dc.html",
+   "ReportarAviso.dc.html",
+   "SobreNosotros.dc.html",
+   "Terminos.dc.html",
+   "Vehiculos.dc.html"
+  ],
+  "size": 24694
+ },
+ {
+  "file": "Contacto.dc.html",
+  "title": "Contacto · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: sitio público",
+  "states": [],
+  "wraps": "",
+  "links": [
+   "Acceso.dc.html",
+   "ComoFunciona.dc.html",
+   "Cookies.dc.html",
+   "CrearCuenta.dc.html",
+   "Empleos.dc.html",
+   "Inmuebles.dc.html",
+   "Main.dc.html",
+   "Notas.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Privacidad.dc.html",
+   "Proveedores.dc.html",
+   "ReglasPublicacion.dc.html",
+   "ReportarAviso.dc.html",
+   "SobreNosotros.dc.html",
+   "Terminos.dc.html",
+   "Vehiculos.dc.html"
+  ],
+  "size": 19272
+ },
+ {
+  "file": "Cookies.dc.html",
+  "title": "Cookies · Borrador · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: sitio público",
+  "states": [],
+  "wraps": "Legal.dc.html (doc=cookies)",
+  "links": [],
+  "size": 553
+ },
+ {
+  "file": "CrearCuenta.dc.html",
+  "title": "Crear cuenta · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "1 · Cuenta",
+  "states": [],
+  "wraps": "Acceso.dc.html (modo=crear)",
+  "links": [],
+  "size": 546
+ },
+ {
+  "file": "CuentaActivada.dc.html",
+  "title": "Cuenta activada · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "1 · Cuenta",
+  "states": [],
+  "wraps": "Activacion.dc.html (paso=listo)",
+  "links": [],
+  "size": 553
+ },
+ {
+  "file": "EmailActivacion.dc.html",
+  "title": "Email de activación",
+  "kind": "Email 600",
+  "block": "1 · Cuenta",
+  "states": [],
+  "wraps": "",
+  "links": [
+   "CuentaActivada.dc.html",
+   "Main.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Privacidad.dc.html"
+  ],
+  "size": 5787
+ },
+ {
+  "file": "EmailAvisoPausadoReportes.dc.html",
+  "title": "Email · Aviso pausado por reportes",
+  "kind": "Email 600",
+  "block": "4 · Emails",
+  "states": [],
+  "wraps": "",
+  "links": [
+   "AyudaYConsultas.dc.html",
+   "Main.dc.html",
+   "MisAvisos.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Privacidad.dc.html",
+   "ReglasPublicacion.dc.html"
+  ],
+  "size": 7329
+ },
+ {
+  "file": "EmailAvisoPublicado.dc.html",
+  "title": "Email · Aviso publicado",
+  "kind": "Email 600",
+  "block": "4 · Emails",
+  "states": [],
+  "wraps": "",
+  "links": [
+   "FichaEmpleo.dc.html",
+   "Main.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Privacidad.dc.html",
+   "PublicarTipo.dc.html"
+  ],
+  "size": 6832
+ },
+ {
+  "file": "EmailConsultaRespondida.dc.html",
+  "title": "Email · Consulta respondida",
+  "kind": "Email 600",
+  "block": "4 · Emails",
+  "states": [],
+  "wraps": "",
+  "links": [
+   "AyudaYConsultas.dc.html",
+   "Main.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Privacidad.dc.html"
+  ],
+  "size": 5419
+ },
+ {
+  "file": "EmailDestaquePorVencer.dc.html",
+  "title": "Email · Destaque por vencer (3 días antes)",
+  "kind": "Email 600",
+  "block": "4 · Emails",
+  "states": [],
+  "wraps": "",
+  "links": [
+   "Ajustes.dc.html",
+   "Main.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Privacidad.dc.html",
+   "PublicarTipo.dc.html"
+  ],
+  "size": 7265
+ },
+ {
+  "file": "EmailDestaqueVencido.dc.html",
+  "title": "Email · Destaque vencido",
+  "kind": "Email 600",
+  "block": "4 · Emails",
+  "states": [],
+  "wraps": "",
+  "links": [
+   "Ajustes.dc.html",
+   "Main.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Privacidad.dc.html",
+   "PublicarTipo.dc.html"
+  ],
+  "size": 6532
+ },
+ {
+  "file": "EmailNuevoInteresado.dc.html",
+  "title": "Email · Nuevo interesado",
+  "kind": "Email 600",
+  "block": "4 · Emails",
+  "states": [],
+  "wraps": "",
+  "links": [
+   "Ajustes.dc.html",
+   "Interesados.dc.html",
+   "Main.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Privacidad.dc.html"
+  ],
+  "size": 7675
+ },
+ {
+  "file": "EmailPagoAprobado.dc.html",
+  "title": "Email · Pago aprobado",
+  "kind": "Email 600",
+  "block": "4 · Emails",
+  "states": [],
+  "wraps": "",
+  "links": [
+   "FichaEmpleo.dc.html",
+   "Main.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Privacidad.dc.html"
+  ],
+  "size": 8554
+ },
+ {
+  "file": "EmailPagoRechazado.dc.html",
+  "title": "Email · Pago rechazado",
+  "kind": "Email 600",
+  "block": "4 · Emails",
+  "states": [],
+  "wraps": "",
+  "links": [
+   "Main.dc.html",
+   "PagoResultado.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Privacidad.dc.html",
+   "PublicarTipo.dc.html"
+  ],
+  "size": 7434
+ },
+ {
+  "file": "EmailRecuperarContrasena.dc.html",
+  "title": "Email · Recuperar contraseña",
+  "kind": "Email 600",
+  "block": "1 · Cuenta",
+  "states": [],
+  "wraps": "",
+  "links": [
+   "Main.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Privacidad.dc.html",
+   "RecuperarContrasena.dc.html"
+  ],
+  "size": 5276
+ },
+ {
+  "file": "Empleos.dc.html",
+  "title": "Empleos · Resultados · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: sitio público",
+  "states": [
+   "estado: resultados, filtrado, vacio, cargando, error"
+  ],
+  "wraps": "",
+  "links": [
+   "Acceso.dc.html",
+   "ComoFunciona.dc.html",
+   "Contacto.dc.html",
+   "Cookies.dc.html",
+   "CrearCuenta.dc.html",
+   "FichaEmpleo.dc.html",
+   "Inmuebles.dc.html",
+   "Main.dc.html",
+   "Notas.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Privacidad.dc.html",
+   "Proveedores.dc.html",
+   "ReglasPublicacion.dc.html",
+   "ReportarAviso.dc.html",
+   "SobreNosotros.dc.html",
+   "Terminos.dc.html",
+   "Vehiculos.dc.html"
+  ],
+  "size": 43768
+ },
+ {
+  "file": "Error.dc.html",
+  "title": "Componente de error (tipo: 404 / 500 / mantenimiento / sesión expirada)",
+  "kind": "Desktop 1440",
+  "block": "2 · Panel del anunciante",
+  "states": [
+   "tipo: 404, 500, mantenimiento, sesion-expirada"
+  ],
+  "wraps": "",
+  "links": [
+   "Acceso.dc.html",
+   "Contacto.dc.html",
+   "Main.dc.html"
+  ],
+  "size": 18478
+ },
+ {
+  "file": "Error404.dc.html",
+  "title": "Error 404 · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "2 · Panel del anunciante",
+  "states": [],
+  "wraps": "Error.dc.html (tipo=404)",
+  "links": [],
+  "size": 538
+ },
+ {
+  "file": "Error500.dc.html",
+  "title": "Error 500 · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "2 · Panel del anunciante",
+  "states": [],
+  "wraps": "Error.dc.html (tipo=500)",
+  "links": [],
+  "size": 538
+ },
+ {
+  "file": "FichaEmpleo.dc.html",
+  "title": "Ficha de empleo · Premium · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: sitio público",
+  "states": [
+   "estado: publicado, cargando, error, no-disponible",
+   "denuncia: cerrada, abierta, error-validacion, enviando, error-servidor, exito"
+  ],
+  "wraps": "",
+  "links": [
+   "Acceso.dc.html",
+   "ComoFunciona.dc.html",
+   "Contacto.dc.html",
+   "Cookies.dc.html",
+   "CrearCuenta.dc.html",
+   "Empleos.dc.html",
+   "Inmuebles.dc.html",
+   "Main.dc.html",
+   "Notas.dc.html",
+   "PerfilPublico.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Privacidad.dc.html",
+   "Proveedores.dc.html",
+   "ReglasPublicacion.dc.html",
+   "ReportarAviso.dc.html",
+   "SobreNosotros.dc.html",
+   "Terminos.dc.html",
+   "Vehiculos.dc.html"
+  ],
+  "size": 56559
+ },
+ {
+  "file": "FichaInmueble.dc.html",
+  "title": "Ficha de inmueble · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: sitio público",
+  "states": [
+   "estado: publicado, cargando, error, no-disponible",
+   "denuncia: cerrada, abierta, error-validacion, enviando, error-servidor, exito"
+  ],
+  "wraps": "",
+  "links": [
+   "Acceso.dc.html",
+   "ComoFunciona.dc.html",
+   "Contacto.dc.html",
+   "Cookies.dc.html",
+   "CrearCuenta.dc.html",
+   "Empleos.dc.html",
+   "Inmuebles.dc.html",
+   "Main.dc.html",
+   "Notas.dc.html",
+   "PerfilPublico.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Privacidad.dc.html",
+   "Proveedores.dc.html",
+   "ReglasPublicacion.dc.html",
+   "ReportarAviso.dc.html",
+   "SobreNosotros.dc.html",
+   "Terminos.dc.html",
+   "Vehiculos.dc.html"
+  ],
+  "size": 68137
+ },
+ {
+  "file": "FichaNota.dc.html",
+  "title": "Ficha de nota · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: sitio público",
+  "states": [
+   "nota: cv-yacimiento, licencia-profesional, alquilar-anelo, pickup-usada, presupuesto-gasista, diagramas"
+  ],
+  "wraps": "",
+  "links": [
+   "Acceso.dc.html",
+   "ComoFunciona.dc.html",
+   "Contacto.dc.html",
+   "Cookies.dc.html",
+   "CrearCuenta.dc.html",
+   "Empleos.dc.html",
+   "Inmuebles.dc.html",
+   "Main.dc.html",
+   "Notas.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Privacidad.dc.html",
+   "Proveedores.dc.html",
+   "ReglasPublicacion.dc.html",
+   "ReportarAviso.dc.html",
+   "SobreNosotros.dc.html",
+   "Terminos.dc.html",
+   "Vehiculos.dc.html"
+  ],
+  "size": 26645
+ },
+ {
+  "file": "FichaProveedor.dc.html",
+  "title": "Ficha de servicio · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: sitio público",
+  "states": [
+   "servicio: plomero, transporte, nutri",
+   "estado: publicado, cargando, error, no-disponible",
+   "denuncia: cerrada, abierta, error-validacion, enviando, error-servidor, exito"
+  ],
+  "wraps": "",
+  "links": [
+   "Acceso.dc.html",
+   "ComoFunciona.dc.html",
+   "Contacto.dc.html",
+   "Cookies.dc.html",
+   "CrearCuenta.dc.html",
+   "Empleos.dc.html",
+   "Inmuebles.dc.html",
+   "Main.dc.html",
+   "Notas.dc.html",
+   "PerfilPublico.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Privacidad.dc.html",
+   "Proveedores.dc.html",
+   "ReglasPublicacion.dc.html",
+   "ReportarAviso.dc.html",
+   "SobreNosotros.dc.html",
+   "Terminos.dc.html",
+   "Vehiculos.dc.html"
+  ],
+  "size": 56430
+ },
+ {
+  "file": "FichaVehiculo.dc.html",
+  "title": "Ficha de vehículo · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: sitio público",
+  "states": [
+   "vehiculo: hilux, ranger, sprinter, amarok",
+   "estado: publicado, cargando, error, no-disponible",
+   "denuncia: cerrada, abierta, error-validacion, enviando, error-servidor, exito"
+  ],
+  "wraps": "",
+  "links": [
+   "Acceso.dc.html",
+   "ComoFunciona.dc.html",
+   "Contacto.dc.html",
+   "Cookies.dc.html",
+   "CrearCuenta.dc.html",
+   "Empleos.dc.html",
+   "Inmuebles.dc.html",
+   "Main.dc.html",
+   "Notas.dc.html",
+   "PerfilPublico.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Privacidad.dc.html",
+   "Proveedores.dc.html",
+   "ReglasPublicacion.dc.html",
+   "ReportarAviso.dc.html",
+   "SobreNosotros.dc.html",
+   "Terminos.dc.html",
+   "Vehiculos.dc.html"
+  ],
+  "size": 68725
+ },
+ {
+  "file": "ImportarAvisos.dc.html",
+  "title": "Importar avisos · Fase posterior · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "2 · Panel del anunciante",
+  "states": [
+   "estado: inicio, cargando, con-datos, error-validacion, error-servidor, exito"
+  ],
+  "wraps": "",
+  "links": [
+   "Ajustes.dc.html",
+   "AyudaYConsultas.dc.html",
+   "Interesados.dc.html",
+   "Main.dc.html",
+   "MiEmpresa.dc.html",
+   "MisAvisos.dc.html",
+   "Notificaciones.dc.html",
+   "Pagos.dc.html",
+   "Panel.dc.html",
+   "Publicar.dc.html"
+  ],
+  "size": 38909
+ },
+ {
+  "file": "Inmuebles.dc.html",
+  "title": "Inmuebles · Resultados · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: sitio público",
+  "states": [
+   "estado: resultados, filtrado, vacio, cargando, error"
+  ],
+  "wraps": "",
+  "links": [
+   "Acceso.dc.html",
+   "ComoFunciona.dc.html",
+   "Contacto.dc.html",
+   "Cookies.dc.html",
+   "CrearCuenta.dc.html",
+   "Empleos.dc.html",
+   "FichaInmueble.dc.html",
+   "Main.dc.html",
+   "Notas.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Privacidad.dc.html",
+   "Proveedores.dc.html",
+   "ReglasPublicacion.dc.html",
+   "ReportarAviso.dc.html",
+   "SobreNosotros.dc.html",
+   "Terminos.dc.html",
+   "Vehiculos.dc.html"
+  ],
+  "size": 44795
+ },
+ {
+  "file": "Interesados.dc.html",
+  "title": "Interesados · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "2 · Panel del anunciante",
+  "states": [
+   "estado: con-datos, vacio, cargando, error-validacion, error-servidor, exito"
+  ],
+  "wraps": "",
+  "links": [
+   "Ajustes.dc.html",
+   "AyudaYConsultas.dc.html",
+   "Main.dc.html",
+   "MiEmpresa.dc.html",
+   "MisAvisos.dc.html",
+   "Notificaciones.dc.html",
+   "Pagos.dc.html",
+   "Panel.dc.html",
+   "Publicar.dc.html"
+  ],
+  "size": 51873
+ },
+ {
+  "file": "Legal.dc.html",
+  "title": "Componente · Legales (lo usan Términos, Privacidad, Reglas y Cookies)",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: sitio público",
+  "states": [
+   "doc: terminos, privacidad, reglas, cookies"
+  ],
+  "wraps": "",
+  "links": [
+   "Acceso.dc.html",
+   "ComoFunciona.dc.html",
+   "Contacto.dc.html",
+   "Cookies.dc.html",
+   "CrearCuenta.dc.html",
+   "Empleos.dc.html",
+   "Inmuebles.dc.html",
+   "Main.dc.html",
+   "Notas.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Privacidad.dc.html",
+   "Proveedores.dc.html",
+   "ReglasPublicacion.dc.html",
+   "ReportarAviso.dc.html",
+   "SobreNosotros.dc.html",
+   "Terminos.dc.html",
+   "Vehiculos.dc.html"
+  ],
+  "size": 17749
+ },
+ {
+  "file": "LinkActivacionVencido.dc.html",
+  "title": "Link de activación vencido · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "1 · Cuenta",
+  "states": [],
+  "wraps": "Activacion.dc.html (paso=vencido)",
+  "links": [],
+  "size": 566
+ },
+ {
+  "file": "Main.dc.html",
+  "title": "Home · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: sitio público",
+  "states": [],
+  "wraps": "",
+  "links": [
+   "Acceso.dc.html",
+   "ComoFunciona.dc.html",
+   "Contacto.dc.html",
+   "Cookies.dc.html",
+   "CrearCuenta.dc.html",
+   "Empleos.dc.html",
+   "FichaEmpleo.dc.html",
+   "FichaInmueble.dc.html",
+   "FichaNota.dc.html",
+   "FichaProveedor.dc.html",
+   "FichaVehiculo.dc.html",
+   "Inmuebles.dc.html",
+   "Notas.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Privacidad.dc.html",
+   "Proveedores.dc.html",
+   "ReglasPublicacion.dc.html",
+   "ReportarAviso.dc.html",
+   "SobreNosotros.dc.html",
+   "Terminos.dc.html",
+   "Vehiculos.dc.html"
+  ],
+  "size": 86710
+ },
+ {
+  "file": "Mantenimiento.dc.html",
+  "title": "Mantenimiento · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "2 · Panel del anunciante",
+  "states": [],
+  "wraps": "Error.dc.html (tipo=mantenimiento)",
+  "links": [],
+  "size": 552
+ },
+ {
+  "file": "MiEmpresa.dc.html",
+  "title": "Mi empresa · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: panel y publicación",
+  "states": [
+   "tipo: empresa, persona"
+  ],
+  "wraps": "",
+  "links": [
+   "Ajustes.dc.html",
+   "AyudaYConsultas.dc.html",
+   "Interesados.dc.html",
+   "Main.dc.html",
+   "MisAvisos.dc.html",
+   "Notificaciones.dc.html",
+   "Pagos.dc.html",
+   "Panel.dc.html",
+   "PerfilPublico.dc.html"
+  ],
+  "size": 37874
+ },
+ {
+  "file": "MisAvisos.dc.html",
+  "title": "Mis avisos · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "2 · Panel del anunciante",
+  "states": [
+   "estado: con-datos, vacio, cargando, error-servidor, exito"
+  ],
+  "wraps": "",
+  "links": [
+   "Ajustes.dc.html",
+   "AyudaYConsultas.dc.html",
+   "ImportarAvisos.dc.html",
+   "Interesados.dc.html",
+   "Main.dc.html",
+   "MiEmpresa.dc.html",
+   "Notificaciones.dc.html",
+   "Pagos.dc.html",
+   "Panel.dc.html",
+   "Publicar.dc.html",
+   "PublicarTipo.dc.html"
+  ],
+  "size": 68612
+ },
+ {
+  "file": "MobileAcceso.dc.html",
+  "title": "Ingresar · Celular 390",
+  "kind": "Celular 390",
+  "block": "1 · Cuenta",
+  "states": [],
+  "wraps": "Acceso.dc.html",
+  "links": [],
+  "size": 596
+ },
+ {
+  "file": "MobileActivacion.dc.html",
+  "title": "Activar cuenta · Celular 390",
+  "kind": "Celular 390",
+  "block": "1 · Cuenta",
+  "states": [],
+  "wraps": "Activacion.dc.html",
+  "links": [],
+  "size": 606
+ },
+ {
+  "file": "MobileAjustes.dc.html",
+  "title": "Ajustes · Celular 390",
+  "kind": "Celular 390",
+  "block": "1 · Cuenta",
+  "states": [],
+  "wraps": "Ajustes.dc.html",
+  "links": [],
+  "size": 596
+ },
+ {
+  "file": "MobileAvisoPublicado.dc.html",
+  "title": "Aviso publicado · Celular 390",
+  "kind": "Celular 390",
+  "block": "2 · Panel del anunciante",
+  "states": [],
+  "wraps": "AvisoPublicado.dc.html",
+  "links": [],
+  "size": 611
+ },
+ {
+  "file": "MobileAyudaYConsultas.dc.html",
+  "title": "Ayuda y consultas · Celular 390",
+  "kind": "Celular 390",
+  "block": "2 · Panel del anunciante",
+  "states": [],
+  "wraps": "AyudaYConsultas.dc.html",
+  "links": [],
+  "size": 614
+ },
+ {
+  "file": "MobileBOAnunciantes.dc.html",
+  "title": "BO-06 · Anunciantes · Celular 390",
+  "kind": "Celular 390",
+  "block": "3 · BackOffice",
+  "states": [],
+  "wraps": "BOAnunciantes.dc.html",
+  "links": [],
+  "size": 619
+ },
+ {
+  "file": "MobileBOConfiguracion.dc.html",
+  "title": "BO-12 · Configuración · Celular 390",
+  "kind": "Celular 390",
+  "block": "3 · BackOffice",
+  "states": [],
+  "wraps": "BOConfiguracion.dc.html",
+  "links": [],
+  "size": 623
+ },
+ {
+  "file": "MobileBOContacto.dc.html",
+  "title": "BO-08 · Bandeja de contacto · Celular 390",
+  "kind": "Celular 390",
+  "block": "3 · BackOffice",
+  "states": [],
+  "wraps": "BOContacto.dc.html",
+  "links": [],
+  "size": 624
+ },
+ {
+  "file": "MobileBOContactos.dc.html",
+  "title": "BO-05 · Contactos · Celular 390",
+  "kind": "Celular 390",
+  "block": "3 · BackOffice",
+  "states": [],
+  "wraps": "BOContactos.dc.html",
+  "links": [],
+  "size": 615
+ },
+ {
+  "file": "MobileBOLogin.dc.html",
+  "title": "BO-01 · Ingresar · Celular 390",
+  "kind": "Celular 390",
+  "block": "3 · BackOffice",
+  "states": [],
+  "wraps": "BOLogin.dc.html",
+  "links": [],
+  "size": 610
+ },
+ {
+  "file": "MobileBONotaEditor.dc.html",
+  "title": "BO-10 · Editor de notas · Celular 390",
+  "kind": "Celular 390",
+  "block": "3 · BackOffice",
+  "states": [],
+  "wraps": "BONotaEditor.dc.html",
+  "links": [],
+  "size": 622
+ },
+ {
+  "file": "MobileBONotas.dc.html",
+  "title": "BO-09 · Notas · Celular 390",
+  "kind": "Celular 390",
+  "block": "3 · BackOffice",
+  "states": [],
+  "wraps": "BONotas.dc.html",
+  "links": [],
+  "size": 607
+ },
+ {
+  "file": "MobileBOPagos.dc.html",
+  "title": "BO-07 · Pagos recibidos · Celular 390",
+  "kind": "Celular 390",
+  "block": "3 · BackOffice",
+  "states": [],
+  "wraps": "BOPagos.dc.html",
+  "links": [],
+  "size": 617
+ },
+ {
+  "file": "MobileBOPanel.dc.html",
+  "title": "BO-02 · Panel con período · Celular 390",
+  "kind": "Celular 390",
+  "block": "3 · BackOffice",
+  "states": [],
+  "wraps": "BOPanel.dc.html",
+  "links": [],
+  "size": 619
+ },
+ {
+  "file": "MobileBOPublicaciones.dc.html",
+  "title": "BO-03 · Publicaciones · Celular 390",
+  "kind": "Celular 390",
+  "block": "3 · BackOffice",
+  "states": [],
+  "wraps": "BOPublicaciones.dc.html",
+  "links": [],
+  "size": 623
+ },
+ {
+  "file": "MobileBOReportes.dc.html",
+  "title": "BO-04 · Bandeja de reportes · Celular 390",
+  "kind": "Celular 390",
+  "block": "3 · BackOffice",
+  "states": [],
+  "wraps": "BOReportes.dc.html",
+  "links": [],
+  "size": 624
+ },
+ {
+  "file": "MobileBORubros.dc.html",
+  "title": "BO-11 · Rubros y subrubros · Celular 390",
+  "kind": "Celular 390",
+  "block": "3 · BackOffice",
+  "states": [],
+  "wraps": "BORubros.dc.html",
+  "links": [],
+  "size": 621
+ },
+ {
+  "file": "MobileBOUsuarios.dc.html",
+  "title": "BO-13 · Usuarios BO · Celular 390",
+  "kind": "Celular 390",
+  "block": "3 · BackOffice",
+  "states": [],
+  "wraps": "BOUsuarios.dc.html",
+  "links": [],
+  "size": 616
+ },
+ {
+  "file": "MobileComoFunciona.dc.html",
+  "title": "Cómo funciona · Celular 390",
+  "kind": "Celular 390",
+  "block": "0 · Base: sitio público",
+  "states": [],
+  "wraps": "ComoFunciona.dc.html",
+  "links": [],
+  "size": 607
+ },
+ {
+  "file": "MobileContacto.dc.html",
+  "title": "Contacto · Celular 390",
+  "kind": "Celular 390",
+  "block": "0 · Base: sitio público",
+  "states": [],
+  "wraps": "Contacto.dc.html",
+  "links": [],
+  "size": 598
+ },
+ {
+  "file": "MobileCrearCuenta.dc.html",
+  "title": "Crear cuenta · Celular 390",
+  "kind": "Celular 390",
+  "block": "1 · Cuenta",
+  "states": [],
+  "wraps": "CrearCuenta.dc.html",
+  "links": [],
+  "size": 605
+ },
+ {
+  "file": "MobileEmpleos.dc.html",
+  "title": "Empleos · Celular 390",
+  "kind": "Celular 390",
+  "block": "0 · Base: sitio público",
+  "states": [],
+  "wraps": "Empleos.dc.html",
+  "links": [],
+  "size": 596
+ },
+ {
+  "file": "MobileError404.dc.html",
+  "title": "Error 404 · Celular 390",
+  "kind": "Celular 390",
+  "block": "2 · Panel del anunciante",
+  "states": [],
+  "wraps": "Error.dc.html (tipo=404)",
+  "links": [],
+  "size": 607
+ },
+ {
+  "file": "MobileError500.dc.html",
+  "title": "Error 500 · Celular 390",
+  "kind": "Celular 390",
+  "block": "2 · Panel del anunciante",
+  "states": [],
+  "wraps": "Error.dc.html (tipo=500)",
+  "links": [],
+  "size": 607
+ },
+ {
+  "file": "MobileFichaEmpleo.dc.html",
+  "title": "Ficha de empleo · Celular 390",
+  "kind": "Celular 390",
+  "block": "0 · Base: sitio público",
+  "states": [],
+  "wraps": "FichaEmpleo.dc.html",
+  "links": [],
+  "size": 608
+ },
+ {
+  "file": "MobileFichaInmueble.dc.html",
+  "title": "Ficha de inmueble · Celular 390",
+  "kind": "Celular 390",
+  "block": "0 · Base: sitio público",
+  "states": [],
+  "wraps": "FichaInmueble.dc.html",
+  "links": [],
+  "size": 612
+ },
+ {
+  "file": "MobileFichaNota.dc.html",
+  "title": "Ficha de nota · Celular 390",
+  "kind": "Celular 390",
+  "block": "0 · Base: sitio público",
+  "states": [],
+  "wraps": "FichaNota.dc.html",
+  "links": [],
+  "size": 595
+ },
+ {
+  "file": "MobileFichaProveedor.dc.html",
+  "title": "Ficha de servicio · Celular 390",
+  "kind": "Celular 390",
+  "block": "0 · Base: sitio público",
+  "states": [],
+  "wraps": "FichaProveedor.dc.html",
+  "links": [],
+  "size": 614
+ },
+ {
+  "file": "MobileFichaVehiculo.dc.html",
+  "title": "Ficha de vehículo · Celular 390",
+  "kind": "Celular 390",
+  "block": "0 · Base: sitio público",
+  "states": [],
+  "wraps": "FichaVehiculo.dc.html",
+  "links": [],
+  "size": 612
+ },
+ {
+  "file": "MobileImportarAvisos.dc.html",
+  "title": "Importar avisos · Celular 390",
+  "kind": "Celular 390",
+  "block": "2 · Panel del anunciante",
+  "states": [],
+  "wraps": "ImportarAvisos.dc.html",
+  "links": [],
+  "size": 611
+ },
+ {
+  "file": "MobileInmuebles.dc.html",
+  "title": "Inmuebles · Celular 390",
+  "kind": "Celular 390",
+  "block": "0 · Base: sitio público",
+  "states": [],
+  "wraps": "Inmuebles.dc.html",
+  "links": [],
+  "size": 600
+ },
+ {
+  "file": "MobileInteresados.dc.html",
+  "title": "Interesados · Celular 390",
+  "kind": "Celular 390",
+  "block": "2 · Panel del anunciante",
+  "states": [],
+  "wraps": "Interesados.dc.html",
+  "links": [],
+  "size": 604
+ },
+ {
+  "file": "MobileLegal.dc.html",
+  "title": "Legales · Celular 390",
+  "kind": "Celular 390",
+  "block": "0 · Base: sitio público",
+  "states": [],
+  "wraps": "Legal.dc.html",
+  "links": [],
+  "size": 594
+ },
+ {
+  "file": "MobileLinkActivacionVencido.dc.html",
+  "title": "Link de activación vencido · Celular 390",
+  "kind": "Celular 390",
+  "block": "1 · Cuenta",
+  "states": [],
+  "wraps": "Activacion.dc.html (paso=vencido)",
+  "links": [],
+  "size": 633
+ },
+ {
+  "file": "MobileMain.dc.html",
+  "title": "Home · Celular 390",
+  "kind": "Celular 390",
+  "block": "0 · Base: sitio público",
+  "states": [],
+  "wraps": "Main.dc.html",
+  "links": [],
+  "size": 590
+ },
+ {
+  "file": "MobileMantenimiento.dc.html",
+  "title": "Mantenimiento · Celular 390",
+  "kind": "Celular 390",
+  "block": "2 · Panel del anunciante",
+  "states": [],
+  "wraps": "Error.dc.html (tipo=mantenimiento)",
+  "links": [],
+  "size": 621
+ },
+ {
+  "file": "MobileMiEmpresa.dc.html",
+  "title": "Mi empresa · Celular 390",
+  "kind": "Celular 390",
+  "block": "0 · Base: panel y publicación",
+  "states": [],
+  "wraps": "MiEmpresa.dc.html",
+  "links": [],
+  "size": 601
+ },
+ {
+  "file": "MobileMisAvisos.dc.html",
+  "title": "Mis avisos · Celular 390",
+  "kind": "Celular 390",
+  "block": "2 · Panel del anunciante",
+  "states": [],
+  "wraps": "MisAvisos.dc.html",
+  "links": [],
+  "size": 601
+ },
+ {
+  "file": "MobileNotas.dc.html",
+  "title": "Notas · Celular 390",
+  "kind": "Celular 390",
+  "block": "0 · Base: sitio público",
+  "states": [],
+  "wraps": "Notas.dc.html",
+  "links": [],
+  "size": 592
+ },
+ {
+  "file": "MobileNotificaciones.dc.html",
+  "title": "Notificaciones · Celular 390",
+  "kind": "Celular 390",
+  "block": "2 · Panel del anunciante",
+  "states": [],
+  "wraps": "Notificaciones.dc.html",
+  "links": [],
+  "size": 610
+ },
+ {
+  "file": "MobilePagoResultado.dc.html",
+  "title": "Resultado del pago · Celular 390",
+  "kind": "Celular 390",
+  "block": "2 · Panel del anunciante",
+  "states": [],
+  "wraps": "PagoResultado.dc.html",
+  "links": [],
+  "size": 613
+ },
+ {
+  "file": "MobilePagos.dc.html",
+  "title": "Pagos · Celular 390",
+  "kind": "Celular 390",
+  "block": "2 · Panel del anunciante",
+  "states": [],
+  "wraps": "Pagos.dc.html",
+  "links": [],
+  "size": 592
+ },
+ {
+  "file": "MobilePanel.dc.html",
+  "title": "Panel de control · Celular 390",
+  "kind": "Celular 390",
+  "block": "0 · Base: panel y publicación",
+  "states": [],
+  "wraps": "Panel.dc.html",
+  "links": [],
+  "size": 603
+ },
+ {
+  "file": "MobilePerfilPublico.dc.html",
+  "title": "Perfil público · Celular 390",
+  "kind": "Celular 390",
+  "block": "0 · Base: sitio público",
+  "states": [],
+  "wraps": "PerfilPublico.dc.html",
+  "links": [],
+  "size": 609
+ },
+ {
+  "file": "MobilePreguntasFrecuentes.dc.html",
+  "title": "Preguntas frecuentes · Celular 390",
+  "kind": "Celular 390",
+  "block": "0 · Base: sitio público",
+  "states": [],
+  "wraps": "PreguntasFrecuentes.dc.html",
+  "links": [],
+  "size": 621
+ },
+ {
+  "file": "MobileProveedores.dc.html",
+  "title": "Servicios · Celular 390",
+  "kind": "Celular 390",
+  "block": "0 · Base: sitio público",
+  "states": [],
+  "wraps": "Proveedores.dc.html",
+  "links": [],
+  "size": 604
+ },
+ {
+  "file": "MobilePublicar.dc.html",
+  "title": "Publicar · Celular 390",
+  "kind": "Celular 390",
+  "block": "0 · Base: panel y publicación",
+  "states": [],
+  "wraps": "Publicar.dc.html",
+  "links": [],
+  "size": 607
+ },
+ {
+  "file": "MobilePublicarEmpleo.dc.html",
+  "title": "Cargar empleo · Celular 390",
+  "kind": "Celular 390",
+  "block": "0 · Base: panel y publicación",
+  "states": [],
+  "wraps": "PublicarEmpleo.dc.html",
+  "links": [],
+  "size": 609
+ },
+ {
+  "file": "MobilePublicarInmueble.dc.html",
+  "title": "Cargar inmueble · Celular 390",
+  "kind": "Celular 390",
+  "block": "0 · Base: panel y publicación",
+  "states": [],
+  "wraps": "PublicarInmueble.dc.html",
+  "links": [],
+  "size": 613
+ },
+ {
+  "file": "MobilePublicarRevisar.dc.html",
+  "title": "Revisar y publicar · Celular 390",
+  "kind": "Celular 390",
+  "block": "0 · Base: panel y publicación",
+  "states": [],
+  "wraps": "PublicarRevisar.dc.html",
+  "links": [],
+  "size": 615
+ },
+ {
+  "file": "MobilePublicarServicio.dc.html",
+  "title": "Publicar servicio · Celular 390",
+  "kind": "Celular 390",
+  "block": "0 · Base: panel y publicación",
+  "states": [],
+  "wraps": "PublicarServicio.dc.html",
+  "links": [],
+  "size": 615
+ },
+ {
+  "file": "MobilePublicarTipo.dc.html",
+  "title": "Tipo de aviso · Celular 390",
+  "kind": "Celular 390",
+  "block": "0 · Base: panel y publicación",
+  "states": [],
+  "wraps": "PublicarTipo.dc.html",
+  "links": [],
+  "size": 607
+ },
+ {
+  "file": "MobilePublicarVehiculo.dc.html",
+  "title": "Cargar vehículo · Celular 390",
+  "kind": "Celular 390",
+  "block": "0 · Base: panel y publicación",
+  "states": [],
+  "wraps": "PublicarVehiculo.dc.html",
+  "links": [],
+  "size": 613
+ },
+ {
+  "file": "MobileRecuperarContrasena.dc.html",
+  "title": "Recuperar contraseña · Celular 390",
+  "kind": "Celular 390",
+  "block": "1 · Cuenta",
+  "states": [],
+  "wraps": "RecuperarContrasena.dc.html",
+  "links": [],
+  "size": 621
+ },
+ {
+  "file": "MobileReportarAviso.dc.html",
+  "title": "Reportar un aviso · Celular 390",
+  "kind": "Celular 390",
+  "block": "0 · Base: sitio público",
+  "states": [],
+  "wraps": "ReportarAviso.dc.html",
+  "links": [],
+  "size": 612
+ },
+ {
+  "file": "MobileSesionExpirada.dc.html",
+  "title": "Sesión expirada · Celular 390",
+  "kind": "Celular 390",
+  "block": "2 · Panel del anunciante",
+  "states": [],
+  "wraps": "Error.dc.html (tipo=sesion-expirada)",
+  "links": [],
+  "size": 625
+ },
+ {
+  "file": "MobileSobreNosotros.dc.html",
+  "title": "Sobre vacamuerta.co · Celular 390",
+  "kind": "Celular 390",
+  "block": "0 · Base: sitio público",
+  "states": [],
+  "wraps": "SobreNosotros.dc.html",
+  "links": [],
+  "size": 614
+ },
+ {
+  "file": "MobileVehiculos.dc.html",
+  "title": "Vehículos · Celular 390",
+  "kind": "Celular 390",
+  "block": "0 · Base: sitio público",
+  "states": [],
+  "wraps": "Vehiculos.dc.html",
+  "links": [],
+  "size": 600
+ },
+ {
+  "file": "Notas.dc.html",
+  "title": "Notas · Listado · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: sitio público",
+  "states": [],
+  "wraps": "",
+  "links": [
+   "Acceso.dc.html",
+   "ComoFunciona.dc.html",
+   "Contacto.dc.html",
+   "Cookies.dc.html",
+   "CrearCuenta.dc.html",
+   "Empleos.dc.html",
+   "FichaNota.dc.html",
+   "Inmuebles.dc.html",
+   "Main.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Privacidad.dc.html",
+   "Proveedores.dc.html",
+   "ReglasPublicacion.dc.html",
+   "ReportarAviso.dc.html",
+   "SobreNosotros.dc.html",
+   "Terminos.dc.html",
+   "Vehiculos.dc.html"
+  ],
+  "size": 25836
+ },
+ {
+  "file": "Notificaciones.dc.html",
+  "title": "Notificaciones · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "2 · Panel del anunciante",
+  "states": [
+   "estado: con-datos, vacio, cargando, error-servidor, exito"
+  ],
+  "wraps": "",
+  "links": [
+   "Ajustes.dc.html",
+   "AyudaYConsultas.dc.html",
+   "Interesados.dc.html",
+   "Main.dc.html",
+   "MiEmpresa.dc.html",
+   "MisAvisos.dc.html",
+   "Pagos.dc.html",
+   "Panel.dc.html",
+   "Publicar.dc.html"
+  ],
+  "size": 40569
+ },
+ {
+  "file": "PagoResultado.dc.html",
+  "title": "Resultado del pago (Mercado Pago) · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "2 · Panel del anunciante",
+  "states": [
+   "resultado: aprobado, pendiente, rechazado, cargando, error-servidor, sin-datos"
+  ],
+  "wraps": "",
+  "links": [
+   "AyudaYConsultas.dc.html",
+   "FichaEmpleo.dc.html",
+   "Main.dc.html",
+   "MisAvisos.dc.html",
+   "Pagos.dc.html",
+   "PublicarTipo.dc.html"
+  ],
+  "size": 27383
+ },
+ {
+  "file": "Pagos.dc.html",
+  "title": "Pagos · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "2 · Panel del anunciante",
+  "states": [
+   "estado: con-datos, vacio, cargando, error-servidor, exito"
+  ],
+  "wraps": "",
+  "links": [
+   "Ajustes.dc.html",
+   "AyudaYConsultas.dc.html",
+   "Interesados.dc.html",
+   "Main.dc.html",
+   "MiEmpresa.dc.html",
+   "MisAvisos.dc.html",
+   "Notificaciones.dc.html",
+   "Panel.dc.html",
+   "Publicar.dc.html"
+  ],
+  "size": 41108
+ },
+ {
+  "file": "Panel.dc.html",
+  "title": "Panel de control · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: panel y publicación",
+  "states": [],
+  "wraps": "",
+  "links": [
+   "Ajustes.dc.html",
+   "AyudaYConsultas.dc.html",
+   "Interesados.dc.html",
+   "Main.dc.html",
+   "MiEmpresa.dc.html",
+   "MisAvisos.dc.html",
+   "Notificaciones.dc.html",
+   "Pagos.dc.html",
+   "Publicar.dc.html",
+   "PublicarRevisar.dc.html"
+  ],
+  "size": 39579
+ },
+ {
+  "file": "PerfilPublico.dc.html",
+  "title": "Perfil público de empresa · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: sitio público",
+  "states": [],
+  "wraps": "",
+  "links": [
+   "Acceso.dc.html",
+   "ComoFunciona.dc.html",
+   "Contacto.dc.html",
+   "Cookies.dc.html",
+   "CrearCuenta.dc.html",
+   "Empleos.dc.html",
+   "FichaProveedor.dc.html",
+   "Inmuebles.dc.html",
+   "Main.dc.html",
+   "Notas.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Privacidad.dc.html",
+   "Proveedores.dc.html",
+   "ReglasPublicacion.dc.html",
+   "ReportarAviso.dc.html",
+   "SobreNosotros.dc.html",
+   "Terminos.dc.html",
+   "Vehiculos.dc.html"
+  ],
+  "size": 42999
+ },
+ {
+  "file": "PreguntasFrecuentes.dc.html",
+  "title": "Preguntas frecuentes · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: sitio público",
+  "states": [],
+  "wraps": "",
+  "links": [
+   "Acceso.dc.html",
+   "ComoFunciona.dc.html",
+   "Contacto.dc.html",
+   "Cookies.dc.html",
+   "CrearCuenta.dc.html",
+   "Empleos.dc.html",
+   "FichaNota.dc.html",
+   "Inmuebles.dc.html",
+   "Main.dc.html",
+   "Notas.dc.html",
+   "Privacidad.dc.html",
+   "Proveedores.dc.html",
+   "ReglasPublicacion.dc.html",
+   "ReportarAviso.dc.html",
+   "SobreNosotros.dc.html",
+   "Terminos.dc.html",
+   "Vehiculos.dc.html"
+  ],
+  "size": 41703
+ },
+ {
+  "file": "Privacidad.dc.html",
+  "title": "Privacidad · Borrador · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: sitio público",
+  "states": [],
+  "wraps": "Legal.dc.html (doc=privacidad)",
+  "links": [],
+  "size": 559
+ },
+ {
+  "file": "PrototipoPremium.dc.html",
+  "title": "Prototipo · Tarjeta Premium (3 variantes)",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: sitio público",
+  "states": [],
+  "wraps": "",
+  "links": [
+   "FichaEmpleo.dc.html",
+   "FichaInmueble.dc.html"
+  ],
+  "size": 17750
+ },
+ {
+  "file": "Proveedores.dc.html",
+  "title": "Servicios · Resultados · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: sitio público",
+  "states": [
+   "estado: resultados, filtrado, vacio, cargando, error"
+  ],
+  "wraps": "",
+  "links": [
+   "Acceso.dc.html",
+   "ComoFunciona.dc.html",
+   "Contacto.dc.html",
+   "Cookies.dc.html",
+   "CrearCuenta.dc.html",
+   "Empleos.dc.html",
+   "FichaProveedor.dc.html",
+   "Inmuebles.dc.html",
+   "Main.dc.html",
+   "Notas.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Privacidad.dc.html",
+   "ReglasPublicacion.dc.html",
+   "ReportarAviso.dc.html",
+   "SobreNosotros.dc.html",
+   "Terminos.dc.html",
+   "Vehiculos.dc.html"
+  ],
+  "size": 52417
+ },
+ {
+  "file": "Publicar.dc.html",
+  "title": "Publicar · Elegir categoría · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: panel y publicación",
+  "states": [],
+  "wraps": "",
+  "links": [
+   "Main.dc.html",
+   "MiEmpresa.dc.html",
+   "Panel.dc.html",
+   "PreguntasFrecuentes.dc.html"
+  ],
+  "size": 31102
+ },
+ {
+  "file": "PublicarEmpleo.dc.html",
+  "title": "Publicar · Cargar empleo · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: panel y publicación",
+  "states": [
+   "estado: normal, cargando, error"
+  ],
+  "wraps": "",
+  "links": [
+   "Main.dc.html",
+   "MiEmpresa.dc.html",
+   "Panel.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Publicar.dc.html",
+   "PublicarTipo.dc.html"
+  ],
+  "size": 51520
+ },
+ {
+  "file": "PublicarInmueble.dc.html",
+  "title": "Publicar · Cargar inmueble · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: panel y publicación",
+  "states": [
+   "estado: normal, cargando, error"
+  ],
+  "wraps": "",
+  "links": [
+   "Main.dc.html",
+   "MiEmpresa.dc.html",
+   "Panel.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Publicar.dc.html",
+   "PublicarTipo.dc.html"
+  ],
+  "size": 61194
+ },
+ {
+  "file": "PublicarRevisar.dc.html",
+  "title": "Publicar · Revisar y publicar · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: panel y publicación",
+  "states": [
+   "tipo: simple, destacado, premium",
+   "resultado: revisar, error-validacion, error-servidor, redirigiendo, checkout, publicado, pago-aprobado, pago-pendiente, pago-rechazado"
+  ],
+  "wraps": "",
+  "links": [
+   "FichaEmpleo.dc.html",
+   "Main.dc.html",
+   "MiEmpresa.dc.html",
+   "Panel.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Publicar.dc.html",
+   "PublicarEmpleo.dc.html",
+   "PublicarTipo.dc.html",
+   "ReglasPublicacion.dc.html"
+  ],
+  "size": 48943
+ },
+ {
+  "file": "PublicarServicio.dc.html",
+  "title": "Publicar · Servicio · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: panel y publicación",
+  "states": [
+   "estado: normal, cargando, error"
+  ],
+  "wraps": "",
+  "links": [
+   "Main.dc.html",
+   "MiEmpresa.dc.html",
+   "Panel.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Publicar.dc.html",
+   "PublicarTipo.dc.html"
+  ],
+  "size": 51652
+ },
+ {
+  "file": "PublicarTipo.dc.html",
+  "title": "Publicar · Tipo de aviso · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: panel y publicación",
+  "states": [
+   "tipo: simple, destacado, premium"
+  ],
+  "wraps": "",
+  "links": [
+   "Main.dc.html",
+   "MiEmpresa.dc.html",
+   "Panel.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Publicar.dc.html",
+   "PublicarEmpleo.dc.html",
+   "PublicarRevisar.dc.html"
+  ],
+  "size": 31542
+ },
+ {
+  "file": "PublicarVehiculo.dc.html",
+  "title": "Publicar · Cargar vehículo · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: panel y publicación",
+  "states": [
+   "estado: normal, cargando, error"
+  ],
+  "wraps": "",
+  "links": [
+   "Main.dc.html",
+   "MiEmpresa.dc.html",
+   "Panel.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Publicar.dc.html",
+   "PublicarTipo.dc.html"
+  ],
+  "size": 57284
+ },
+ {
+  "file": "RecuperarContrasena.dc.html",
+  "title": "Recuperar contraseña · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "1 · Cuenta",
+  "states": [
+   "vista: pedir, pedir-error-validacion, pedir-cargando, pedir-error-servidor, enviado, nueva, nueva-error-validacion, nueva-cargando, nueva-error-servidor, vencido, exito"
+  ],
+  "wraps": "",
+  "links": [
+   "Acceso.dc.html",
+   "Contacto.dc.html",
+   "EmailRecuperarContrasena.dc.html",
+   "Main.dc.html"
+  ],
+  "size": 31740
+ },
+ {
+  "file": "ReglasPublicacion.dc.html",
+  "title": "Reglas de publicación · Borrador · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: sitio público",
+  "states": [],
+  "wraps": "Legal.dc.html (doc=reglas)",
+  "links": [],
+  "size": 554
+ },
+ {
+  "file": "ReportarAviso.dc.html",
+  "title": "Reportar un aviso · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: sitio público",
+  "states": [],
+  "wraps": "",
+  "links": [
+   "Acceso.dc.html",
+   "ComoFunciona.dc.html",
+   "Contacto.dc.html",
+   "Cookies.dc.html",
+   "CrearCuenta.dc.html",
+   "Empleos.dc.html",
+   "FichaInmueble.dc.html",
+   "Inmuebles.dc.html",
+   "Main.dc.html",
+   "Notas.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Privacidad.dc.html",
+   "Proveedores.dc.html",
+   "ReglasPublicacion.dc.html",
+   "SobreNosotros.dc.html",
+   "Terminos.dc.html",
+   "Vehiculos.dc.html"
+  ],
+  "size": 19295
+ },
+ {
+  "file": "SesionExpirada.dc.html",
+  "title": "Sesión expirada · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "2 · Panel del anunciante",
+  "states": [],
+  "wraps": "Error.dc.html (tipo=sesion-expirada)",
+  "links": [],
+  "size": 556
+ },
+ {
+  "file": "SobreNosotros.dc.html",
+  "title": "Sobre vacamuerta.co · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: sitio público",
+  "states": [],
+  "wraps": "",
+  "links": [
+   "Acceso.dc.html",
+   "ComoFunciona.dc.html",
+   "Contacto.dc.html",
+   "Cookies.dc.html",
+   "CrearCuenta.dc.html",
+   "Empleos.dc.html",
+   "Inmuebles.dc.html",
+   "Main.dc.html",
+   "Notas.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Privacidad.dc.html",
+   "Proveedores.dc.html",
+   "ReglasPublicacion.dc.html",
+   "ReportarAviso.dc.html",
+   "Terminos.dc.html",
+   "Vehiculos.dc.html"
+  ],
+  "size": 17453
+ },
+ {
+  "file": "Terminos.dc.html",
+  "title": "Términos · Borrador · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: sitio público",
+  "states": [],
+  "wraps": "Legal.dc.html (doc=terminos)",
+  "links": [],
+  "size": 557
+ },
+ {
+  "file": "Vehiculos.dc.html",
+  "title": "Vehículos · Resultados · Desktop 1440",
+  "kind": "Desktop 1440",
+  "block": "0 · Base: sitio público",
+  "states": [
+   "estado: resultados, filtrado, vacio, cargando, error"
+  ],
+  "wraps": "",
+  "links": [
+   "Acceso.dc.html",
+   "ComoFunciona.dc.html",
+   "Contacto.dc.html",
+   "Cookies.dc.html",
+   "CrearCuenta.dc.html",
+   "Empleos.dc.html",
+   "FichaVehiculo.dc.html",
+   "Inmuebles.dc.html",
+   "Main.dc.html",
+   "Notas.dc.html",
+   "PreguntasFrecuentes.dc.html",
+   "Privacidad.dc.html",
+   "Proveedores.dc.html",
+   "ReglasPublicacion.dc.html",
+   "ReportarAviso.dc.html",
+   "SobreNosotros.dc.html",
+   "Terminos.dc.html"
+  ],
+  "size": 59883
+ }
+]

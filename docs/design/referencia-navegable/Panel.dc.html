@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>vacamuerta.co · Panel de control</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Public+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0b555f}a:hover{color:#042f34}
+.vm *{box-sizing:border-box}
+.vm h1,.vm h2,.vm h3,.vm p{margin:0}
+.vm .num{font-variant-numeric:tabular-nums}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vm a:focus-visible,.vm button:focus-visible,.vm input:focus-visible,.vm select:focus-visible{outline:2px solid #fdc732;outline-offset:2px}
+.vm .navl{color:#ffffff;text-decoration:none;opacity:.86}
+.vm .navl:hover{opacity:1;color:#ffffff;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#fdc732}
+.vm .btn-y{transition:background .15s}
+.vm .btn-y:hover{background:#ffd75a !important}
+.vm .btn-d:hover{background:#0b555f !important}
+.vm .btn-g:hover{background:#042f34 !important;color:#ffffff !important}
+.vm .card{transition:box-shadow .18s, transform .18s}
+.vm .card:hover{box-shadow:0 10px 32px rgba(4,47,52,.12) !important;transform:translateY(-1px)}
+.vm .card{position:relative;cursor:pointer}
+.vm .stretch::after{content:"";position:absolute;inset:0;border-radius:12px;z-index:1}
+.vm .lift{position:relative;z-index:2}
+.vm .ttl{color:#042f34;text-decoration:none}
+.vm .ttl:hover{text-decoration:underline;text-underline-offset:3px}
+.vm .lnk{color:#0b555f;font-weight:600}
+.vm .lnk:hover{color:#042f34}
+.vm .flink{color:#41565e;text-decoration:none}
+.vm .flink:hover{color:#042f34;text-decoration:underline}
+.vm .hero-bg{background-color:#042f34;background-image:url(./assets/c1b67d2e0cdeb9f0f9115ce139cd7e0a.jpg);background-size:cover;background-position:center 64%}
+.vm .hero-txt{text-shadow:0 2px 18px rgba(2,24,27,.45)}
+.vm .opt{display:flex;align-items:center;gap:10px;min-height:32px;font-size:14px;color:#16232b;cursor:pointer}
+.vm .opt input{width:18px;height:18px;margin:0;accent-color:#042f34;flex:0 0 auto}
+.vm .btn-l:hover{background:#e4eef0 !important}
+.vm textarea:focus-visible{outline:2px solid #fdc732;outline-offset:2px}
+.vm .save:hover{background:#e4eef0 !important}
+@container (max-width:1100px){.vm .provrow{grid-template-columns:72px minmax(0,1fr) !important}.vm .provside{grid-column:1 / -1;flex-direction:row !important;flex-wrap:wrap}.vm .provside > *{flex:1 1 160px}.vm .g3{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .ubi{grid-template-columns:minmax(0,1fr) !important}.vm .proprow{grid-template-columns:200px minmax(0,1fr) !important}.vm .propside{grid-column:1 / -1;flex-direction:row !important;align-items:center !important;justify-content:space-between}.vm .g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .jobrow{grid-template-columns:56px minmax(0,1fr) !important}.vm .jobside{grid-column:1 / -1;flex-direction:row !important;align-items:center !important;justify-content:space-between}}
+@container (max-width:700px){.vm .g2{grid-template-columns:minmax(0,1fr) !important}.vm .g3{grid-template-columns:minmax(0,1fr) !important}.vm .gal{grid-template-columns:minmax(0,1fr) !important;grid-template-rows:240px !important}.vm .gal > div:not(:first-child){display:none !important}.vm .proprow{grid-template-columns:minmax(0,1fr) !important}.vm .g4{grid-template-columns:minmax(0,1fr) !important}.vm .nav-links{display:none !important}.vm .srch{flex-direction:column !important;align-items:stretch !important}.vm .h1{font-size:32px !important}}
+.vm{container-type:inline-size}
+.vm .only-mob{display:none !important}
+.vm .mnav{position:relative}
+.vm .mnav summary{list-style:none;cursor:pointer}
+.vm .mnav summary::-webkit-details-marker{display:none}
+.vm .mnav-panel{position:absolute;right:0;top:54px;z-index:40;min-width:260px;background:#042f34;border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px;display:flex;flex-direction:column;box-shadow:0 18px 48px rgba(0,0,0,.35)}
+.vm .mnav-panel a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:8px;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px}
+.vm .mnav-panel a:hover{background:#0b555f}
+@container (max-width:860px){
+.vm .nav-links,.vm .hide-tab{display:none !important}
+.vm .only-mob{display:block !important}
+.vm .filters{display:none !important;max-width:none !important;flex-basis:100% !important}
+.vm .filters.open{display:flex !important}
+.vm aside[style*="sticky"]{position:static !important;max-width:none !important;flex-basis:100% !important}
+.vm .hdr-r{gap:10px !important}
+}
+@container (max-width:700px){
+.vm .hide-mob{display:none !important}
+.vm .logo{font-size:20px !important}
+.vm .srch{flex-direction:column !important;align-items:stretch !important}
+.vm .srch > *{flex:0 0 auto !important;width:100% !important}
+.vm .h1{font-size:30px !important}
+.vm [style*="justify-content: space-between"]{flex-wrap:wrap}
+.vm [style*="max-width: 1268px"]{padding-left:16px !important;padding-right:16px !important}
+.vm .pad-mob{padding:32px 22px !important}
+.vm .tabs{overflow-x:auto;flex-wrap:nowrap}
+.vm .tabs > *{flex:0 0 auto}
+.vm #inicio{padding:48px 0 56px !important}
+.vm dl.g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.vm dl.g4 > div{border-right:0 !important;border-bottom:1px solid #d5e2e5}
+.vm .jobrow,.vm .proprow,.vm .provrow{padding:16px !important;gap:14px !important}
+.vm .provrow > span:first-child{width:56px !important;height:56px !important;font-size:19px !important}
+.vm .provrow{grid-template-columns:56px minmax(0,1fr) !important}
+}
+.vm .umenu{position:relative}
+.vm .umenu summary{list-style:none}
+.vm .umenu summary::-webkit-details-marker{display:none}
+.vm .umenu .mnav-panel{top:54px}
+@container (max-width:860px){
+.vm .brand{flex-basis:100% !important}
+.vm .brand-in{padding:32px 20px !important}
+.vm .brand-list{display:none !important}
+.vm .split{min-height:0 !important}
+}
+@container (max-width:700px){
+.vm .brand .h1{font-size:26px !important}
+.vm main{padding-top:28px !important}
+}
+.vm .pnav:hover{background:rgba(255,255,255,.08)}
+.vm .pnav.on:hover{background:#b3f0d9}
+@container (max-width:1100px){.vm .pcols{grid-template-columns:minmax(0,1fr) !important}}
+@container (max-width:860px){.vm .side{display:none !important}.vm .pmain{padding:24px 16px 48px !important}.vm .shell{min-height:0 !important}}
+@container (max-width:700px){.vm .pmain .g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .pmain .num[style*="font-size: 34px"]{font-size:26px !important}}
+</style>
+</helmet>
+<div class="vm" style="width: 100%; min-height: 100%; font-family: 'Public Sans', system-ui, sans-serif; color: #16232b; background: #e4eef0">
+<div class="demo-flag" role="note" style="background: #fdc732; color: #16232b; padding: 7px 16px; font-size: 13px; line-height: 1.4; text-align: center"><strong>Datos de ejemplo.</strong> Avisos, empresas, personas y cifras de esta pantalla son ilustrativos.</div>
+<div class="shell" style="display: flex; align-items: stretch; min-height: 1180px">
+
+<!-- BARRA LATERAL -->
+<aside class="side" aria-label="Menú de la cuenta" style="flex: 0 0 264px; background: #042f34; color: #ffffff; display: flex; flex-direction: column; padding: 24px 16px">
+<a href="Main.dc.html" class="logo" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; color: #ffffff; text-decoration: none; padding: 0 8px">vacamuerta<span style="color: #fdc732">.co</span></a>
+<p style="font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #b3f0d9; padding: 4px 8px 0">Cuenta de anunciante</p>
+<div style="margin-top: 20px; display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: rgba(255,255,255,.07)">
+<span aria-hidden="true" style="flex: 0 0 40px; height: 40px; border-radius: 50%; background: #b3f0d9; color: #042f34; font-family: Archivo, sans-serif; font-weight: 800; font-size: 15px; display: inline-flex; align-items: center; justify-content: center">MQ</span>
+<div style="min-width: 0"><p style="font-size: 15px; font-weight: 700">Mariela Quiroga</p><p style="font-size: 13px; color: rgba(255,255,255,.82)">Logística del Sur</p></div>
+</div>
+<nav aria-label="Secciones de la cuenta" style="margin-top: 20px; display: flex; flex-direction: column; gap: 4px">
+<a href="Panel.dc.html" aria-current="page" class="pnav on" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; background: #b3f0d9; color: #042f34;"><span style="display: inline-flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V14M10 20V9M16 20V4M2 20h20"></path></svg>Panel de control</span></a>
+<a href="MisAvisos.dc.html" class="pnav" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; color: #ffffff;"><span style="display: inline-flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M8 9h8M8 13h8M8 17h5"></path></svg>Mis avisos</span><span class="num" style="min-width: 24px; height: 22px; padding: 0 7px; border-radius: 999px; background: #fdc732; color: #16232b; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">10</span></a>
+<a href="Interesados.dc.html" class="pnav" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; color: #ffffff;"><span style="display: inline-flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>Interesados</span><span class="num" style="min-width: 24px; height: 22px; padding: 0 7px; border-radius: 999px; background: #fdc732; color: #16232b; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">7</span></a>
+<a href="MiEmpresa.dc.html" class="pnav" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; color: #ffffff;"><span style="display: inline-flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Mi empresa</span></a>
+<a href="Pagos.dc.html" class="pnav" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; color: #ffffff;"><span style="display: inline-flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M3 10h18"></path></svg>Pagos</span><span class="num" style="min-width: 24px; height: 22px; padding: 0 7px; border-radius: 999px; background: #fdc732; color: #16232b; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">1</span></a>
+<a href="Ajustes.dc.html" class="pnav" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; color: #ffffff;"><span style="display: inline-flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"></path></svg>Ajustes</span></a>
+<a href="AyudaYConsultas.dc.html" class="pnav" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; color: #ffffff;"><span style="display: inline-flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 0 1 4.6 1.3c0 1.7-2.1 2.2-2.1 3.7M12 17h.01"></path></svg>Ayuda y consultas</span></a>
+</nav>
+<div style="margin-top: auto; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.14); display: flex; flex-direction: column; gap: 4px">
+<a href="Main.dc.html" class="pnav" style="min-height: 44px; display: flex; align-items: center; gap: 12px; padding: 0 12px; border-radius: 8px; color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path></svg>Ver el sitio</a>
+<a href="Main.dc.html" class="pnav" style="min-height: 44px; display: flex; align-items: center; gap: 12px; padding: 0 12px; border-radius: 8px; color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg>Cerrar sesión</a>
+</div>
+</aside>
+
+<!-- CONTENIDO -->
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column">
+
+<!-- BARRA SUPERIOR EN CELULAR -->
+<header class="only-mob" style="background: #042f34">
+<div style="height: 64px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: nowrap">
+<a href="Main.dc.html" class="logo" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px; color: #ffffff; text-decoration: none">vacamuerta<span style="color: #fdc732">.co</span></a>
+<details class="mnav">
+<summary aria-label="Abrir menú de la cuenta" style="width: 44px; height: 44px; border-radius: 8px; border: 1px solid rgba(255,255,255,.35); color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
+<nav class="mnav-panel" aria-label="Secciones de la cuenta">
+<a href="Panel.dc.html">Panel de control</a><a href="MisAvisos.dc.html">Mis avisos (10)</a><a href="Interesados.dc.html">Interesados (7)</a><a href="MiEmpresa.dc.html">Mi empresa</a><a href="Pagos.dc.html">Pagos (1)</a><a href="Notificaciones.dc.html">Notificaciones (4)</a><a href="Ajustes.dc.html">Ajustes</a><a href="AyudaYConsultas.dc.html">Ayuda y consultas</a>
+<a href="Main.dc.html" style="border-top: 1px solid rgba(255,255,255,.14); border-radius: 0; margin-top: 4px">Ver el sitio</a><a href="Main.dc.html">Cerrar sesión</a>
+</nav>
+</details>
+</div>
+</header>
+
+<main class="pmain" style="padding: 32px 32px 56px; display: flex; flex-direction: column; gap: 24px; max-width: 1180px; width: 100%">
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div>
+<h1 class="h1" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 38px; letter-spacing: -0.02em">Hola, Mariela</h1>
+<p style="font-size: 16px; color: #41565e; margin-top: 4px">Este es el resumen de tus avisos, interesados y pagos.</p>
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="position: relative">
+<button type="button" onClick="{{bellToggle}}" aria-expanded="{{bellExp}}" aria-controls="notif-pop" aria-label="{{bellLabel}}" style="position: relative; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #b9cdd2; background: #ffffff; color: #042f34; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><sc-if value="{{bellHas}}" hint-placeholder-val="{{ true }}"><span class="num" style="position: absolute; top: -4px; right: -4px; min-width: 22px; height: 22px; border-radius: 999px; background: #a3261b; color: #ffffff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; border: 2px solid #e4eef0">{{bellCount}}</span></sc-if></button>
+<sc-if value="{{bellOpen}}" hint-placeholder-val="{{ false }}">
+<div id="notif-pop" role="region" aria-label="Notificaciones" style="position: absolute; top: 58px; right: 0; z-index: 60; width: 380px; max-width: calc(100vw - 32px); background: #ffffff; border: 1px solid #d5e2e5; border-radius: 12px; box-shadow: 0 16px 48px rgba(4,47,52,.22); overflow: hidden; text-align: left">
+<div style="padding: 12px 16px; border-bottom: 1px solid #d5e2e5; display: flex; align-items: center; justify-content: space-between; gap: 8px"><p style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 17px; margin: 0">Notificaciones</p><sc-if value="{{bellHas}}" hint-placeholder-val="{{ true }}"><button type="button" class="linkbtn" onClick="{{bellReadAll}}">Marcar todas como leídas</button></sc-if></div>
+<ul style="list-style: none; margin: 0; padding: 0; max-height: 360px; overflow-y: auto">
+<sc-for list="{{bellItems}}" as="n" hint-placeholder-count="5"><li style="border-bottom: 1px solid #eef3f4"><a href="{{n.href}}" onClick="{{n.read}}" style="display: flex; gap: 12px; padding: 12px 16px; text-decoration: none; color: #16232b; {{n.bg}}"><span aria-hidden="true" style="{{n.icon}}">{{n.mark}}</span><span style="min-width: 0; flex: 1"><span style="display: block; font-size: 14px; line-height: 1.4; font-weight: {{n.weight}}">{{n.text}}</span><span class="num" style="display: block; font-size: 12px; color: #41565e; margin-top: 2px">{{n.when}}</span></span><sc-if value="{{n.unread}}" hint-placeholder-val="{{ true }}"><span style="flex: 0 0 10px; height: 10px; border-radius: 50%; background: #0b555f; margin-top: 6px"><span class="sr">Sin leer</span></span></sc-if></a></li></sc-for>
+</ul>
+<a href="Notificaciones.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 48px; font-size: 15px; font-weight: 700; color: #0b555f; text-decoration: none; background: #f4f8f9">Ver todas las notificaciones</a>
+</div>
+</sc-if>
+</div>
+<a class="btn-y" href="Publicar.dc.html" style="height: 48px; display: inline-flex; align-items: center; gap: 8px; padding: 0 20px; border-radius: 8px; background: #fdc732; color: #16232b; font-weight: 700; font-size: 15px; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Publicar aviso</a>
+</div>
+</div>
+
+<!-- KPIs -->
+<section aria-label="Resumen" class="g4" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<a class="card" href="MisAvisos.dc.html" style="display: flex; flex-direction: column; gap: 6px; padding: 20px; border-radius: 12px; background: #ffffff; border: 1px solid #d5e2e5; text-decoration: none; color: #16232b">
+<span style="display: flex; align-items: center; justify-content: space-between; color: #0b555f"><span style="font-size: 14px; font-weight: 600; color: #41565e">Avisos activos</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M8 9h8M8 13h8M8 17h5"></path></svg></span>
+<span class="num" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 34px; color: #042f34">5</span>
+<span style="font-size: 13px; color: #41565e">de 10 avisos publicados</span>
+</a>
+<a class="card" href="Interesados.dc.html" style="display: flex; flex-direction: column; gap: 6px; padding: 20px; border-radius: 12px; background: #ffffff; border: 1px solid #d5e2e5; text-decoration: none; color: #16232b">
+<span style="display: flex; align-items: center; justify-content: space-between; color: #0b555f"><span style="font-size: 14px; font-weight: 600; color: #41565e">Interesados nuevos</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></span>
+<span class="num" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 34px; color: #042f34">7</span>
+<span style="font-size: 13px; color: #41565e">sin responder</span>
+</a>
+<a class="card" href="MisAvisos.dc.html" style="display: flex; flex-direction: column; gap: 6px; padding: 20px; border-radius: 12px; background: #ffffff; border: 1px solid #d5e2e5; text-decoration: none; color: #16232b">
+<span style="display: flex; align-items: center; justify-content: space-between; color: #0b555f"><span style="font-size: 14px; font-weight: 600; color: #41565e">Vistas de tus avisos</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></span>
+<span class="num" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 34px; color: #042f34">5.226</span>
+<span style="font-size: 13px; color: #41565e">en los últimos 30 días</span>
+</a>
+<a class="card" href="Pagos.dc.html" style="display: flex; flex-direction: column; gap: 6px; padding: 20px; border-radius: 12px; background: #ffffff; border: 1.5px solid #fdc732; text-decoration: none; color: #16232b">
+<span style="display: flex; align-items: center; justify-content: space-between; color: #6b4e00"><span style="font-size: 14px; font-weight: 600; color: #41565e">Pagos pendientes</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle></svg></span>
+<span class="num" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 34px; color: #042f34">$ 18.000</span>
+<span style="font-size: 13px; color: #41565e">1 pago esperando a Mercado Pago</span>
+</a>
+</section>
+
+<div class="pcols" style="display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: start">
+
+<!-- REQUIERE TU ATENCIÓN -->
+<section aria-labelledby="h-atencion" style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 12px; padding: 24px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+<h2 id="h-atencion" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 22px">Requiere tu atención</h2>
+<span class="num" style="font-size: 13px; color: #41565e">5 pendientes</span>
+</div>
+<ul style="list-style: none; margin: 12px 0 0; padding: 0">
+<sc-for list="{{tasks}}" as="t" hint-placeholder-count="5">
+<li style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid #d5e2e5">
+<span aria-hidden="true" style="{{t.iconStyle}}">{{t.mark}}</span>
+<div style="flex: 1; min-width: 0">
+<p style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="font-size: 15px; font-weight: 700">{{t.title}}</span><span style="{{t.chipStyle}}">{{t.chip}}</span></p>
+<p style="font-size: 14px; color: #41565e; margin-top: 2px">{{t.desc}}</p>
+</div>
+<a href="{{t.href}}" class="btn-g" style="flex: 0 0 auto; height: 40px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 8px; border: 1.5px solid #042f34; color: #042f34; font-weight: 700; font-size: 14px; text-decoration: none">{{t.action}}</a>
+</li>
+</sc-for>
+</ul>
+</section>
+
+<!-- ÚLTIMOS INTERESADOS -->
+<section id="interesados" aria-labelledby="h-int" style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 12px; padding: 24px">
+<h2 id="h-int" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 22px">Últimos interesados</h2>
+<ul style="list-style: none; margin: 12px 0 0; padding: 0">
+<sc-for list="{{leads}}" as="l" hint-placeholder-count="4">
+<li style="display: flex; gap: 12px; padding: 14px 0; border-top: 1px solid #d5e2e5">
+<span aria-hidden="true" style="flex: 0 0 36px; height: 36px; border-radius: 50%; background: #e4eef0; color: #042f34; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; justify-content: center">{{l.ini}}</span>
+<div style="flex: 1; min-width: 0">
+<p style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="font-size: 15px; font-weight: 700">{{l.name}}</span><span style="height: 22px; padding: 0 8px; border-radius: 999px; background: #fdc732; color: #16232b; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center">Nuevo</span></p>
+<p style="font-size: 14px; color: #41565e; margin-top: 2px"><code style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #042f34">{{l.code}}</code> · {{l.ad}}</p>
+<p class="num" style="font-size: 13px; color: #41565e; margin-top: 2px">{{l.when}}</p>
+</div>
+</li>
+</sc-for>
+</ul>
+<a href="Interesados.dc.html" class="btn-g" style="margin-top: 8px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 8px; border: 1.5px solid #042f34; color: #042f34; font-weight: 700; font-size: 14px; text-decoration: none">Ver todos los interesados</a>
+</section>
+</div>
+
+<!-- AVISOS POR CATEGORÍA -->
+<section id="avisos" aria-labelledby="h-cat" style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 12px; padding: 24px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+<h2 id="h-cat" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 22px">Tus avisos por categoría</h2>
+<a href="MisAvisos.dc.html" class="lnk" style="font-size: 14px; text-decoration: none">Ver todos mis avisos →</a>
+</div>
+<div class="g4" style="margin-top: 16px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="4">
+<a class="card" href="MisAvisos.dc.html" style="display: flex; flex-direction: column; gap: 10px; padding: 18px; border: 1px solid #d5e2e5; border-radius: 12px; text-decoration: none; color: #16232b">
+<span style="display: flex; align-items: center; justify-content: space-between"><span style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 18px">{{c.name}}</span><span class="num" style="font-size: 13px; color: #41565e">{{c.total}}</span></span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{c.chips}}" as="x" hint-placeholder-count="2"><span style="{{x.style}}">{{x.label}}</span></sc-for>
+</span>
+<span style="margin-top: auto; font-size: 14px; font-weight: 700; color: #0b555f">Gestionar →</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<!-- PAGOS -->
+<section id="pagos" aria-labelledby="h-pagos" style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 12px; padding: 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px">
+<h2 id="h-pagos" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 22px">Pagos</h2>
+<p style="font-size: 13px; color: #41565e">Mercado Pago · dinero en cuenta, débito o crédito</p>
+</div>
+<div style="margin-top: 12px; overflow-x: auto">
+<table class="num" style="width: 100%; min-width: 760px; border-collapse: collapse; font-size: 14px">
+<thead><tr style="text-align: left; color: #41565e; font-size: 12px; letter-spacing: .05em; text-transform: uppercase">
+<th scope="col" style="padding: 10px 12px 10px 0; font-weight: 700">Fecha</th><th scope="col" style="padding: 10px 12px; font-weight: 700">Aviso</th><th scope="col" style="padding: 10px 12px; font-weight: 700">Tipo</th><th scope="col" style="padding: 10px 12px; font-weight: 700">Monto</th><th scope="col" style="padding: 10px 12px; font-weight: 700">Estado</th><th scope="col" style="padding: 10px 0 10px 12px; font-weight: 700; text-align: right">Acción</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{pays}}" as="p" hint-placeholder-count="4">
+<tr style="border-top: 1px solid #d5e2e5">
+<td style="padding: 14px 12px 14px 0; white-space: nowrap">{{p.date}}</td>
+<td style="padding: 14px 12px"><p style="font-weight: 700">{{p.ad}}</p><p style="font-size: 13px; color: #41565e"><code style="font-family: 'IBM Plex Mono', monospace; color: #042f34">{{p.code}}</code> · {{p.note}}</p></td>
+<td style="padding: 14px 12px">{{p.plan}}</td>
+<td style="padding: 14px 12px; font-weight: 700; white-space: nowrap">{{p.amount}}</td>
+<td style="padding: 14px 12px"><span style="{{p.chipStyle}}">{{p.chip}}</span></td>
+<td style="padding: 14px 0 14px 12px; text-align: right"><sc-if value="{{p.hasAction}}" hint-placeholder-val="{{ true }}"><a href="PublicarRevisar.dc.html" class="btn-g" style="height: 40px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 8px; border: 1.5px solid #042f34; color: #042f34; font-weight: 700; font-size: 14px; text-decoration: none; white-space: nowrap">{{p.action}}</a></sc-if></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- MI EMPRESA -->
+<section aria-labelledby="h-emp" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 20px 24px; border-radius: 12px; background: #042f34; color: #ffffff">
+<span aria-hidden="true" style="flex: 0 0 48px; height: 48px; border-radius: 12px; background: #0b555f; color: #b3f0d9; display: inline-flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></span>
+<div style="flex: 1 1 320px; min-width: 0">
+<h2 id="h-emp" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 19px">Completá el perfil de Logística del Sur</h2>
+<p style="font-size: 14px; line-height: 1.5; color: rgba(255,255,255,.9); margin-top: 4px">Sumá el logo, la descripción y los datos de contacto. Se muestran en tu perfil público y en tus avisos.</p>
+</div>
+<a class="btn-y" href="MiEmpresa.dc.html" style="height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 8px; background: #fdc732; color: #16232b; font-weight: 700; font-size: 15px; text-decoration: none">Ir a Mi empresa</a>
+</section>
+
+</main>
+</div>
+</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+  baseVals() {
+    var tone = {
+      danger: ['#a3261b', '#fde6e3'], warning: ['#6b4e00', '#fdf3cf'], info: ['#0b4a7a', '#e1effa'], neutral: ['#41565e', '#e4eef0'], success: ['#042f34', '#b3f0d9']
+    };
+    function chip(t, label) {
+      return { label: label, style: 'height: 22px; padding: 0 8px; border-radius: 4px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; color: ' + tone[t][0] + '; background: ' + tone[t][1] + ';' };
+    }
+    var tasks = [
+      { t: 'warning', chip: 'Pausada por denuncias', title: 'Catering para campamentos petroleros', desc: 'Recibió 3 denuncias y se pausó automáticamente. Revisá el aviso o escribinos desde Ayuda y consultas.', action: 'Ver aviso', mark: '!' },
+      { t: 'danger', chip: 'Pago rechazado', title: 'Destaque de «Mantenimiento industrial integral»', desc: 'Mercado Pago rechazó el pago. El aviso sigue publicado como Simple.', action: 'Reintentar pago', mark: '$', href: '#pagos' },
+      { t: 'info', chip: '7 sin responder', title: 'Interesados nuevos', desc: 'Respondé rápido para no perder la oportunidad.', action: 'Responder', mark: '@' },
+      { t: 'neutral', chip: 'Destaque por vencer', title: 'Camión Mercedes-Benz Atego 1726', desc: 'El Destacado vence en 3 días. Después sigue publicado como Simple.', action: 'Renovar destaque', mark: '↻' },
+      { t: 'neutral', chip: 'Borrador', title: 'Transporte de personal a yacimientos', desc: 'Guardado el 12/11/2026. Te falta la foto principal.', action: 'Completar', mark: '…' }
+    ].map(function (x) {
+      var c = chip(x.t, x.chip);
+      return { title: x.title, desc: x.desc, action: x.action, mark: x.mark, chip: c.label, chipStyle: c.style, href: x.href || '#avisos',
+        iconStyle: 'flex: 0 0 36px; height: 36px; border-radius: 10px; font-weight: 800; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; color: ' + tone[x.t][0] + '; background: ' + tone[x.t][1] + ';' };
+    });
+    var leads = [
+      { ini: 'LF', name: 'Lucas Ferreyra', code: 'VM-2041', ad: 'Operador de equipo de perforación', when: 'hoy, 10:42 · por email' },
+      { ini: 'MQ', name: 'Marcelo Quintana', code: 'VM-2046', ad: 'Toyota Hilux SRX 4x4 (2023)', when: 'hoy, 09:15 · por WhatsApp' },
+      { ini: 'SN', name: 'Compras · Servicios del Norte', code: 'VM-2048', ad: 'Mantenimiento industrial integral', when: 'ayer · pidió presupuesto' },
+      { ini: 'DP', name: 'Diego Paredes', code: 'VM-2042', ad: 'Ayudante de obra civil', when: 'ayer · por email' }
+    ];
+    var cats = [
+      { name: 'Empleos', total: '3 avisos', chips: [chip('success', '2 activos'), chip('neutral', '1 borrador')] },
+      { name: 'Inmuebles', total: '2 avisos', chips: [chip('success', '1 activo'), chip('warning', '1 pausado')] },
+      { name: 'Vehículos', total: '2 avisos', chips: [chip('success', '2 activos')] },
+      { name: 'Servicios', total: '3 avisos', chips: [chip('success', '1 activo'), chip('warning', '1 pausado'), chip('neutral', '1 borrador')] }
+    ];
+    var pays = [
+      { date: '03/12/2026', ad: 'Supervisor de seguridad e higiene', code: 'VM-1048', plan: 'Destacado', amount: '$ 18.000', st: 'warning', chip: 'Pendiente', note: 'Mercado Pago · esperando la confirmación', action: '' },
+      { date: '28/11/2026', ad: 'Mantenimiento industrial integral', code: 'VM-4090', plan: 'Destacado', amount: '$ 18.000', st: 'danger', chip: 'Rechazado', note: 'Mercado Pago · tarjeta de crédito rechazada', action: 'Reintentar pago' },
+      { date: '14/11/2026', ad: 'Departamento de 2 ambientes en Añelo', code: 'VM-2031', plan: 'Premium', amount: '$ 45.000', st: 'success', chip: 'Aprobado', note: 'Mercado Pago · dinero en cuenta · factura enviada por email', action: 'Descargar factura' },
+      { date: '02/11/2026', ad: 'Chofer de camión con hidrogrúa', code: 'VM-1046', plan: 'Destacado', amount: '$ 18.000', st: 'info', chip: 'Reembolsado', note: 'Mercado Pago · reembolsado el 04/11/2026', action: '' }
+    ].map(function (x) {
+      var c = chip(x.st, x.chip);
+      return Object.assign({}, x, { chip: c.label, chipStyle: c.style, hasAction: !!x.action });
+    });
+    return { tasks: tasks, leads: leads, cats: cats, pays: pays };
+  }
+  bellVals() {
+    var self = this, st = this.state || {};
+    var N = [
+      { k: 'lead', text: 'Lucas Ferreyra se postuló a «Operador de equipo de perforación».', when: 'Hoy, 10:42', href: 'Interesados.dc.html', unread: true },
+      { k: 'lead', text: 'Marcelo Quintana te escribió por WhatsApp por la Toyota Hilux SRX.', when: 'Hoy, 09:15', href: 'Interesados.dc.html', unread: true },
+      { k: 'warn', text: 'El Destacado de «Camión Mercedes-Benz Atego 1726» vence en 3 días.', when: 'Ayer, 18:00', href: 'MisAvisos.dc.html', unread: true },
+      { k: 'bad', text: 'Mercado Pago rechazó el pago del destaque de «Mantenimiento industrial integral».', when: 'Ayer, 11:20', href: 'Pagos.dc.html', unread: true },
+      { k: 'ok', text: 'Respondimos tu consulta C-10482 sobre facturación.', when: '01/12/2026', href: 'AyudaYConsultas.dc.html', unread: false },
+      { k: 'pause', text: '«Catering para campamentos petroleros» se pausó por denuncias.', when: '29/11/2026', href: 'MisAvisos.dc.html', unread: false },
+      { k: 'ok', text: 'Pago aprobado: «Departamento de 2 ambientes en Añelo» ya es Premium.', when: '14/11/2026', href: 'Pagos.dc.html', unread: false }
+    ];
+    var IC = { lead: ['@', '#e1effa', '#0b4a7a'], warn: ['↻', '#fdf3cf', '#6b4e00'], bad: ['!', '#fde6e3', '#a3261b'], ok: ['✓', '#b3f0d9', '#042f34'], pause: ['Ⅱ', '#e4eef0', '#41565e'] };
+    var readAll = !!st.bellAll, readOne = st.bellRead || {};
+    var items = N.slice(0, 5).map(function (n, i) {
+      var unread = n.unread && !readAll && !readOne[i], ic = IC[n.k];
+      return { text: n.text, when: n.when, href: n.href, unread: unread, weight: unread ? '700' : '500', mark: ic[0],
+        bg: unread ? 'background: #f4f8f9;' : '',
+        icon: 'flex: 0 0 32px; height: 32px; border-radius: 50%; font-size: 14px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; background: ' + ic[1] + '; color: ' + ic[2] + ';',
+        read: function () { var r = Object.assign({}, readOne); r[i] = true; self.setState({ bellRead: r }); } };
+    });
+    var count = items.filter(function (x) { return x.unread; }).length;
+    return {
+      bellItems: items, bellCount: count, bellHas: count > 0, bellOpen: !!st.bellOpen, bellExp: st.bellOpen ? 'true' : 'false',
+      bellLabel: count ? 'Notificaciones, ' + count + ' sin leer' : 'Notificaciones',
+      bellToggle: function () { self.setState({ bellOpen: !st.bellOpen }); },
+      bellReadAll: function () { self.setState({ bellAll: true }); }
+    };
+  }
+  renderVals() {
+    var b = this.baseVals();
+    return Object.assign(b, this.bellLayer(b));
+  }
+  bellLayer(b) {
+    return this.bellVals();
+  }
+}
+</script>
+</body>
+</html>

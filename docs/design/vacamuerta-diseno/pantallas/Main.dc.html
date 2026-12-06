@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>vacamuerta.co · Inicio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0b555f}a:hover{color:#042f34}
+.vm *{box-sizing:border-box}
+.vm h1,.vm h2,.vm h3,.vm p{margin:0}
+.vm .num{font-variant-numeric:tabular-nums}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vm a:focus-visible,.vm button:focus-visible,.vm input:focus-visible,.vm select:focus-visible{outline:2px solid #fdc732;outline-offset:2px}
+.vm .navl{color:#ffffff;text-decoration:none;opacity:.86}
+.vm .navl:hover{opacity:1;color:#ffffff;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#fdc732}
+.vm .btn-y{transition:background .15s}
+.vm .btn-y:hover{background:#ffd75a !important}
+.vm .btn-o:hover{background:rgba(255,255,255,.1) !important}
+.vm .btn-g:hover{background:#042f34 !important;color:#ffffff !important}
+.vm .card{transition:box-shadow .18s, transform .18s, border-color .18s}
+.vm .card:hover{box-shadow:0 10px 32px rgba(4,47,52,.12) !important;transform:translateY(-2px)}
+.vm .hero-bg{background-color:#042f34;background-image:url(/_blob/c1b67d2e0cdeb9f0f9115ce139cd7e0a);background-size:cover;background-position:center 60%}
+.vm .hero-txt{text-shadow:0 2px 18px rgba(2,24,27,.45)}
+.vm .chip{background:rgba(4,47,52,.72)}
+.vm .chip:hover{background:#0b555f !important}
+.vm .card{position:relative}
+.vm article.card{cursor:pointer}
+.vm .stretch::after{content:"";position:absolute;inset:0;border-radius:12px;z-index:1}
+.vm .ttl{color:#16232b;text-decoration:none}
+.vm .ttl:hover{color:#042f34;text-decoration:underline;text-underline-offset:3px}
+.vm .lnk{color:#0b555f;text-decoration:none;font-weight:600}
+.vm .lnk:hover{color:#042f34;text-decoration:underline}
+.vm .flink{color:#41565e;text-decoration:none}
+.vm .flink:hover{color:#042f34;text-decoration:underline}
+@container (max-width:1100px){.vm .g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .g3{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+@container (max-width:700px){.vm .g4,.vm .g3{grid-template-columns:minmax(0,1fr) !important}.vm .nav-links{display:none !important}.vm .srch{flex-direction:column !important;align-items:stretch !important}.vm .h1{font-size:36px !important}}
+.vm{container-type:inline-size}
+.vm .only-mob{display:none !important}
+.vm .mnav{position:relative}
+.vm .mnav summary{list-style:none;cursor:pointer}
+.vm .mnav summary::-webkit-details-marker{display:none}
+.vm .mnav-panel{position:absolute;right:0;top:54px;z-index:40;min-width:260px;background:#042f34;border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px;display:flex;flex-direction:column;box-shadow:0 18px 48px rgba(0,0,0,.35)}
+.vm .mnav-panel a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:8px;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px}
+.vm .mnav-panel a:hover{background:#0b555f}
+@container (max-width:860px){
+.vm .nav-links,.vm .hide-tab{display:none !important}
+.vm .only-mob{display:block !important}
+.vm .filters{display:none !important;max-width:none !important;flex-basis:100% !important}
+.vm .filters.open{display:flex !important}
+.vm aside[style*="sticky"]{position:static !important;max-width:none !important;flex-basis:100% !important}
+.vm .hdr-r{gap:10px !important}
+}
+@container (max-width:700px){
+.vm .hide-mob{display:none !important}
+.vm .logo{font-size:20px !important}
+.vm .srch{flex-direction:column !important;align-items:stretch !important}
+.vm .srch > *{flex:0 0 auto !important;width:100% !important}
+.vm .h1{font-size:30px !important}
+.vm [style*="justify-content: space-between"]{flex-wrap:wrap}
+.vm [style*="max-width: 1268px"]{padding-left:16px !important;padding-right:16px !important}
+.vm .pad-mob{padding:32px 22px !important}
+.vm .tabs{overflow-x:auto;flex-wrap:nowrap}
+.vm .tabs > *{flex:0 0 auto}
+.vm #inicio{padding:48px 0 56px !important}
+.vm dl.g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.vm dl.g4 > div{border-right:0 !important;border-bottom:1px solid #d5e2e5}
+.vm .jobrow,.vm .proprow{padding:16px !important}
+}
+
+.vm .g5{display:grid}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@container (max-width:1100px){.vm .g5{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+@container (max-width:700px){.vm .g5{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .g5 > :first-child{grid-column:1 / -1}}
+@container (max-width:860px){.vm .filters.open{display:none !important}}
+.vm .sk{background:linear-gradient(90deg,#e4eef0 0%,#f1f6f7 50%,#e4eef0 100%);background-size:200% 100%;border-radius:6px;animation:vmsk 1.4s ease-in-out infinite}
+@keyframes vmsk{from{background-position:100% 0}to{background-position:-100% 0}}
+.vm .sheet{animation:vmsheet .26s cubic-bezier(.32,.72,0,1)}
+@keyframes vmsheet{from{transform:translateY(100%)}to{transform:none}}
+.vm .scrim{animation:vmfade .2s ease-out}
+@keyframes vmfade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.vm .sk,.vm .sheet,.vm .scrim{animation:none}}
+.vm .chipx{height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 6px 0 12px;border-radius:999px;border:1px solid #9fb8be;background:#ffffff;color:#042f34;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.vm .chipx:hover{border-color:#042f34;background:#e4eef0}
+.vm .chipx span{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.vm .linkbtn{border:0;background:none;padding:0 4px;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:#0b555f;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vm .linkbtn:hover{color:#042f34}
+
+.vm .nimg{position:relative;background-color:#042f34;background-size:cover;background-position:center 64%}
+.vm .nimg-1{background-image:url(/_blob/c1b67d2e0cdeb9f0f9115ce139cd7e0a)}
+.vm .ncard{position:relative;display:flex;flex-direction:column;border:1px solid #d5e2e5;border-radius:12px;background:#ffffff;overflow:hidden;transition:box-shadow .18s ease-out, transform .18s ease-out}
+.vm .ncard:hover{box-shadow:0 10px 32px rgba(4,47,52,.12);transform:translateY(-1px)}
+.vm .car-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid #042f34;background:#ffffff;color:#042f34;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.vm .car-btn:hover{background:#e4eef0}
+.vm .dot{width:44px;height:44px;border:0;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.vm .dot span{width:10px;height:10px;border-radius:50%;background:#b9cdd2;transition:width .2s ease-out, background-color .2s ease-out}
+.vm .dot[aria-current="true"] span{width:28px;border-radius:5px;background:#042f34}
+@container (max-width:860px){.vm .slide{grid-template-columns:1fr !important}.vm .slide .nimg{min-height:220px !important}}
+.vm .ntxt{color:#16232b;text-decoration:none}.vm .ntxt:hover{text-decoration:underline;text-underline-offset:3px}
+
+@container (max-width:1100px){.vm .g3n{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+@container (max-width:700px){.vm .g3n{grid-template-columns:minmax(0,1fr) !important}}
+
+</style>
+</helmet>
+<div class="vm" style="width: 100%; font-family: 'Public Sans', system-ui, sans-serif; color: #16232b; background: #ffffff">
+<div class="demo-flag" role="note" style="background: #fdc732; color: #16232b; padding: 7px 16px; font-size: 13px; line-height: 1.4; text-align: center"><strong>Datos de ejemplo.</strong> Avisos, empresas, personas y cifras de esta pantalla son ilustrativos.</div>
+
+<!-- 1. HEADER -->
+<header style="background: #042f34; border-bottom: 1px solid rgba(255,255,255,.08)">
+<div style="max-width: 1268px; margin: 0 auto; padding: 0 24px; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<div style="display: flex; align-items: center; gap: 48px">
+<a href="#inicio" class="logo" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; color: #ffffff; text-decoration: none">vacamuerta<span style="color: #fdc732">.co</span></a>
+<nav aria-label="Categorías" class="nav-links" style="display: flex; gap: 28px; font-size: 15px; font-weight: 500">
+<a class="navl" href="Empleos.dc.html">Empleos</a>
+<a class="navl" href="Inmuebles.dc.html">Inmuebles</a>
+<a class="navl" href="Vehiculos.dc.html">Vehículos</a>
+<a class="navl" href="Proveedores.dc.html">Servicios</a>
+</nav>
+</div>
+<div class="hdr-r" style="display: flex; align-items: center; gap: 20px">
+<a class="navl hide-tab" href="Acceso.dc.html" style="font-size: 15px; font-weight: 600">Ingresar</a>
+<a class="btn-y" href="CrearCuenta.dc.html" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 8px; background: #fdc732; color: #16232b; font-weight: 700; font-size: 15px; text-decoration: none">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Publicar<span class="hide-mob"> aviso</span></a>
+<details class="mnav only-mob">
+<summary aria-label="Abrir menú" style="width: 44px; height: 44px; border-radius: 8px; border: 1px solid rgba(255,255,255,.35); color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
+<nav class="mnav-panel" aria-label="Menú">
+<a href="Empleos.dc.html">Empleos</a>
+<a href="Inmuebles.dc.html">Inmuebles</a>
+<a href="Vehiculos.dc.html">Vehículos</a>
+<a href="Proveedores.dc.html">Servicios</a>
+<a href="Acceso.dc.html" style="border-top: 1px solid rgba(255,255,255,.14); border-radius: 0; margin-top: 4px">Ingresar</a>
+<a href="CrearCuenta.dc.html">Crear cuenta</a>
+</nav>
+</details>
+</div>
+</div>
+</header>
+
+<!-- 2. HERO + BUSCADOR -->
+<section id="inicio" class="hero-bg" style="color: #ffffff; padding: 88px 0 88px; position: relative; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(4,47,52,.95) 0%, rgba(4,47,52,.88) 40%, rgba(4,47,52,.62) 68%, rgba(4,47,52,.38) 100%)"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,47,52,.55) 0%, rgba(4,47,52,0) 28%, rgba(4,47,52,0) 58%, rgba(4,47,52,.92) 100%)"></div>
+<div style="max-width: 1268px; margin: 0 auto; padding: 0 24px; position: relative">
+<p style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #b3f0d9">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"></path><path d="M9 4v14M15 6v14"></path></svg>Cuenca neuquina · Patagonia</p>
+<h1 class="h1 hero-txt" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 56px; line-height: 1.04; letter-spacing: -0.025em; max-width: 820px; margin-top: 16px">Trabajo, vivienda, vehículos y servicios en Vaca Muerta</h1>
+<p class="hero-txt" style="font-size: 19px; line-height: 1.5; color: rgba(255,255,255,.94); max-width: 640px; margin-top: 18px">Buscá en las cuatro categorías, desde Neuquén Capital hasta Añelo y toda la cuenca. Publicar es gratis.</p>
+
+<div style="margin-top: 40px; max-width: 1000px">
+<div role="tablist" class="tabs" aria-label="Elegí una categoría" style="display: flex; gap: 4px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+<button type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+</sc-for>
+</div>
+<form role="search" class="srch" style="background: #ffffff; border-radius: 0 12px 12px 12px; padding: 12px; display: flex; align-items: center; gap: 12px; box-shadow: 0 18px 48px rgba(0,0,0,.28)">
+<label style="flex: 1 1 auto; display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px; border: 1px solid #d5e2e5; border-radius: 8px; color: #5c7780">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+<span class="sr">{{fieldLabel}}</span>
+<input type="search" placeholder="{{placeholder}}" style="flex: 1; border: 0; outline-offset: 6px; font: inherit; font-size: 16px; color: #16232b; background: transparent; min-width: 0">
+</label>
+<label style="flex: 0 0 280px; display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 14px; border: 1px solid #d5e2e5; border-radius: 8px; color: #5c7780">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+<span class="sr">Ubicación</span>
+<select style="flex: 1; border: 0; font: inherit; font-size: 16px; color: #16232b; background: transparent; min-width: 0"><option>Toda la cuenca</option><optgroup label="Neuquén"><option>Añelo (NQ)</option><option>Rincón de los Sauces (NQ)</option><option>San Patricio del Chañar (NQ)</option><option>Neuquén Capital (NQ)</option><option>Centenario (NQ)</option><option>Plottier (NQ)</option><option>Senillosa (NQ)</option><option>Cutral Co (NQ)</option><option>Plaza Huincul (NQ)</option><option>Aguada San Roque (NQ)</option><option>Octavio Pico (NQ)</option><option>Buta Ranquil (NQ)</option><option>Barrancas (NQ)</option><option>Chos Malal (NQ)</option><option>Zapala (NQ)</option></optgroup><optgroup label="Río Negro"><option>Catriel (RN)</option><option>Cinco Saltos (RN)</option><option>Contralmirante Cordero (RN)</option><option>Barda del Medio (RN)</option><option>Cipolletti (RN)</option><option>Allen (RN)</option><option>General Roca (RN)</option><option>Campo Grande (RN)</option></optgroup><optgroup label="Mendoza"><option>Malargüe (MZ)</option><option>San Rafael (MZ)</option></optgroup><optgroup label="La Pampa"><option>25 de Mayo (LP)</option><option>Puelén (LP)</option></optgroup></select>
+</label>
+<a class="btn-y" href="{{searchHref}}" style="flex: 0 0 auto; height: 56px; padding: 0 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; background: #fdc732; color: #16232b; font-size: 16px; font-weight: 700; text-decoration: none">Buscar</a>
+</form>
+</div>
+
+<div style="margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span class="hero-txt" style="font-size: 14px; font-weight: 600; color: #ffffff; margin-right: 4px">Búsquedas frecuentes:</span>
+<a class="chip" href="Empleos.dc.html" style="height: 34px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.24); color: #ffffff; text-decoration: none; font-size: 14px">Soldador calificado</a>
+<a class="chip" href="Empleos.dc.html" style="height: 34px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.24); color: #ffffff; text-decoration: none; font-size: 14px">Chofer con licencia profesional</a>
+<a class="chip" href="Empleos.dc.html" style="height: 34px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.24); color: #ffffff; text-decoration: none; font-size: 14px">Técnico en HSE</a>
+<a class="chip" href="Inmuebles.dc.html" style="height: 34px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.24); color: #ffffff; text-decoration: none; font-size: 14px">Departamento en Añelo</a>
+<a class="chip" href="Vehiculos.dc.html" style="height: 34px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.24); color: #ffffff; text-decoration: none; font-size: 14px">Hilux 4x4</a>
+</div>
+
+<div style="margin-top: 48px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.22); display: flex; flex-wrap: wrap; gap: 56px">
+<div style="display: flex; align-items: center; gap: 14px">
+<span style="width: 44px; height: 44px; border-radius: 10px; background: #0b555f; color: #b3f0d9; display: inline-flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M8 9h8M8 13h8M8 17h5"></path></svg></span>
+<div><p class="num" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 26px; line-height: 1">4 categorías</p><p style="font-size: 14px; color: rgba(255,255,255,.9); margin-top: 4px">empleo, inmuebles, vehículos y servicios</p></div>
+</div>
+<div style="display: flex; align-items: center; gap: 14px">
+<span style="width: 44px; height: 44px; border-radius: 10px; background: #0b555f; color: #b3f0d9; display: inline-flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></span>
+<div><p class="num" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 26px; line-height: 1">Una cuenta</p><p style="font-size: 14px; color: rgba(255,255,255,.9); margin-top: 4px">para empresas y particulares</p></div>
+</div>
+<div style="display: flex; align-items: center; gap: 14px">
+<span style="width: 44px; height: 44px; border-radius: 10px; background: #0b555f; color: #b3f0d9; display: inline-flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></span>
+<div><p class="num" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 26px; line-height: 1">Toda la cuenca</p><p style="font-size: 14px; color: rgba(255,255,255,.9); margin-top: 4px">Neuquén, Río Negro, Mendoza y La Pampa</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 3. EXPLORACIÓN POR VERTICAL -->
+<section style="padding: 72px 0 32px">
+<div style="max-width: 1268px; margin: 0 auto; padding: 0 24px">
+<h2 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 30px; letter-spacing: -0.015em">Explorá por categoría</h2>
+<div class="g4" style="margin-top: 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px">
+
+<a class="card" href="Empleos.dc.html" style="display: flex; flex-direction: column; gap: 16px; padding: 24px; border: 1px solid #d5e2e5; border-radius: 12px; background: #ffffff; text-decoration: none; color: #16232b; box-shadow: 0 4px 20px rgba(4,47,52,.06)">
+<span style="width: 52px; height: 52px; border-radius: 12px; background: #e4eef0; color: #042f34; display: inline-flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"></path></svg></span>
+<div><h3 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 21px">Empleos</h3><p style="font-size: 15px; line-height: 1.5; color: #41565e; margin-top: 6px">Petróleo y gas, construcción, logística y campamentos.</p></div>
+<div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid #d5e2e5"><span class="num" style="font-size: 14px; font-weight: 600; color: #0b555f">280 avisos activos</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0b555f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+</a>
+
+<a class="card" href="Inmuebles.dc.html" style="display: flex; flex-direction: column; gap: 16px; padding: 24px; border: 1px solid #d5e2e5; border-radius: 12px; background: #ffffff; text-decoration: none; color: #16232b; box-shadow: 0 4px 20px rgba(4,47,52,.06)">
+<span style="width: 52px; height: 52px; border-radius: 12px; background: #e4eef0; color: #042f34; display: inline-flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg></span>
+<div><h3 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 21px">Inmuebles</h3><p style="font-size: 15px; line-height: 1.5; color: #41565e; margin-top: 6px">Vivienda, alquiler temporario para cuadrillas, galpones y bases.</p></div>
+<div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid #d5e2e5"><span class="num" style="font-size: 14px; font-weight: 600; color: #0b555f">18 avisos activos</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0b555f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+</a>
+
+<a class="card" href="Vehiculos.dc.html" style="display: flex; flex-direction: column; gap: 16px; padding: 24px; border: 1px solid #d5e2e5; border-radius: 12px; background: #ffffff; text-decoration: none; color: #16232b; box-shadow: 0 4px 20px rgba(4,47,52,.06)">
+<span style="width: 52px; height: 52px; border-radius: 12px; background: #e4eef0; color: #042f34; display: inline-flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16v-5h9V7h5l3 4h3v5h-2"></path><path d="M5 16H2"></path><circle cx="7" cy="17" r="2"></circle><circle cx="17" cy="17" r="2"></circle><path d="M9 17h6"></path></svg></span>
+<div><h3 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 21px">Vehículos</h3><p style="font-size: 15px; line-height: 1.5; color: #41565e; margin-top: 6px">Pick-ups 4x4, camiones, combis y utilitarios para flota.</p></div>
+<div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid #d5e2e5"><span class="num" style="font-size: 14px; font-weight: 600; color: #0b555f">292 avisos activos</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0b555f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+</a>
+
+<a class="card" href="Proveedores.dc.html" style="display: flex; flex-direction: column; gap: 16px; padding: 24px; border: 1px solid #d5e2e5; border-radius: 12px; background: #ffffff; text-decoration: none; color: #16232b; box-shadow: 0 4px 20px rgba(4,47,52,.06)">
+<span style="width: 52px; height: 52px; border-radius: 12px; background: #e4eef0; color: #042f34; display: inline-flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"></path></svg></span>
+<div><h3 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 21px">Servicios</h3><p style="font-size: 15px; line-height: 1.5; color: #41565e; margin-top: 6px">Oficios, profesionales y servicios para empresas.</p></div>
+<div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid #d5e2e5"><span class="num" style="font-size: 14px; font-weight: 600; color: #0b555f">375 avisos activos</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0b555f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+</a>
+
+</div>
+<p style="margin-top: 14px; font-size: 13px; color: #41565e">Conteos reales en producción.</p>
+</div>
+</section>
+
+<!-- 4. EMPLEOS DESTACADOS -->
+<section id="empleos" style="padding: 56px 0 72px">
+<div style="max-width: 1268px; margin: 0 auto; padding: 0 24px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px">
+<div><h2 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 30px; letter-spacing: -0.015em">Oportunidades laborales destacadas</h2><p style="font-size: 16px; color: #41565e; margin-top: 6px">Puestos publicados esta semana en la cuenca.</p></div>
+<a class="lnk" href="Empleos.dc.html" style="font-size: 15px; white-space: nowrap">Ver todos los empleos →</a>
+</div>
+<div class="g4" style="margin-top: 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px">
+
+<!-- Premium -->
+<article class="card" style="position: relative; display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1.5px solid #fdc732; border-radius: 12px; background: #ffffff; box-shadow: 0 4px 20px rgba(4,47,52,.06)">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="width: 48px; height: 48px; border-radius: 10px; background: #042f34; color: #ffffff; font-family: Archivo, sans-serif; font-weight: 800; font-size: 17px; display: inline-flex; align-items: center; justify-content: center">AW</span>
+<span style="height: 26px; padding: 0 10px; border-radius: 999px; background: #fdc732; color: #16232b; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; letter-spacing: .02em"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.3 4.6L18.4 22 12 18l-6.4 4 1.7-7.8L2 9.6 9 9z"></path></svg>Premium</span>
+</div>
+<div>
+<h3 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.25"><a class="ttl stretch" href="FichaEmpleo.dc.html">Operador de equipo de fractura</a></h3>
+<p style="font-size: 14px; color: #41565e; margin-top: 6px; display: flex; align-items: center; gap: 6px">Andes Wellservice S.A.</p>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #41565e">
+<li style="display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5c7780" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Diagrama 14x7 · Presencial</li>
+<li style="display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5c7780" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Añelo (NQ)</li>
+</ul>
+<div style="margin-top: auto; padding-top: 14px; border-top: 1px solid #d5e2e5; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span class="num" style="font-weight: 700; font-size: 15px; color: #16232b">$ 2.950.000 <span style="font-weight: 500; color: #5c7780; font-size: 13px">+ adic.</span></span>
+<span class="num" style="font-size: 12px; line-height: 1.4; color: #41565e; text-align: right">Publicado el 18/11/2026<br>Actualizado el 19/11/2026</span>
+</div>
+</article>
+
+<!-- Destacado confidencial -->
+<article class="card" style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #b9cdd2; border-radius: 12px; background: #ffffff; box-shadow: 0 4px 20px rgba(4,47,52,.06)">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span title="Empresa confidencial" style="width: 48px; height: 48px; border-radius: 10px; background: #e4eef0; color: #41565e; display: inline-flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg></span>
+<span style="height: 26px; padding: 0 10px; border-radius: 999px; background: #e4eef0; color: #042f34; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; letter-spacing: .02em">Destacado</span>
+</div>
+<div>
+<h3 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.25"><a class="ttl stretch" href="FichaEmpleo.dc.html">Analista de compras técnicas</a></h3>
+<p style="font-size: 14px; color: #41565e; margin-top: 6px">Empresa confidencial · Petróleo y gas</p>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #41565e">
+<li style="display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5c7780" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Lunes a viernes · Híbrido</li>
+<li style="display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5c7780" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Neuquén Capital (NQ)</li>
+</ul>
+<div style="margin-top: auto; padding-top: 14px; border-top: 1px solid #d5e2e5; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="font-size: 14px; font-weight: 600; color: #41565e">Salario a convenir</span>
+<span class="num" style="font-size: 12px; line-height: 1.4; color: #41565e; text-align: right">Publicado el 19/11/2026<br>Actualizado el 19/11/2026</span>
+</div>
+</article>
+
+<!-- Simple -->
+<article class="card" style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #d5e2e5; border-radius: 12px; background: #ffffff">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="width: 48px; height: 48px; border-radius: 10px; background: #0b555f; color: #ffffff; font-family: Archivo, sans-serif; font-weight: 800; font-size: 17px; display: inline-flex; align-items: center; justify-content: center">TL</span>
+</div>
+<div>
+<h3 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.25"><a class="ttl stretch" href="FichaEmpleo.dc.html">Chofer de camión con hidrogrúa</a></h3>
+<p style="font-size: 14px; color: #41565e; margin-top: 6px">Transportes del Limay S.R.L.</p>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #41565e">
+<li style="display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5c7780" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M7 10h4M7 14h7"></path></svg>Licencia profesional E1</li>
+<li style="display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5c7780" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Rincón de los Sauces (NQ)</li>
+</ul>
+<div style="margin-top: auto; padding-top: 14px; border-top: 1px solid #d5e2e5; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="font-size: 14px; color: #41565e">Publicado 17/11/2026</span>
+<span class="num" style="font-size: 12px; line-height: 1.4; color: #41565e; text-align: right">Publicado el 17/11/2026<br>Actualizado el 18/11/2026</span>
+</div>
+</article>
+
+<!-- Simple -->
+<article class="card" style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #d5e2e5; border-radius: 12px; background: #ffffff">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="width: 48px; height: 48px; border-radius: 10px; background: #e4eef0; color: #042f34; font-family: Archivo, sans-serif; font-weight: 800; font-size: 17px; display: inline-flex; align-items: center; justify-content: center">CS</span>
+</div>
+<div>
+<h3 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.25"><a class="ttl stretch" href="FichaEmpleo.dc.html">Técnico en seguridad e higiene</a></h3>
+<p style="font-size: 14px; color: #41565e; margin-top: 6px">Comahue Servicios Industriales</p>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #41565e">
+<li style="display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5c7780" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Diagrama 7x7 · Presencial</li>
+<li style="display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5c7780" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Añelo (NQ)</li>
+</ul>
+<div style="margin-top: auto; padding-top: 14px; border-top: 1px solid #d5e2e5; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="font-size: 14px; color: #41565e">Publicado 19/11/2026</span>
+<span class="num" style="font-size: 12px; line-height: 1.4; color: #41565e; text-align: right">Publicado el 19/11/2026<br>Actualizado el 19/11/2026</span>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- 5. BANNER B2B -->
+
+
+<!-- 6. INMUEBLES -->
+<section style="padding: 0 0 80px">
+<div style="max-width: 1268px; margin: 0 auto; padding: 0 24px">
+<div class="pad-mob" style="background: #042f34; border-radius: 16px; padding: 48px 56px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; position: relative; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; right: -80px; bottom: -180px; width: 420px; height: 420px; border-radius: 50%; background: #0b555f; opacity: .55"></div>
+<div style="position: relative; max-width: 620px">
+<p style="font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #b3f0d9">Para empresas</p>
+<h2 style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 34px; line-height: 1.12; color: #ffffff; margin-top: 10px; letter-spacing: -0.015em">¿Buscás talento, clientes o visibilidad en la región?</h2>
+<p style="font-size: 17px; line-height: 1.5; color: rgba(255,255,255,.8); margin-top: 12px">Reclutadoras, inmobiliarias, concesionarias y proveedores publican y destacan sus avisos frente a quienes trabajan en la cuenca.</p>
+</div>
+<div style="position: relative; display: flex; flex-wrap: wrap; gap: 12px">
+<a class="btn-y" href="CrearCuenta.dc.html" style="height: 52px; display: inline-flex; align-items: center; padding: 0 24px; border-radius: 8px; background: #fdc732; color: #16232b; font-weight: 700; font-size: 16px; text-decoration: none">Publicar aviso</a>
+<a class="btn-o" href="ComoFunciona.dc.html" style="height: 52px; display: inline-flex; align-items: center; padding: 0 24px; border-radius: 8px; border: 1.5px solid #ffffff; color: #ffffff; font-weight: 600; font-size: 16px; text-decoration: none">Conocer planes para empresas</a>
+</div>
+</div>
+</div>
+</section><section id="inmuebles" style="background: #e4eef0; padding: 72px 0">
+<div style="max-width: 1268px; margin: 0 auto; padding: 0 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px">
+<div><h2 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 30px; letter-spacing: -0.015em">Inmuebles en la cuenca</h2><p style="font-size: 16px; color: #41565e; margin-top: 6px">Vivienda, alojamiento para cuadrillas y espacios industriales.</p></div>
+<a class="lnk" href="Inmuebles.dc.html" style="font-size: 15px; white-space: nowrap">Ver todos los inmuebles →</a>
+</div>
+<div role="group" aria-label="Filtrar por tipo" style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{propFilters}}" as="f" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{f.sel}}" onClick="{{f.pick}}" style="{{f.style}}">{{f.label}}</button>
+</sc-for>
+</div>
+<div class="g4" style="margin-top: 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px">
+
+<article class="card" style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 20px rgba(4,47,52,.06)">
+<div role="img" aria-label="Foto del departamento" style="position: relative; aspect-ratio: 16 / 9; background: #c9dade; color: #5c7780; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="1.5"></circle><path d="M21 16l-5-5-8 8"></path></svg>
+<span style="position: absolute; top: 12px; left: 12px; height: 26px; padding: 0 10px; border-radius: 999px; background: #042f34; color: #ffffff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center">Alquiler</span></div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<p class="num" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 22px; color: #042f34">$ 1.150.000 <span style="font-family: 'Public Sans', sans-serif; font-size: 14px; font-weight: 500; color: #5c7780">/mes</span></p>
+<h3 style="font-size: 16px; font-weight: 600; line-height: 1.35"><a class="ttl stretch" href="FichaInmueble.dc.html">Departamento 2 dormitorios a estrenar</a></h3>
+<p style="font-size: 14px; color: #41565e">Añelo (NQ)</p>
+<div style="margin-top: auto; padding-top: 12px; border-top: 1px solid #d5e2e5; display: flex; gap: 14px; font-size: 13px; color: #41565e" class="num">
+<span style="display: inline-flex; align-items: center; gap: 5px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"></path><path d="M4 9h5V4"></path></svg>68 m²</span>
+<span style="display: inline-flex; align-items: center; gap: 5px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-8v3"></path></svg>2 dorm.</span>
+<span style="display: inline-flex; align-items: center; gap: 5px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6v10H3z"></path><path d="M7 20v-6h10v6"></path></svg>Cochera</span>
+</div>
+</div>
+</article>
+
+<article class="card" style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 20px rgba(4,47,52,.06)">
+<div role="img" aria-label="Foto de la casa" style="position: relative; aspect-ratio: 16 / 9; background: #c9dade; color: #5c7780; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="1.5"></circle><path d="M21 16l-5-5-8 8"></path></svg>
+<span style="position: absolute; top: 12px; left: 12px; height: 26px; padding: 0 10px; border-radius: 999px; background: #fdc732; color: #16232b; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center">Venta</span></div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<p class="num" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 22px; color: #042f34">U$S 168.000</p>
+<h3 style="font-size: 16px; font-weight: 600; line-height: 1.35"><a class="ttl stretch" href="FichaInmueble.dc.html">Casa 3 dormitorios con quincho</a></h3>
+<p style="font-size: 14px; color: #41565e">Neuquén Capital (NQ)</p>
+<div style="margin-top: auto; padding-top: 12px; border-top: 1px solid #d5e2e5; display: flex; gap: 14px; font-size: 13px; color: #41565e" class="num">
+<span style="display: inline-flex; align-items: center; gap: 5px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"></path><path d="M4 9h5V4"></path></svg>145 m²</span>
+<span style="display: inline-flex; align-items: center; gap: 5px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-8v3"></path></svg>3 dorm.</span>
+<span style="display: inline-flex; align-items: center; gap: 5px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6v10H3z"></path><path d="M7 20v-6h10v6"></path></svg>Cochera doble</span>
+</div>
+</div>
+</article>
+
+<article class="card" style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 20px rgba(4,47,52,.06)">
+<div role="img" aria-label="Foto de la quinta" style="position: relative; aspect-ratio: 16 / 9; background: #c9dade; color: #5c7780; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="1.5"></circle><path d="M21 16l-5-5-8 8"></path></svg>
+<span style="position: absolute; top: 12px; left: 12px; height: 26px; padding: 0 10px; border-radius: 999px; background: #042f34; color: #ffffff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center">Alquiler temporario</span></div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<p class="num" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 22px; color: #042f34">$ 95.000 <span style="font-family: 'Public Sans', sans-serif; font-size: 14px; font-weight: 500; color: #5c7780">/noche</span></p>
+<h3 style="font-size: 16px; font-weight: 600; line-height: 1.35"><a class="ttl stretch" href="FichaInmueble.dc.html">Quinta equipada para cuadrillas</a></h3>
+<p style="font-size: 14px; color: #41565e">Rincón de los Sauces (NQ)</p>
+<div style="margin-top: auto; padding-top: 12px; border-top: 1px solid #d5e2e5; display: flex; gap: 14px; font-size: 13px; color: #41565e" class="num">
+<span style="display: inline-flex; align-items: center; gap: 5px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"></path><path d="M4 9h5V4"></path></svg>72 m²</span>
+<span style="display: inline-flex; align-items: center; gap: 5px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-8v3"></path></svg>6 camas</span>
+<span style="display: inline-flex; align-items: center; gap: 5px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg>Apto empresas</span>
+</div>
+</div>
+</article>
+
+<article class="card" style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 20px rgba(4,47,52,.06)">
+<div role="img" aria-label="Foto del galpón" style="position: relative; aspect-ratio: 16 / 9; background: #c9dade; color: #5c7780; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="1.5"></circle><path d="M21 16l-5-5-8 8"></path></svg>
+<span style="position: absolute; top: 12px; left: 12px; height: 26px; padding: 0 10px; border-radius: 999px; background: #042f34; color: #ffffff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center">Alquiler</span></div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<p class="num" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 22px; color: #042f34">U$S 4.800 <span style="font-family: 'Public Sans', sans-serif; font-size: 14px; font-weight: 500; color: #5c7780">/mes</span></p>
+<h3 style="font-size: 16px; font-weight: 600; line-height: 1.35"><a class="ttl stretch" href="FichaInmueble.dc.html">Galpón con playa de maniobras</a></h3>
+<p style="font-size: 14px; color: #41565e">Parque Industrial Añelo (NQ)</p>
+<div style="margin-top: auto; padding-top: 12px; border-top: 1px solid #d5e2e5; display: flex; gap: 14px; font-size: 13px; color: #41565e" class="num">
+<span style="display: inline-flex; align-items: center; gap: 5px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"></path><path d="M4 9h5V4"></path></svg>1.200 m²</span>
+<span style="display: inline-flex; align-items: center; gap: 5px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M9 4v16"></path></svg>2 oficinas</span>
+<span style="display: inline-flex; align-items: center; gap: 5px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg>Apto camiones</span>
+</div>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- 7. VEHÍCULOS -->
+<section id="vehiculos" style="padding: 72px 0">
+<div style="max-width: 1268px; margin: 0 auto; padding: 0 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px">
+<div><h2 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 30px; letter-spacing: -0.015em">Pick-ups, flotas y utilitarios</h2><p style="font-size: 16px; color: #41565e; margin-top: 6px">Unidades listas para trabajar en yacimiento.</p></div>
+<a class="lnk" href="Vehiculos.dc.html" style="font-size: 15px; white-space: nowrap">Ver todos los vehículos →</a>
+</div>
+<div class="g4" style="margin-top: 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px">
+
+<article class="card" style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 20px rgba(4,47,52,.06)">
+<div role="img" aria-label="Foto de la Toyota Hilux" style="aspect-ratio: 16 / 9; background: #e4eef0; color: #5c7780; display: flex; align-items: center; justify-content: center"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16v-5h9V7h5l3 4h3v5h-2"></path><path d="M5 16H2"></path><circle cx="7" cy="17" r="2"></circle><circle cx="17" cy="17" r="2"></circle><path d="M9 17h6"></path></svg></div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<div class="num" style="display: flex; gap: 6px; font-size: 13px; font-weight: 600; color: #41565e"><span style="height: 26px; padding: 0 10px; border-radius: 999px; border: 1px solid #d5e2e5; display: inline-flex; align-items: center">2022</span><span style="height: 26px; padding: 0 10px; border-radius: 999px; border: 1px solid #d5e2e5; display: inline-flex; align-items: center">98.000 km</span></div>
+<h3 style="font-size: 16px; font-weight: 600; line-height: 1.35"><a class="ttl stretch" href="FichaVehiculo.dc.html">Toyota Hilux 2.8 DX 4x4 doble cabina</a></h3>
+<p class="num" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 22px; color: #042f34">U$S 38.500</p>
+<div style="margin-top: auto; padding-top: 12px; border-top: 1px solid #d5e2e5; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="font-size: 13px; color: #41565e">Neuquén Capital (NQ)</span>
+<span style="height: 24px; padding: 0 9px; border-radius: 999px; background: #b3f0d9; color: #042f34; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; white-space: nowrap">4x4 · Equipada</span>
+</div>
+</div>
+</article>
+
+<article class="card" style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 20px rgba(4,47,52,.06)">
+<div role="img" aria-label="Foto de la Ford Ranger" style="aspect-ratio: 16 / 9; background: #e4eef0; color: #5c7780; display: flex; align-items: center; justify-content: center"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16v-5h9V7h5l3 4h3v5h-2"></path><path d="M5 16H2"></path><circle cx="7" cy="17" r="2"></circle><circle cx="17" cy="17" r="2"></circle><path d="M9 17h6"></path></svg></div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<div class="num" style="display: flex; gap: 6px; font-size: 13px; font-weight: 600; color: #41565e"><span style="height: 26px; padding: 0 10px; border-radius: 999px; border: 1px solid #d5e2e5; display: inline-flex; align-items: center">2021</span><span style="height: 26px; padding: 0 10px; border-radius: 999px; border: 1px solid #d5e2e5; display: inline-flex; align-items: center">124.000 km</span></div>
+<h3 style="font-size: 16px; font-weight: 600; line-height: 1.35"><a class="ttl stretch" href="FichaVehiculo.dc.html">Ford Ranger XLS 3.2 4x4</a></h3>
+<p class="num" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 22px; color: #042f34">U$S 31.900</p>
+<div style="margin-top: auto; padding-top: 12px; border-top: 1px solid #d5e2e5; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="font-size: 13px; color: #41565e">Cipolletti (RN)</span>
+
+</div>
+</div>
+</article>
+
+<article class="card" style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 20px rgba(4,47,52,.06)">
+<div role="img" aria-label="Foto de la Mercedes-Benz Sprinter" style="aspect-ratio: 16 / 9; background: #e4eef0; color: #5c7780; display: flex; align-items: center; justify-content: center"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16V7a2 2 0 0 1 2-2h11l5 5v6h-2"></path><path d="M3 16h2"></path><path d="M3 10h18"></path><circle cx="7" cy="17" r="2"></circle><circle cx="17" cy="17" r="2"></circle><path d="M9 17h6"></path></svg></div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<div class="num" style="display: flex; gap: 6px; font-size: 13px; font-weight: 600; color: #41565e"><span style="height: 26px; padding: 0 10px; border-radius: 999px; border: 1px solid #d5e2e5; display: inline-flex; align-items: center">2020</span><span style="height: 26px; padding: 0 10px; border-radius: 999px; border: 1px solid #d5e2e5; display: inline-flex; align-items: center">210.000 km</span></div>
+<h3 style="font-size: 16px; font-weight: 600; line-height: 1.35"><a class="ttl stretch" href="FichaVehiculo.dc.html">Mercedes-Benz Sprinter 515 combi 19+1</a></h3>
+<p class="num" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 22px; color: #042f34">U$S 46.000</p>
+<div style="margin-top: auto; padding-top: 12px; border-top: 1px solid #d5e2e5; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="font-size: 13px; color: #41565e">Añelo (NQ)</span>
+<span style="height: 24px; padding: 0 9px; border-radius: 999px; background: #e4eef0; color: #042f34; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; white-space: nowrap">Habilitada personal</span>
+</div>
+</div>
+</article>
+
+<article class="card" style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 20px rgba(4,47,52,.06)">
+<div role="img" aria-label="Foto del Iveco Tector" style="aspect-ratio: 16 / 9; background: #e4eef0; color: #5c7780; display: flex; align-items: center; justify-content: center"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16V6h11v10"></path><path d="M13 9h5l4 4v3h-2"></path><circle cx="6" cy="17" r="2"></circle><circle cx="17" cy="17" r="2"></circle><path d="M8 17h7"></path></svg></div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<div class="num" style="display: flex; gap: 6px; font-size: 13px; font-weight: 600; color: #41565e"><span style="height: 26px; padding: 0 10px; border-radius: 999px; border: 1px solid #d5e2e5; display: inline-flex; align-items: center">2019</span><span style="height: 26px; padding: 0 10px; border-radius: 999px; border: 1px solid #d5e2e5; display: inline-flex; align-items: center">280.000 km</span></div>
+<h3 style="font-size: 16px; font-weight: 600; line-height: 1.35"><a class="ttl stretch" href="FichaVehiculo.dc.html">Iveco Tector 170E28 con hidrogrúa</a></h3>
+<p class="num" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 22px; color: #042f34">U$S 72.000</p>
+<div style="margin-top: auto; padding-top: 12px; border-top: 1px solid #d5e2e5; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="font-size: 13px; color: #41565e">Rincón de los Sauces (NQ)</span>
+
+</div>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- 8. PROVEEDORES -->
+<section id="proveedores" style="padding: 8px 0 88px">
+<div style="max-width: 1268px; margin: 0 auto; padding: 0 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px">
+<div><h2 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 30px; letter-spacing: -0.015em">Servicios en la zona</h2><p style="font-size: 16px; color: #41565e; margin-top: 6px">Oficios, profesionales y empresas de toda la cuenca.</p></div>
+<a class="lnk" href="Proveedores.dc.html" style="font-size: 15px; white-space: nowrap">Ver todo el directorio →</a>
+</div>
+<div class="g3" style="margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+
+<article class="card" style="display: flex; gap: 16px; padding: 20px; border: 1px solid #d5e2e5; border-radius: 12px; background: #ffffff; box-shadow: 0 4px 20px rgba(4,47,52,.06)">
+<span style="flex: 0 0 56px; height: 56px; border-radius: 12px; background: #042f34; color: #b3f0d9; font-family: Archivo, sans-serif; font-weight: 800; font-size: 19px; display: inline-flex; align-items: center; justify-content: center">LC</span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><h3 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 17px"><a class="ttl stretch" href="FichaProveedor.dc.html">Logística Confluencia</a></h3></div>
+<p style="font-size: 14px; color: #41565e">Transporte de personal · Para empresas</p>
+<p style="font-size: 13px; color: #5c7780; display: flex; align-items: center; gap: 5px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Neuquén, Añelo y Rincón de los Sauces</p>
+<a class="btn-g" href="FichaProveedor.dc.html" style="align-self: flex-start; margin-top: 8px; height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 8px; border: 1.5px solid #042f34; color: #042f34; font-weight: 600; font-size: 14px; text-decoration: none">Consultar</a>
+</div>
+</article>
+
+<article class="card" style="display: flex; gap: 16px; padding: 20px; border: 1px solid #d5e2e5; border-radius: 12px; background: #ffffff; box-shadow: 0 4px 20px rgba(4,47,52,.06)">
+<span style="flex: 0 0 56px; height: 56px; border-radius: 12px; background: #0b555f; color: #ffffff; font-family: Archivo, sans-serif; font-weight: 800; font-size: 19px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%">JB</span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><h3 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 17px"><a class="ttl stretch" href="FichaProveedor.dc.html">Jorge Benítez</a></h3></div>
+<p style="font-size: 14px; color: #41565e">Plomería y gas · Matriculado</p>
+<p style="font-size: 13px; color: #5c7780; display: flex; align-items: center; gap: 5px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Neuquén, Plottier y Centenario</p>
+<a class="btn-g" href="FichaProveedor.dc.html" style="align-self: flex-start; margin-top: 8px; height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 8px; border: 1.5px solid #042f34; color: #042f34; font-weight: 600; font-size: 14px; text-decoration: none">Consultar</a>
+</div>
+</article>
+
+<article class="card" style="display: flex; gap: 16px; padding: 20px; border: 1px solid #d5e2e5; border-radius: 12px; background: #ffffff; box-shadow: 0 4px 20px rgba(4,47,52,.06)">
+<span style="flex: 0 0 56px; height: 56px; border-radius: 12px; background: #fdc732; color: #16232b; font-family: Archivo, sans-serif; font-weight: 800; font-size: 19px; display: inline-flex; align-items: center; justify-content: center">CV</span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><h3 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 17px"><a class="ttl stretch" href="FichaProveedor.dc.html">Catering del Valle</a></h3></div>
+<p style="font-size: 14px; color: #41565e">Catering para campamentos · Para empresas</p>
+<p style="font-size: 13px; color: #5c7780; display: flex; align-items: center; gap: 5px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Añelo y San Patricio del Chañar</p>
+<a class="btn-g" href="FichaProveedor.dc.html" style="align-self: flex-start; margin-top: 8px; height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 8px; border: 1.5px solid #042f34; color: #042f34; font-weight: 600; font-size: 14px; text-decoration: none">Consultar</a>
+</div>
+</article>
+
+<article class="card" style="display: flex; gap: 16px; padding: 20px; border: 1px solid #d5e2e5; border-radius: 12px; background: #ffffff; box-shadow: 0 4px 20px rgba(4,47,52,.06)">
+<span style="flex: 0 0 56px; height: 56px; border-radius: 12px; background: #e4eef0; color: #042f34; font-family: Archivo, sans-serif; font-weight: 800; font-size: 19px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%">CR</span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><h3 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 17px"><a class="ttl stretch" href="FichaProveedor.dc.html">Lic. Carolina Ríos</a></h3></div>
+<p style="font-size: 14px; color: #41565e">Nutricionista · Consultorio y online</p>
+<p style="font-size: 13px; color: #5c7780; display: flex; align-items: center; gap: 5px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Neuquén y online</p>
+<a class="btn-g" href="FichaProveedor.dc.html" style="align-self: flex-start; margin-top: 8px; height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 8px; border: 1.5px solid #042f34; color: #042f34; font-weight: 600; font-size: 14px; text-decoration: none">Consultar</a>
+</div>
+</article>
+
+<article class="card" style="display: flex; gap: 16px; padding: 20px; border: 1px solid #d5e2e5; border-radius: 12px; background: #ffffff; box-shadow: 0 4px 20px rgba(4,47,52,.06)">
+<span style="flex: 0 0 56px; height: 56px; border-radius: 12px; background: #042f34; color: #fdc732; font-family: Archivo, sans-serif; font-weight: 800; font-size: 19px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%">FD</span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><h3 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 17px"><a class="ttl stretch" href="FichaProveedor.dc.html">Fletes Daniel</a></h3></div>
+<p style="font-size: 14px; color: #41565e">Fletes y mudanzas</p>
+<p style="font-size: 13px; color: #5c7780; display: flex; align-items: center; gap: 5px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Neuquén Capital y Añelo</p>
+<a class="btn-g" href="FichaProveedor.dc.html" style="align-self: flex-start; margin-top: 8px; height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 8px; border: 1.5px solid #042f34; color: #042f34; font-weight: 600; font-size: 14px; text-decoration: none">Consultar</a>
+</div>
+</article>
+
+<article class="card" style="display: flex; gap: 16px; padding: 20px; border: 1px solid #d5e2e5; border-radius: 12px; background: #ffffff; box-shadow: 0 4px 20px rgba(4,47,52,.06)">
+<span style="flex: 0 0 56px; height: 56px; border-radius: 12px; background: #0b555f; color: #b3f0d9; font-family: Archivo, sans-serif; font-weight: 800; font-size: 19px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%">RM</span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><h3 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 17px"><a class="ttl stretch" href="FichaProveedor.dc.html">Rosa Méndez</a></h3></div>
+<p style="font-size: 14px; color: #41565e">Modista y arreglos de ropa</p>
+<p style="font-size: 13px; color: #5c7780; display: flex; align-items: center; gap: 5px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Neuquén Capital</p>
+<a class="btn-g" href="FichaProveedor.dc.html" style="align-self: flex-start; margin-top: 8px; height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 8px; border: 1.5px solid #042f34; color: #042f34; font-weight: 600; font-size: 14px; text-decoration: none">Consultar</a>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+
+<!-- 9. NOTAS -->
+<sc-if value="{{hasNotas}}" hint-placeholder-val="{{ true }}">
+<section id="notas" aria-labelledby="h-notas" style="padding: 56px 0 80px; background: #f4f8f9">
+<div style="max-width: 1268px; margin: 0 auto; padding: 0 24px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px">
+<div><h2 id="h-notas" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 30px; letter-spacing: -0.015em">Notas para la cuenca</h2><p style="font-size: 16px; color: #41565e; margin-top: 6px">Guías y novedades útiles para trabajar, mudarte y moverte en la zona.</p></div>
+<a class="lnk" href="Notas.dc.html" style="font-size: 15px; white-space: nowrap">Ver todas las notas →</a>
+</div>
+
+<div role="region" aria-roledescription="carrusel" aria-label="Notas destacadas" tabIndex="0" onKeyDown="{{onKey}}" onTouchStart="{{tStart}}" onTouchEnd="{{tEnd}}" onMouseEnter="{{holdOn}}" onMouseLeave="{{holdOff}}" onFocus="{{holdOn}}" onBlur="{{holdOff}}" style="margin-top: 28px; border-radius: 16px; outline-offset: 4px">
+<div aria-live="{{live}}">
+<sc-for list="{{slides}}" as="n" hint-placeholder-count="1">
+<sc-if value="{{n.on}}" hint-placeholder-val="{{ true }}">
+<article class="slide" aria-roledescription="diapositiva" aria-label="{{n.pos}}" style="display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); border-radius: 16px; overflow: hidden; background: #042f34; color: #ffffff; min-height: 380px">
+<div role="img" aria-label="{{n.alt}}" class="{{n.imgClass}}" style="min-height: 380px; {{n.imgStyle}}"><sc-if value="{{n.noPhoto}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 14px; bottom: 14px; height: 24px; padding: 0 9px; border-radius: 4px; background: rgba(255,255,255,.9); color: #042f34; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center">Imagen de ejemplo</span></sc-if></div>
+<div style="padding: 36px 36px 32px; display: flex; flex-direction: column; gap: 14px">
+<p style="font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #fdc732">Destacada · {{n.meta}}</p>
+<h3 style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.15; letter-spacing: -0.015em"><a href="FichaNota.dc.html" style="color: #ffffff; text-decoration: none">{{n.title}}</a></h3>
+<p style="font-size: 17px; line-height: 1.55; color: rgba(255,255,255,.92)">{{n.lead}}</p>
+<p class="num" style="font-size: 14px; color: rgba(255,255,255,.86)">{{n.dates}}</p>
+<p style="font-size: 14px; color: #b3f0d9">{{n.srcTxt}}</p>
+<a class="btn-y" href="FichaNota.dc.html" style="margin-top: auto; align-self: flex-start; height: 48px; display: inline-flex; align-items: center; padding: 0 22px; border-radius: 8px; background: #fdc732; color: #16232b; font-weight: 700; font-size: 15px; text-decoration: none">Leer la nota</a>
+</div>
+</article>
+</sc-if>
+</sc-for>
+</div>
+<div style="margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; align-items: center; gap: 4px">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="3"><button type="button" class="dot" aria-label="{{d.label}}" aria-current="{{d.cur}}" onClick="{{d.go}}"><span></span></button></sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 8px">
+<button type="button" class="car-btn" onClick="{{togglePause}}" aria-label="{{pauseLabel}}">{{pauseIcon}}</button>
+<button type="button" class="car-btn" onClick="{{prev}}" aria-label="Nota anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<button type="button" class="car-btn" onClick="{{next}}" aria-label="Nota siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+</div>
+</div>
+</div>
+
+<h3 style="margin-top: 48px; font-family: Archivo, sans-serif; font-weight: 700; font-size: 22px">Últimas notas</h3>
+<div class="g3n" style="margin-top: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<sc-for list="{{latest}}" as="n" hint-placeholder-count="6">
+<article class="ncard">
+<div role="img" aria-label="{{n.alt}}" class="{{n.imgClass}}" style="aspect-ratio: 16 / 9; {{n.imgStyle}}"><sc-if value="{{n.noPhoto}}" hint-placeholder-val="{{ true }}"><span style="position: absolute; left: 10px; bottom: 10px; height: 22px; padding: 0 8px; border-radius: 4px; background: rgba(255,255,255,.9); color: #042f34; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center">Imagen de ejemplo</span></sc-if></div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<p style="font-size: 13px; font-weight: 700; color: #0b555f">{{n.meta}}</p>
+<h3 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.3"><a class="ntxt stretch" href="FichaNota.dc.html">{{n.title}}</a></h3>
+<p style="font-size: 15px; line-height: 1.5; color: #41565e">{{n.lead}}</p>
+<div class="num" style="margin-top: auto; padding-top: 10px; border-top: 1px solid #d5e2e5; display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: #41565e"><span>{{n.dates}}</span><span>{{n.srcTxt}}</span></div>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+</sc-if>
+
+<!-- FOOTER -->
+<footer style="background: #e4eef0">
+<div class="g5" style="max-width: 1268px; margin: 0 auto; padding: 64px 24px 48px; display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; color: #042f34">vacamuerta.co</p>
+<p style="font-size: 14px; line-height: 1.6; color: #41565e">El hub de oportunidades de Vaca Muerta: empleo, inmuebles, vehículos y servicios en una sola búsqueda.</p>
+</div>
+<nav aria-label="Categorías" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<p style="font-weight: 700; font-size: 14px; color: #16232b; margin-bottom: 4px">Categorías</p>
+<a class="flink" href="Empleos.dc.html">Empleos</a>
+<a class="flink" href="Inmuebles.dc.html">Inmuebles</a>
+<a class="flink" href="Vehiculos.dc.html">Vehículos</a>
+<a class="flink" href="Proveedores.dc.html">Servicios</a>
+<a class="flink" href="Notas.dc.html">Notas</a>
+</nav>
+<nav aria-label="Localidades" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<p style="font-weight: 700; font-size: 14px; color: #16232b; margin-bottom: 4px">Localidades</p>
+<a class="flink" href="Empleos.dc.html">Neuquén Capital (NQ)</a>
+<a class="flink" href="Empleos.dc.html">Añelo (NQ)</a>
+<a class="flink" href="Empleos.dc.html">Cipolletti (RN)</a>
+<a class="flink" href="Empleos.dc.html">Rincón de los Sauces (NQ)</a>
+<a class="flink" href="Empleos.dc.html">San Patricio del Chañar (NQ)</a>
+</nav>
+<nav aria-label="Para anunciantes" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<p style="font-weight: 700; font-size: 14px; color: #16232b; margin-bottom: 4px">Para anunciantes</p>
+<a class="flink" href="ComoFunciona.dc.html">Planes</a>
+<a class="flink" href="CrearCuenta.dc.html">Publicar un aviso</a>
+<a class="flink" href="ComoFunciona.dc.html">Cómo funciona</a>
+</nav>
+<nav aria-label="Ayuda" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<p style="font-weight: 700; font-size: 14px; color: #16232b; margin-bottom: 4px">Ayuda</p>
+<a class="flink" href="PreguntasFrecuentes.dc.html">Preguntas frecuentes</a>
+<a class="flink" href="Contacto.dc.html">Contacto</a>
+<a class="flink" href="SobreNosotros.dc.html">Sobre vacamuerta.co</a>
+<a class="flink" href="ReportarAviso.dc.html">Reportar un aviso</a>
+</nav>
+</div>
+<div style="background: #042f34; color: rgba(255,255,255,.86)">
+<div style="max-width: 1268px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; font-size: 13px">
+<p>© 2026 Dibrand LLC · powered by <a href="https://dibrand.co" style="color: #ffffff">dibrand.co</a></p>
+<nav aria-label="Legales" style="display: flex; flex-wrap: wrap; gap: 4px 18px">
+<a href="Terminos.dc.html" style="color: #ffffff">Términos</a>
+<a href="Privacidad.dc.html" style="color: #ffffff">Privacidad</a>
+<a href="ReglasPublicacion.dc.html" style="color: #ffffff">Reglas de publicación</a>
+<a href="Cookies.dc.html" style="color: #ffffff">Cookies</a>
+</nav>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"notas":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":5900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 0, prop: 0 };
+  }
+  baseVals() {
+    var self = this;
+    var tabDefs = [
+      { label: 'Empleos', field: 'Puesto, empresa o rubro', ph: 'Ej.: soldador, chofer, electricista…' },
+      { label: 'Inmuebles', field: 'Tipo de inmueble', ph: 'Ej.: departamento, terreno, galpón…' },
+      { label: 'Vehículos', field: 'Marca o modelo', ph: 'Ej.: Hilux, Ranger, Sprinter…' },
+      { label: 'Servicios', field: 'Servicio u oficio', ph: 'Ej.: plomero, electricista, catering…' }
+    ];
+    var active = tabDefs[this.state.tab] || tabDefs[0];
+    var tabs = tabDefs.map(function (t, i) {
+      var sel = i === self.state.tab;
+      return {
+        label: t.label,
+        sel: sel ? 'true' : 'false',
+        pick: function () { self.setState({ tab: i }); },
+        style: 'height: 46px; padding: 0 22px; border: 0; border-radius: 10px 10px 0 0; font: inherit; font-size: 15px; font-weight: ' + (sel ? '700' : '600') + '; cursor: pointer; background: ' + (sel ? '#ffffff' : 'rgba(4,47,52,.86)') + '; color: ' + (sel ? '#042f34' : '#ffffff') + ';'
+      };
+    });
+    var propDefs = ['Todos', 'Vivienda', 'Alquiler temporario', 'Galpones y bases'];
+    var propFilters = propDefs.map(function (l, i) {
+      var sel = i === self.state.prop;
+      return {
+        label: l,
+        sel: sel ? 'true' : 'false',
+        pick: function () { self.setState({ prop: i }); },
+        style: 'height: 40px; padding: 0 18px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid ' + (sel ? '#042f34' : '#b9cdd2') + '; background: ' + (sel ? '#042f34' : '#ffffff') + '; color: ' + (sel ? '#ffffff' : '#16232b') + ';'
+      };
+    });
+    var hrefs = ['Empleos.dc.html', 'Inmuebles.dc.html', 'Vehiculos.dc.html', 'Proveedores.dc.html'];
+    return { tabs: tabs, propFilters: propFilters, placeholder: active.ph, fieldLabel: active.field, searchHref: hrefs[this.state.tab] || 'Empleos.dc.html' };
+  }
+  componentDidMount() {
+    var self = this;
+    var reduce = false;
+    try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    if (reduce) { this.setState({ paused: true }); return; }
+    this._timer = setInterval(function () {
+      var st = self.state || {};
+      if (st.paused || st.hold) return;
+      self.setState({ slide: (st.slide || 0) + 1 });
+    }, 8000);
+  }
+  componentWillUnmount() { if (this._timer) clearInterval(this._timer); }
+  renderVals() {
+    var b = this.baseVals();
+    return Object.assign(b, this.uxVals(b));
+  }
+  uxVals(b) {
+    var self = this, st = this.state || {};
+    var N = [{"id": "cv-yacimiento", "title": "Cómo armar tu CV para trabajar en yacimiento", "lead": "Qué datos poner primero, cómo contar tus diagramas de trabajo y qué cursos conviene sumar.", "sec": "Empleos", "loc": "Neuquén Capital (NQ)", "pub": "18/11/2026", "upd": "19/11/2026", "src": "Redacción vacamuerta.co", "url": "", "img": 1, "feat": 1, "alt": "Equipo de perforación en un yacimiento al atardecer", "body": [["", "Un CV para trabajar en yacimiento tiene que responder rápido tres preguntas: qué sabés hacer, dónde lo hiciste y si podés cumplir el diagrama. Poné eso en la primera mitad de la hoja."], ["Lo primero que se lee", "Arriba de todo, tu puesto o tu oficio, la localidad donde vivís y si tenés disponibilidad para viajar o mudarte. Sumá un teléfono y un email que revises seguido."], ["Experiencia y diagramas", "Para cada trabajo, contá qué hacías, con qué equipos y en qué diagrama. Si trabajaste en locación, aclaralo."], ["Cursos y licencias", "Listá los cursos con el año en que los hiciste y si siguen vigentes. Si tenés licencia de conducir profesional, poné la categoría."]]}, {"id": "licencia-profesional", "title": "Licencia de conducir profesional: qué revisar antes de postularte", "lead": "Cómo saber qué categoría pide cada puesto de manejo y dónde consultar los requisitos oficiales.", "sec": "Empleos", "loc": "Neuquén Capital (NQ)", "pub": "12/11/2026", "upd": "16/11/2026", "src": "Medio de ejemplo", "url": "https://www.example.com/nota-licencias", "img": 0, "feat": 2, "alt": "Camión de transporte de cargas en una ruta de la cuenca", "body": [["", "Muchos avisos de chofer piden licencia profesional. Antes de postularte, revisá que la categoría que tenés sea la que pide el puesto."], ["Dónde está el dato", "La categoría figura en tu licencia y el aviso la indica en Requisitos. Si no la indica, preguntalo desde el formulario de contacto."], ["Requisitos oficiales", "Los requisitos para obtener o renovar cada categoría los define el organismo de tránsito de tu jurisdicción. Consultalos siempre en la fuente oficial."]]}, {"id": "alquilar-anelo", "title": "Qué revisar antes de alquilar en Añelo", "lead": "Contrato, depósito, servicios y distancias: una lista para no llevarte sorpresas al mudarte.", "sec": "Inmuebles", "loc": "Añelo (NQ)", "pub": "15/11/2026", "upd": "15/11/2026", "src": "Redacción vacamuerta.co", "url": "", "img": 0, "feat": 3, "alt": "Casa con quincho en un barrio de Añelo", "body": [["", "Antes de firmar, visitá el inmueble y pedí todo por escrito: precio, actualización, depósito y qué servicios están incluidos."], ["El contrato", "Leé la duración, cómo se actualiza el precio y qué pasa si te tenés que ir antes. Si algo no está claro, consultalo antes de firmar."], ["Servicios y distancias", "Preguntá si hay gas natural, cómo llega el agua y cuánto tardás hasta tu lugar de trabajo."], ["Señas y depósitos", "No transfieras dinero antes de ver el inmueble y firmar. Si te lo piden, reportá el aviso."]]}, {"id": "pickup-usada", "title": "Checklist para comprar una pick-up usada", "lead": "Papeles, motor, tren delantero y equipamiento: qué mirar antes de señar.", "sec": "Vehículos", "loc": "Cipolletti (RN)", "pub": "10/11/2026", "upd": "10/11/2026", "src": "Redacción vacamuerta.co", "url": "", "img": 0, "feat": 0, "alt": "Pick-up 4x4 estacionada en un camino de ripio", "body": [["", "Una pick-up usada para trabajo suele tener más kilómetros de ripio que de asfalto. Revisala con tiempo y, si podés, con un mecánico de confianza."], ["Papeles", "Pedí el informe de dominio y comprobá que el número de motor y de chasis coincidan con la documentación."], ["Mecánica", "Mirá el tren delantero, los amortiguadores y la caja. Probala en frío."]]}, {"id": "presupuesto-gasista", "title": "Cómo pedir presupuesto a un gasista matriculado", "lead": "Qué contarle para que te pase un precio claro y qué tiene que figurar por escrito.", "sec": "Servicios", "loc": "Neuquén Capital (NQ)", "pub": "06/11/2026", "upd": "08/11/2026", "src": "Redacción vacamuerta.co", "url": "", "img": 0, "feat": 0, "alt": "Herramientas de plomería sobre una mesada", "body": [["", "Cuanto más claro describas el trabajo, más preciso va a ser el presupuesto. Contá qué artefacto es, dónde está y si es urgente."], ["Por escrito", "Pedí que el presupuesto diga qué incluye, cuánto tarda y si el material está incluido."], ["Matrícula", "Para trabajos de gas, pedí la matrícula del gasista y verificala en el organismo que corresponda."]]}, {"id": "diagramas", "title": "Diagramas 14x14 y 7x7: cómo se organizan los turnos", "lead": "Qué significa cada diagrama y qué preguntar antes de aceptar un puesto.", "sec": "Empleos", "loc": "Añelo (NQ)", "pub": "03/11/2026", "upd": "05/11/2026", "src": "Medio de ejemplo", "url": "https://www.example.com/nota-diagramas", "img": 0, "feat": 0, "alt": "Cuadrilla de trabajo en una locación", "body": [["", "El diagrama indica cuántos días trabajás seguidos y cuántos descansás. Un 14x14 son catorce días de trabajo y catorce de descanso."], ["Qué preguntar", "Preguntá si el traslado está incluido, dónde se duerme durante el turno y cómo se cuentan los días de viaje."]]}];
+    var PH = ["linear-gradient(135deg, #0b555f 0%, #042f34 100%)", "linear-gradient(135deg, #5c7780 0%, #0b555f 100%)", "linear-gradient(135deg, #41565e 0%, #042f34 100%)"];
+    function deco(n, i) {
+      var srcTxt = n.url ? 'Fuente: ' + n.src : 'Fuente: ' + n.src;
+      return Object.assign({}, n, {
+        imgClass: n.img ? 'nimg nimg-1' : 'nimg',
+        imgStyle: n.img ? '' : 'background-image: ' + PH[i % PH.length],
+        noPhoto: !n.img, hasUrl: !!n.url, noUrl: !n.url, srcTxt: srcTxt,
+        dates: 'Publicado el ' + n.pub + (n.upd !== n.pub ? ' · Actualizado el ' + n.upd : ' · Actualizado el ' + n.upd),
+        meta: n.sec + ' · ' + n.loc
+      });
+    }
+    var hasNotas = this.props.notas !== false;
+    var feats = N.map(deco).filter(function (n) { return n.feat; }).sort(function (a, b) { return a.feat - b.feat; });
+    var k = feats.length, cur = ((st.slide || 0) % k + k) % k;
+    var paused = !!st.paused;
+    function go(i) { self.setState({ slide: (i + k) % k }); }
+    return {
+      hasNotas: hasNotas,
+      slides: feats.map(function (n, i) { return Object.assign({}, n, { on: i === cur, pos: (i + 1) + ' de ' + k }); }),
+      dots: feats.map(function (n, i) { return { label: 'Ir a la nota ' + (i + 1) + ': ' + n.title, cur: i === cur ? 'true' : 'false', go: function () { go(i); } }; }),
+      latest: N.map(deco).slice(0, 6),
+      next: function () { go(cur + 1); }, prev: function () { go(cur - 1); },
+      togglePause: function () { self.setState({ paused: !paused }); },
+      pauseLabel: paused ? 'Reanudar el carrusel' : 'Pausar el carrusel',
+      pauseIcon: paused ? '▶' : 'Ⅱ',
+      live: paused || st.hold ? 'polite' : 'off',
+      holdOn: function () { self.setState({ hold: true }); }, holdOff: function () { self.setState({ hold: false }); },
+      onKey: function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } },
+      tStart: function (e) { self._tx = e.touches && e.touches[0] ? e.touches[0].clientX : null; },
+      tEnd: function (e) { if (self._tx == null) return; var x = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : self._tx; var dx = x - self._tx; self._tx = null; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Prototipo · Tarjeta Premium</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+.vm *{box-sizing:border-box}
+.vm h1,.vm h2,.vm h3,.vm p{margin:0}
+.vm .num{font-variant-numeric:tabular-nums}
+.vm a:focus-visible,.vm button:focus-visible{outline:2px solid #fdc732;outline-offset:2px}
+.vm .card{position:relative;cursor:pointer;transition:box-shadow .18s ease-out, transform .18s ease-out}
+.vm .card:hover{box-shadow:0 10px 32px rgba(4,47,52,.14) !important;transform:translateY(-1px)}
+.vm .stretch::after{content:"";position:absolute;inset:0;border-radius:12px;z-index:1}
+.vm .lift{position:relative;z-index:2}
+.vm .ttl{color:#042f34;text-decoration:none}
+.vm .ttl:hover{text-decoration:underline;text-underline-offset:3px}
+.vm .btn-d:hover{background:#0b555f !important}
+.vm .save:hover{border-color:#042f34 !important}
+.pk{position:sticky;top:0;z-index:50;display:flex;justify-content:center;padding:14px 0;background:rgba(250,250,250,.92);backdrop-filter:blur(6px);border-bottom:1px solid #e5e5e5;font-family:system-ui,-apple-system,sans-serif}
+.pk-g{display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:#ececec}
+.pk-b{height:32px;padding:0 14px;border:0;border-radius:8px;background:transparent;color:#444;font:500 13px system-ui,-apple-system,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.pk-b:hover{color:#111}
+.pk-b[aria-pressed="true"]{background:#ffffff;color:#111;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.pk-k{font:500 11px ui-monospace,monospace;color:#888}
+.vm .jobrow{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:20px;align-items:start}
+.vm .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@container (max-width:860px){.vm .grid3{grid-template-columns:1fr}.vm .jobrow{grid-template-columns:48px minmax(0,1fr)}.vm .jobside{grid-column:1 / -1;flex-direction:row !important;align-items:center !important}}
+.vm{container-type:inline-size}
+
+.vm .g5{display:grid}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@container (max-width:1100px){.vm .g5{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+@container (max-width:700px){.vm .g5{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .g5 > :first-child{grid-column:1 / -1}}
+@container (max-width:860px){.vm .filters.open{display:none !important}}
+.vm .sk{background:linear-gradient(90deg,#e4eef0 0%,#f1f6f7 50%,#e4eef0 100%);background-size:200% 100%;border-radius:6px;animation:vmsk 1.4s ease-in-out infinite}
+@keyframes vmsk{from{background-position:100% 0}to{background-position:-100% 0}}
+.vm .sheet{animation:vmsheet .26s cubic-bezier(.32,.72,0,1)}
+@keyframes vmsheet{from{transform:translateY(100%)}to{transform:none}}
+.vm .scrim{animation:vmfade .2s ease-out}
+@keyframes vmfade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.vm .sk,.vm .sheet,.vm .scrim{animation:none}}
+.vm .chipx{height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 6px 0 12px;border-radius:999px;border:1px solid #9fb8be;background:#ffffff;color:#042f34;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.vm .chipx:hover{border-color:#042f34;background:#e4eef0}
+.vm .chipx span{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.vm .linkbtn{border:0;background:none;padding:0 4px;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:#0b555f;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vm .linkbtn:hover{color:#042f34}
+
+</style>
+</helmet>
+<div class="vm" style="font-family: 'Public Sans', sans-serif; color: #16232b; min-height: 100%; background: #ffffff">
+<div class="demo-flag" role="note" style="background: #fdc732; color: #16232b; padding: 7px 16px; font-size: 13px; line-height: 1.4; text-align: center"><strong>Datos de ejemplo.</strong> Avisos, empresas, personas y cifras de esta pantalla son ilustrativos.</div>
+
+<div class="pk" role="toolbar" aria-label="Variantes de tarjeta Premium">
+<div class="pk-g">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button type="button" class="pk-b" aria-pressed="{{t.sel}}" onClick="{{t.pick}}"><span class="pk-k">{{t.key}}</span>{{t.label}}</button>
+</sc-for>
+</div>
+</div>
+
+<div style="background: #042f34; color: #ffffff">
+<div style="max-width: 1268px; margin: 0 auto; padding: 28px 24px; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap">
+<div>
+<p style="font-size: 13px; color: #b3f0d9; font-weight: 600">Variante {{cur.key}} · {{cur.axis}}</p>
+<h1 style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 32px; margin-top: 6px">{{cur.label}}</h1>
+</div>
+<p style="max-width: 560px; font-size: 15px; line-height: 1.55; color: #e4eef0">{{cur.desc}}</p>
+</div>
+</div>
+
+<main style="max-width: 1268px; margin: 0 auto; padding: 40px 24px 72px; display: flex; flex-direction: column; gap: 56px">
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 24px; color: #042f34">Empleos en Vaca Muerta</h2>
+<p class="num" style="font-size: 14px; color: #41565e">280 avisos</p>
+</div>
+
+<sc-for list="{{jobs}}" as="j" hint-placeholder-count="5">
+<article class="card" style="{{j.outer}}">
+<sc-if value="{{j.band}}" hint-placeholder-val="{{ false }}">
+<div style="height: 36px; padding: 0 24px; background: #042f34; color: #ffffff; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; border-radius: 11px 11px 0 0">
+<span style="display: inline-flex; align-items: center; gap: 8px; color: #fdc732; font-weight: 700"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.3 4.6L18.4 22 12 18l-6.4 4 1.7-7.8L2 9.6 9 9z"></path></svg>Aviso Premium</span>
+<span style="color: #b3f0d9">{{j.bandNote}}</span>
+</div>
+</sc-if>
+<div class="jobrow" style="{{j.inner}}">
+<span aria-hidden="true" style="{{j.logoStyle}}">{{j.ini}}</span>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<sc-if value="{{j.badge}}" hint-placeholder-val="{{ false }}"><span style="{{j.badgeStyle}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.3 4.6L18.4 22 12 18l-6.4 4 1.7-7.8L2 9.6 9 9z"></path></svg>Premium</span></sc-if>
+<sc-if value="{{j.destacado}}" hint-placeholder-val="{{ false }}"><span style="height: 24px; padding: 0 10px; border-radius: 999px; background: #042f34; color: #ffffff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center">Destacado</span></sc-if>
+<span style="font-size: 13px; color: #41565e">{{j.when}}</span>
+</div>
+<h3 style="{{j.titleStyle}}"><a class="ttl stretch" href="FichaEmpleo.dc.html">{{j.title}}</a></h3>
+<p style="font-size: 15px; color: #41565e; display: flex; flex-wrap: wrap; align-items: center; gap: 8px">{{j.company}}
+</p>
+<p style="font-size: 14px; color: #41565e; margin-top: 4px">{{j.meta}}</p>
+<sc-if value="{{j.perks}}" hint-placeholder-val="{{ false }}">
+<ul style="list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{j.perkList}}" as="p" hint-placeholder-count="3"><li style="height: 28px; padding: 0 10px; border-radius: 6px; background: #ffffff; border: 1px solid #d5e2e5; font-size: 13px; color: #16232b; display: inline-flex; align-items: center">{{p.t}}</li></sc-for>
+</ul>
+</sc-if>
+</div>
+<div class="jobside lift" style="display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 14px; min-height: 100%">
+<div style="text-align: right">
+<p style="font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #41565e">Salario</p>
+<p class="num" style="font-size: 17px; font-weight: 700; color: #16232b; margin-top: 2px">{{j.salary}}</p>
+</div>
+<div style="display: flex; align-items: center; gap: 8px">
+<button type="button" class="save" aria-label="Guardar aviso" style="width: 44px; height: 44px; border-radius: 8px; border: 1px solid #d5e2e5; background: #ffffff; color: #042f34; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"></path></svg></button>
+<a class="btn-d" href="FichaEmpleo.dc.html" style="{{j.ctaStyle}}">Postularme</a>
+</div>
+</div>
+</div>
+</article>
+</sc-for>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 24px; color: #042f34">Inmuebles en alquiler</h2>
+<p class="num" style="font-size: 14px; color: #41565e">134 avisos</p>
+</div>
+<div class="grid3">
+<sc-for list="{{props}}" as="h" hint-placeholder-count="3">
+<article class="card" style="{{h.outer}}">
+<sc-if value="{{h.band}}" hint-placeholder-val="{{ false }}">
+<div style="height: 36px; padding: 0 16px; background: #042f34; display: flex; align-items: center; gap: 8px; color: #fdc732; font-size: 13px; font-weight: 700; border-radius: 11px 11px 0 0"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.3 4.6L18.4 22 12 18l-6.4 4 1.7-7.8L2 9.6 9 9z"></path></svg>Aviso Premium</div>
+</sc-if>
+<div style="{{h.photo}}">
+<sc-if value="{{h.badge}}" hint-placeholder-val="{{ false }}"><span style="{{h.badgeStyle}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.3 4.6L18.4 22 12 18l-6.4 4 1.7-7.8L2 9.6 9 9z"></path></svg>Premium</span></sc-if>
+<sc-if value="{{h.destacado}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 12px; left: 12px; height: 24px; padding: 0 10px; border-radius: 999px; background: #042f34; color: #ffffff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center">Destacado</span></sc-if>
+<span style="position: absolute; bottom: 10px; right: 10px; height: 24px; padding: 0 8px; border-radius: 6px; background: rgba(4,47,52,.78); color: #ffffff; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center">{{h.pics}}</span>
+</div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px">
+<p class="num" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 22px; color: #042f34">{{h.price}}</p>
+<h3 style="font-size: 16px; font-weight: 600; line-height: 1.35"><a class="ttl stretch" href="FichaInmueble.dc.html">{{h.title}}</a></h3>
+<p style="font-size: 14px; color: #41565e">{{h.place}}</p>
+<p style="font-size: 13px; color: #41565e; margin-top: 6px">{{h.meta}}</p>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+</main>
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { v: 0 };
+  }
+  renderVals() {
+    var self = this;
+    var V = [
+      { key: '1', label: 'Amarillo de marca', axis: 'Señal por borde y etiqueta',
+        desc: 'Lo que tenés hoy: borde amarillo de 1,5 px y etiqueta amarilla. La tarjeta mantiene la misma forma que el resto; solo cambia el contorno.' },
+      { key: '2', label: 'Menta del sistema', axis: 'Señal por superficie',
+        desc: 'Lo que pide tu sistema de diseño: fondo menta suave, borde Deep Teal de 2 px y sombra Premium. Se distingue por el bloque de color, no por el contorno.' },
+      { key: '3', label: 'Franja Premium', axis: 'Señal por estructura y contenido',
+        desc: 'Una franja Deep Teal arriba nombra el plan y la tarjeta muestra más información: beneficios del aviso y botón amarillo. Paga más, se ve más.' }
+    ];
+    var v = this.state.v;
+    var tabs = V.map(function (x, i) {
+      return { key: x.key, label: x.label, sel: i === v ? 'true' : 'false', pick: function () { self.setState({ v: i }); } };
+    });
+    var logoC = { teal: ['#0b555f', '#ffffff'], soft: ['#e4eef0', '#042f34'], mid: ['#d5e2e5', '#16232b'], dark: ['#042f34', '#b3f0d9'] };
+    var raw = [
+      { tier: 'premium', ini: 'TS', lc: 'dark', verified: false, when: 'hoy', title: 'Supervisor de seguridad e higiene', company: 'Tecpetrol Servicios', meta: 'Añelo (NQ) · Full time · Diagrama 14x14 · Senior', salary: 'U$S 2.800 a 3.400', perkList: ['Traslado incluido', 'Vianda en yacimiento', 'Obra social para la familia'], note: 'Empresa verificada' },
+      { tier: 'premium', ini: 'DT', lc: 'teal', verified: false, when: 'hace 3 días', title: 'Analista de datos para operaciones', company: 'Datum Tecnología Energética', meta: 'Remoto · Part time · Junior', salary: 'U$S 1.000 a 1.500', perkList: ['Remoto', 'Capacitación paga', 'Horario flexible'], note: 'Empresa verificada' },
+      { tier: 'destacado', ini: 'QM', lc: 'mid', when: 'hace 2 días', title: 'Operador de equipo de fractura', company: 'Quintana Energy Services', meta: 'Añelo (NQ) · Full time · Diagrama 7x7', salary: '$ 2.400.000' },
+      { tier: 'simple', ini: 'AE', lc: 'soft', when: 'hace 3 días', title: 'Gerente de seguridad', company: 'AESA', meta: 'Neuquén Capital (NQ) · Full time · Presencial', salary: 'No informado' },
+      { tier: 'simple', ini: 'PA', lc: 'teal', when: 'hace 4 días', title: 'Company man de perforación', company: 'Pan American Energy', meta: 'Neuquén Capital (NQ) · Full time · Presencial', salary: 'No informado' }
+    ];
+    var pill = 'height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; ';
+    var badgeStyles = [pill + 'background: #fdc732; color: #16232b;', pill + 'background: #042f34; color: #b3f0d9;', ''];
+    function outerFor(tier) {
+      var b = 'border-radius: 12px; background: #ffffff; overflow: visible; ';
+      if (tier === 'premium') {
+        if (v === 0) return b + 'border: 1.5px solid #fdc732; box-shadow: 0 4px 20px rgba(4,47,52,.08);';
+        if (v === 1) return b + 'background: #effbf6; border: 2px solid #0b555f; box-shadow: 0 8px 28px rgba(4,47,52,.14);';
+        return b + 'border: 1px solid #042f34; box-shadow: 0 6px 24px rgba(4,47,52,.12);';
+      }
+      if (tier === 'destacado') return b + 'border: 1px solid #9fb8be; box-shadow: 0 4px 20px rgba(4,47,52,.06);';
+      return b + 'border: 1px solid #d5e2e5;';
+    }
+    var jobs = raw.map(function (j) {
+      var p = j.tier === 'premium', lc = logoC[j.lc];
+      var big = p && v === 2;
+      var sz = big ? 64 : 56;
+      return {
+        outer: outerFor(j.tier),
+        inner: 'padding: ' + (big ? '24px 24px 26px' : '24px') + '; grid-template-columns: ' + sz + 'px minmax(0, 1fr) auto',
+        band: big, bandNote: j.note || '',
+        logoStyle: 'width: ' + sz + 'px; height: ' + sz + 'px; border-radius: 12px; background: ' + lc[0] + '; color: ' + lc[1] + '; font-family: Archivo, sans-serif; font-weight: 800; font-size: 19px; display: inline-flex; align-items: center; justify-content: center',
+        ini: j.ini, badge: p && v !== 2, badgeStyle: badgeStyles[v], destacado: j.tier === 'destacado',
+        when: j.when, title: j.title, company: j.company, verified: !!j.verified, meta: j.meta, salary: j.salary,
+        titleStyle: 'font-family: Archivo, sans-serif; font-weight: 700; font-size: ' + (big ? 22 : 20) + 'px; line-height: 1.25',
+        perks: big, perkList: (j.perkList || []).map(function (t) { return { t: t }; }),
+        ctaStyle: 'height: 44px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 8px; font-weight: 700; font-size: 15px; text-decoration: none; ' + (big ? 'background: #fdc732; color: #16232b;' : 'background: #042f34; color: #ffffff;')
+      };
+    });
+    var praw = [
+      { tier: 'premium', price: '$ 1.800.000 /mes', title: 'Casa de 3 dormitorios con quincho', place: 'Añelo (NQ)', meta: '140 m² · 3 dorm. · 2 baños · Cochera', pics: '18 fotos', ph: '#0b555f' },
+      { tier: 'destacado', price: '$ 950.000 /mes', title: 'Departamento de 2 ambientes amoblado', place: 'Neuquén Capital (NQ)', meta: '52 m² · 1 dorm. · 1 baño', pics: '12 fotos', ph: '#41565e' },
+      { tier: 'simple', price: 'U$S 52.000', title: 'Lote en barrio cerrado', place: 'Plottier (NQ)', meta: '600 m² · Servicios en la puerta', pics: '6 fotos', ph: '#5c7780' }
+    ];
+    var props = praw.map(function (h) {
+      var p = h.tier === 'premium';
+      var bandOn = p && v === 2;
+      return {
+        outer: outerFor(h.tier) + ' overflow: hidden;', band: bandOn,
+        photo: 'position: relative; aspect-ratio: 16 / 10; background: linear-gradient(135deg, ' + h.ph + ', #042f34);' + (bandOn ? '' : ' border-radius: 11px 11px 0 0;'),
+        badge: p && v !== 2, badgeStyle: badgeStyles[v] + ' position: absolute; top: 12px; left: 12px;',
+        destacado: h.tier === 'destacado', pics: h.pics, price: h.price, title: h.title, place: h.place, meta: h.meta
+      };
+    });
+    return { tabs: tabs, cur: V[v], jobs: jobs, props: props };
+  }
+}
+</script>
+</body>
+</html>

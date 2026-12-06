@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>vacamuerta.co · Notas</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0b555f}a:hover{color:#042f34}
+.vm *{box-sizing:border-box}
+.vm h1,.vm h2,.vm h3,.vm p{margin:0}
+.vm .num{font-variant-numeric:tabular-nums}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vm a:focus-visible,.vm button:focus-visible,.vm input:focus-visible,.vm select:focus-visible{outline:2px solid #fdc732;outline-offset:2px}
+.vm .navl{color:#ffffff;text-decoration:none;opacity:.86}
+.vm .navl:hover{opacity:1;color:#ffffff;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#fdc732}
+.vm .btn-y{transition:background .15s}
+.vm .btn-y:hover{background:#ffd75a !important}
+.vm .btn-d:hover{background:#0b555f !important}
+.vm .btn-g:hover{background:#042f34 !important;color:#ffffff !important}
+.vm .card{transition:box-shadow .18s, transform .18s}
+.vm .card:hover{box-shadow:0 10px 32px rgba(4,47,52,.12) !important;transform:translateY(-1px)}
+.vm .card{position:relative;cursor:pointer}
+.vm .stretch::after{content:"";position:absolute;inset:0;border-radius:12px;z-index:1}
+.vm .lift{position:relative;z-index:2}
+.vm .ttl{color:#042f34;text-decoration:none}
+.vm .ttl:hover{text-decoration:underline;text-underline-offset:3px}
+.vm .lnk{color:#0b555f;font-weight:600}
+.vm .lnk:hover{color:#042f34}
+.vm .flink{color:#41565e;text-decoration:none}
+.vm .flink:hover{color:#042f34;text-decoration:underline}
+.vm .hero-bg{background-color:#042f34;background-image:url(./assets/c1b67d2e0cdeb9f0f9115ce139cd7e0a.jpg);background-size:cover;background-position:center 64%}
+.vm .hero-txt{text-shadow:0 2px 18px rgba(2,24,27,.45)}
+.vm .opt{display:flex;align-items:center;gap:10px;min-height:32px;font-size:14px;color:#16232b;cursor:pointer}
+.vm .opt input{width:18px;height:18px;margin:0;accent-color:#042f34;flex:0 0 auto}
+.vm .save:hover{background:#e4eef0 !important}
+@container (max-width:1100px){.vm .g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .jobrow{grid-template-columns:56px minmax(0,1fr) !important}.vm .jobside{grid-column:1 / -1;flex-direction:row !important;align-items:center !important;justify-content:space-between}}
+@container (max-width:700px){.vm .g4{grid-template-columns:minmax(0,1fr) !important}.vm .nav-links{display:none !important}.vm .srch{flex-direction:column !important;align-items:stretch !important}.vm .h1{font-size:32px !important}}
+.vm{container-type:inline-size}
+.vm .only-mob{display:none !important}
+.vm .mnav{position:relative}
+.vm .mnav summary{list-style:none;cursor:pointer}
+.vm .mnav summary::-webkit-details-marker{display:none}
+.vm .mnav-panel{position:absolute;right:0;top:54px;z-index:40;min-width:260px;background:#042f34;border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px;display:flex;flex-direction:column;box-shadow:0 18px 48px rgba(0,0,0,.35)}
+.vm .mnav-panel a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:8px;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px}
+.vm .mnav-panel a:hover{background:#0b555f}
+@container (max-width:860px){
+.vm .nav-links,.vm .hide-tab{display:none !important}
+.vm .only-mob{display:block !important}
+.vm .filters{display:none !important;max-width:none !important;flex-basis:100% !important}
+.vm .filters.open{display:flex !important}
+.vm aside[style*="sticky"]{position:static !important;max-width:none !important;flex-basis:100% !important}
+.vm .hdr-r{gap:10px !important}
+}
+@container (max-width:700px){
+.vm .hide-mob{display:none !important}
+.vm .logo{font-size:20px !important}
+.vm .srch{flex-direction:column !important;align-items:stretch !important}
+.vm .srch > *{flex:0 0 auto !important;width:100% !important}
+.vm .h1{font-size:30px !important}
+.vm [style*="justify-content: space-between"]{flex-wrap:wrap}
+.vm [style*="max-width: 1268px"]{padding-left:16px !important;padding-right:16px !important}
+.vm .pad-mob{padding:32px 22px !important}
+.vm .tabs{overflow-x:auto;flex-wrap:nowrap}
+.vm .tabs > *{flex:0 0 auto}
+.vm #inicio{padding:48px 0 56px !important}
+.vm dl.g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.vm dl.g4 > div{border-right:0 !important;border-bottom:1px solid #d5e2e5}
+.vm .jobrow,.vm .proprow{padding:16px !important}
+}
+
+.vm .g5{display:grid}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@container (max-width:1100px){.vm .g5{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+@container (max-width:700px){.vm .g5{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .g5 > :first-child{grid-column:1 / -1}}
+@container (max-width:860px){.vm .filters.open{display:none !important}}
+.vm .sk{background:linear-gradient(90deg,#e4eef0 0%,#f1f6f7 50%,#e4eef0 100%);background-size:200% 100%;border-radius:6px;animation:vmsk 1.4s ease-in-out infinite}
+@keyframes vmsk{from{background-position:100% 0}to{background-position:-100% 0}}
+.vm .sheet{animation:vmsheet .26s cubic-bezier(.32,.72,0,1)}
+@keyframes vmsheet{from{transform:translateY(100%)}to{transform:none}}
+.vm .scrim{animation:vmfade .2s ease-out}
+@keyframes vmfade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.vm .sk,.vm .sheet,.vm .scrim{animation:none}}
+.vm .chipx{height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 6px 0 12px;border-radius:999px;border:1px solid #9fb8be;background:#ffffff;color:#042f34;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.vm .chipx:hover{border-color:#042f34;background:#e4eef0}
+.vm .chipx span{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.vm .linkbtn{border:0;background:none;padding:0 4px;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:#0b555f;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vm .linkbtn:hover{color:#042f34}
+
+.vm details.faq > summary{list-style:none;cursor:pointer}
+.vm details.faq > summary::-webkit-details-marker{display:none}
+.vm details.faq[open] .faq-ic{transform:rotate(45deg)}
+.vm .faq-ic{transition:transform .2s ease-out}
+.vm .fld{width:100%;min-height:48px;padding:0 14px;border:1px solid #9fb8be;border-radius:8px;font:inherit;font-size:16px;color:#16232b;background:#ffffff}
+.vm textarea.fld{padding:12px 14px;min-height:140px;resize:vertical}
+.vm .lbl{font-size:15px;font-weight:600;color:#16232b}
+.vm .hint{font-size:13px;color:#41565e}
+
+.vm .nimg{position:relative;background-color:#042f34;background-size:cover;background-position:center 64%}
+.vm .nimg-1{background-image:url(./assets/c1b67d2e0cdeb9f0f9115ce139cd7e0a.jpg)}
+.vm .ncard{position:relative;display:flex;flex-direction:column;border:1px solid #d5e2e5;border-radius:12px;background:#ffffff;overflow:hidden;transition:box-shadow .18s ease-out, transform .18s ease-out}
+.vm .ncard:hover{box-shadow:0 10px 32px rgba(4,47,52,.12);transform:translateY(-1px)}
+.vm .car-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid #042f34;background:#ffffff;color:#042f34;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.vm .car-btn:hover{background:#e4eef0}
+.vm .dot{width:44px;height:44px;border:0;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.vm .dot span{width:10px;height:10px;border-radius:50%;background:#b9cdd2;transition:width .2s ease-out, background-color .2s ease-out}
+.vm .dot[aria-current="true"] span{width:28px;border-radius:5px;background:#042f34}
+@container (max-width:860px){.vm .slide{grid-template-columns:1fr !important}.vm .slide .nimg{min-height:220px !important}}
+.vm .ntxt{color:#16232b;text-decoration:none}.vm .ntxt:hover{text-decoration:underline;text-underline-offset:3px}
+
+@container (max-width:1100px){.vm .g3n{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+@container (max-width:700px){.vm .g3n{grid-template-columns:minmax(0,1fr) !important}}
+</style>
+</helmet>
+<div class="vm" style="width: 100%; font-family: 'Public Sans', system-ui, sans-serif; color: #16232b; background: #ffffff">
+<div class="demo-flag" role="note" style="background: #fdc732; color: #16232b; padding: 7px 16px; font-size: 13px; line-height: 1.4; text-align: center"><strong>Datos de ejemplo.</strong> Avisos, empresas, personas y cifras de esta pantalla son ilustrativos.</div>
+
+<!-- HEADER -->
+<header style="background: #042f34; border-bottom: 1px solid rgba(255,255,255,.08)">
+<div style="max-width: 1268px; margin: 0 auto; padding: 0 24px; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<div style="display: flex; align-items: center; gap: 48px">
+<a href="Main.dc.html" class="logo" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; color: #ffffff; text-decoration: none">vacamuerta<span style="color: #fdc732">.co</span></a>
+<nav aria-label="Categorías" class="nav-links" style="display: flex; gap: 28px; font-size: 15px; font-weight: 500; height: 72px; align-items: stretch">
+<a class="navl" href="Empleos.dc.html" style="display: inline-flex; align-items: center">Empleos</a>
+<a class="navl" href="Inmuebles.dc.html" style="display: inline-flex; align-items: center">Inmuebles</a>
+<a class="navl" href="Vehiculos.dc.html" style="display: inline-flex; align-items: center">Vehículos</a>
+<a class="navl" href="Proveedores.dc.html" style="display: inline-flex; align-items: center">Servicios</a>
+</nav>
+</div>
+<div class="hdr-r" style="display: flex; align-items: center; gap: 20px">
+<a class="navl hide-tab" href="Acceso.dc.html" style="font-size: 15px; font-weight: 600">Ingresar</a>
+<a class="btn-y" href="CrearCuenta.dc.html" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 8px; background: #fdc732; color: #16232b; font-weight: 700; font-size: 15px; text-decoration: none">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Publicar<span class="hide-mob"> aviso</span></a>
+<details class="mnav only-mob">
+<summary aria-label="Abrir menú" style="width: 44px; height: 44px; border-radius: 8px; border: 1px solid rgba(255,255,255,.35); color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
+<nav class="mnav-panel" aria-label="Menú">
+<a href="Empleos.dc.html">Empleos</a>
+<a href="Inmuebles.dc.html">Inmuebles</a>
+<a href="Vehiculos.dc.html">Vehículos</a>
+<a href="Proveedores.dc.html">Servicios</a>
+<a href="Acceso.dc.html" style="border-top: 1px solid rgba(255,255,255,.14); border-radius: 0; margin-top: 4px">Ingresar</a>
+<a href="CrearCuenta.dc.html">Crear cuenta</a>
+</nav>
+</details>
+</div>
+</div>
+</header>
+<section style="background: #042f34; color: #ffffff">
+<div style="max-width: 1268px; margin: 0 auto; padding: 36px 24px 44px">
+<nav aria-label="Ruta" style="font-size: 14px; color: rgba(255,255,255,.9); display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><a href="Main.dc.html" style="color: #ffffff">Inicio</a><span aria-hidden="true">›</span><span aria-current="page">Notas</span></nav>
+<h1 class="h1" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 40px; line-height: 1.08; letter-spacing: -0.02em; margin-top: 14px">Notas</h1>
+<p style="font-size: 17px; line-height: 1.55; color: rgba(255,255,255,.94); margin-top: 10px; max-width: 720px">Guías y novedades para quien vive, trabaja o se muda a la cuenca. Cuando una nota se basa en otro medio, lo citamos.</p>
+</div>
+</section>
+<main style="max-width: 1268px; margin: 0 auto; padding: 40px 24px 80px; display: flex; flex-direction: column; gap: 24px">
+<div role="group" aria-label="Filtrar por sección" class="tabs" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{secs}}" as="x" hint-placeholder-count="5"><button type="button" aria-pressed="{{x.sel}}" onClick="{{x.pick}}" style="{{x.style}}">{{x.label}}</button></sc-for>
+</div>
+<p class="num" style="font-size: 14px; color: #41565e">{{countTxt}}</p>
+<div class="g3n" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+<sc-for list="{{items}}" as="n" hint-placeholder-count="6">
+<article class="ncard">
+<div role="img" aria-label="{{n.alt}}" class="{{n.imgClass}}" style="aspect-ratio: 16 / 9; {{n.imgStyle}}"><sc-if value="{{n.noPhoto}}" hint-placeholder-val="{{ true }}"><span style="position: absolute; left: 10px; bottom: 10px; height: 22px; padding: 0 8px; border-radius: 4px; background: rgba(255,255,255,.9); color: #042f34; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center">Imagen de ejemplo</span></sc-if></div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<p style="font-size: 13px; font-weight: 700; color: #0b555f">{{n.meta}}</p>
+<h3 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.3"><a class="ntxt stretch" href="FichaNota.dc.html">{{n.title}}</a></h3>
+<p style="font-size: 15px; line-height: 1.5; color: #41565e">{{n.lead}}</p>
+<div class="num" style="margin-top: auto; padding-top: 10px; border-top: 1px solid #d5e2e5; display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: #41565e"><span>{{n.dates}}</span><span>{{n.srcTxt}}</span></div>
+</div>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{hasMore}}" hint-placeholder-val="{{ true }}"><div style="display: flex; justify-content: center; margin-top: 8px"><button type="button" class="btn-g" onClick="{{more}}" style="height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; padding: 0 28px">Mostrar más notas</button></div></sc-if>
+</main>
+
+<!-- FOOTER -->
+<footer style="background: #e4eef0">
+<div class="g5" style="max-width: 1268px; margin: 0 auto; padding: 64px 24px 48px; display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; color: #042f34">vacamuerta.co</p>
+<p style="font-size: 14px; line-height: 1.6; color: #41565e">El hub de oportunidades de Vaca Muerta: empleo, inmuebles, vehículos y servicios en una sola búsqueda.</p>
+</div>
+<nav aria-label="Categorías" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<p style="font-weight: 700; font-size: 14px; color: #16232b; margin-bottom: 4px">Categorías</p>
+<a class="flink" href="Empleos.dc.html">Empleos</a>
+<a class="flink" href="Inmuebles.dc.html">Inmuebles</a>
+<a class="flink" href="Vehiculos.dc.html">Vehículos</a>
+<a class="flink" href="Proveedores.dc.html">Servicios</a>
+<a class="flink" href="Notas.dc.html">Notas</a>
+</nav>
+<nav aria-label="Localidades" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<p style="font-weight: 700; font-size: 14px; color: #16232b; margin-bottom: 4px">Localidades</p>
+<a class="flink" href="Empleos.dc.html">Neuquén Capital (NQ)</a>
+<a class="flink" href="Empleos.dc.html">Añelo (NQ)</a>
+<a class="flink" href="Empleos.dc.html">Cipolletti (RN)</a>
+<a class="flink" href="Empleos.dc.html">Rincón de los Sauces (NQ)</a>
+<a class="flink" href="Empleos.dc.html">San Patricio del Chañar (NQ)</a>
+</nav>
+<nav aria-label="Para anunciantes" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<p style="font-weight: 700; font-size: 14px; color: #16232b; margin-bottom: 4px">Para anunciantes</p>
+<a class="flink" href="ComoFunciona.dc.html">Planes</a>
+<a class="flink" href="CrearCuenta.dc.html">Publicar un aviso</a>
+<a class="flink" href="ComoFunciona.dc.html">Cómo funciona</a>
+</nav>
+<nav aria-label="Ayuda" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<p style="font-weight: 700; font-size: 14px; color: #16232b; margin-bottom: 4px">Ayuda</p>
+<a class="flink" href="PreguntasFrecuentes.dc.html">Preguntas frecuentes</a>
+<a class="flink" href="Contacto.dc.html">Contacto</a>
+<a class="flink" href="SobreNosotros.dc.html">Sobre vacamuerta.co</a>
+<a class="flink" href="ReportarAviso.dc.html">Reportar un aviso</a>
+</nav>
+</div>
+<div style="background: #042f34; color: rgba(255,255,255,.86)">
+<div style="max-width: 1268px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; font-size: 13px">
+<p>© 2026 Dibrand LLC · powered by <a href="https://dibrand.co" style="color: #ffffff">dibrand.co</a></p>
+<nav aria-label="Legales" style="display: flex; flex-wrap: wrap; gap: 4px 18px">
+<a href="Terminos.dc.html" style="color: #ffffff">Términos</a>
+<a href="Privacidad.dc.html" style="color: #ffffff">Privacidad</a>
+<a href="ReglasPublicacion.dc.html" style="color: #ffffff">Reglas de publicación</a>
+<a href="Cookies.dc.html" style="color: #ffffff">Cookies</a>
+</nav>
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var self = this, st = this.state || {};
+    var N = [{"id": "cv-yacimiento", "title": "Cómo armar tu CV para trabajar en yacimiento", "lead": "Qué datos poner primero, cómo contar tus diagramas de trabajo y qué cursos conviene sumar.", "sec": "Empleos", "loc": "Neuquén Capital (NQ)", "pub": "18/11/2026", "upd": "19/11/2026", "src": "Redacción vacamuerta.co", "url": "", "img": 1, "feat": 1, "alt": "Equipo de perforación en un yacimiento al atardecer", "body": [["", "Un CV para trabajar en yacimiento tiene que responder rápido tres preguntas: qué sabés hacer, dónde lo hiciste y si podés cumplir el diagrama. Poné eso en la primera mitad de la hoja."], ["Lo primero que se lee", "Arriba de todo, tu puesto o tu oficio, la localidad donde vivís y si tenés disponibilidad para viajar o mudarte. Sumá un teléfono y un email que revises seguido."], ["Experiencia y diagramas", "Para cada trabajo, contá qué hacías, con qué equipos y en qué diagrama. Si trabajaste en locación, aclaralo."], ["Cursos y licencias", "Listá los cursos con el año en que los hiciste y si siguen vigentes. Si tenés licencia de conducir profesional, poné la categoría."]]}, {"id": "licencia-profesional", "title": "Licencia de conducir profesional: qué revisar antes de postularte", "lead": "Cómo saber qué categoría pide cada puesto de manejo y dónde consultar los requisitos oficiales.", "sec": "Empleos", "loc": "Neuquén Capital (NQ)", "pub": "12/11/2026", "upd": "16/11/2026", "src": "Medio de ejemplo", "url": "https://www.example.com/nota-licencias", "img": 0, "feat": 2, "alt": "Camión de transporte de cargas en una ruta de la cuenca", "body": [["", "Muchos avisos de chofer piden licencia profesional. Antes de postularte, revisá que la categoría que tenés sea la que pide el puesto."], ["Dónde está el dato", "La categoría figura en tu licencia y el aviso la indica en Requisitos. Si no la indica, preguntalo desde el formulario de contacto."], ["Requisitos oficiales", "Los requisitos para obtener o renovar cada categoría los define el organismo de tránsito de tu jurisdicción. Consultalos siempre en la fuente oficial."]]}, {"id": "alquilar-anelo", "title": "Qué revisar antes de alquilar en Añelo", "lead": "Contrato, depósito, servicios y distancias: una lista para no llevarte sorpresas al mudarte.", "sec": "Inmuebles", "loc": "Añelo (NQ)", "pub": "15/11/2026", "upd": "15/11/2026", "src": "Redacción vacamuerta.co", "url": "", "img": 0, "feat": 3, "alt": "Casa con quincho en un barrio de Añelo", "body": [["", "Antes de firmar, visitá el inmueble y pedí todo por escrito: precio, actualización, depósito y qué servicios están incluidos."], ["El contrato", "Leé la duración, cómo se actualiza el precio y qué pasa si te tenés que ir antes. Si algo no está claro, consultalo antes de firmar."], ["Servicios y distancias", "Preguntá si hay gas natural, cómo llega el agua y cuánto tardás hasta tu lugar de trabajo."], ["Señas y depósitos", "No transfieras dinero antes de ver el inmueble y firmar. Si te lo piden, reportá el aviso."]]}, {"id": "pickup-usada", "title": "Checklist para comprar una pick-up usada", "lead": "Papeles, motor, tren delantero y equipamiento: qué mirar antes de señar.", "sec": "Vehículos", "loc": "Cipolletti (RN)", "pub": "10/11/2026", "upd": "10/11/2026", "src": "Redacción vacamuerta.co", "url": "", "img": 0, "feat": 0, "alt": "Pick-up 4x4 estacionada en un camino de ripio", "body": [["", "Una pick-up usada para trabajo suele tener más kilómetros de ripio que de asfalto. Revisala con tiempo y, si podés, con un mecánico de confianza."], ["Papeles", "Pedí el informe de dominio y comprobá que el número de motor y de chasis coincidan con la documentación."], ["Mecánica", "Mirá el tren delantero, los amortiguadores y la caja. Probala en frío."]]}, {"id": "presupuesto-gasista", "title": "Cómo pedir presupuesto a un gasista matriculado", "lead": "Qué contarle para que te pase un precio claro y qué tiene que figurar por escrito.", "sec": "Servicios", "loc": "Neuquén Capital (NQ)", "pub": "06/11/2026", "upd": "08/11/2026", "src": "Redacción vacamuerta.co", "url": "", "img": 0, "feat": 0, "alt": "Herramientas de plomería sobre una mesada", "body": [["", "Cuanto más claro describas el trabajo, más preciso va a ser el presupuesto. Contá qué artefacto es, dónde está y si es urgente."], ["Por escrito", "Pedí que el presupuesto diga qué incluye, cuánto tarda y si el material está incluido."], ["Matrícula", "Para trabajos de gas, pedí la matrícula del gasista y verificala en el organismo que corresponda."]]}, {"id": "diagramas", "title": "Diagramas 14x14 y 7x7: cómo se organizan los turnos", "lead": "Qué significa cada diagrama y qué preguntar antes de aceptar un puesto.", "sec": "Empleos", "loc": "Añelo (NQ)", "pub": "03/11/2026", "upd": "05/11/2026", "src": "Medio de ejemplo", "url": "https://www.example.com/nota-diagramas", "img": 0, "feat": 0, "alt": "Cuadrilla de trabajo en una locación", "body": [["", "El diagrama indica cuántos días trabajás seguidos y cuántos descansás. Un 14x14 son catorce días de trabajo y catorce de descanso."], ["Qué preguntar", "Preguntá si el traslado está incluido, dónde se duerme durante el turno y cómo se cuentan los días de viaje."]]}, {"id": "m0", "title": "Cómo preparar una entrevista para un puesto en locación", "lead": "Qué preguntas suelen hacer y qué conviene llevar resuelto.", "sec": "Empleos", "loc": "Neuquén Capital (NQ)", "pub": "30/10/2026", "upd": "30/10/2026", "src": "Redacción vacamuerta.co", "url": "", "img": 0, "feat": 0, "alt": "Persona en una entrevista de trabajo", "body": []}, {"id": "m1", "title": "Alquiler temporario para cuadrillas: qué pedir por escrito", "lead": "Capacidad, ropa de cama, limpieza y cocheras.", "sec": "Inmuebles", "loc": "Rincón de los Sauces (NQ)", "pub": "27/10/2026", "upd": "27/10/2026", "src": "Redacción vacamuerta.co", "url": "", "img": 0, "feat": 0, "alt": "Casa amplia con cocheras", "body": []}, {"id": "m2", "title": "Qué equipamiento piden las empresas en una pick-up de flota", "lead": "Una guía para saber qué preguntar antes de alquilar.", "sec": "Vehículos", "loc": "Añelo (NQ)", "pub": "22/10/2026", "upd": "22/10/2026", "src": "Redacción vacamuerta.co", "url": "", "img": 0, "feat": 0, "alt": "Pick-up equipada para trabajo", "body": []}];
+    var PH = ["linear-gradient(135deg, #0b555f 0%, #042f34 100%)", "linear-gradient(135deg, #5c7780 0%, #0b555f 100%)", "linear-gradient(135deg, #41565e 0%, #042f34 100%)"];
+    function deco(n, i) {
+      var srcTxt = n.url ? 'Fuente: ' + n.src : 'Fuente: ' + n.src;
+      return Object.assign({}, n, {
+        imgClass: n.img ? 'nimg nimg-1' : 'nimg',
+        imgStyle: n.img ? '' : 'background-image: ' + PH[i % PH.length],
+        noPhoto: !n.img, hasUrl: !!n.url, noUrl: !n.url, srcTxt: srcTxt,
+        dates: 'Publicado el ' + n.pub + (n.upd !== n.pub ? ' · Actualizado el ' + n.upd : ' · Actualizado el ' + n.upd),
+        meta: n.sec + ' · ' + n.loc
+      });
+    }
+    var SECS = ["Todas", "Empleos", "Inmuebles", "Vehículos", "Servicios"];
+    var sel = st.sec || 'Todas', lim = st.lim || 6;
+    var all = N.map(deco).filter(function (n) { return sel === 'Todas' || n.sec === sel; });
+    return {
+      secs: SECS.map(function (x) { var on = x === sel; return { label: x, sel: on ? 'true' : 'false', pick: function () { self.setState({ sec: x, lim: 6 }); },
+        style: 'height: 44px; padding: 0 18px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; ' + (on ? 'background: #042f34; color: #ffffff; border: 1px solid #042f34;' : 'background: #ffffff; color: #042f34; border: 1px solid #9fb8be;') }; }),
+      items: all.slice(0, lim), hasMore: all.length > lim,
+      countTxt: 'Mostrando ' + Math.min(lim, all.length) + ' de ' + all.length + (all.length === 1 ? ' nota' : ' notas'),
+      more: function () { self.setState({ lim: lim + 6 }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

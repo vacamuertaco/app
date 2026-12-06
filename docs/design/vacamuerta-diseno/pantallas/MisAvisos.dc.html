@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>vacamuerta.co · Mis avisos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Public+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0b555f}a:hover{color:#042f34}
+.vm *{box-sizing:border-box}
+.vm h1,.vm h2,.vm h3,.vm p{margin:0}
+.vm .num{font-variant-numeric:tabular-nums}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vm a:focus-visible,.vm button:focus-visible,.vm input:focus-visible,.vm select:focus-visible{outline:2px solid #fdc732;outline-offset:2px}
+.vm .navl{color:#ffffff;text-decoration:none;opacity:.86}
+.vm .navl:hover{opacity:1;color:#ffffff;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#fdc732}
+.vm .btn-y{transition:background .15s}
+.vm .btn-y:hover{background:#ffd75a !important}
+.vm .btn-d:hover{background:#0b555f !important}
+.vm .btn-g:hover{background:#042f34 !important;color:#ffffff !important}
+.vm .card{transition:box-shadow .18s, transform .18s}
+.vm .card:hover{box-shadow:0 10px 32px rgba(4,47,52,.12) !important;transform:translateY(-1px)}
+.vm .card{position:relative;cursor:pointer}
+.vm .stretch::after{content:"";position:absolute;inset:0;border-radius:12px;z-index:1}
+.vm .lift{position:relative;z-index:2}
+.vm .ttl{color:#042f34;text-decoration:none}
+.vm .ttl:hover{text-decoration:underline;text-underline-offset:3px}
+.vm .lnk{color:#0b555f;font-weight:600}
+.vm .lnk:hover{color:#042f34}
+.vm .flink{color:#41565e;text-decoration:none}
+.vm .flink:hover{color:#042f34;text-decoration:underline}
+.vm .hero-bg{background-color:#042f34;background-image:url(/_blob/c1b67d2e0cdeb9f0f9115ce139cd7e0a);background-size:cover;background-position:center 64%}
+.vm .hero-txt{text-shadow:0 2px 18px rgba(2,24,27,.45)}
+.vm .opt{display:flex;align-items:center;gap:10px;min-height:32px;font-size:14px;color:#16232b;cursor:pointer}
+.vm .opt input{width:18px;height:18px;margin:0;accent-color:#042f34;flex:0 0 auto}
+.vm .btn-l:hover{background:#e4eef0 !important}
+.vm textarea:focus-visible{outline:2px solid #fdc732;outline-offset:2px}
+.vm .save:hover{background:#e4eef0 !important}
+@container (max-width:1100px){.vm .provrow{grid-template-columns:72px minmax(0,1fr) !important}.vm .provside{grid-column:1 / -1;flex-direction:row !important;flex-wrap:wrap}.vm .provside > *{flex:1 1 160px}.vm .g3{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .ubi{grid-template-columns:minmax(0,1fr) !important}.vm .proprow{grid-template-columns:200px minmax(0,1fr) !important}.vm .propside{grid-column:1 / -1;flex-direction:row !important;align-items:center !important;justify-content:space-between}.vm .g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .jobrow{grid-template-columns:56px minmax(0,1fr) !important}.vm .jobside{grid-column:1 / -1;flex-direction:row !important;align-items:center !important;justify-content:space-between}}
+@container (max-width:700px){.vm .g2{grid-template-columns:minmax(0,1fr) !important}.vm .g3{grid-template-columns:minmax(0,1fr) !important}.vm .gal{grid-template-columns:minmax(0,1fr) !important;grid-template-rows:240px !important}.vm .gal > div:not(:first-child){display:none !important}.vm .proprow{grid-template-columns:minmax(0,1fr) !important}.vm .g4{grid-template-columns:minmax(0,1fr) !important}.vm .nav-links{display:none !important}.vm .srch{flex-direction:column !important;align-items:stretch !important}.vm .h1{font-size:32px !important}}
+.vm{container-type:inline-size}
+.vm .only-mob{display:none !important}
+.vm .mnav{position:relative}
+.vm .mnav summary{list-style:none;cursor:pointer}
+.vm .mnav summary::-webkit-details-marker{display:none}
+.vm .mnav-panel{position:absolute;right:0;top:54px;z-index:40;min-width:260px;background:#042f34;border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px;display:flex;flex-direction:column;box-shadow:0 18px 48px rgba(0,0,0,.35)}
+.vm .mnav-panel a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:8px;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px}
+.vm .mnav-panel a:hover{background:#0b555f}
+@container (max-width:860px){
+.vm .nav-links,.vm .hide-tab{display:none !important}
+.vm .only-mob{display:block !important}
+.vm .filters{display:none !important;max-width:none !important;flex-basis:100% !important}
+.vm .filters.open{display:flex !important}
+.vm aside[style*="sticky"]{position:static !important;max-width:none !important;flex-basis:100% !important}
+.vm .hdr-r{gap:10px !important}
+}
+@container (max-width:700px){
+.vm .hide-mob{display:none !important}
+.vm .logo{font-size:20px !important}
+.vm .srch{flex-direction:column !important;align-items:stretch !important}
+.vm .srch > *{flex:0 0 auto !important;width:100% !important}
+.vm .h1{font-size:30px !important}
+.vm [style*="justify-content: space-between"]{flex-wrap:wrap}
+.vm [style*="max-width: 1268px"]{padding-left:16px !important;padding-right:16px !important}
+.vm .pad-mob{padding:32px 22px !important}
+.vm .tabs{overflow-x:auto;flex-wrap:nowrap}
+.vm .tabs > *{flex:0 0 auto}
+.vm #inicio{padding:48px 0 56px !important}
+.vm dl.g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.vm dl.g4 > div{border-right:0 !important;border-bottom:1px solid #d5e2e5}
+.vm .jobrow,.vm .proprow,.vm .provrow{padding:16px !important;gap:14px !important}
+.vm .provrow > span:first-child{width:56px !important;height:56px !important;font-size:19px !important}
+.vm .provrow{grid-template-columns:56px minmax(0,1fr) !important}
+}
+.vm .umenu{position:relative}
+.vm .umenu summary{list-style:none}
+.vm .umenu summary::-webkit-details-marker{display:none}
+.vm .umenu .mnav-panel{top:54px}
+@container (max-width:860px){
+.vm .brand{flex-basis:100% !important}
+.vm .brand-in{padding:32px 20px !important}
+.vm .brand-list{display:none !important}
+.vm .split{min-height:0 !important}
+}
+@container (max-width:700px){
+.vm .brand .h1{font-size:26px !important}
+.vm main{padding-top:28px !important}
+}
+.vm .pnav:hover{background:rgba(255,255,255,.08)}
+.vm .pnav.on:hover{background:#b3f0d9}
+@container (max-width:1100px){.vm .pcols{grid-template-columns:minmax(0,1fr) !important}}
+@container (max-width:860px){.vm .side{display:none !important}.vm .pmain{padding:24px 16px 48px !important}.vm .shell{min-height:0 !important}}
+@container (max-width:700px){.vm .pmain .g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .pmain .num[style*="font-size: 34px"]{font-size:26px !important}}
+
+.vm .fld{width:100%;box-sizing:border-box;min-height:48px;padding:0 14px;border:1px solid #9fb8be;border-radius:8px;font:inherit;font-size:16px;color:#16232b;background:#ffffff}
+.vm textarea.fld{padding:12px 14px;min-height:120px;resize:vertical;line-height:1.5}
+.vm .fld:focus{outline:2px solid #0b555f;outline-offset:1px;border-color:#0b555f}
+.vm .fld[aria-invalid="true"]{border:2px solid #a3261b;background:#fffafa}
+.vm .lbl{font-size:15px;font-weight:600;color:#16232b}
+.vm .req{color:#a3261b;font-weight:700}
+.vm .hint{font-size:13px;line-height:1.45;color:#41565e}
+.vm .ferr{font-size:14px;line-height:1.4;color:#a3261b;font-weight:600;display:flex;gap:6px;align-items:flex-start}
+.vm .sk{background:linear-gradient(90deg,#e4eef0 0%,#f1f6f7 50%,#e4eef0 100%);background-size:200% 100%;border-radius:6px;animation:vmsk 1.4s ease-in-out infinite}
+@keyframes vmsk{from{background-position:100% 0}to{background-position:-100% 0}}
+.vm .so{animation:vmso .28s cubic-bezier(.32,.72,0,1)}
+@keyframes vmso{from{transform:translateX(100%)}to{transform:none}}
+.vm .scrim{animation:vmfade .2s ease-out}
+@keyframes vmfade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.vm .sk,.vm .so,.vm .scrim{animation:none}}
+.vm .linkbtn{border:0;background:none;padding:0 4px;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:#0b555f;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vm .linkbtn:hover{color:#042f34}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vm .tgl{position:relative;flex:0 0 52px;width:52px;height:30px;border-radius:999px;border:0;padding:0;cursor:pointer;transition:background-color .2s ease-out}
+.vm .tgl span{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s ease-out}
+.vm .tgl[aria-checked="true"]{background:#042f34}.vm .tgl[aria-checked="false"]{background:#9fb8be}
+.vm .tgl[aria-checked="true"] span{transform:translateX(22px)}
+
+@container (max-width:1100px){.vm .g3c{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+@container (max-width:700px){.vm .g3c{grid-template-columns:minmax(0,1fr) !important}}
+</style>
+</helmet>
+<div class="vm" style="width: 100%; min-height: 100%; font-family: 'Public Sans', system-ui, sans-serif; color: #16232b; background: #e4eef0">
+<div class="demo-flag" role="note" style="background: #fdc732; color: #16232b; padding: 7px 16px; font-size: 13px; line-height: 1.4; text-align: center"><strong>Datos de ejemplo.</strong> Avisos, empresas, personas y cifras de esta pantalla son ilustrativos.</div>
+<sc-if value="{{detOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: sticky; top: 0; height: 0; z-index: 90">
+<button type="button" class="scrim" tabIndex="-1" aria-label="Cerrar panel" onClick="{{closeDet}}" style="position: absolute; left: 0; right: 0; top: 0; height: 100vh; border: 0; padding: 0; background: rgba(4,47,52,.5); cursor: pointer"></button>
+<section class="so" role="dialog" aria-labelledby="so-det" style="position: absolute; top: 0; right: 0; height: 100vh; width: min(480px, 100%); box-sizing: border-box; display: flex; flex-direction: column; background: #ffffff; box-shadow: -16px 0 48px rgba(4,47,52,.28); font-family: 'Public Sans', system-ui, sans-serif; color: #16232b">
+<header style="flex: 0 0 auto; padding: 16px 20px; border-bottom: 1px solid #d5e2e5; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+<div style="min-width: 0"><h2 id="so-det" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 21px; line-height: 1.25; margin: 0">Detalle del aviso</h2><p class="num" style="font-size: 14px; color: #41565e; margin: 4px 0 0">{{detSub}}</p></div>
+<button type="button" aria-label="Cerrar" onClick="{{closeDet}}" style="flex: 0 0 44px; width: 44px; height: 44px; border: 0; border-radius: 8px; background: #e4eef0; color: #042f34; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</header>
+<div style="flex: 1 1 auto; overflow-y: auto; padding: 20px">
+<sc-for list="{{det}}" as="d" hint-placeholder-count="1"><div style="display: flex; flex-direction: column; gap: 18px"><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="{{d.stStyle}}">{{d.stLabel}}</span><span style="{{d.plStyle}}">{{d.plLabel}}</span></div><h3 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 22px; line-height: 1.25; margin: 0">{{d.title}}</h3><dl class="num" style="margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px"><div style="padding: 12px; border-radius: 10px; background: #f4f8f9"><dt style="font-size: 12px; color: #41565e">Vistas (30 días)</dt><dd style="margin: 4px 0 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 22px; color: #042f34">{{d.views}}</dd></div><div style="padding: 12px; border-radius: 10px; background: #f4f8f9"><dt style="font-size: 12px; color: #41565e">Interesados</dt><dd style="margin: 4px 0 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 22px; color: #042f34">{{d.leads}}</dd></div><div style="padding: 12px; border-radius: 10px; background: #f4f8f9"><dt style="font-size: 12px; color: #41565e">Guardado por</dt><dd style="margin: 4px 0 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 22px; color: #042f34">{{d.saves}}</dd></div></dl><dl style="margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px"><div style="display: flex; justify-content: space-between; gap: 12px"><dt style="color: #41565e">Publicación</dt><dd style="margin: 0; font-family: 'IBM Plex Mono', monospace; color: #042f34">#{{d.code}}</dd></div><div style="display: flex; justify-content: space-between; gap: 12px"><dt style="color: #41565e">Categoría</dt><dd style="margin: 0">{{d.cat}}</dd></div><div style="display: flex; justify-content: space-between; gap: 12px"><dt style="color: #41565e">Localidad</dt><dd style="margin: 0">{{d.place}}</dd></div><div style="display: flex; justify-content: space-between; gap: 12px"><dt style="color: #41565e">Tipo de aviso</dt><dd style="margin: 0; text-align: right">{{d.planTxt}}</dd></div><div style="display: flex; justify-content: space-between; gap: 12px"><dt style="color: #41565e">Fechas</dt><dd class="num" style="margin: 0; text-align: right">{{d.dateTxt}}</dd></div></dl><div><p class="lbl" style="margin: 0 0 8px">Historial</p><ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #41565e"><sc-for list="{{d.hist}}" as="h" hint-placeholder-count="3"><li>{{h.t}}</li></sc-for></ol></div></div></sc-for>
+</div>
+<footer style="flex: 0 0 auto; padding: 14px 20px 18px; border-top: 1px solid #d5e2e5; display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{det}}" as="a" hint-placeholder-count="1"><div style="flex: 1 1 100%"><div style="display: flex; flex-wrap: wrap; gap: 8px"><a href="{{a.ficha}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 40px; padding: 0 14px; font-size: 14px">Ver</a><sc-if value="{{a.canEdit}}" hint-placeholder-val="{{ true }}"><a href="{{a.form}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 40px; padding: 0 14px; font-size: 14px">Editar</a></sc-if><sc-if value="{{a.canPause}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{a.pause}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 40px; padding: 0 14px; font-size: 14px">Pausar</button></sc-if><sc-if value="{{a.canResume}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{a.resume}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 40px; padding: 0 14px; font-size: 14px">Reactivar</button></sc-if><sc-if value="{{a.canFeature}}" hint-placeholder-val="{{ false }}"><a href="PublicarTipo.dc.html" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border: 0; border-radius: 8px; background: #fdc732; color: #16232b; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 40px; padding: 0 14px; font-size: 14px">Destacar este aviso</a></sc-if><sc-if value="{{a.canRenew}}" hint-placeholder-val="{{ false }}"><a href="PublicarTipo.dc.html" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border: 0; border-radius: 8px; background: #fdc732; color: #16232b; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 40px; padding: 0 14px; font-size: 14px">Renovar destaque</a></sc-if><sc-if value="{{a.canDelete}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{a.askDel}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 40px; padding: 0 14px; font-size: 14px; border-color: #a3261b; color: #a3261b">Eliminar</button></sc-if></div>
+<sc-if value="{{a.confirming}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Confirmar eliminación" style="margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 14px; border-radius: 10px; background: #fdf3f1; border: 1px solid #f1c4bd"><p style="flex: 1 1 240px; margin: 0; font-size: 14px; font-weight: 600; color: #a3261b">¿Eliminar «{{a.title}}»? Deja de verse al instante y no se puede deshacer.</p><button type="button" onClick="{{a.doDel}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border: 0; border-radius: 8px; background: #a3261b; color: #ffffff; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 40px; padding: 0 14px; font-size: 14px">Sí, eliminar</button><button type="button" onClick="{{a.cancelDel}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 40px; padding: 0 14px; font-size: 14px">Cancelar</button></div></sc-if>
+</div></sc-for>
+</footer>
+</section>
+</div>
+</sc-if>
+<div class="shell" style="display: flex; align-items: stretch; min-height: 2600px">
+
+<!-- BARRA LATERAL -->
+<aside class="side" aria-label="Menú de la cuenta" style="flex: 0 0 264px; background: #042f34; color: #ffffff; display: flex; flex-direction: column; padding: 24px 16px">
+<a href="Main.dc.html" class="logo" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; color: #ffffff; text-decoration: none; padding: 0 8px">vacamuerta<span style="color: #fdc732">.co</span></a>
+<p style="font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #b3f0d9; padding: 4px 8px 0">Cuenta de anunciante</p>
+<div style="margin-top: 20px; display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: rgba(255,255,255,.07)">
+<span aria-hidden="true" style="flex: 0 0 40px; height: 40px; border-radius: 50%; background: #b3f0d9; color: #042f34; font-family: Archivo, sans-serif; font-weight: 800; font-size: 15px; display: inline-flex; align-items: center; justify-content: center">MQ</span>
+<div style="min-width: 0"><p style="font-size: 15px; font-weight: 700">Mariela Quiroga</p><p style="font-size: 13px; color: rgba(255,255,255,.82)">Logística del Sur</p></div>
+</div>
+<nav aria-label="Secciones de la cuenta" style="margin-top: 20px; display: flex; flex-direction: column; gap: 4px">
+<a href="Panel.dc.html" class="pnav" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; color: #ffffff;"><span style="display: inline-flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V14M10 20V9M16 20V4M2 20h20"></path></svg>Panel de control</span></a>
+<a href="MisAvisos.dc.html" aria-current="page" class="pnav on" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; background: #b3f0d9; color: #042f34;"><span style="display: inline-flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M8 9h8M8 13h8M8 17h5"></path></svg>Mis avisos</span><span class="num" style="min-width: 24px; height: 22px; padding: 0 7px; border-radius: 999px; background: #fdc732; color: #16232b; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">10</span></a>
+<a href="Interesados.dc.html" class="pnav" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; color: #ffffff;"><span style="display: inline-flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>Interesados</span><span class="num" style="min-width: 24px; height: 22px; padding: 0 7px; border-radius: 999px; background: #fdc732; color: #16232b; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">7</span></a>
+<a href="MiEmpresa.dc.html" class="pnav" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; color: #ffffff;"><span style="display: inline-flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Mi empresa</span></a>
+<a href="Pagos.dc.html" class="pnav" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; color: #ffffff;"><span style="display: inline-flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M3 10h18"></path></svg>Pagos</span><span class="num" style="min-width: 24px; height: 22px; padding: 0 7px; border-radius: 999px; background: #fdc732; color: #16232b; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">1</span></a>
+<a href="Ajustes.dc.html" class="pnav" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; color: #ffffff;"><span style="display: inline-flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"></path></svg>Ajustes</span></a>
+<a href="AyudaYConsultas.dc.html" class="pnav" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; color: #ffffff;"><span style="display: inline-flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 0 1 4.6 1.3c0 1.7-2.1 2.2-2.1 3.7M12 17h.01"></path></svg>Ayuda y consultas</span></a>
+</nav>
+<div style="margin-top: auto; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.14); display: flex; flex-direction: column; gap: 4px">
+<a href="Main.dc.html" class="pnav" style="min-height: 44px; display: flex; align-items: center; gap: 12px; padding: 0 12px; border-radius: 8px; color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path></svg>Ver el sitio</a>
+<a href="Main.dc.html" class="pnav" style="min-height: 44px; display: flex; align-items: center; gap: 12px; padding: 0 12px; border-radius: 8px; color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg>Cerrar sesión</a>
+</div>
+</aside>
+
+<!-- CONTENIDO -->
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column">
+
+<!-- BARRA SUPERIOR EN CELULAR -->
+<header class="only-mob" style="background: #042f34">
+<div style="height: 64px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: nowrap">
+<a href="Main.dc.html" class="logo" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px; color: #ffffff; text-decoration: none">vacamuerta<span style="color: #fdc732">.co</span></a>
+<details class="mnav">
+<summary aria-label="Abrir menú de la cuenta" style="width: 44px; height: 44px; border-radius: 8px; border: 1px solid rgba(255,255,255,.35); color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
+<nav class="mnav-panel" aria-label="Secciones de la cuenta">
+<a href="Panel.dc.html">Panel de control</a><a href="MisAvisos.dc.html">Mis avisos (10)</a><a href="Interesados.dc.html">Interesados (7)</a><a href="MiEmpresa.dc.html">Mi empresa</a><a href="Pagos.dc.html">Pagos (1)</a><a href="Notificaciones.dc.html">Notificaciones (4)</a><a href="Ajustes.dc.html">Ajustes</a><a href="AyudaYConsultas.dc.html">Ayuda y consultas</a>
+<a href="Main.dc.html" style="border-top: 1px solid rgba(255,255,255,.14); border-radius: 0; margin-top: 4px">Ver el sitio</a><a href="Main.dc.html">Cerrar sesión</a>
+</nav>
+</details>
+</div>
+</header>
+
+<main class="pmain" style="padding: 32px 32px 56px; display: flex; flex-direction: column; gap: 24px; max-width: 1180px; width: 100%">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="min-width: 0"><h1 class="h1" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 38px; letter-spacing: -0.02em; margin: 0">Mis avisos</h1><p style="font-size: 16px; color: #41565e; margin: 4px 0 0">Publicá, pausá, destacá y seguí cada uno de tus avisos.</p></div>
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="position: relative">
+<button type="button" onClick="{{bellToggle}}" aria-expanded="{{bellExp}}" aria-controls="notif-pop" aria-label="{{bellLabel}}" style="position: relative; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #b9cdd2; background: #ffffff; color: #042f34; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><sc-if value="{{bellHas}}" hint-placeholder-val="{{ true }}"><span class="num" style="position: absolute; top: -4px; right: -4px; min-width: 22px; height: 22px; border-radius: 999px; background: #a3261b; color: #ffffff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; border: 2px solid #e4eef0">{{bellCount}}</span></sc-if></button>
+<sc-if value="{{bellOpen}}" hint-placeholder-val="{{ false }}">
+<div id="notif-pop" role="region" aria-label="Notificaciones" style="position: absolute; top: 58px; right: 0; z-index: 60; width: 380px; max-width: calc(100vw - 32px); background: #ffffff; border: 1px solid #d5e2e5; border-radius: 12px; box-shadow: 0 16px 48px rgba(4,47,52,.22); overflow: hidden; text-align: left">
+<div style="padding: 12px 16px; border-bottom: 1px solid #d5e2e5; display: flex; align-items: center; justify-content: space-between; gap: 8px"><p style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 17px; margin: 0">Notificaciones</p><sc-if value="{{bellHas}}" hint-placeholder-val="{{ true }}"><button type="button" class="linkbtn" onClick="{{bellReadAll}}">Marcar todas como leídas</button></sc-if></div>
+<ul style="list-style: none; margin: 0; padding: 0; max-height: 360px; overflow-y: auto">
+<sc-for list="{{bellItems}}" as="n" hint-placeholder-count="5"><li style="border-bottom: 1px solid #eef3f4"><a href="{{n.href}}" onClick="{{n.read}}" style="display: flex; gap: 12px; padding: 12px 16px; text-decoration: none; color: #16232b; {{n.bg}}"><span aria-hidden="true" style="{{n.icon}}">{{n.mark}}</span><span style="min-width: 0; flex: 1"><span style="display: block; font-size: 14px; line-height: 1.4; font-weight: {{n.weight}}">{{n.text}}</span><span class="num" style="display: block; font-size: 12px; color: #41565e; margin-top: 2px">{{n.when}}</span></span><sc-if value="{{n.unread}}" hint-placeholder-val="{{ true }}"><span style="flex: 0 0 10px; height: 10px; border-radius: 50%; background: #0b555f; margin-top: 6px"><span class="sr">Sin leer</span></span></sc-if></a></li></sc-for>
+</ul>
+<a href="Notificaciones.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 48px; font-size: 15px; font-weight: 700; color: #0b555f; text-decoration: none; background: #f4f8f9">Ver todas las notificaciones</a>
+</div>
+</sc-if>
+</div>
+<a href="ImportarAvisos.dc.html" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer">Importar avisos</a>
+<a class="btn-y" href="Publicar.dc.html" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border: 0; border-radius: 8px; background: #fdc732; color: #16232b; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Publicar aviso</a>
+</div>
+</div>
+<sc-if value="{{srvErr}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid #f1c4bd; background: #fdf3f1">
+<span style="color: #a3261b; display: inline-flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg></span>
+<div style="flex: 1 1 220px; min-width: 0"><p style="font-size: 15px; font-weight: 700; color: #16232b">No pudimos cargar tus avisos</p><p style="font-size: 14px; line-height: 1.5; color: #41565e; margin-top: 2px">Puede ser un problema de conexión. Probá de nuevo en unos segundos.</p></div>
+<button type="button" onClick="{{retry}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 44px; border-color: #a3261b; color: #a3261b">Reintentar</button>
+</div>
+</sc-if>
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 16px; border-radius: 12px; background: #042f34; color: #ffffff; font-size: 15px"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: #b3f0d9; color: #042f34; display: inline-flex; align-items: center; justify-content: center; font-weight: 800">✓</span><span style="flex: 1 1 240px; font-weight: 600">{{toastText}}</span><sc-if value="{{canUndo}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{undo}}" style="min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,.5); background: transparent; color: #ffffff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Deshacer</button></sc-if><button type="button" onClick="{{closeToast}}" aria-label="Cerrar aviso" style="width: 40px; height: 40px; border: 0; border-radius: 8px; background: transparent; color: #ffffff; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div></sc-if>
+<sc-if value="{{showFilters}}" hint-placeholder-val="{{ true }}"><form role="search" aria-label="Filtrar avisos" onSubmit="{{noSubmit}}" style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 12px; padding: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
+<label style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 180px; min-width: 0"><span class="lbl">Categoría</span><select class="fld" value="{{fCat}}" onChange="{{onCat}}"><option>Todas</option><option>Empleos</option><option>Inmuebles</option><option>Vehículos</option><option>Servicios</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 180px; min-width: 0"><span class="lbl">Estado</span><select class="fld" value="{{fSt}}" onChange="{{onSt}}"><option>Todos (sin eliminados)</option><option>Activa</option><option>Pausada</option><option>Borrador</option><option>Eliminada</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 180px; min-width: 0; flex: 2 1 260px"><span class="lbl">Buscar</span><input class="fld" type="search" value="{{fQ}}" onChange="{{onQ}}" placeholder="Título o código, por ejemplo VM-2045"></label>
+<div role="group" aria-label="Vista" style="display: inline-flex; border: 1px solid #9fb8be; border-radius: 8px; overflow: hidden"><button type="button" aria-pressed="{{listOn}}" onClick="{{toList}}" style="{{listStyle}}">Lista</button><button type="button" aria-pressed="{{cardsOn}}" onClick="{{toCards}}" style="{{cardsStyle}}">Tarjetas</button></div>
+</form>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px"><p class="num" style="font-size: 14px; color: #41565e; margin: 0">{{countTxt}}</p><sc-if value="{{filtered}}" hint-placeholder-val="{{ false }}"><button type="button" class="linkbtn" onClick="{{clearF}}">Borrar filtros</button></sc-if></div></sc-if>
+<sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}"><div aria-busy="true" style="display: flex; flex-direction: column; gap: 12px"><p class="sr" role="status">Cargando tus avisos…</p>
+<div style="padding: 18px; border: 1px solid #d5e2e5; border-radius: 12px; background: #ffffff; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px"><span class="sk" style="width: 56px; height: 56px; border-radius: 10px"></span><div style="display: flex; flex-direction: column; gap: 10px"><span class="sk" style="width: 55%; height: 18px"></span><span class="sk" style="width: 35%; height: 14px"></span><span class="sk" style="width: 70%; height: 14px"></span></div></div>
+<div style="padding: 18px; border: 1px solid #d5e2e5; border-radius: 12px; background: #ffffff; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px"><span class="sk" style="width: 56px; height: 56px; border-radius: 10px"></span><div style="display: flex; flex-direction: column; gap: 10px"><span class="sk" style="width: 55%; height: 18px"></span><span class="sk" style="width: 35%; height: 14px"></span><span class="sk" style="width: 70%; height: 14px"></span></div></div>
+<div style="padding: 18px; border: 1px solid #d5e2e5; border-radius: 12px; background: #ffffff; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px"><span class="sk" style="width: 56px; height: 56px; border-radius: 10px"></span><div style="display: flex; flex-direction: column; gap: 10px"><span class="sk" style="width: 55%; height: 18px"></span><span class="sk" style="width: 35%; height: 14px"></span><span class="sk" style="width: 70%; height: 14px"></span></div></div>
+<div style="padding: 18px; border: 1px solid #d5e2e5; border-radius: 12px; background: #ffffff; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px"><span class="sk" style="width: 56px; height: 56px; border-radius: 10px"></span><div style="display: flex; flex-direction: column; gap: 10px"><span class="sk" style="width: 55%; height: 18px"></span><span class="sk" style="width: 35%; height: 14px"></span><span class="sk" style="width: 70%; height: 14px"></span></div></div>
+</div></sc-if>
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="padding: 48px 24px; border: 1px dashed #9fb8be; border-radius: 12px; background: #ffffff; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #e4eef0; color: #042f34; display: inline-flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800">+</span>
+<h2 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 22px; margin: 0">Todavía no publicaste avisos</h2>
+<p style="font-size: 15px; line-height: 1.55; color: #41565e; max-width: 480px; margin: 0">Publicar es gratis y el aviso no vence. Empezá por el primero: tarda unos minutos.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 4px"><a href="Publicar.dc.html" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border: 0; border-radius: 8px; background: #fdc732; color: #16232b; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Publicar aviso</a><a href="ImportarAvisos.dc.html" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer">Importar avisos</a></div>
+</div>
+</sc-if>
+<sc-if value="{{isNoRes}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="padding: 48px 24px; border: 1px dashed #9fb8be; border-radius: 12px; background: #ffffff; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #e4eef0; color: #042f34; display: inline-flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800">?</span>
+<h2 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 22px; margin: 0">No hay avisos con estos filtros</h2>
+<p style="font-size: 15px; line-height: 1.55; color: #41565e; max-width: 480px; margin: 0">Probá con otra categoría, otro estado o borrá la búsqueda.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 4px"><button type="button" onClick="{{clearF}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer">Borrar filtros</button></div>
+</div>
+</sc-if>
+<sc-if value="{{showList}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 28px">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="4"><section aria-label="{{g.name}}" style="display: flex; flex-direction: column; gap: 12px"><h2 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 22px; margin: 0">{{g.name}} <span class="num" style="font-family: 'Public Sans', sans-serif; font-weight: 600; font-size: 15px; color: #41565e">· {{g.count}}</span></h2>
+<sc-if value="{{isList}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{g.items}}" as="a" hint-placeholder-count="3"><article style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 12px; padding: 16px 18px; {{a.border}}"><div style="display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: flex-start"><span aria-hidden="true" style="{{a.thumb}}">{{a.ini}}</span><div style="min-width: 0; flex: 1 1 280px; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="{{a.stStyle}}">{{a.stLabel}}</span><span style="{{a.plStyle}}">{{a.plLabel}}</span></div><h3 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 18px; line-height: 1.3; margin: 0"><button type="button" onClick="{{a.open}}" style="border: 0; background: none; padding: 0; font: inherit; color: #042f34; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: #b9cdd2; text-underline-offset: 4px">{{a.title}}</button></h3><p class="num" style="font-size: 13px; color: #41565e; margin: 0"><code style="font-family: 'IBM Plex Mono', monospace; color: #042f34">#{{a.code}}</code> · {{a.cat}} · {{a.place}} · {{a.dateTxt}}</p><p class="num" style="font-size: 14px; color: #16232b; margin: 0">{{a.statsTxt}}</p></div></div><div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #eef3f4"><div style="display: flex; flex-wrap: wrap; gap: 8px"><a href="{{a.ficha}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 40px; padding: 0 14px; font-size: 14px">Ver</a><sc-if value="{{a.canEdit}}" hint-placeholder-val="{{ true }}"><a href="{{a.form}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 40px; padding: 0 14px; font-size: 14px">Editar</a></sc-if><sc-if value="{{a.canPause}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{a.pause}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 40px; padding: 0 14px; font-size: 14px">Pausar</button></sc-if><sc-if value="{{a.canResume}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{a.resume}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 40px; padding: 0 14px; font-size: 14px">Reactivar</button></sc-if><sc-if value="{{a.canFeature}}" hint-placeholder-val="{{ false }}"><a href="PublicarTipo.dc.html" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border: 0; border-radius: 8px; background: #fdc732; color: #16232b; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 40px; padding: 0 14px; font-size: 14px">Destacar este aviso</a></sc-if><sc-if value="{{a.canRenew}}" hint-placeholder-val="{{ false }}"><a href="PublicarTipo.dc.html" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border: 0; border-radius: 8px; background: #fdc732; color: #16232b; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 40px; padding: 0 14px; font-size: 14px">Renovar destaque</a></sc-if><sc-if value="{{a.canDelete}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{a.askDel}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 40px; padding: 0 14px; font-size: 14px; border-color: #a3261b; color: #a3261b">Eliminar</button></sc-if></div>
+<sc-if value="{{a.confirming}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Confirmar eliminación" style="margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 14px; border-radius: 10px; background: #fdf3f1; border: 1px solid #f1c4bd"><p style="flex: 1 1 240px; margin: 0; font-size: 14px; font-weight: 600; color: #a3261b">¿Eliminar «{{a.title}}»? Deja de verse al instante y no se puede deshacer.</p><button type="button" onClick="{{a.doDel}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border: 0; border-radius: 8px; background: #a3261b; color: #ffffff; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 40px; padding: 0 14px; font-size: 14px">Sí, eliminar</button><button type="button" onClick="{{a.cancelDel}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 40px; padding: 0 14px; font-size: 14px">Cancelar</button></div></sc-if>
+</div></article></sc-for>
+</div></sc-if>
+<sc-if value="{{isCards}}" hint-placeholder-val="{{ false }}"><div class="g3c" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{g.items}}" as="a" hint-placeholder-count="3"><article style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; {{a.border}}"><div aria-hidden="true" style="{{a.cover}}"><span style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 28px; color: rgba(255,255,255,.9)">{{a.ini}}</span></div><div style="padding: 16px; display: flex; flex-direction: column; gap: 12px; flex: 1"><div style="min-width: 0; flex: 1 1 280px; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="{{a.stStyle}}">{{a.stLabel}}</span><span style="{{a.plStyle}}">{{a.plLabel}}</span></div><h3 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 18px; line-height: 1.3; margin: 0"><button type="button" onClick="{{a.open}}" style="border: 0; background: none; padding: 0; font: inherit; color: #042f34; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: #b9cdd2; text-underline-offset: 4px">{{a.title}}</button></h3><p class="num" style="font-size: 13px; color: #41565e; margin: 0"><code style="font-family: 'IBM Plex Mono', monospace; color: #042f34">#{{a.code}}</code> · {{a.cat}} · {{a.place}} · {{a.dateTxt}}</p><p class="num" style="font-size: 14px; color: #16232b; margin: 0">{{a.statsTxt}}</p></div><div style="margin-top: auto"><div style="display: flex; flex-wrap: wrap; gap: 8px"><a href="{{a.ficha}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 40px; padding: 0 14px; font-size: 14px">Ver</a><sc-if value="{{a.canEdit}}" hint-placeholder-val="{{ true }}"><a href="{{a.form}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 40px; padding: 0 14px; font-size: 14px">Editar</a></sc-if><sc-if value="{{a.canPause}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{a.pause}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 40px; padding: 0 14px; font-size: 14px">Pausar</button></sc-if><sc-if value="{{a.canResume}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{a.resume}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 40px; padding: 0 14px; font-size: 14px">Reactivar</button></sc-if><sc-if value="{{a.canFeature}}" hint-placeholder-val="{{ false }}"><a href="PublicarTipo.dc.html" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border: 0; border-radius: 8px; background: #fdc732; color: #16232b; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 40px; padding: 0 14px; font-size: 14px">Destacar este aviso</a></sc-if><sc-if value="{{a.canRenew}}" hint-placeholder-val="{{ false }}"><a href="PublicarTipo.dc.html" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border: 0; border-radius: 8px; background: #fdc732; color: #16232b; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 40px; padding: 0 14px; font-size: 14px">Renovar destaque</a></sc-if><sc-if value="{{a.canDelete}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{a.askDel}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 40px; padding: 0 14px; font-size: 14px; border-color: #a3261b; color: #a3261b">Eliminar</button></sc-if></div>
+<sc-if value="{{a.confirming}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Confirmar eliminación" style="margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 14px; border-radius: 10px; background: #fdf3f1; border: 1px solid #f1c4bd"><p style="flex: 1 1 240px; margin: 0; font-size: 14px; font-weight: 600; color: #a3261b">¿Eliminar «{{a.title}}»? Deja de verse al instante y no se puede deshacer.</p><button type="button" onClick="{{a.doDel}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border: 0; border-radius: 8px; background: #a3261b; color: #ffffff; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 40px; padding: 0 14px; font-size: 14px">Sí, eliminar</button><button type="button" onClick="{{a.cancelDel}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 40px; padding: 0 14px; font-size: 14px">Cancelar</button></div></sc-if>
+</div></div></article></sc-for>
+</div></sc-if>
+</section></sc-for>
+</div></sc-if>
+
+</main>
+</div>
+</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["con-datos","vacio","cargando","error-servidor","exito"],"default":"con-datos"},"$preview":{"width":1440,"height":2600}}'>
+class Component extends DCLogic {
+  pageVals() {
+    var self = this, st = this.state || {};
+    var TONE = { danger: ['#a3261b', '#fde6e3'], warning: ['#6b4e00', '#fdf3cf'], info: ['#0b4a7a', '#e1effa'], neutral: ['#41565e', '#e4eef0'], success: ['#042f34', '#b3f0d9'], premium: ['#16232b', '#fdc732'], dest: ['#ffffff', '#042f34'] };
+    function chip(t, label) { return { label: label, style: 'height: 24px; padding: 0 9px; border-radius: 4px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; white-space: nowrap; color: ' + TONE[t][0] + '; background: ' + TONE[t][1] + ';' }; }
+    var E = this.props.estado || 'con-datos';
+    var RAW = [
+      { id: 1, cat: 'Empleos', code: 'VM-1048', title: 'Supervisor de seguridad e higiene', place: 'Añelo (NQ)', st: 'Activa', plan: 'Destacado', left: 26, pub: '03/12/2026', views: 812, leads: 9, saves: 31, ficha: 'FichaEmpleo.dc.html', form: 'PublicarEmpleo.dc.html' },
+      { id: 2, cat: 'Empleos', code: 'VM-2041', title: 'Operador de equipo de perforación', place: 'Rincón de los Sauces (NQ)', st: 'Activa', plan: 'Simple', pub: '28/11/2026', views: 1204, leads: 14, saves: 52, ficha: 'FichaEmpleo.dc.html', form: 'PublicarEmpleo.dc.html' },
+      { id: 3, cat: 'Empleos', code: 'VM-2050', title: 'Chofer de camión con hidrogrúa', place: 'Neuquén Capital (NQ)', st: 'Borrador', plan: 'Simple', pub: '', views: 0, leads: 0, saves: 0, ficha: 'FichaEmpleo.dc.html', form: 'PublicarEmpleo.dc.html' },
+      { id: 4, cat: 'Inmuebles', code: 'VM-2031', title: 'Departamento de 2 ambientes en Añelo', place: 'Añelo (NQ)', st: 'Activa', plan: 'Premium', left: 9, pub: '14/11/2026', views: 2310, leads: 21, saves: 88, ficha: 'FichaInmueble.dc.html', form: 'PublicarInmueble.dc.html' },
+      { id: 5, cat: 'Inmuebles', code: 'VM-2045', title: 'Casa de 3 dormitorios con quincho', place: 'Añelo (NQ)', st: 'Pausada', plan: 'Simple', pub: '02/11/2026', views: 640, leads: 6, saves: 19, ficha: 'FichaInmueble.dc.html', form: 'PublicarInmueble.dc.html' },
+      { id: 6, cat: 'Vehículos', code: 'VM-3127', title: 'Toyota Hilux SRX 4x4 (2023)', place: 'Neuquén Capital (NQ)', st: 'Activa', plan: 'Simple', pub: '30/11/2026', views: 980, leads: 8, saves: 40, ficha: 'FichaVehiculo.dc.html', form: 'PublicarVehiculo.dc.html' },
+      { id: 7, cat: 'Vehículos', code: 'VM-3088', title: 'Camión Mercedes-Benz Atego 1726', place: 'Neuquén Capital (NQ)', st: 'Activa', plan: 'Destacado', left: 3, pub: '08/11/2026', views: 1430, leads: 5, saves: 22, ficha: 'FichaVehiculo.dc.html', form: 'PublicarVehiculo.dc.html' },
+      { id: 8, cat: 'Servicios', code: 'VM-4090', title: 'Mantenimiento industrial integral', place: 'Añelo (NQ)', st: 'Activa', plan: 'Simple', pub: '20/11/2026', views: 512, leads: 4, saves: 12, ficha: 'FichaProveedor.dc.html', form: 'PublicarServicio.dc.html' },
+      { id: 9, cat: 'Servicios', code: 'VM-4071', title: 'Catering para campamentos petroleros', place: 'Añelo (NQ)', st: 'Pausada', plan: 'Simple', pub: '05/11/2026', views: 377, leads: 2, saves: 7, reported: true, ficha: 'FichaProveedor.dc.html', form: 'PublicarServicio.dc.html' },
+      { id: 10, cat: 'Servicios', code: 'VM-4099', title: 'Transporte de personal a yacimientos', place: 'Neuquén Capital (NQ)', st: 'Borrador', plan: 'Simple', pub: '', views: 0, leads: 0, saves: 0, ficha: 'FichaProveedor.dc.html', form: 'PublicarServicio.dc.html' },
+      { id: 11, cat: 'Vehículos', code: 'VM-3001', title: 'Ford Ranger XLT 4x4 (2019)', place: 'Cipolletti (RN)', st: 'Eliminada', plan: 'Simple', pub: '12/09/2026', views: 2100, leads: 11, saves: 30, ficha: 'FichaVehiculo.dc.html', form: 'PublicarVehiculo.dc.html' }
+    ];
+    var t = st.t;
+    var mode = t ? st.mode : (E === 'cargando' ? 'loading' : (E === 'vacio' ? 'empty' : 'ok'));
+    var srv = t ? st.srv : E === 'error-servidor';
+    var over = st.over || {};
+    function set(x) { var base = self.state && self.state.t ? self.state : { t: true, mode: mode, srv: srv, over: {}, fCat: 'Todas', fSt: 'Todos (sin eliminados)', fQ: '', view: 'list', confirm: null, det: null, toast: E === 'exito' ? { text: 'Pausaste «Casa de 3 dormitorios con quincho». Ya no aparece en los resultados.', undo: null } : null }; self.setState(Object.assign({}, base, { t: true }, x)); }
+    var fCat = t ? st.fCat : 'Todas', fSt = t ? st.fSt : 'Todos (sin eliminados)', fQ = t ? st.fQ : '', view = t ? st.view : 'list';
+    var toastO = t ? st.toast : (E === 'exito' ? { text: 'Pausaste «Casa de 3 dormitorios con quincho». Ya no aparece en los resultados.', undo: null } : null);
+    var ads = (mode === 'empty' ? [] : RAW).map(function (a) { return Object.assign({}, a, over[a.id] || {}); });
+    var CAT_C = { 'Empleos': '#0b555f', 'Inmuebles': '#41565e', 'Vehículos': '#5c7780', 'Servicios': '#042f34' };
+    function deco(a) {
+      var stC = { Activa: chip('success', 'Activa'), Pausada: chip('warning', a.reported ? 'Pausada por denuncias' : 'Pausada'), Borrador: chip('neutral', 'Borrador'), Eliminada: chip('danger', 'Eliminada') }[a.st];
+      var pl = a.plan === 'Simple' ? chip('neutral', 'Simple · no vence') : (a.plan === 'Premium' ? chip('premium', 'Premium · vence en ' + a.left + ' días') : chip('dest', 'Destacado · vence en ' + a.left + ' días'));
+      var paid = a.plan !== 'Simple', alive = a.st !== 'Eliminada';
+      var ini = a.title.split(' ').slice(0, 2).map(function (w) { return w[0]; }).join('').toUpperCase();
+      function upd(x, msg, undo) { var o = Object.assign({}, over); o[a.id] = Object.assign({}, o[a.id] || {}, x); set({ over: o, confirm: null, toast: { text: msg, undo: undo || null } }); }
+      return Object.assign({}, a, {
+        stLabel: stC.label, stStyle: stC.style, plLabel: pl.label, plStyle: pl.style, ini: ini,
+        thumb: 'flex: 0 0 64px; height: 64px; border-radius: 10px; background: ' + CAT_C[a.cat] + '; color: #ffffff; font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px; display: inline-flex; align-items: center; justify-content: center',
+        cover: 'height: 120px; background: linear-gradient(135deg, ' + CAT_C[a.cat] + ', #042f34); display: flex; align-items: center; justify-content: center',
+        border: a.plan === 'Premium' && alive ? 'border: 1.5px solid #fdc732;' : (a.plan === 'Destacado' && alive ? 'border-color: #9fb8be;' : ''),
+        dateTxt: a.st === 'Borrador' ? 'Sin publicar' : (a.st === 'Eliminada' ? 'Eliminada el 20/11/2026' : 'Publicado el ' + a.pub),
+        statsTxt: a.st === 'Borrador' ? 'Completá el aviso y publicalo: es gratis.' : a.views.toLocaleString('es-AR') + ' vistas · ' + a.leads + ' interesados',
+        planTxt: paid ? a.plan + ' · vence en ' + a.left + ' días; después sigue como Simple' : 'Simple · gratis y no vence',
+        canEdit: alive, canPause: a.st === 'Activa', canResume: a.st === 'Pausada', canFeature: alive && !paid && a.st !== 'Borrador', canRenew: alive && paid, canDelete: alive,
+        confirming: (t ? st.confirm : null) === a.id,
+        pause: function () { upd({ st: 'Pausada' }, 'Pausaste «' + a.title + '». Ya no aparece en los resultados.', { id: a.id, st: a.st }); },
+        resume: function () { upd({ st: 'Activa', reported: false }, 'Reactivaste «' + a.title + '». Ya aparece de nuevo en los resultados.', { id: a.id, st: a.st }); },
+        askDel: function () { set({ confirm: a.id }); }, cancelDel: function () { set({ confirm: null }); },
+        doDel: function () { upd({ st: 'Eliminada' }, 'Eliminaste «' + a.title + '».', null); },
+        open: function () { set({ det: a.id }); },
+        hist: a.st === 'Borrador' ? [{ t: 'Guardado como borrador el 01/12/2026' }] : [{ t: 'Publicado el ' + a.pub }].concat(paid ? [{ t: 'Pasó a ' + a.plan + ' (pago aprobado por Mercado Pago)' }] : []).concat(a.reported ? [{ t: 'Pausado automáticamente por 3 denuncias el 29/11/2026' }] : []).concat(a.st === 'Eliminada' ? [{ t: 'Eliminado el 20/11/2026' }] : [])
+      });
+    }
+    var q = String(fQ || '').toLowerCase().trim();
+    var vis = ads.filter(function (a) {
+      if (fCat !== 'Todas' && a.cat !== fCat) return false;
+      if (fSt === 'Todos (sin eliminados)') { if (a.st === 'Eliminada') return false; } else if (a.st !== fSt) return false;
+      if (q && (a.title.toLowerCase().indexOf(q) < 0 && a.code.toLowerCase().indexOf(q) < 0)) return false;
+      return true;
+    }).map(deco);
+    var groups = ['Empleos', 'Inmuebles', 'Vehículos', 'Servicios'].map(function (c) { var it = vis.filter(function (a) { return a.cat === c; }); return { name: c, count: it.length + (it.length === 1 ? ' aviso' : ' avisos'), items: it }; }).filter(function (g) { return g.items.length; });
+    var filtered = fCat !== 'Todas' || fSt !== 'Todos (sin eliminados)' || !!q;
+    var detId = t ? st.det : null;
+    var det = ads.filter(function (a) { return a.id === detId; }).map(deco);
+    var seg = function (on) { return 'min-height: 46px; padding: 0 16px; border: 0; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; ' + (on ? 'background: #042f34; color: #ffffff;' : 'background: #ffffff; color: #042f34;'); };
+    return {
+      srvErr: srv, retry: function () { set({ srv: false, mode: 'loading' }); setTimeout(function () { set({ mode: 'ok' }); }, 900); },
+      isLoading: mode === 'loading', isEmpty: mode === 'empty' && !srv, showFilters: mode === 'ok' && !srv,
+      isNoRes: mode === 'ok' && !srv && vis.length === 0, showList: mode === 'ok' && !srv && vis.length > 0,
+      fCat: fCat, fSt: fSt, fQ: fQ,
+      onCat: function (e) { set({ fCat: e.target.value }); }, onSt: function (e) { set({ fSt: e.target.value }); }, onQ: function (e) { set({ fQ: e.target.value }); },
+      noSubmit: function (e) { if (e && e.preventDefault) e.preventDefault(); },
+      clearF: function () { set({ fCat: 'Todas', fSt: 'Todos (sin eliminados)', fQ: '' }); }, filtered: filtered,
+      countTxt: vis.length === 1 ? '1 aviso' : vis.length + ' avisos' + (filtered ? ' con estos filtros' : ' publicados y borradores'),
+      isList: view === 'list', isCards: view === 'cards', listOn: view === 'list' ? 'true' : 'false', cardsOn: view === 'cards' ? 'true' : 'false',
+      listStyle: seg(view === 'list'), cardsStyle: seg(view === 'cards'),
+      toList: function () { set({ view: 'list' }); }, toCards: function () { set({ view: 'cards' }); },
+      groups: groups,
+      hasToast: !!toastO, toastText: toastO ? toastO.text : '', canUndo: !!(toastO && toastO.undo),
+      undo: function () { var u = toastO && toastO.undo; if (!u) return; var o = Object.assign({}, over); o[u.id] = Object.assign({}, o[u.id] || {}, { st: u.st }); set({ over: o, toast: null }); },
+      closeToast: function () { set({ toast: null }); },
+      detOpen: det.length > 0, det: det, detSub: det.length ? 'Publicación #' + det[0].code : '', closeDet: function () { set({ det: null }); }
+    };
+  }
+  bellVals() {
+    var self = this, st = this.state || {};
+    var N = [
+      { k: 'lead', text: 'Lucas Ferreyra se postuló a «Operador de equipo de perforación».', when: 'Hoy, 10:42', href: 'Interesados.dc.html', unread: true },
+      { k: 'lead', text: 'Marcelo Quintana te escribió por WhatsApp por la Toyota Hilux SRX.', when: 'Hoy, 09:15', href: 'Interesados.dc.html', unread: true },
+      { k: 'warn', text: 'El Destacado de «Camión Mercedes-Benz Atego 1726» vence en 3 días.', when: 'Ayer, 18:00', href: 'MisAvisos.dc.html', unread: true },
+      { k: 'bad', text: 'Mercado Pago rechazó el pago del destaque de «Mantenimiento industrial integral».', when: 'Ayer, 11:20', href: 'Pagos.dc.html', unread: true },
+      { k: 'ok', text: 'Respondimos tu consulta C-10482 sobre facturación.', when: '01/12/2026', href: 'AyudaYConsultas.dc.html', unread: false },
+      { k: 'pause', text: '«Catering para campamentos petroleros» se pausó por denuncias.', when: '29/11/2026', href: 'MisAvisos.dc.html', unread: false },
+      { k: 'ok', text: 'Pago aprobado: «Departamento de 2 ambientes en Añelo» ya es Premium.', when: '14/11/2026', href: 'Pagos.dc.html', unread: false }
+    ];
+    var IC = { lead: ['@', '#e1effa', '#0b4a7a'], warn: ['↻', '#fdf3cf', '#6b4e00'], bad: ['!', '#fde6e3', '#a3261b'], ok: ['✓', '#b3f0d9', '#042f34'], pause: ['Ⅱ', '#e4eef0', '#41565e'] };
+    var readAll = !!st.bellAll, readOne = st.bellRead || {};
+    var items = N.slice(0, 5).map(function (n, i) {
+      var unread = n.unread && !readAll && !readOne[i], ic = IC[n.k];
+      return { text: n.text, when: n.when, href: n.href, unread: unread, weight: unread ? '700' : '500', mark: ic[0],
+        bg: unread ? 'background: #f4f8f9;' : '',
+        icon: 'flex: 0 0 32px; height: 32px; border-radius: 50%; font-size: 14px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; background: ' + ic[1] + '; color: ' + ic[2] + ';',
+        read: function () { var r = Object.assign({}, readOne); r[i] = true; self.setState({ bellRead: r }); } };
+    });
+    var count = items.filter(function (x) { return x.unread; }).length;
+    return {
+      bellItems: items, bellCount: count, bellHas: count > 0, bellOpen: !!st.bellOpen, bellExp: st.bellOpen ? 'true' : 'false',
+      bellLabel: count ? 'Notificaciones, ' + count + ' sin leer' : 'Notificaciones',
+      bellToggle: function () { self.setState({ bellOpen: !st.bellOpen }); },
+      bellReadAll: function () { self.setState({ bellAll: true }); }
+    };
+  }
+  renderVals() {
+    return Object.assign(this.pageVals(), this.bellVals());
+  }
+}
+</script>
+</body>
+</html>

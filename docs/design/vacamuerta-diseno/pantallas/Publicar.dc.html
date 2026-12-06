@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>vacamuerta.co · Publicar un aviso</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Public+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0b555f}a:hover{color:#042f34}
+.vm *{box-sizing:border-box}
+.vm h1,.vm h2,.vm h3,.vm p{margin:0}
+.vm .num{font-variant-numeric:tabular-nums}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vm a:focus-visible,.vm button:focus-visible,.vm input:focus-visible,.vm select:focus-visible{outline:2px solid #fdc732;outline-offset:2px}
+.vm .navl{color:#ffffff;text-decoration:none;opacity:.86}
+.vm .navl:hover{opacity:1;color:#ffffff;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#fdc732}
+.vm .btn-y{transition:background .15s}
+.vm .btn-y:hover{background:#ffd75a !important}
+.vm .btn-d:hover{background:#0b555f !important}
+.vm .btn-g:hover{background:#042f34 !important;color:#ffffff !important}
+.vm .card{transition:box-shadow .18s, transform .18s}
+.vm .card:hover{box-shadow:0 10px 32px rgba(4,47,52,.12) !important;transform:translateY(-1px)}
+.vm .card{position:relative;cursor:pointer}
+.vm .stretch::after{content:"";position:absolute;inset:0;border-radius:12px;z-index:1}
+.vm .lift{position:relative;z-index:2}
+.vm .ttl{color:#042f34;text-decoration:none}
+.vm .ttl:hover{text-decoration:underline;text-underline-offset:3px}
+.vm .lnk{color:#0b555f;font-weight:600}
+.vm .lnk:hover{color:#042f34}
+.vm .flink{color:#41565e;text-decoration:none}
+.vm .flink:hover{color:#042f34;text-decoration:underline}
+.vm .hero-bg{background-color:#042f34;background-image:url(/_blob/c1b67d2e0cdeb9f0f9115ce139cd7e0a);background-size:cover;background-position:center 64%}
+.vm .hero-txt{text-shadow:0 2px 18px rgba(2,24,27,.45)}
+.vm .opt{display:flex;align-items:center;gap:10px;min-height:32px;font-size:14px;color:#16232b;cursor:pointer}
+.vm .opt input{width:18px;height:18px;margin:0;accent-color:#042f34;flex:0 0 auto}
+.vm .btn-l:hover{background:#e4eef0 !important}
+.vm textarea:focus-visible{outline:2px solid #fdc732;outline-offset:2px}
+.vm .save:hover{background:#e4eef0 !important}
+@container (max-width:1100px){.vm .provrow{grid-template-columns:72px minmax(0,1fr) !important}.vm .provside{grid-column:1 / -1;flex-direction:row !important;flex-wrap:wrap}.vm .provside > *{flex:1 1 160px}.vm .g3{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .ubi{grid-template-columns:minmax(0,1fr) !important}.vm .proprow{grid-template-columns:200px minmax(0,1fr) !important}.vm .propside{grid-column:1 / -1;flex-direction:row !important;align-items:center !important;justify-content:space-between}.vm .g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .jobrow{grid-template-columns:56px minmax(0,1fr) !important}.vm .jobside{grid-column:1 / -1;flex-direction:row !important;align-items:center !important;justify-content:space-between}}
+@container (max-width:700px){.vm .g2{grid-template-columns:minmax(0,1fr) !important}.vm .g3{grid-template-columns:minmax(0,1fr) !important}.vm .gal{grid-template-columns:minmax(0,1fr) !important;grid-template-rows:240px !important}.vm .gal > div:not(:first-child){display:none !important}.vm .proprow{grid-template-columns:minmax(0,1fr) !important}.vm .g4{grid-template-columns:minmax(0,1fr) !important}.vm .nav-links{display:none !important}.vm .srch{flex-direction:column !important;align-items:stretch !important}.vm .h1{font-size:32px !important}}
+.vm{container-type:inline-size}
+.vm .only-mob{display:none !important}
+.vm .mnav{position:relative}
+.vm .mnav summary{list-style:none;cursor:pointer}
+.vm .mnav summary::-webkit-details-marker{display:none}
+.vm .mnav-panel{position:absolute;right:0;top:54px;z-index:40;min-width:260px;background:#042f34;border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px;display:flex;flex-direction:column;box-shadow:0 18px 48px rgba(0,0,0,.35)}
+.vm .mnav-panel a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:8px;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px}
+.vm .mnav-panel a:hover{background:#0b555f}
+@container (max-width:860px){
+.vm .nav-links,.vm .hide-tab{display:none !important}
+.vm .only-mob{display:block !important}
+.vm .filters{display:none !important;max-width:none !important;flex-basis:100% !important}
+.vm .filters.open{display:flex !important}
+.vm aside[style*="sticky"]{position:static !important;max-width:none !important;flex-basis:100% !important}
+.vm .hdr-r{gap:10px !important}
+}
+@container (max-width:700px){
+.vm .hide-mob{display:none !important}
+.vm .logo{font-size:20px !important}
+.vm .srch{flex-direction:column !important;align-items:stretch !important}
+.vm .srch > *{flex:0 0 auto !important;width:100% !important}
+.vm .h1{font-size:30px !important}
+.vm [style*="justify-content: space-between"]{flex-wrap:wrap}
+.vm [style*="max-width: 1268px"]{padding-left:16px !important;padding-right:16px !important}
+.vm .pad-mob{padding:32px 22px !important}
+.vm .tabs{overflow-x:auto;flex-wrap:nowrap}
+.vm .tabs > *{flex:0 0 auto}
+.vm #inicio{padding:48px 0 56px !important}
+.vm dl.g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.vm dl.g4 > div{border-right:0 !important;border-bottom:1px solid #d5e2e5}
+.vm .jobrow,.vm .proprow,.vm .provrow{padding:16px !important;gap:14px !important}
+.vm .provrow > span:first-child{width:56px !important;height:56px !important;font-size:19px !important}
+.vm .provrow{grid-template-columns:56px minmax(0,1fr) !important}
+}
+.vm .umenu{position:relative}
+.vm .umenu summary{list-style:none}
+.vm .umenu summary::-webkit-details-marker{display:none}
+.vm .umenu .mnav-panel{top:54px}
+@container (max-width:860px){
+.vm .brand{flex-basis:100% !important}
+.vm .brand-in{padding:32px 20px !important}
+.vm .brand-list{display:none !important}
+.vm .split{min-height:0 !important}
+}
+@container (max-width:700px){
+.vm .brand .h1{font-size:26px !important}
+.vm main{padding-top:28px !important}
+}
+.vm .pnav:hover{background:rgba(255,255,255,.08)}
+.vm .pnav.on:hover{background:#b3f0d9}
+@container (max-width:700px){.vm .psteps{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .pbar{margin:0 -16px !important;padding:12px 16px !important}.vm .pbar .btn-y,.vm .pbar button{width:100%;justify-content:center}}
+@container (max-width:1100px){.vm .pcols{grid-template-columns:minmax(0,1fr) !important}}
+@container (max-width:860px){.vm .side{display:none !important}.vm .pmain{padding:24px 16px 48px !important}.vm .shell{min-height:0 !important}}
+@container (max-width:700px){.vm .pmain .g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .pmain .num[style*="font-size: 34px"]{font-size:26px !important}}
+
+.vm .g5{display:grid}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@container (max-width:1100px){.vm .g5{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+@container (max-width:700px){.vm .g5{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .g5 > :first-child{grid-column:1 / -1}}
+@container (max-width:860px){.vm .filters.open{display:none !important}}
+.vm .sk{background:linear-gradient(90deg,#e4eef0 0%,#f1f6f7 50%,#e4eef0 100%);background-size:200% 100%;border-radius:6px;animation:vmsk 1.4s ease-in-out infinite}
+@keyframes vmsk{from{background-position:100% 0}to{background-position:-100% 0}}
+.vm .sheet{animation:vmsheet .26s cubic-bezier(.32,.72,0,1)}
+@keyframes vmsheet{from{transform:translateY(100%)}to{transform:none}}
+.vm .scrim{animation:vmfade .2s ease-out}
+@keyframes vmfade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.vm .sk,.vm .sheet,.vm .scrim{animation:none}}
+.vm .chipx{height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 6px 0 12px;border-radius:999px;border:1px solid #9fb8be;background:#ffffff;color:#042f34;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.vm .chipx:hover{border-color:#042f34;background:#e4eef0}
+.vm .chipx span{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.vm .linkbtn{border:0;background:none;padding:0 4px;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:#0b555f;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vm .linkbtn:hover{color:#042f34}
+
+</style>
+</helmet>
+<div class="vm" style="width: 100%; min-height: 100%; font-family: 'Public Sans', system-ui, sans-serif; color: #16232b; background: #e4eef0">
+<div class="demo-flag" role="note" style="background: #fdc732; color: #16232b; padding: 7px 16px; font-size: 13px; line-height: 1.4; text-align: center"><strong>Datos de ejemplo.</strong> Avisos, empresas, personas y cifras de esta pantalla son ilustrativos.</div>
+<div class="shell" style="display: flex; align-items: stretch; min-height: 1180px">
+
+<!-- BARRA LATERAL -->
+<aside class="side" aria-label="Menú de la cuenta" style="flex: 0 0 264px; background: #042f34; color: #ffffff; display: flex; flex-direction: column; padding: 24px 16px">
+<a href="Main.dc.html" class="logo" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; color: #ffffff; text-decoration: none; padding: 0 8px">vacamuerta<span style="color: #fdc732">.co</span></a>
+<p style="font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #b3f0d9; padding: 4px 8px 0">Cuenta de anunciante</p>
+<div style="margin-top: 20px; display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: rgba(255,255,255,.07)">
+<span aria-hidden="true" style="flex: 0 0 40px; height: 40px; border-radius: 50%; background: #b3f0d9; color: #042f34; font-family: Archivo, sans-serif; font-weight: 800; font-size: 15px; display: inline-flex; align-items: center; justify-content: center">MQ</span>
+<div style="min-width: 0"><p style="font-size: 15px; font-weight: 700">Mariela Quiroga</p><p style="font-size: 13px; color: rgba(255,255,255,.82)">Logística del Sur</p></div>
+</div>
+<nav aria-label="Secciones de la cuenta" style="margin-top: 20px; display: flex; flex-direction: column; gap: 4px">
+<a href="Panel.dc.html" class="pnav" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; color: #ffffff;"><span style="display: inline-flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V14M10 20V9M16 20V4M2 20h20"></path></svg>Panel de control</span></a>
+<a href="#seccion" class="pnav" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; color: #ffffff;"><span style="display: inline-flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M8 9h8M8 13h8M8 17h5"></path></svg>Mis avisos</span><span class="num" style="min-width: 24px; height: 22px; padding: 0 7px; border-radius: 999px; background: #fdc732; color: #16232b; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">10</span></a>
+<a href="#seccion" class="pnav" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; color: #ffffff;"><span style="display: inline-flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>Interesados</span><span class="num" style="min-width: 24px; height: 22px; padding: 0 7px; border-radius: 999px; background: #fdc732; color: #16232b; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">7</span></a>
+<a href="MiEmpresa.dc.html" class="pnav" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; color: #ffffff;"><span style="display: inline-flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Mi empresa</span></a>
+<a href="Panel.dc.html" class="pnav" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; color: #ffffff;"><span style="display: inline-flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M3 10h18"></path></svg>Pagos</span><span class="num" style="min-width: 24px; height: 22px; padding: 0 7px; border-radius: 999px; background: #fdc732; color: #16232b; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">2</span></a>
+<a href="#seccion" class="pnav" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; color: #ffffff;"><span style="display: inline-flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"></path></svg>Ajustes</span></a>
+<a href="PreguntasFrecuentes.dc.html" class="pnav" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; color: #ffffff;"><span style="display: inline-flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 0 1 4.6 1.3c0 1.7-2.1 2.2-2.1 3.7M12 17h.01"></path></svg>Ayuda y consultas</span></a>
+</nav>
+<div style="margin-top: auto; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.14); display: flex; flex-direction: column; gap: 4px">
+<a href="Main.dc.html" class="pnav" style="min-height: 44px; display: flex; align-items: center; gap: 12px; padding: 0 12px; border-radius: 8px; color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path></svg>Ver el sitio</a>
+<a href="Main.dc.html" class="pnav" style="min-height: 44px; display: flex; align-items: center; gap: 12px; padding: 0 12px; border-radius: 8px; color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg>Cerrar sesión</a>
+</div>
+</aside>
+
+<!-- CONTENIDO -->
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column">
+
+<!-- BARRA SUPERIOR EN CELULAR -->
+<header class="only-mob" style="background: #042f34">
+<div style="height: 64px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: nowrap">
+<a href="Main.dc.html" class="logo" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px; color: #ffffff; text-decoration: none">vacamuerta<span style="color: #fdc732">.co</span></a>
+<details class="mnav">
+<summary aria-label="Abrir menú de la cuenta" style="width: 44px; height: 44px; border-radius: 8px; border: 1px solid rgba(255,255,255,.35); color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
+<nav class="mnav-panel" aria-label="Secciones de la cuenta">
+<a href="Panel.dc.html">Panel de control</a><a href="#seccion">Mis avisos (10)</a><a href="#seccion">Interesados (7)</a><a href="MiEmpresa.dc.html">Mi empresa</a><a href="Panel.dc.html">Pagos (2)</a><a href="#seccion">Ajustes</a><a href="PreguntasFrecuentes.dc.html">Ayuda y consultas</a>
+<a href="Main.dc.html" style="border-top: 1px solid rgba(255,255,255,.14); border-radius: 0; margin-top: 4px">Ver el sitio</a><a href="Main.dc.html">Cerrar sesión</a>
+</nav>
+</details>
+</div>
+</header>
+
+<main class="pmain" style="padding: 28px 32px 0; display: flex; flex-direction: column; gap: 24px; max-width: 1180px; width: 100%">
+
+<div>
+<nav aria-label="Ruta" style="font-size: 14px; color: #41565e; display: flex; gap: 8px; align-items: center">
+<a href="Panel.dc.html" style="color: #0b555f">Panel de control</a><span aria-hidden="true">›</span><span aria-current="page">Publicar un aviso</span>
+</nav>
+<h1 class="h1" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 38px; letter-spacing: -0.02em; margin-top: 10px">Publicar un aviso</h1>
+<p style="font-size: 16px; color: #41565e; margin-top: 4px">Publicar es gratis y el aviso no vence. Si querés más visibilidad, lo destacás al final o después, desde Mis avisos.</p>
+</div>
+
+<!-- PASOS -->
+<ol aria-label="Pasos para publicar" class="num psteps" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<li aria-current="step" style="padding-top: 10px; border-top: 4px solid #042f34; font-size: 14px; font-weight: 700; color: #042f34">1 · Categoría</li>
+<li style="padding-top: 10px; border-top: 4px solid #b9cdd2; font-size: 14px; font-weight: 600; color: #41565e">2 · Datos del aviso</li>
+<li style="padding-top: 10px; border-top: 4px solid #b9cdd2; font-size: 14px; font-weight: 600; color: #41565e">3 · Tipo de aviso</li>
+<li style="padding-top: 10px; border-top: 4px solid #b9cdd2; font-size: 14px; font-weight: 600; color: #41565e">4 · Revisar y publicar</li>
+</ol>
+
+<!-- CATEGORÍA -->
+<section id="avisos" aria-labelledby="h-cat" style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 12px; padding: 28px">
+<h2 id="h-cat" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 24px">¿Qué querés publicar?</h2>
+<p style="font-size: 15px; color: #41565e; margin-top: 4px">Elegí la categoría. El formulario se adapta a lo que publicás.</p>
+<div role="radiogroup" aria-labelledby="h-cat" class="g2" style="margin-top: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="4">
+<button type="button" role="radio" aria-checked="{{c.sel}}" onClick="{{c.pick}}" style="{{c.style}}">
+<span style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+<span style="{{c.iconBox}}">
+<sc-if value="{{c.isJob}}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"></path></svg></sc-if>
+<sc-if value="{{c.isProp}}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg></sc-if>
+<sc-if value="{{c.isCar}}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16v-5h9V7h5l3 4h3v5h-2"></path><path d="M5 16H2"></path><circle cx="7" cy="17" r="2"></circle><circle cx="17" cy="17" r="2"></circle><path d="M9 17h6"></path></svg></sc-if>
+<sc-if value="{{c.isProv}}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"></path></svg></sc-if>
+</span>
+<span aria-hidden="true" style="{{c.radio}}"></span>
+</span>
+<span style="display: block; margin-top: 16px; font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px; color: #16232b">{{c.name}}</span>
+<span style="display: block; margin-top: 6px; font-size: 15px; line-height: 1.5; color: #16232b">{{c.desc}}</span>
+<span style="display: block; margin-top: 10px; font-size: 13px; line-height: 1.5; color: #41565e">{{c.examples}}</span>
+<span class="num" style="display: block; margin-top: 12px; font-size: 13px; font-weight: 700; color: #0b555f">{{c.mine}}</span>
+</button>
+</sc-for>
+</div>
+
+<!-- SUBCATEGORÍA -->
+<sc-if value="{{hasCat}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid #d5e2e5">
+<p id="h-sub" style="font-size: 16px; font-weight: 700">{{subQ}}</p>
+<div role="radiogroup" aria-labelledby="h-sub" style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{subs}}" as="s" hint-placeholder-count="5">
+<button type="button" role="radio" aria-checked="{{s.sel}}" onClick="{{s.pick}}" style="{{s.style}}">{{s.label}}</button>
+</sc-for>
+</div>
+<p style="font-size: 13px; color: #41565e; margin-top: 10px">Lo podés cambiar después en el formulario.</p>
+</div>
+</sc-if>
+</section>
+
+<!-- TIPOS DE AVISO: VISTA PREVIA -->
+<section aria-labelledby="h-tipos" style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 12px; padding: 24px 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px">
+<h2 id="h-tipos" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 20px">Tipos de aviso</h2>
+<p style="font-size: 14px; color: #41565e">Lo elegís en el paso 3, después de cargar los datos.</p>
+</div>
+<div class="g3" style="margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<div style="padding: 16px 18px; border: 1px solid #d5e2e5; border-radius: 12px">
+<p style="font-size: 15px; font-weight: 700">Simple</p>
+<p class="num" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 22px; color: #042f34; margin-top: 4px">Gratis</p>
+<p style="font-size: 13px; color: #41565e; margin-top: 2px">No vence</p>
+</div>
+<div style="padding: 16px 18px; border: 1px solid #9fb8be; border-radius: 12px">
+<p style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700">Destacado <span style="height: 22px; padding: 0 8px; border-radius: 999px; background: #042f34; color: #ffffff; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center">Arriba de los Simple</span></p>
+<p class="num" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 22px; color: #042f34; margin-top: 4px">$ 18.000</p>
+<p style="font-size: 13px; color: #41565e; margin-top: 2px">Dura 30 días · pago único</p>
+</div>
+<div style="padding: 16px 18px; border: 1.5px solid #fdc732; border-radius: 12px">
+<p style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700">Premium <span style="height: 22px; padding: 0 8px; border-radius: 999px; background: #fdc732; color: #16232b; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center">Primeros y en la Home</span></p>
+<p class="num" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 22px; color: #042f34; margin-top: 4px">$ 45.000</p>
+<p style="font-size: 13px; color: #41565e; margin-top: 2px">Dura 30 días · pago único</p>
+</div>
+</div>
+</section>
+
+<!-- BARRA DE ACCIÓN -->
+<div class="pbar" style="position: sticky; bottom: 0; z-index: 20; margin: 0 -32px; padding: 16px 32px; background: #ffffff; border-top: 1px solid #d5e2e5; box-shadow: 0 -6px 20px rgba(4,47,52,.08); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<p style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #41565e"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0b555f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><path d="M17 21v-8H7v8M7 3v5h8"></path></svg>Guardamos tu borrador automáticamente.</p>
+<div style="display: flex; align-items: center; gap: 12px">
+<a href="Panel.dc.html" class="lnk" style="font-size: 15px">Cancelar</a>
+<sc-if value="{{hasCat}}" hint-placeholder-val="{{ false }}">
+<a class="btn-y" href="{{ctaHref}}" style="height: 52px; display: inline-flex; align-items: center; gap: 8px; padding: 0 26px; border-radius: 8px; background: #fdc732; color: #16232b; font-weight: 700; font-size: 16px; text-decoration: none">{{ctaLabel}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</sc-if>
+<sc-if value="{{noCat}}" hint-placeholder-val="{{ true }}">
+<button type="button" disabled="" style="height: 52px; padding: 0 26px; border: 0; border-radius: 8px; background: #e4eef0; color: #41565e; font: inherit; font-size: 16px; font-weight: 700; cursor: not-allowed">Elegí una categoría para continuar</button>
+</sc-if>
+</div>
+</div>
+
+</main>
+
+</div>
+</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1340}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { cat: null, sub: null };
+  }
+  renderVals() {
+    var self = this;
+    var defs = [
+      { id: 'job', name: 'Empleos', desc: 'Buscá personal para tu operación, obra o negocio.', examples: 'Petróleo y gas · Construcción · Transporte y logística · Administración', mine: 'Tenés 3 avisos acá', subQ: '¿Qué tipo de puesto?', subs: ['Operativo en yacimiento', 'Oficio o técnico', 'Profesional', 'Administración', 'Gastronomía y campamento'], cta: 'Continuar con el empleo' },
+      { id: 'prop', name: 'Inmuebles', desc: 'Ofrecé casas, departamentos, terrenos, locales, oficinas, galpones y más.', examples: 'Venta · Alquiler · Alquiler temporario', mine: 'Tenés 2 avisos acá', subQ: '¿Qué vas a ofrecer?', subs: ['Casa', 'Departamento', 'PH', 'Terreno', 'Local', 'Oficina', 'Galpón', 'Otro tipo'], cta: 'Continuar con el inmueble' },
+      { id: 'car', name: 'Vehículos', desc: 'Publicá pick-ups, camiones, combis, autos y motos, para venta o alquiler.', examples: 'Pick-ups · Camiones · Combis y utilitarios · Autos · Motos', mine: 'Tenés 2 avisos acá', subQ: '¿Qué tipo de vehículo?', subs: ['Pick-up', 'Camión', 'Combi o utilitario', 'Auto o SUV', 'Moto'], cta: 'Continuar con el vehículo' },
+      { id: 'prov', name: 'Servicios', desc: 'Ofrecé tu oficio, tu profesión o los servicios de tu empresa.', examples: 'Plomería · Electricidad · Salud y bienestar · Clases · Servicios para empresas', mine: 'Tenés 3 avisos acá', subQ: '¿Para quién es tu servicio?', subs: ['Hogar y personas', 'Empresas e industria', 'Los dos'], cta: 'Continuar con tu servicio' }
+    ];
+    var cur = null;
+    var cats = defs.map(function (d) {
+      var sel = self.state.cat === d.id;
+      if (sel) cur = d;
+      return {
+        name: d.name, desc: d.desc, examples: d.examples, mine: d.mine,
+        isJob: d.id === 'job', isProp: d.id === 'prop', isCar: d.id === 'car', isProv: d.id === 'prov',
+        sel: sel ? 'true' : 'false',
+        pick: function () { self.setState({ cat: d.id, sub: null }); },
+        style: 'text-align: left; font: inherit; color: #16232b; cursor: pointer; padding: 22px; border-radius: 12px; background: ' + (sel ? '#f2fbf7' : '#ffffff') + '; border: ' + (sel ? '2px solid #042f34' : '1px solid #b9cdd2') + '; box-shadow: ' + (sel ? '0 6px 20px rgba(4,47,52,.12)' : 'none') + ';',
+        iconBox: 'width: 52px; height: 52px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; background: ' + (sel ? '#042f34' : '#e4eef0') + '; color: ' + (sel ? '#b3f0d9' : '#042f34') + ';',
+        radio: 'flex: 0 0 24px; width: 24px; height: 24px; border-radius: 50%; box-sizing: border-box; border: ' + (sel ? '7px solid #042f34' : '2px solid #9fb8be') + '; background: #ffffff;'
+      };
+    });
+    var subs = cur ? cur.subs.map(function (s) {
+      var sel = self.state.sub === s;
+      return { label: s, sel: sel ? 'true' : 'false', pick: function () { self.setState({ sub: s }); },
+        style: 'min-height: 44px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border: 1px solid ' + (sel ? '#042f34' : '#b9cdd2') + '; background: ' + (sel ? '#042f34' : '#ffffff') + '; color: ' + (sel ? '#ffffff' : '#16232b') + ';' };
+    }) : [];
+    return { cats: cats, hasCat: !!cur, noCat: !cur, subQ: cur ? cur.subQ : '', subs: subs, ctaLabel: cur ? cur.cta : '', ctaHref: cur && cur.id === 'job' ? 'PublicarEmpleo.dc.html' : (cur && cur.id === 'prop' ? 'PublicarInmueble.dc.html' : (cur && cur.id === 'car' ? 'PublicarVehiculo.dc.html' : 'PublicarServicio.dc.html')) };
+  }
+}
+</script>
+</body>
+</html>

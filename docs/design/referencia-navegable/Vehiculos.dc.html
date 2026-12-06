@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>vacamuerta.co · Vehículos</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Public+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0b555f}a:hover{color:#042f34}
+.vm *{box-sizing:border-box}
+.vm h1,.vm h2,.vm h3,.vm p{margin:0}
+.vm .num{font-variant-numeric:tabular-nums}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vm a:focus-visible,.vm button:focus-visible,.vm input:focus-visible,.vm select:focus-visible{outline:2px solid #fdc732;outline-offset:2px}
+.vm .navl{color:#ffffff;text-decoration:none;opacity:.86}
+.vm .navl:hover{opacity:1;color:#ffffff;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#fdc732}
+.vm .btn-y{transition:background .15s}
+.vm .btn-y:hover{background:#ffd75a !important}
+.vm .btn-d:hover{background:#0b555f !important}
+.vm .btn-g:hover{background:#042f34 !important;color:#ffffff !important}
+.vm .card{transition:box-shadow .18s, transform .18s}
+.vm .card:hover{box-shadow:0 10px 32px rgba(4,47,52,.12) !important;transform:translateY(-1px)}
+.vm .card{position:relative;cursor:pointer}
+.vm .stretch::after{content:"";position:absolute;inset:0;border-radius:12px;z-index:1}
+.vm .lift{position:relative;z-index:2}
+.vm .ttl{color:#042f34;text-decoration:none}
+.vm .ttl:hover{text-decoration:underline;text-underline-offset:3px}
+.vm .lnk{color:#0b555f;font-weight:600}
+.vm .lnk:hover{color:#042f34}
+.vm .flink{color:#41565e;text-decoration:none}
+.vm .flink:hover{color:#042f34;text-decoration:underline}
+.vm .hero-bg{background-color:#042f34;background-image:url(./assets/c1b67d2e0cdeb9f0f9115ce139cd7e0a.jpg);background-size:cover;background-position:center 64%}
+.vm .hero-txt{text-shadow:0 2px 18px rgba(2,24,27,.45)}
+.vm .opt{display:flex;align-items:center;gap:10px;min-height:32px;font-size:14px;color:#16232b;cursor:pointer}
+.vm .opt input{width:18px;height:18px;margin:0;accent-color:#042f34;flex:0 0 auto}
+.vm .btn-l:hover{background:#e4eef0 !important}
+.vm textarea:focus-visible{outline:2px solid #fdc732;outline-offset:2px}
+.vm .save:hover{background:#e4eef0 !important}
+@container (max-width:1100px){.vm .g3{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .ubi{grid-template-columns:minmax(0,1fr) !important}.vm .proprow{grid-template-columns:200px minmax(0,1fr) !important}.vm .propside{grid-column:1 / -1;flex-direction:row !important;align-items:center !important;justify-content:space-between}.vm .g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .jobrow{grid-template-columns:56px minmax(0,1fr) !important}.vm .jobside{grid-column:1 / -1;flex-direction:row !important;align-items:center !important;justify-content:space-between}}
+@container (max-width:700px){.vm .g2{grid-template-columns:minmax(0,1fr) !important}.vm .g3{grid-template-columns:minmax(0,1fr) !important}.vm .gal{grid-template-columns:minmax(0,1fr) !important;grid-template-rows:240px !important}.vm .gal > div:not(:first-child){display:none !important}.vm .proprow{grid-template-columns:minmax(0,1fr) !important}.vm .g4{grid-template-columns:minmax(0,1fr) !important}.vm .nav-links{display:none !important}.vm .srch{flex-direction:column !important;align-items:stretch !important}.vm .h1{font-size:32px !important}}
+.vm{container-type:inline-size}
+.vm .only-mob{display:none !important}
+.vm .mnav{position:relative}
+.vm .mnav summary{list-style:none;cursor:pointer}
+.vm .mnav summary::-webkit-details-marker{display:none}
+.vm .mnav-panel{position:absolute;right:0;top:54px;z-index:40;min-width:260px;background:#042f34;border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px;display:flex;flex-direction:column;box-shadow:0 18px 48px rgba(0,0,0,.35)}
+.vm .mnav-panel a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:8px;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px}
+.vm .mnav-panel a:hover{background:#0b555f}
+@container (max-width:860px){
+.vm .nav-links,.vm .hide-tab{display:none !important}
+.vm .only-mob{display:block !important}
+.vm .filters{display:none !important;max-width:none !important;flex-basis:100% !important}
+.vm .filters.open{display:flex !important}
+.vm aside[style*="sticky"]{position:static !important;max-width:none !important;flex-basis:100% !important}
+.vm .hdr-r{gap:10px !important}
+}
+@container (max-width:700px){
+.vm .hide-mob{display:none !important}
+.vm .logo{font-size:20px !important}
+.vm .srch{flex-direction:column !important;align-items:stretch !important}
+.vm .srch > *{flex:0 0 auto !important;width:100% !important}
+.vm .h1{font-size:30px !important}
+.vm [style*="justify-content: space-between"]{flex-wrap:wrap}
+.vm [style*="max-width: 1268px"]{padding-left:16px !important;padding-right:16px !important}
+.vm .pad-mob{padding:32px 22px !important}
+.vm .tabs{overflow-x:auto;flex-wrap:nowrap}
+.vm .tabs > *{flex:0 0 auto}
+.vm #inicio{padding:48px 0 56px !important}
+.vm dl.g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.vm dl.g4 > div{border-right:0 !important;border-bottom:1px solid #d5e2e5}
+.vm .jobrow,.vm .proprow{padding:16px !important}
+}
+
+.vm .g5{display:grid}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@container (max-width:1100px){.vm .g5{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+@container (max-width:700px){.vm .g5{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .g5 > :first-child{grid-column:1 / -1}}
+@container (max-width:860px){.vm .filters.open{display:none !important}}
+.vm .sk{background:linear-gradient(90deg,#e4eef0 0%,#f1f6f7 50%,#e4eef0 100%);background-size:200% 100%;border-radius:6px;animation:vmsk 1.4s ease-in-out infinite}
+@keyframes vmsk{from{background-position:100% 0}to{background-position:-100% 0}}
+.vm .sheet{animation:vmsheet .26s cubic-bezier(.32,.72,0,1)}
+@keyframes vmsheet{from{transform:translateY(100%)}to{transform:none}}
+.vm .scrim{animation:vmfade .2s ease-out}
+@keyframes vmfade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.vm .sk,.vm .sheet,.vm .scrim{animation:none}}
+.vm .chipx{height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 6px 0 12px;border-radius:999px;border:1px solid #9fb8be;background:#ffffff;color:#042f34;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.vm .chipx:hover{border-color:#042f34;background:#e4eef0}
+.vm .chipx span{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.vm .linkbtn{border:0;background:none;padding:0 4px;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:#0b555f;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vm .linkbtn:hover{color:#042f34}
+
+.vm .so{animation:vmso .28s cubic-bezier(.32,.72,0,1)}
+@keyframes vmso{from{transform:translateX(100%)}to{transform:none}}
+@media (prefers-reduced-motion: reduce){.vm .so{animation:none}}
+</style>
+</helmet>
+<div class="vm" style="width: 100%; font-family: 'Public Sans', system-ui, sans-serif; color: #16232b; background: #ffffff">
+<div class="demo-flag" role="note" style="background: #fdc732; color: #16232b; padding: 7px 16px; font-size: 13px; line-height: 1.4; text-align: center"><strong>Datos de ejemplo.</strong> Avisos, empresas, personas y cifras de esta pantalla son ilustrativos.</div>
+<sc-if value="{{sheetOpen}}" hint-placeholder-val="{{ false }}">
+<div class="only-mob" style="position: sticky; top: 0; z-index: 60; height: 0">
+<button type="button" class="scrim" aria-label="Cerrar filtros" onClick="{{closeSheet}}" style="position: absolute; left: 0; right: 0; top: 0; height: 100vh; border: 0; padding: 0; background: rgba(4,47,52,.55); cursor: pointer"></button>
+<div id="hoja-filtros" class="so" role="dialog" aria-labelledby="hoja-tit" style="position: absolute; top: 0; right: 0; height: 100vh; width: min(420px, 100%); box-sizing: border-box; display: flex; flex-direction: column; background: #ffffff; box-shadow: -16px 0 48px rgba(4,47,52,.28)">
+<div style="flex: 0 0 auto; padding: 10px 16px 8px; border-bottom: 1px solid #d5e2e5">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h2 id="hoja-tit" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 20px">Filtros</h2>
+<div style="display: flex; align-items: center; gap: 4px"><button type="button" class="linkbtn" onClick="{{clearAll}}">Borrar filtros</button><button type="button" aria-label="Cerrar filtros" onClick="{{closeSheet}}" style="width: 44px; height: 44px; border: 0; border-radius: 8px; background: #e4eef0; color: #042f34; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+</div>
+</div>
+<div style="flex: 1 1 auto; overflow-y: auto; padding: 4px 16px 16px; display: flex; flex-direction: column; gap: 4px">
+<fieldset style="border: 0; margin: 0; padding: 20px 0 0; border-top: 1px solid #c9dade">
+<legend style="padding: 0; font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #042f34; margin-bottom: 10px; float: left; width: 100%">Operación</legend>
+<div role="group" style="clear: both; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; border-radius: 10px; background: #ffffff; border: 1px solid #c9dade">
+<sc-for list="{{ops}}" as="o" hint-placeholder-count="2">
+<button type="button" aria-pressed="{{o.sel}}" onClick="{{o.pick}}" style="{{o.style}}">{{o.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+
+<fieldset style="border: 0; margin: 0; padding: 20px 0 0; border-top: 1px solid #c9dade">
+<legend style="padding: 0; font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #042f34; margin-bottom: 10px; float: left; width: 100%">Precio</legend>
+<div style="clear: both; display: flex; gap: 6px; margin-bottom: 10px">
+<span style="height: 30px; padding: 0 12px; border-radius: 999px; background: #042f34; color: #ffffff; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center">U$S</span>
+<span style="height: 30px; padding: 0 12px; border-radius: 999px; background: #ffffff; border: 1px solid #c9dade; color: #16232b; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center">$</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #41565e">Desde<input type="text" inputmode="numeric" placeholder="10.000" style="height: 44px; padding: 0 10px; border: 1px solid #b9cdd2; border-radius: 8px; font: inherit; font-size: 15px; color: #16232b; min-width: 0"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #41565e">Hasta<input type="text" inputmode="numeric" placeholder="80.000" style="height: 44px; padding: 0 10px; border: 1px solid #b9cdd2; border-radius: 8px; font: inherit; font-size: 15px; color: #16232b; min-width: 0"></label>
+</div>
+</fieldset>
+
+<fieldset style="border: 0; margin: 0; padding: 20px 0 0; border-top: 1px solid #c9dade">
+<legend style="padding: 0; font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #042f34; margin-bottom: 10px; float: left; width: 100%">Año</legend>
+<div style="clear: both; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #41565e">Desde<select style="height: 44px; padding: 0 8px; border: 1px solid #b9cdd2; border-radius: 8px; font: inherit; font-size: 15px; color: #16232b; background: #ffffff"><option>2015</option><option>2018</option><option>2020</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #41565e">Hasta<select style="height: 44px; padding: 0 8px; border: 1px solid #b9cdd2; border-radius: 8px; font: inherit; font-size: 15px; color: #16232b; background: #ffffff"><option>2026</option><option>2024</option><option>2022</option></select></label>
+</div>
+</fieldset>
+
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="6">
+<fieldset style="border: 0; margin: 0; padding: 20px 0 0; border-top: 1px solid #c9dade; display: flex; flex-direction: column; gap: 2px">
+<legend style="padding: 0; font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #042f34; margin-bottom: 10px; float: left; width: 100%">{{g.title}}</legend>
+<sc-for list="{{g.opts}}" as="o" hint-placeholder-count="4">
+<label class="opt" style="{{o.style}}">
+<input type="{{g.kind}}" name="{{g.name}}" defaultChecked="{{o.checked}}" disabled="{{o.disabled}}">
+<span style="flex: 1; line-height: 1.35">{{o.label}}</span>
+<span class="num" style="font-size: 13px; color: #41565e">{{o.count}}</span>
+</label>
+</sc-for>
+<sc-if value="{{g.more}}" hint-placeholder-val="{{ false }}">
+<a href="#mas" class="lnk" style="font-size: 14px; margin-top: 6px">{{g.more}}</a>
+</sc-if>
+</fieldset>
+</sc-for>
+</div>
+<div style="flex: 0 0 auto; padding: 12px 16px 16px; border-top: 1px solid #d5e2e5">
+<button type="button" class="btn-y" onClick="{{closeSheet}}" style="height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0 22px; border: 0; border-radius: 8px; background: #fdc732; color: #16232b; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; width: 100%; height: 52px; font-size: 16px">{{sheetCta}}</button>
+</div>
+</div>
+</div>
+</sc-if>
+<!-- HEADER -->
+<header style="background: #042f34; border-bottom: 1px solid rgba(255,255,255,.08)">
+<div style="max-width: 1268px; margin: 0 auto; padding: 0 24px; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<div style="display: flex; align-items: center; gap: 48px">
+<a href="Main.dc.html" class="logo" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; color: #ffffff; text-decoration: none">vacamuerta<span style="color: #fdc732">.co</span></a>
+<nav aria-label="Categorías" class="nav-links" style="display: flex; gap: 28px; font-size: 15px; font-weight: 500; height: 72px; align-items: stretch">
+<a class="navl" href="Empleos.dc.html" style="display: inline-flex; align-items: center">Empleos</a>
+<a class="navl" href="Inmuebles.dc.html" style="display: inline-flex; align-items: center">Inmuebles</a>
+<a class="navl" href="Vehiculos.dc.html" aria-current="page" style="display: inline-flex; align-items: center; opacity: 1; font-weight: 700; box-shadow: inset 0 -3px 0 #fdc732">Vehículos</a>
+<a class="navl" href="Proveedores.dc.html" style="display: inline-flex; align-items: center">Servicios</a>
+</nav>
+</div>
+<div class="hdr-r" style="display: flex; align-items: center; gap: 20px">
+<a class="navl hide-tab" href="Acceso.dc.html" style="font-size: 15px; font-weight: 600">Ingresar</a>
+<a class="btn-y" href="CrearCuenta.dc.html" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 8px; background: #fdc732; color: #16232b; font-weight: 700; font-size: 15px; text-decoration: none">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Publicar<span class="hide-mob"> aviso</span></a>
+<details class="mnav only-mob">
+<summary aria-label="Abrir menú" style="width: 44px; height: 44px; border-radius: 8px; border: 1px solid rgba(255,255,255,.35); color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
+<nav class="mnav-panel" aria-label="Menú">
+<a href="Empleos.dc.html">Empleos</a>
+<a href="Inmuebles.dc.html">Inmuebles</a>
+<a href="Vehiculos.dc.html">Vehículos</a>
+<a href="Proveedores.dc.html">Servicios</a>
+<a href="Acceso.dc.html" style="border-top: 1px solid rgba(255,255,255,.14); border-radius: 0; margin-top: 4px">Ingresar</a>
+<a href="CrearCuenta.dc.html">Crear cuenta</a>
+</nav>
+</details>
+</div>
+</div>
+</header>
+
+<!-- BANDA DE BÚSQUEDA -->
+<section class="hero-bg" style="position: relative; color: #ffffff; padding: 36px 0 40px; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(4,47,52,.96) 0%, rgba(4,47,52,.9) 45%, rgba(4,47,52,.7) 75%, rgba(4,47,52,.55) 100%)"></div>
+<div style="position: relative; max-width: 1268px; margin: 0 auto; padding: 0 24px">
+<nav aria-label="Ruta" style="font-size: 14px; color: rgba(255,255,255,.9); display: flex; gap: 8px; align-items: center">
+<a href="Main.dc.html" style="color: #ffffff">Inicio</a><span aria-hidden="true">›</span><span aria-current="page">Vehículos</span>
+</nav>
+<h1 class="h1 hero-txt" style="margin-top: 14px; font-family: Archivo, sans-serif; font-weight: 800; font-size: 40px; line-height: 1.08; letter-spacing: -0.02em">Vehículos en Vaca Muerta</h1>
+<p class="hero-txt" style="font-size: 17px; color: rgba(255,255,255,.94); margin-top: 8px">Pick-ups, camiones, combis y utilitarios listos para trabajar en la cuenca.</p>
+<form role="search" class="srch" style="margin-top: 24px; max-width: 1000px; background: #ffffff; border-radius: 12px; padding: 10px; display: flex; align-items: center; gap: 10px; box-shadow: 0 18px 48px rgba(0,0,0,.28)">
+<label style="flex: 1 1 auto; display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 16px; border: 1px solid #d5e2e5; border-radius: 8px; color: #5c7780">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+<span class="sr">Marca o modelo</span>
+<input type="search" placeholder="Marca o modelo: Hilux, Ranger, Sprinter…" style="flex: 1; border: 0; font: inherit; font-size: 16px; color: #16232b; background: transparent; min-width: 0">
+</label>
+<label style="flex: 0 0 220px; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 14px; border: 1px solid #d5e2e5; border-radius: 8px; color: #5c7780">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16v-5h9V7h5l3 4h3v5h-2"></path><path d="M5 16H2"></path><circle cx="7" cy="17" r="2"></circle><circle cx="17" cy="17" r="2"></circle><path d="M9 17h6"></path></svg>
+<span class="sr">Tipo de vehículo</span>
+<select style="flex: 1; border: 0; font: inherit; font-size: 16px; color: #16232b; background: transparent; min-width: 0">
+<option>Todos los tipos</option>
+<option>Pick-ups</option>
+<option>Autos</option>
+<option>Camiones</option>
+<option>SUV</option>
+<option>Combis y utilitarios</option>
+<option>Motos</option>
+</select>
+</label>
+<label style="flex: 0 0 220px; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 14px; border: 1px solid #d5e2e5; border-radius: 8px; color: #5c7780">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+<span class="sr">Ubicación</span>
+<select style="flex: 1; border: 0; font: inherit; font-size: 16px; color: #16232b; background: transparent; min-width: 0"><option>Toda la cuenca</option><optgroup label="Neuquén"><option>Añelo (NQ)</option><option>Rincón de los Sauces (NQ)</option><option>San Patricio del Chañar (NQ)</option><option>Neuquén Capital (NQ)</option><option>Centenario (NQ)</option><option>Plottier (NQ)</option><option>Senillosa (NQ)</option><option>Cutral Co (NQ)</option><option>Plaza Huincul (NQ)</option><option>Aguada San Roque (NQ)</option><option>Octavio Pico (NQ)</option><option>Buta Ranquil (NQ)</option><option>Barrancas (NQ)</option><option>Chos Malal (NQ)</option><option>Zapala (NQ)</option></optgroup><optgroup label="Río Negro"><option>Catriel (RN)</option><option>Cinco Saltos (RN)</option><option>Contralmirante Cordero (RN)</option><option>Barda del Medio (RN)</option><option>Cipolletti (RN)</option><option>Allen (RN)</option><option>General Roca (RN)</option><option>Campo Grande (RN)</option></optgroup><optgroup label="Mendoza"><option>Malargüe (MZ)</option><option>San Rafael (MZ)</option></optgroup><optgroup label="La Pampa"><option>25 de Mayo (LP)</option><option>Puelén (LP)</option></optgroup></select>
+</label>
+<button type="submit" class="btn-y" style="flex: 0 0 auto; height: 52px; padding: 0 30px; border: 0; border-radius: 8px; background: #fdc732; color: #16232b; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Buscar</button>
+</form>
+</div>
+</section>
+
+<!-- CUERPO -->
+<main style="max-width: 1268px; margin: 0 auto; padding: 40px 24px 80px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px">
+
+<!-- FILTROS -->
+<button type="button" class="only-mob" onClick="{{openSheet}}" aria-expanded="{{sheetExp}}" aria-controls="hoja-filtros" style="flex: 1 1 100%; height: 48px; border: 1.5px solid #042f34; border-radius: 8px; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{filterBtnLabel}}</button>
+<aside id="filtros" class="filters {{filtersClass}}" aria-label="Filtrar vehículos" style="flex: 1 1 300px; max-width: 300px; display: flex; flex-direction: column; gap: 24px">
+<div style="background: #e4eef0; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<h2 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 20px">Filtrar vehículos</h2>
+<button type="button" class="linkbtn" onClick="{{clearAll}}">Borrar filtros</button>
+</div>
+
+<fieldset style="border: 0; margin: 0; padding: 20px 0 0; border-top: 1px solid #c9dade">
+<legend style="padding: 0; font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #042f34; margin-bottom: 10px; float: left; width: 100%">Operación</legend>
+<div role="group" style="clear: both; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; border-radius: 10px; background: #ffffff; border: 1px solid #c9dade">
+<sc-for list="{{ops}}" as="o" hint-placeholder-count="2">
+<button type="button" aria-pressed="{{o.sel}}" onClick="{{o.pick}}" style="{{o.style}}">{{o.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+
+<fieldset style="border: 0; margin: 0; padding: 20px 0 0; border-top: 1px solid #c9dade">
+<legend style="padding: 0; font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #042f34; margin-bottom: 10px; float: left; width: 100%">Precio</legend>
+<div style="clear: both; display: flex; gap: 6px; margin-bottom: 10px">
+<span style="height: 30px; padding: 0 12px; border-radius: 999px; background: #042f34; color: #ffffff; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center">U$S</span>
+<span style="height: 30px; padding: 0 12px; border-radius: 999px; background: #ffffff; border: 1px solid #c9dade; color: #16232b; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center">$</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #41565e">Desde<input type="text" inputmode="numeric" placeholder="10.000" style="height: 44px; padding: 0 10px; border: 1px solid #b9cdd2; border-radius: 8px; font: inherit; font-size: 15px; color: #16232b; min-width: 0"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #41565e">Hasta<input type="text" inputmode="numeric" placeholder="80.000" style="height: 44px; padding: 0 10px; border: 1px solid #b9cdd2; border-radius: 8px; font: inherit; font-size: 15px; color: #16232b; min-width: 0"></label>
+</div>
+</fieldset>
+
+<fieldset style="border: 0; margin: 0; padding: 20px 0 0; border-top: 1px solid #c9dade">
+<legend style="padding: 0; font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #042f34; margin-bottom: 10px; float: left; width: 100%">Año</legend>
+<div style="clear: both; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #41565e">Desde<select style="height: 44px; padding: 0 8px; border: 1px solid #b9cdd2; border-radius: 8px; font: inherit; font-size: 15px; color: #16232b; background: #ffffff"><option>2015</option><option>2018</option><option>2020</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #41565e">Hasta<select style="height: 44px; padding: 0 8px; border: 1px solid #b9cdd2; border-radius: 8px; font: inherit; font-size: 15px; color: #16232b; background: #ffffff"><option>2026</option><option>2024</option><option>2022</option></select></label>
+</div>
+</fieldset>
+
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="6">
+<fieldset style="border: 0; margin: 0; padding: 20px 0 0; border-top: 1px solid #c9dade; display: flex; flex-direction: column; gap: 2px">
+<legend style="padding: 0; font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #042f34; margin-bottom: 10px; float: left; width: 100%">{{g.title}}</legend>
+<sc-for list="{{g.opts}}" as="o" hint-placeholder-count="4">
+<label class="opt" style="{{o.style}}">
+<input type="{{g.kind}}" name="{{g.name}}" defaultChecked="{{o.checked}}" disabled="{{o.disabled}}">
+<span style="flex: 1; line-height: 1.35">{{o.label}}</span>
+<span class="num" style="font-size: 13px; color: #41565e">{{o.count}}</span>
+</label>
+</sc-for>
+<sc-if value="{{g.more}}" hint-placeholder-val="{{ false }}">
+<a href="#mas" class="lnk" style="font-size: 14px; margin-top: 6px">{{g.more}}</a>
+</sc-if>
+</fieldset>
+</sc-for>
+</div>
+<div class="hide-tab" style="width: 300px; height: 250px; border-radius: 16px; border: 1px dashed #b9cdd2; background: #f4f8f9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #41565e">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase">Publicidad</span>
+<span class="num" style="font-size: 13px">300 × 250</span>
+</div>
+</aside>
+
+<!-- RESULTADOS -->
+<section aria-label="Resultados" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div>
+<h2 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.01em"><span class="num">{{countNow}}</span> vehículos en Vaca Muerta</h2>
+<p class="num" style="font-size: 14px; color: #41565e; margin-top: 4px">Mostrando 1–12 · actualizado hoy</p>
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<label style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: #41565e">Ordenar por
+<select style="height: 44px; padding: 0 12px; border: 1px solid #d5e2e5; border-radius: 8px; font: inherit; font-size: 14px; font-weight: 600; color: #16232b; background: #ffffff">
+<option>Más relevantes</option>
+<option>Menor precio</option>
+<option>Mayor precio</option>
+<option>Menos kilómetros</option>
+<option>Más nuevos</option>
+</select>
+</label>
+<div role="group" aria-label="Vista" style="display: flex; padding: 3px; border: 1px solid #d5e2e5; border-radius: 10px">
+<button type="button" aria-label="Ver en grilla" aria-pressed="{{gridSel}}" onClick="{{toGrid}}" style="{{gridBtn}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg></button>
+<button type="button" aria-label="Ver en lista" aria-pressed="{{listSel}}" onClick="{{toList}}" style="{{listBtn}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg></button>
+</div>
+</div>
+</div>
+<sc-if value="{{hasChips}}" hint-placeholder-val="{{ false }}">
+<div aria-label="Filtros activos" role="group" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<sc-for list="{{chips}}" as="f" hint-placeholder-count="2">
+<button type="button" class="chipx" onClick="{{f.remove}}" aria-label="Quitar filtro {{f.label}}">{{f.label}}<span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></span></button>
+</sc-for>
+<button type="button" class="linkbtn" onClick="{{clearAll}}">Borrar filtros</button>
+</div>
+</sc-if>
+<sc-if value="{{showList}}" hint-placeholder-val="{{ true }}">
+
+<div role="group" aria-label="Filtros rápidos" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span style="font-size: 14px; font-weight: 600; color: #41565e; margin-right: 2px">Filtros rápidos:</span>
+<sc-for list="{{quick}}" as="q" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{q.sel}}" onClick="{{q.pick}}" style="{{q.style}}">{{q.label}}</button>
+</sc-for>
+</div>
+
+<!-- GRILLA -->
+<sc-if value="{{isGrid}}" hint-placeholder-val="{{ true }}">
+<div class="g3" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{cars}}" as="c" hint-placeholder-count="6">
+<article class="card" style="{{c.gridStyle}}">
+<div role="img" aria-label="{{c.photoLabel}}" style="position: relative; aspect-ratio: 16 / 10; background: #e4eef0; color: #5c7780; display: flex; align-items: center; justify-content: center">
+<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16v-5h9V7h5l3 4h3v5h-2"></path><path d="M5 16H2"></path><circle cx="7" cy="17" r="2"></circle><circle cx="17" cy="17" r="2"></circle><path d="M9 17h6"></path></svg>
+<div style="position: absolute; left: 10px; top: 10px; display: flex; gap: 6px">
+<sc-if value="{{c.premium}}" hint-placeholder-val="{{ false }}"><span style="height: 24px; padding: 0 9px; border-radius: 999px; background: #fdc732; color: #16232b; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center">Premium</span></sc-if>
+<sc-if value="{{c.destacado}}" hint-placeholder-val="{{ false }}"><span style="height: 24px; padding: 0 9px; border-radius: 999px; background: #042f34; color: #ffffff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center">Destacado</span></sc-if>
+<sc-if value="{{c.rent}}" hint-placeholder-val="{{ false }}"><span style="height: 24px; padding: 0 9px; border-radius: 999px; background: #ffffff; color: #042f34; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center">Alquiler</span></sc-if>
+</div>
+<span class="num" style="position: absolute; left: 10px; bottom: 10px; height: 24px; padding: 0 9px; border-radius: 999px; background: rgba(4,47,52,.88); color: #ffffff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center">{{c.photos}}</span>
+<button type="button" class="save lift" aria-label="Guardar aviso" style="position: absolute; right: 10px; top: 10px; width: 40px; height: 40px; border-radius: 999px; border: 0; background: #ffffff; color: #042f34; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(4,47,52,.18)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button>
+</div>
+<div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<div class="num" style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; font-weight: 600; color: #16232b">
+<span style="height: 26px; padding: 0 9px; border-radius: 999px; border: 1px solid #d5e2e5; display: inline-flex; align-items: center">{{c.year}}</span>
+<span style="height: 26px; padding: 0 9px; border-radius: 999px; border: 1px solid #d5e2e5; display: inline-flex; align-items: center">{{c.km}}</span>
+<span style="height: 26px; padding: 0 9px; border-radius: 999px; border: 1px solid #d5e2e5; display: inline-flex; align-items: center">{{c.drive}}</span>
+</div>
+<h3 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 18px; line-height: 1.25"><a class="ttl stretch" href="FichaVehiculo.dc.html">{{c.title}}</a></h3>
+<p style="font-size: 14px; color: #41565e; margin-top: -2px">{{c.version}}</p>
+<p class="num" style="font-size: 12px; color: #41565e">{{c.dates}}</p>
+<p class="num" style="margin-top: auto; padding-top: 6px; font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px; color: #042f34">{{c.price}}<span style="font-family: 'Public Sans', sans-serif; font-size: 14px; font-weight: 500; color: #41565e">{{c.per}}</span></p>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid #d5e2e5; font-size: 13px; color: #41565e">
+<span>{{c.place}}</span>
+<sc-if value="{{c.badge}}" hint-placeholder-val="{{ false }}"><span style="height: 24px; padding: 0 9px; border-radius: 999px; background: #b3f0d9; color: #042f34; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; white-space: nowrap">{{c.badge}}</span></sc-if>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+</sc-if>
+
+<!-- LISTA -->
+<sc-if value="{{isList}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{cars}}" as="c" hint-placeholder-count="6">
+<article class="card proprow" style="{{c.listStyle}}">
+<div role="img" aria-label="{{c.photoLabel}}" style="position: relative; align-self: stretch; min-height: 150px; border-radius: 10px; background: #e4eef0; color: #5c7780; display: flex; align-items: center; justify-content: center">
+<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16v-5h9V7h5l3 4h3v5h-2"></path><path d="M5 16H2"></path><circle cx="7" cy="17" r="2"></circle><circle cx="17" cy="17" r="2"></circle><path d="M9 17h6"></path></svg>
+<span class="num" style="position: absolute; left: 10px; bottom: 10px; height: 24px; padding: 0 9px; border-radius: 999px; background: rgba(4,47,52,.88); color: #ffffff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center">{{c.photos}}</span>
+</div>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 4px 0">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<sc-if value="{{c.premium}}" hint-placeholder-val="{{ false }}"><span style="height: 24px; padding: 0 9px; border-radius: 999px; background: #fdc732; color: #16232b; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center">Premium</span></sc-if>
+<sc-if value="{{c.destacado}}" hint-placeholder-val="{{ false }}"><span style="height: 24px; padding: 0 9px; border-radius: 999px; background: #042f34; color: #ffffff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center">Destacado</span></sc-if>
+<span class="num" style="font-size: 13px; color: #41565e">{{c.dates}}</span>
+</div>
+<h3 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 20px; line-height: 1.25"><a class="ttl stretch" href="FichaVehiculo.dc.html">{{c.title}}</a></h3>
+<p style="font-size: 14px; color: #41565e">{{c.version}} · {{c.place}}</p>
+<div class="num" style="margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; font-weight: 600">
+<span style="height: 28px; padding: 0 10px; border-radius: 8px; border: 1px solid #d5e2e5; display: inline-flex; align-items: center">{{c.year}}</span>
+<span style="height: 28px; padding: 0 10px; border-radius: 8px; border: 1px solid #d5e2e5; display: inline-flex; align-items: center">{{c.km}}</span>
+<span style="height: 28px; padding: 0 10px; border-radius: 8px; border: 1px solid #d5e2e5; display: inline-flex; align-items: center">{{c.fuel}}</span>
+<span style="height: 28px; padding: 0 10px; border-radius: 8px; border: 1px solid #d5e2e5; display: inline-flex; align-items: center">{{c.gear}}</span>
+<span style="height: 28px; padding: 0 10px; border-radius: 8px; border: 1px solid #d5e2e5; display: inline-flex; align-items: center">{{c.drive}}</span>
+<sc-if value="{{c.badge}}" hint-placeholder-val="{{ false }}"><span style="height: 28px; padding: 0 10px; border-radius: 8px; background: #b3f0d9; color: #042f34; display: inline-flex; align-items: center">{{c.badge}}</span></sc-if>
+</div>
+</div>
+<div class="lift propside" style="display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 4px 0">
+<p class="num" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px; color: #042f34; white-space: nowrap">{{c.price}}<span style="font-family: 'Public Sans', sans-serif; font-size: 14px; font-weight: 500; color: #41565e">{{c.per}}</span></p>
+<div style="display: flex; gap: 8px">
+<button type="button" class="save" aria-label="Guardar aviso" style="width: 44px; height: 44px; border-radius: 8px; border: 1px solid #d5e2e5; background: #ffffff; color: #042f34; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button>
+<a class="btn-d" href="FichaVehiculo.dc.html" style="height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 8px; background: #042f34; color: #ffffff; font-weight: 700; font-size: 15px; text-decoration: none">Consultar</a>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+</sc-if>
+
+<div style="margin-top: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<a class="btn-g" href="#mas" style="height: 48px; display: inline-flex; align-items: center; padding: 0 28px; border-radius: 8px; border: 1.5px solid #042f34; color: #042f34; font-weight: 700; font-size: 15px; text-decoration: none">Mostrar más avisos</a>
+<p class="num" style="font-size: 13px; color: #41565e">Viste 12 de {{countNow}} avisos</p>
+</div>
+</sc-if>
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="padding: 48px 24px; border: 1px dashed #9fb8be; border-radius: 12px; background: #f4f8f9; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<span style="width: 56px; height: 56px; border-radius: 50%; background: #e4eef0; color: #042f34; display: inline-flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path><path d="M8 11h6"></path></svg></span>
+<h3 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 22px; color: #16232b">No encontramos vehículos con estos filtros</h3>
+<p style="font-size: 15px; line-height: 1.55; color: #41565e; max-width: 480px">Probá quitar algún filtro o buscar en toda la cuenca. Si ofrecés lo que buscás, publicalo y que te encuentren.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 4px">
+<button type="button" class="btn-g" onClick="{{clearAll}}" style="height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer">Borrar filtros</button>
+<a class="btn-y" href="CrearCuenta.dc.html" style="height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0 22px; border: 0; border-radius: 8px; background: #fdc732; color: #16232b; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer">Publicar un aviso</a>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}">
+<div aria-busy="true" style="display: flex; flex-direction: column; gap: 16px">
+<p class="sr" role="status">Cargando avisos…</p>
+<div style="padding: 24px; border: 1px solid #d5e2e5; border-radius: 12px; background: #ffffff; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 20px"><span class="sk" style="width: 56px; height: 56px; border-radius: 12px"></span><div style="display: flex; flex-direction: column; gap: 10px"><span class="sk" style="width: 30%; height: 14px"></span><span class="sk" style="width: 70%; height: 22px"></span><span class="sk" style="width: 45%; height: 14px"></span><span class="sk" style="width: 60%; height: 14px"></span></div></div>
+<div style="padding: 24px; border: 1px solid #d5e2e5; border-radius: 12px; background: #ffffff; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 20px"><span class="sk" style="width: 56px; height: 56px; border-radius: 12px"></span><div style="display: flex; flex-direction: column; gap: 10px"><span class="sk" style="width: 30%; height: 14px"></span><span class="sk" style="width: 70%; height: 22px"></span><span class="sk" style="width: 45%; height: 14px"></span><span class="sk" style="width: 60%; height: 14px"></span></div></div>
+<div style="padding: 24px; border: 1px solid #d5e2e5; border-radius: 12px; background: #ffffff; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 20px"><span class="sk" style="width: 56px; height: 56px; border-radius: 12px"></span><div style="display: flex; flex-direction: column; gap: 10px"><span class="sk" style="width: 30%; height: 14px"></span><span class="sk" style="width: 70%; height: 22px"></span><span class="sk" style="width: 45%; height: 14px"></span><span class="sk" style="width: 60%; height: 14px"></span></div></div>
+</div>
+</sc-if>
+<sc-if value="{{isError}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="padding: 40px 24px; border-radius: 12px; border: 1px solid #f1c4bd; background: #fdf3f1; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<span style="width: 56px; height: 56px; border-radius: 50%; background: #fde6e3; color: #a3261b; display: inline-flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg></span>
+<h3 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 22px; color: #16232b">No pudimos cargar los avisos</h3>
+<p style="font-size: 15px; line-height: 1.55; color: #41565e; max-width: 460px">Revisá tu conexión y probá de nuevo. Tus filtros se mantienen.</p>
+<button type="button" class="btn-y" onClick="{{retry}}" style="height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0 22px; border: 0; border-radius: 8px; background: #fdc732; color: #16232b; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer">Reintentar</button>
+</div>
+</sc-if>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer style="background: #e4eef0">
+<div class="g5" style="max-width: 1268px; margin: 0 auto; padding: 64px 24px 48px; display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; color: #042f34">vacamuerta.co</p>
+<p style="font-size: 14px; line-height: 1.6; color: #41565e">El hub de oportunidades de Vaca Muerta: empleo, inmuebles, vehículos y servicios en una sola búsqueda.</p>
+</div>
+<nav aria-label="Categorías" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<p style="font-weight: 700; font-size: 14px; color: #16232b; margin-bottom: 4px">Categorías</p>
+<a class="flink" href="Empleos.dc.html">Empleos</a>
+<a class="flink" href="Inmuebles.dc.html">Inmuebles</a>
+<a class="flink" href="Vehiculos.dc.html">Vehículos</a>
+<a class="flink" href="Proveedores.dc.html">Servicios</a>
+<a class="flink" href="Notas.dc.html">Notas</a>
+</nav>
+<nav aria-label="Localidades" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<p style="font-weight: 700; font-size: 14px; color: #16232b; margin-bottom: 4px">Localidades</p>
+<a class="flink" href="Empleos.dc.html">Neuquén Capital (NQ)</a>
+<a class="flink" href="Empleos.dc.html">Añelo (NQ)</a>
+<a class="flink" href="Empleos.dc.html">Cipolletti (RN)</a>
+<a class="flink" href="Empleos.dc.html">Rincón de los Sauces (NQ)</a>
+<a class="flink" href="Empleos.dc.html">San Patricio del Chañar (NQ)</a>
+</nav>
+<nav aria-label="Para anunciantes" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<p style="font-weight: 700; font-size: 14px; color: #16232b; margin-bottom: 4px">Para anunciantes</p>
+<a class="flink" href="ComoFunciona.dc.html">Planes</a>
+<a class="flink" href="CrearCuenta.dc.html">Publicar un aviso</a>
+<a class="flink" href="ComoFunciona.dc.html">Cómo funciona</a>
+</nav>
+<nav aria-label="Ayuda" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<p style="font-weight: 700; font-size: 14px; color: #16232b; margin-bottom: 4px">Ayuda</p>
+<a class="flink" href="PreguntasFrecuentes.dc.html">Preguntas frecuentes</a>
+<a class="flink" href="Contacto.dc.html">Contacto</a>
+<a class="flink" href="SobreNosotros.dc.html">Sobre vacamuerta.co</a>
+<a class="flink" href="ReportarAviso.dc.html">Reportar un aviso</a>
+</nav>
+</div>
+<div style="background: #042f34; color: rgba(255,255,255,.86)">
+<div style="max-width: 1268px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; font-size: 13px">
+<p>© 2026 Dibrand LLC · powered by <a href="https://dibrand.co" style="color: #ffffff">dibrand.co</a></p>
+<nav aria-label="Legales" style="display: flex; flex-wrap: wrap; gap: 4px 18px">
+<a href="Terminos.dc.html" style="color: #ffffff">Términos</a>
+<a href="Privacidad.dc.html" style="color: #ffffff">Privacidad</a>
+<a href="ReglasPublicacion.dc.html" style="color: #ffffff">Reglas de publicación</a>
+<a href="Cookies.dc.html" style="color: #ffffff">Cookies</a>
+</nav>
+</div>
+</div>
+</footer>
+
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["resultados","filtrado","vacio","cargando","error"],"default":"resultados"},"$preview":{"width":1440,"height":3450}}'>
+class Component extends DCLogic {
+  filterVals() {
+    var self = this;
+    var open = !!(this.state && this.state.filtersOpen);
+    return {
+      filtersClass: open ? 'open' : '', filtersExp: open ? 'true' : 'false',
+      filtersLabel: open ? 'Ocultar filtros' : 'Mostrar filtros',
+      toggleFilters: function () { self.setState({ filtersOpen: !open }); }
+    };
+  }
+  constructor(props) {
+    super(props);
+    this.state = { view: 'grid', op: 0, quick: {} };
+  }
+  baseVals() {
+    var self = this;
+    function opts(list) {
+      return list.map(function (o) {
+        var dis = o[1] === 0;
+        return { label: o[0], count: '(' + o[1] + ')', checked: !!o[2], disabled: dis, style: dis ? 'color: #41565e; cursor: default' : '' };
+      });
+    }
+    var groups = [
+      { title: 'Tipo de vehículo', name: 'tipo', kind: 'checkbox', more: '', opts: opts([['Pick-ups', 92], ['Autos', 74], ['Camiones', 61], ['SUV', 38], ['Combis y utilitarios', 27], ['Motos', 0]]) },
+      { title: 'Marca', name: 'marca', kind: 'checkbox', more: 'Ver más (14)', opts: opts([['Toyota', 71], ['Ford', 48], ['Volkswagen', 33], ['Chevrolet', 27], ['Mercedes-Benz', 19], ['Iveco', 12]]) },
+      { title: 'Kilometraje', name: 'km', kind: 'radio', more: '', opts: opts([['Cualquiera', 292, true], ['Hasta 50.000 km', 41], ['50.000 a 100.000 km', 88], ['100.000 a 200.000 km', 107], ['Más de 200.000 km', 56]]) },
+      { title: 'Tracción', name: 'trac', kind: 'checkbox', more: '', opts: opts([['4x4', 148], ['4x2', 144]]) },
+      { title: 'Combustible', name: 'comb', kind: 'checkbox', more: '', opts: opts([['Diésel', 203], ['Nafta', 71], ['GNC', 18]]) },
+      { title: 'Transmisión', name: 'trans', kind: 'checkbox', more: '', opts: opts([['Manual', 189], ['Automática', 103]]) },
+      { title: 'Listo para yacimiento', name: 'yac', kind: 'checkbox', more: '', opts: opts([['Equipada para petrolera', 64], ['Habilitada para transporte de personal', 22], ['VTV vigente', 211]]) },
+      { title: 'Vendedor', name: 'vend', kind: 'checkbox', more: '', opts: opts([['Concesionaria', 118], ['Particular', 174]]) }
+    ];
+    var opDefs = ['Venta (241)', 'Alquiler (51)'];
+    var ops = opDefs.map(function (l, i) {
+      var sel = i === self.state.op;
+      return { label: l, sel: sel ? 'true' : 'false', pick: function () { self.setState({ op: i }); },
+        style: 'height: 38px; border: 0; border-radius: 7px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; background: ' + (sel ? '#042f34' : 'transparent') + '; color: ' + (sel ? '#ffffff' : '#16232b') + ';' };
+    });
+    var quickDefs = ['4x4', 'Equipada para petrolera', 'Hasta 100.000 km', 'Diésel', 'Particular'];
+    var quick = quickDefs.map(function (l) {
+      var sel = !!self.state.quick[l];
+      return { label: l, sel: sel ? 'true' : 'false',
+        pick: function () { var q = Object.assign({}, self.state.quick); q[l] = !q[l]; self.setState({ quick: q }); },
+        style: 'height: 36px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid ' + (sel ? '#042f34' : '#b9cdd2') + '; background: ' + (sel ? '#042f34' : '#ffffff') + '; color: ' + (sel ? '#ffffff' : '#16232b') + ';' };
+    });
+    var raw = [
+      { tier: 'premium', when: 'hoy', title: 'Toyota Hilux 2.8 SRX 4x4', version: 'Cabina doble · Automática', year: '2023', km: '62.000 km', fuel: 'Diésel', gear: 'Automática', drive: '4x4', price: 'U$S 46.900', place: 'Neuquén Capital (NQ)', badge: 'Equipada para petrolera', photos: 18 },
+      { tier: 'destacado', when: 'hoy', title: 'Ford Ranger XLS 3.2 4x4', version: 'Cabina doble · Manual', year: '2021', km: '124.000 km', fuel: 'Diésel', gear: 'Manual', drive: '4x4', price: 'U$S 31.900', place: 'Cipolletti (RN)', badge: '', photos: 12 },
+      { tier: 'destacado', when: 'ayer', title: 'Mercedes-Benz Sprinter 515', version: 'Combi 19+1 · Manual', year: '2020', km: '210.000 km', fuel: 'Diésel', gear: 'Manual', drive: '4x2', price: 'U$S 46.000', place: 'Añelo (NQ)', badge: 'Habilitada personal', photos: 10 },
+      { tier: 'simple', when: 'ayer', title: 'Toyota Hilux 2.8 DX 4x4', version: 'Cabina doble · Manual', year: '2022', km: '98.000 km', fuel: 'Diésel', gear: 'Manual', drive: '4x4', price: 'U$S 38.500', place: 'Neuquén Capital (NQ)', badge: 'Equipada para petrolera', photos: 9 },
+      { tier: 'simple', when: 'hace 2 días', title: 'Volkswagen Amarok V6 Highline', version: 'Cabina doble · Automática', year: '2022', km: '85.000 km', fuel: 'Diésel', gear: 'Automática', drive: '4x4', price: 'U$S 44.000', place: 'Neuquén Capital (NQ)', badge: '', photos: 14 },
+      { tier: 'simple', when: 'hace 2 días', title: 'Chevrolet S10 2.8 LTZ 4x4', version: 'Cabina doble · Automática', year: '2021', km: '110.000 km', fuel: 'Diésel', gear: 'Automática', drive: '4x4', price: 'U$S 32.500', place: 'Plottier (NQ)', badge: '', photos: 8 },
+      { tier: 'simple', when: 'hace 3 días', title: 'Toyota Hilux 4x4 equipada', version: 'Alquiler mensual para empresas', year: '2024', km: '40.000 km', fuel: 'Diésel', gear: 'Manual', drive: '4x4', price: '$ 4.200.000', per: ' /mes', place: 'Añelo (NQ)', badge: 'Equipada para petrolera', photos: 6, rent: true },
+      { tier: 'simple', when: 'hace 3 días', title: 'Iveco Tector 170E28', version: 'Con hidrogrúa · Manual', year: '2019', km: '280.000 km', fuel: 'Diésel', gear: 'Manual', drive: '4x2', price: 'U$S 72.000', place: 'Rincón de los Sauces (NQ)', badge: '', photos: 11 },
+      { tier: 'simple', when: 'hace 4 días', title: 'Nissan Frontier 2.3 XE 4x4', version: 'Cabina doble · Manual', year: '2022', km: '70.000 km', fuel: 'Diésel', gear: 'Manual', drive: '4x4', price: 'U$S 34.000', place: 'Centenario (NQ)', badge: '', photos: 7 },
+      { tier: 'simple', when: 'hace 5 días', title: 'Toyota Hilux 2.4 DX 4x2', version: 'Cabina simple · Manual', year: '2020', km: '150.000 km', fuel: 'Diésel', gear: 'Manual', drive: '4x2', price: 'U$S 24.900', place: 'Añelo (NQ)', badge: '', photos: 6 },
+      { tier: 'simple', when: 'hace 6 días', title: 'Ford Cargo 1723', version: 'Caja volcadora · Manual', year: '2018', km: '320.000 km', fuel: 'Diésel', gear: 'Manual', drive: '4x2', price: 'U$S 58.000', place: 'Cutral Co (NQ)', badge: '', photos: 9 },
+      { tier: 'simple', when: 'hace 7 días', title: 'Renault Kangoo Express 1.6', version: 'Furgón · Manual', year: '2021', km: '60.000 km', fuel: 'Nafta', gear: 'Manual', drive: '4x2', price: '$ 22.500.000', place: 'Neuquén Capital (NQ)', badge: '', photos: 5 }
+    ];
+    var cars = raw.map(function (c) {
+      var border = c.tier === 'premium' ? 'border: 1.5px solid #fdc732; box-shadow: 0 4px 20px rgba(4,47,52,.08);'
+        : c.tier === 'destacado' ? 'border: 1px solid #9fb8be; box-shadow: 0 4px 20px rgba(4,47,52,.06);'
+        : 'border: 1px solid #d5e2e5;';
+      return {
+        premium: c.tier === 'premium', destacado: c.tier === 'destacado', rent: !!c.rent,
+        when: c.when, title: c.title, version: c.version, year: c.year, km: c.km, fuel: c.fuel, gear: c.gear, drive: c.drive,
+        price: c.price, per: c.per || '', place: c.place, badge: c.badge, photos: c.photos + ' fotos', photoLabel: 'Foto principal: ' + c.title,
+        gridStyle: 'display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; background: #ffffff; ' + border,
+        listStyle: 'display: grid; grid-template-columns: 240px minmax(0, 1fr) auto; gap: 22px; align-items: start; padding: 14px 22px 14px 14px; border-radius: 12px; background: #ffffff; ' + border
+      };
+    });
+    var isGrid = this.state.view === 'grid';
+    function vbtn(on) {
+      return 'width: 40px; height: 38px; border: 0; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; background: ' + (on ? '#042f34' : 'transparent') + '; color: ' + (on ? '#ffffff' : '#41565e') + ';';
+    }
+    return Object.assign(this.filterVals(), {
+      groups: groups, ops: ops, quick: quick, cars: cars,
+      isGrid: isGrid, isList: !isGrid,
+      gridSel: isGrid ? 'true' : 'false', listSel: isGrid ? 'false' : 'true',
+      gridBtn: vbtn(isGrid), listBtn: vbtn(!isGrid),
+      toGrid: function () { self.setState({ view: 'grid' }); },
+      toList: function () { self.setState({ view: 'list' }); }
+    });
+  }
+  renderVals() {
+    var b = this.baseVals();
+    return Object.assign(b, this.uxVals(b));
+  }
+  uxVals(b) {
+    var self = this, st = this.state || {};
+    var CFG = {"key": "cars", "total": 292, "filt": 31, "chips": ["Pick-up", "4x4"]};
+    var total = CFG.total || parseInt(String(b.heading || '0'), 10) || 0;
+    var mode = st.lmode || this.props.estado || 'resultados';
+    var active = st.active ? st.active : ((mode === 'filtrado' || mode === 'vacio') ? CFG.chips.slice() : []);
+    if ((mode === 'filtrado' || mode === 'vacio') && !active.length) mode = 'resultados';
+    if (mode === 'resultados' && active.length) mode = 'filtrado';
+    var cnt = mode === 'vacio' ? 0 : (mode === 'filtrado' ? CFG.filt : total);
+    var list = b[CFG.key] || [];
+    var BASE = 20;
+    function dd(n) { var d = BASE - n, m = 11; if (d < 1) { d += 31; m = 10; } return (d < 10 ? '0' : '') + d + '/' + m + '/2026'; }
+    function ago(w, i) {
+      w = String(w || '');
+      if (/hoy/.test(w)) return 0; if (/ayer/.test(w)) return 1;
+      var m = w.match(/(\d+)\s*d/); if (m) return +m[1];
+      if (/semana/.test(w)) return 7;
+      return (i * 2) % 12;
+    }
+    var withDates = list.map(function (it, i) {
+      var a = ago(it.when, i), u = a > 1 ? a - 1 : a;
+      var txt = 'Publicado el ' + dd(a) + (u !== a ? ' · Actualizado el ' + dd(u) : ' · Actualizado el ' + dd(a));
+      return Object.assign({}, it, { dates: txt });
+    });
+    var out = {};
+    out[CFG.key] = withDates;
+    if (b.heading) out.heading = String(b.heading).replace(/^\d+/, String(cnt));
+    if (b.shown) out.shown = mode === 'filtrado' ? '1–' + Math.min(list.length, cnt) + ' de ' + cnt : b.shown;
+    function retry() { self.setState({ lmode: 'cargando' }); setTimeout(function () { self.setState({ lmode: 'resultados', active: [] }); }, 900); }
+    return Object.assign(out, {
+      countNow: cnt, shownNow: Math.min(list.length, cnt),
+      showList: mode === 'resultados' || mode === 'filtrado',
+      isEmpty: mode === 'vacio', isLoading: mode === 'cargando', isError: mode === 'error',
+      hasChips: active.length > 0 && (mode === 'filtrado' || mode === 'vacio'),
+      chips: active.map(function (c, i) {
+        return { label: c, remove: function () { var a = active.slice(); a.splice(i, 1); self.setState({ active: a, lmode: a.length ? (mode === 'vacio' ? 'filtrado' : mode) : 'resultados' }); } };
+      }),
+      clearAll: function () { self.setState({ active: [], lmode: 'resultados' }); },
+      retry: retry,
+      sheetOpen: !!st.sheet, sheetExp: st.sheet ? 'true' : 'false',
+      openSheet: function () { self.setState({ sheet: true }); },
+      closeSheet: function () { self.setState({ sheet: false }); },
+      filterBtnLabel: active.length ? 'Filtros (' + active.length + ')' : 'Filtros',
+      sheetCta: cnt === 1 ? 'Ver 1 resultado' : 'Ver ' + cnt + ' resultados'
+    });
+  }
+}
+</script>
+</body>
+</html>
