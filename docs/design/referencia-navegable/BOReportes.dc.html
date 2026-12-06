@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>vacamuerta.co · BackOffice · Reportes</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Public+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0b555f}a:hover{color:#042f34}
+.vm *{box-sizing:border-box}
+.vm h1,.vm h2,.vm h3,.vm p{margin:0}
+.vm .num{font-variant-numeric:tabular-nums}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vm a:focus-visible,.vm button:focus-visible,.vm input:focus-visible,.vm select:focus-visible{outline:2px solid #fdc732;outline-offset:2px}
+.vm .navl{color:#ffffff;text-decoration:none;opacity:.86}
+.vm .navl:hover{opacity:1;color:#ffffff;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#fdc732}
+.vm .btn-y{transition:background .15s}
+.vm .btn-y:hover{background:#ffd75a !important}
+.vm .btn-d:hover{background:#0b555f !important}
+.vm .btn-g:hover{background:#042f34 !important;color:#ffffff !important}
+.vm .card{transition:box-shadow .18s, transform .18s}
+.vm .card:hover{box-shadow:0 10px 32px rgba(4,47,52,.12) !important;transform:translateY(-1px)}
+.vm .card{position:relative;cursor:pointer}
+.vm .stretch::after{content:"";position:absolute;inset:0;border-radius:12px;z-index:1}
+.vm .lift{position:relative;z-index:2}
+.vm .ttl{color:#042f34;text-decoration:none}
+.vm .ttl:hover{text-decoration:underline;text-underline-offset:3px}
+.vm .lnk{color:#0b555f;font-weight:600}
+.vm .lnk:hover{color:#042f34}
+.vm .flink{color:#41565e;text-decoration:none}
+.vm .flink:hover{color:#042f34;text-decoration:underline}
+.vm .hero-bg{background-color:#042f34;background-image:url(./assets/c1b67d2e0cdeb9f0f9115ce139cd7e0a.jpg);background-size:cover;background-position:center 64%}
+.vm .hero-txt{text-shadow:0 2px 18px rgba(2,24,27,.45)}
+.vm .opt{display:flex;align-items:center;gap:10px;min-height:32px;font-size:14px;color:#16232b;cursor:pointer}
+.vm .opt input{width:18px;height:18px;margin:0;accent-color:#042f34;flex:0 0 auto}
+.vm .btn-l:hover{background:#e4eef0 !important}
+.vm textarea:focus-visible{outline:2px solid #fdc732;outline-offset:2px}
+.vm .save:hover{background:#e4eef0 !important}
+@container (max-width:1100px){.vm .provrow{grid-template-columns:72px minmax(0,1fr) !important}.vm .provside{grid-column:1 / -1;flex-direction:row !important;flex-wrap:wrap}.vm .provside > *{flex:1 1 160px}.vm .g3{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .ubi{grid-template-columns:minmax(0,1fr) !important}.vm .proprow{grid-template-columns:200px minmax(0,1fr) !important}.vm .propside{grid-column:1 / -1;flex-direction:row !important;align-items:center !important;justify-content:space-between}.vm .g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .jobrow{grid-template-columns:56px minmax(0,1fr) !important}.vm .jobside{grid-column:1 / -1;flex-direction:row !important;align-items:center !important;justify-content:space-between}}
+@container (max-width:700px){.vm .g2{grid-template-columns:minmax(0,1fr) !important}.vm .g3{grid-template-columns:minmax(0,1fr) !important}.vm .gal{grid-template-columns:minmax(0,1fr) !important;grid-template-rows:240px !important}.vm .gal > div:not(:first-child){display:none !important}.vm .proprow{grid-template-columns:minmax(0,1fr) !important}.vm .g4{grid-template-columns:minmax(0,1fr) !important}.vm .nav-links{display:none !important}.vm .srch{flex-direction:column !important;align-items:stretch !important}.vm .h1{font-size:32px !important}}
+.vm{container-type:inline-size}
+.vm .only-mob{display:none !important}
+.vm .mnav{position:relative}
+.vm .mnav summary{list-style:none;cursor:pointer}
+.vm .mnav summary::-webkit-details-marker{display:none}
+.vm .mnav-panel{position:absolute;right:0;top:54px;z-index:40;min-width:260px;background:#042f34;border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px;display:flex;flex-direction:column;box-shadow:0 18px 48px rgba(0,0,0,.35)}
+.vm .mnav-panel a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:8px;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px}
+.vm .mnav-panel a:hover{background:#0b555f}
+@container (max-width:860px){
+.vm .nav-links,.vm .hide-tab{display:none !important}
+.vm .only-mob{display:block !important}
+.vm .filters{display:none !important;max-width:none !important;flex-basis:100% !important}
+.vm .filters.open{display:flex !important}
+.vm aside[style*="sticky"]{position:static !important;max-width:none !important;flex-basis:100% !important}
+.vm .hdr-r{gap:10px !important}
+}
+@container (max-width:700px){
+.vm .hide-mob{display:none !important}
+.vm .logo{font-size:20px !important}
+.vm .srch{flex-direction:column !important;align-items:stretch !important}
+.vm .srch > *{flex:0 0 auto !important;width:100% !important}
+.vm .h1{font-size:30px !important}
+.vm [style*="justify-content: space-between"]{flex-wrap:wrap}
+.vm [style*="max-width: 1268px"]{padding-left:16px !important;padding-right:16px !important}
+.vm .pad-mob{padding:32px 22px !important}
+.vm .tabs{overflow-x:auto;flex-wrap:nowrap}
+.vm .tabs > *{flex:0 0 auto}
+.vm #inicio{padding:48px 0 56px !important}
+.vm dl.g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.vm dl.g4 > div{border-right:0 !important;border-bottom:1px solid #d5e2e5}
+.vm .jobrow,.vm .proprow,.vm .provrow{padding:16px !important;gap:14px !important}
+.vm .provrow > span:first-child{width:56px !important;height:56px !important;font-size:19px !important}
+.vm .provrow{grid-template-columns:56px minmax(0,1fr) !important}
+}
+.vm .umenu{position:relative}
+.vm .umenu summary{list-style:none}
+.vm .umenu summary::-webkit-details-marker{display:none}
+.vm .umenu .mnav-panel{top:54px}
+@container (max-width:860px){
+.vm .brand{flex-basis:100% !important}
+.vm .brand-in{padding:32px 20px !important}
+.vm .brand-list{display:none !important}
+.vm .split{min-height:0 !important}
+}
+@container (max-width:700px){
+.vm .brand .h1{font-size:26px !important}
+.vm main{padding-top:28px !important}
+.vm .amain [style*="padding: 28px 32px"],.vm .amain [style*="padding: 20px 32px"]{padding-left:20px !important;padding-right:20px !important}
+}
+
+.vm .g5{display:grid}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@container (max-width:1100px){.vm .g5{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+@container (max-width:700px){.vm .g5{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .g5 > :first-child{grid-column:1 / -1}}
+@container (max-width:860px){.vm .filters.open{display:none !important}}
+.vm .sk{background:linear-gradient(90deg,#e4eef0 0%,#f1f6f7 50%,#e4eef0 100%);background-size:200% 100%;border-radius:6px;animation:vmsk 1.4s ease-in-out infinite}
+@keyframes vmsk{from{background-position:100% 0}to{background-position:-100% 0}}
+.vm .sheet{animation:vmsheet .26s cubic-bezier(.32,.72,0,1)}
+@keyframes vmsheet{from{transform:translateY(100%)}to{transform:none}}
+.vm .scrim{animation:vmfade .2s ease-out}
+@keyframes vmfade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.vm .sk,.vm .sheet,.vm .scrim{animation:none}}
+.vm .chipx{height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 6px 0 12px;border-radius:999px;border:1px solid #9fb8be;background:#ffffff;color:#042f34;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.vm .chipx:hover{border-color:#042f34;background:#e4eef0}
+.vm .chipx span{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.vm .linkbtn{border:0;background:none;padding:0 4px;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:#0b555f;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vm .linkbtn:hover{color:#042f34}
+
+
+.vm .fld{width:100%;box-sizing:border-box;min-height:48px;padding:0 14px;border:1px solid #9fb8be;border-radius:8px;font:inherit;font-size:16px;color:#16232b;background:#ffffff}
+.vm textarea.fld{padding:12px 14px;min-height:120px;resize:vertical;line-height:1.5}
+.vm .fld:focus{outline:2px solid #0b555f;outline-offset:1px;border-color:#0b555f}
+.vm .fld[aria-invalid="true"]{border:2px solid #a3261b;background:#fffafa}
+.vm .lbl{font-size:15px;font-weight:600;color:#16232b}
+.vm .req{color:#a3261b;font-weight:700}
+.vm .hint{font-size:13px;line-height:1.45;color:#41565e}
+.vm .ferr{font-size:14px;line-height:1.4;color:#a3261b;font-weight:600;display:flex;gap:6px;align-items:flex-start}
+.vm .sk{background:linear-gradient(90deg,#e4eef0 0%,#f1f6f7 50%,#e4eef0 100%);background-size:200% 100%;border-radius:6px;animation:vmsk 1.4s ease-in-out infinite}
+@keyframes vmsk{from{background-position:100% 0}to{background-position:-100% 0}}
+.vm .so{animation:vmso .28s cubic-bezier(.32,.72,0,1)}
+@keyframes vmso{from{transform:translateX(100%)}to{transform:none}}
+.vm .scrim{animation:vmfade .2s ease-out}
+@keyframes vmfade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.vm .sk,.vm .so,.vm .scrim{animation:none}}
+.vm .linkbtn{border:0;background:none;padding:0 4px;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:#0b555f;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vm .linkbtn:hover{color:#042f34}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vm .tgl{position:relative;flex:0 0 52px;width:52px;height:30px;border-radius:999px;border:0;padding:0;cursor:pointer;transition:background-color .2s ease-out}
+.vm .tgl span{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s ease-out}
+.vm .tgl[aria-checked="true"]{background:#042f34}.vm .tgl[aria-checked="false"]{background:#9fb8be}
+.vm .tgl[aria-checked="true"] span{transform:translateX(22px)}
+
+
+.vm .fld{width:100%;box-sizing:border-box;min-height:48px;padding:0 14px;border:1px solid #9fb8be;border-radius:8px;font:inherit;font-size:16px;color:#16232b;background:#ffffff}
+.vm textarea.fld{padding:12px 14px;min-height:120px;resize:vertical;line-height:1.5}
+.vm .fld:focus{outline:2px solid #0b555f;outline-offset:1px;border-color:#0b555f}
+.vm .fld[aria-invalid="true"]{border:2px solid #a3261b;background:#fffafa}
+.vm .lbl{font-size:15px;font-weight:600;color:#16232b}
+.vm .req{color:#a3261b;font-weight:700}
+.vm .hint{font-size:13px;line-height:1.45;color:#41565e}
+.vm .ferr{font-size:14px;line-height:1.4;color:#a3261b;font-weight:600;display:flex;gap:6px;align-items:flex-start}
+.vm .sk{background:linear-gradient(90deg,#e4eef0 0%,#f1f6f7 50%,#e4eef0 100%);background-size:200% 100%;border-radius:6px;animation:vmsk 1.4s ease-in-out infinite}
+@keyframes vmsk{from{background-position:100% 0}to{background-position:-100% 0}}
+.vm .so{animation:vmso .28s cubic-bezier(.32,.72,0,1)}
+@keyframes vmso{from{transform:translateX(100%)}to{transform:none}}
+.vm .scrim{animation:vmfade .2s ease-out}
+@keyframes vmfade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.vm .sk,.vm .so,.vm .scrim{animation:none}}
+.vm .linkbtn{border:0;background:none;padding:0 4px;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:#0b555f;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vm .linkbtn:hover{color:#042f34}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vm .tgl{position:relative;flex:0 0 52px;width:52px;height:30px;border-radius:999px;border:0;padding:0;cursor:pointer;transition:background-color .2s ease-out}
+.vm .tgl span{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s ease-out}
+.vm .tgl[aria-checked="true"]{background:#042f34}.vm .tgl[aria-checked="false"]{background:#9fb8be}
+.vm .tgl[aria-checked="true"] span{transform:translateX(22px)}
+
+.vm .fld{min-height:44px;font-size:15px}
+.vm .lbl{font-size:14px}
+.vm .bonav a{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;border-radius:6px;color:#d5e2e5;text-decoration:none;font-size:14px;font-weight:600}
+.vm .bonav a:hover{background:rgba(255,255,255,.08);color:#ffffff}
+.vm .bonav a[aria-current="page"]{background:#b3f0d9;color:#042f34}
+.vm .bonav a:focus-visible{outline:2px solid #fdc732;outline-offset:1px}
+.vm .bogrp{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9fb8be;padding:14px 12px 6px;font-weight:700}
+.vm .botop{display:none}
+.vm .tbl{width:100%;border-collapse:collapse;font-size:14px}
+.vm .tbl th{text-align:left;padding:10px 12px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#41565e;font-weight:700;background:#f4f8f9;border-bottom:1px solid #d5e2e5;white-space:nowrap}
+.vm .tbl td{padding:10px 12px;border-bottom:1px solid #eef3f4;vertical-align:top}
+.vm .tbl tr:hover td{background:#fafcfc}
+.vm .cellbtn{border:0;background:none;padding:0;font:inherit;font-weight:700;color:#042f34;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:#b9cdd2;text-underline-offset:3px;min-height:24px}
+.vm .cellbtn:hover{text-decoration-color:#042f34}
+.vm details.bomenu>summary{list-style:none}
+.vm details.bomenu>summary::-webkit-details-marker{display:none}
+@container (max-width: 900px){.vm .bowrap{grid-template-columns:minmax(0,1fr) !important}.vm .boside{display:none !important}.vm .botop{display:block}.vm .bomain{padding:16px !important}.vm .g2b,.vm .g3b{grid-template-columns:minmax(0,1fr) !important}.vm .g6b{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+
+</style>
+</helmet>
+<div class="vm" style="width: 100%; min-height: 1100px; display: flex; flex-direction: column; font-family: 'Public Sans', system-ui, sans-serif; color: #16232b; background: #f4f8f9">
+<div class="demo-flag" role="note" style="background: #fdc732; color: #16232b; padding: 7px 16px; font-size: 13px; line-height: 1.4; text-align: center"><strong>Datos de ejemplo.</strong> Avisos, empresas, personas y cifras de esta pantalla son ilustrativos.</div>
+<sc-if value="{{detOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: sticky; top: 0; height: 0; z-index: 90">
+<button type="button" class="scrim" tabIndex="-1" aria-label="Cerrar panel" onClick="{{closeDet}}" style="position: absolute; left: 0; right: 0; top: 0; height: 100vh; border: 0; padding: 0; background: rgba(4,47,52,.5); cursor: pointer"></button>
+<section class="so" role="dialog" aria-labelledby="so-bo" style="position: absolute; top: 0; right: 0; height: 100vh; width: min(480px, 100%); box-sizing: border-box; display: flex; flex-direction: column; background: #ffffff; box-shadow: -16px 0 48px rgba(4,47,52,.28); font-family: 'Public Sans', system-ui, sans-serif; color: #16232b">
+<header style="flex: 0 0 auto; padding: 16px 20px; border-bottom: 1px solid #d5e2e5; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+<div style="min-width: 0"><h2 id="so-bo" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 21px; line-height: 1.25; margin: 0">{{dTitle}}</h2><p class="num" style="font-size: 14px; color: #41565e; margin: 4px 0 0">{{dSub}}</p></div>
+<button type="button" aria-label="Cerrar" onClick="{{closeDet}}" style="flex: 0 0 44px; width: 44px; height: 44px; border: 0; border-radius: 8px; background: #e4eef0; color: #042f34; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</header>
+<div style="flex: 1 1 auto; overflow-y: auto; padding: 20px">
+<sc-for list="{{det}}" as="d" hint-placeholder-count="1"><dl style="margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><sc-for list="{{d.fields}}" as="x" hint-placeholder-count="5"><div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: 1px solid #eef3f4"><dt style="color: #41565e">{{x.k}}</dt><dd style="margin: 0; font-weight: 600; text-align: right; overflow-wrap: anywhere">{{x.v}}</dd></div></sc-for></dl><sc-if value="{{d.hasText}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 14px"><p class="lbl" style="margin: 0 0 6px">{{d.textLbl}}</p><p style="margin: 0; padding: 12px 14px; border-radius: 8px; background: #f4f8f9; font-size: 14px; line-height: 1.55; white-space: pre-line">{{d.text}}</p></div></sc-if><sc-if value="{{d.hasThread}}" hint-placeholder-val="{{ false }}"><ol style="list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px"><sc-for list="{{d.thread}}" as="m" hint-placeholder-count="2"><li style="{{m.style}}"><p style="margin: 0 0 4px; font-size: 12px; font-weight: 700; color: #41565e">{{m.who}} · <span class="num">{{m.when}}</span></p><p style="margin: 0; font-size: 14px; line-height: 1.5">{{m.text}}</p></li></sc-for></ol></sc-if></sc-for>
+</div>
+<footer style="flex: 0 0 auto; padding: 14px 20px 18px; border-top: 1px solid #d5e2e5; display: flex; flex-wrap: wrap; gap: 10px">
+<sc-if value="{{dNoConf}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{dActs}}" as="a" hint-placeholder-count="2"><sc-if value="{{a.isLink}}" hint-placeholder-val="{{ false }}"><a href="{{a.href}}" style="{{a.style}}">{{a.label}}</a></sc-if><sc-if value="{{a.isBtn}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{a.fn}}" style="{{a.style}}">{{a.label}}</button></sc-if></sc-for><button type="button" onClick="{{closeDet}}" style="min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 14px; border-radius: 6px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none; white-space: nowrap; border: 1px solid #9fb8be; background: #ffffff; color: #042f34;">Cerrar</button></div></sc-if><sc-if value="{{dConfirming}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Confirmar acción" style="width: 100%; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-size: 14px; font-weight: 600; color: #a3261b">{{dConfText}}</p><div style="display: flex; gap: 8px"><button type="button" onClick="{{dDoConf}}" style="{{dConfStyle}}">{{dConfLbl}}</button><button type="button" onClick="{{dCancel}}" style="min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 14px; border-radius: 6px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none; white-space: nowrap; border: 1px solid #9fb8be; background: #ffffff; color: #042f34;">Cancelar</button></div></div></sc-if>
+</footer>
+</section>
+</div>
+</sc-if>
+<div class="botop" style="background: #16232b; color: #ffffff; padding: 8px 16px"><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><div style="display: flex; align-items: center; gap: 8px"><a href="BOPanel.dc.html" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; color: #ffffff; text-decoration: none">vacamuerta<span style="color: #fdc732">.co</span></a><span style="height: 22px; padding: 0 8px; border-radius: 4px; background: rgba(255,255,255,.12); color: #ffffff; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; display: inline-flex; align-items: center">BackOffice</span></div><details class="bomenu" style="position: relative"><summary style="min-height: 44px; padding: 0 14px; border-radius: 6px; border: 1px solid rgba(255,255,255,.35); display: inline-flex; align-items: center; font-weight: 700; font-size: 14px; cursor: pointer">Menú</summary><nav class="bonav" aria-label="Secciones" style="position: absolute; right: 0; top: 52px; z-index: 70; width: 260px; padding: 8px; border-radius: 10px; background: #16232b; box-shadow: 0 16px 40px rgba(0,0,0,.35)"><p class="bogrp">Operación</p><a href="BOPanel.dc.html"><span>Panel</span></a><a href="BOPublicaciones.dc.html"><span>Publicaciones</span></a><a href="BOReportes.dc.html" aria-current="page"><span>Reportes</span><span class="num" aria-label="3 pendientes" style="min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #fdc732; color: #16232b; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center">3</span></a><a href="BOContactos.dc.html"><span>Contactos</span></a><a href="BOAnunciantes.dc.html"><span>Anunciantes</span></a><p class="bogrp">Ingresos</p><a href="BOPagos.dc.html"><span>Pagos recibidos</span></a><p class="bogrp">Soporte</p><a href="BOContacto.dc.html"><span>Bandeja de contacto</span><span class="num" aria-label="2 pendientes" style="min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #fdc732; color: #16232b; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center">2</span></a><p class="bogrp">Contenido</p><a href="BONotas.dc.html"><span>Notas</span></a><a href="BORubros.dc.html"><span>Rubros y subrubros</span></a><p class="bogrp">Sistema</p><a href="BOConfiguracion.dc.html"><span>Configuración</span></a><a href="BOUsuarios.dc.html"><span>Usuarios BO</span></a><a href="BOLogin.dc.html"><span>Cerrar sesión</span></a></nav></details></div></div>
+<div class="bowrap" style="flex: 1 1 auto; display: grid; grid-template-columns: 236px minmax(0, 1fr)">
+<aside class="boside" aria-label="Menú del BackOffice" style="background: #16232b; color: #ffffff; padding: 18px 12px; display: flex; flex-direction: column; gap: 4px"><div style="padding: 0 12px 12px; display: flex; flex-direction: column; gap: 8px"><a href="BOPanel.dc.html" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; color: #ffffff; text-decoration: none">vacamuerta<span style="color: #fdc732">.co</span></a><span style="height: 22px; padding: 0 8px; border-radius: 4px; background: rgba(255,255,255,.12); color: #ffffff; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; display: inline-flex; align-items: center">BackOffice</span></div><nav class="bonav" aria-label="Secciones"><p class="bogrp">Operación</p><a href="BOPanel.dc.html"><span>Panel</span></a><a href="BOPublicaciones.dc.html"><span>Publicaciones</span></a><a href="BOReportes.dc.html" aria-current="page"><span>Reportes</span><span class="num" aria-label="3 pendientes" style="min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #fdc732; color: #16232b; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center">3</span></a><a href="BOContactos.dc.html"><span>Contactos</span></a><a href="BOAnunciantes.dc.html"><span>Anunciantes</span></a><p class="bogrp">Ingresos</p><a href="BOPagos.dc.html"><span>Pagos recibidos</span></a><p class="bogrp">Soporte</p><a href="BOContacto.dc.html"><span>Bandeja de contacto</span><span class="num" aria-label="2 pendientes" style="min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #fdc732; color: #16232b; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center">2</span></a><p class="bogrp">Contenido</p><a href="BONotas.dc.html"><span>Notas</span></a><a href="BORubros.dc.html"><span>Rubros y subrubros</span></a><p class="bogrp">Sistema</p><a href="BOConfiguracion.dc.html"><span>Configuración</span></a><a href="BOUsuarios.dc.html"><span>Usuarios BO</span></a></nav><div style="margin-top: auto; padding: 16px 12px 0; border-top: 1px solid rgba(255,255,255,.12); font-size: 13px; color: #d5e2e5"><p style="margin: 0; font-weight: 700; color: #ffffff">Ana Rivas</p><p style="margin: 2px 0 8px">SuperAdmin</p><a href="BOLogin.dc.html" style="color: #b3f0d9; font-weight: 700; min-height: 44px; display: inline-flex; align-items: center">Cerrar sesión</a></div></aside>
+<main class="bomain" style="padding: 24px 28px 48px; display: flex; flex-direction: column; gap: 18px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px"><div style="min-width: 0"><h1 style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 28px; letter-spacing: -0.01em; margin: 0">Reportes</h1><p style="font-size: 14px; color: #41565e; margin: 2px 0 0">Denuncias que llegan desde «Denunciar» en el pie de cada aviso.</p></div><div style="display: flex; flex-wrap: wrap; gap: 8px"></div></div>
+<p style="margin: 0; padding: 10px 14px; border-radius: 8px; background: #e1effa; color: #0b4a7a; font-size: 13px; line-height: 1.5; display: flex; gap: 8px; align-items: flex-start"><span aria-hidden="true" style="font-weight: 800">i</span><span>Automático: al llegar a <strong>3 reportes abiertos</strong>, el aviso se pausa solo y el anunciante recibe un email. Acá solo revisás los casos dudosos.</span></p>
+<sc-if value="{{srvErr}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid #f1c4bd; background: #fdf3f1">
+<span style="color: #a3261b; display: inline-flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg></span>
+<div style="flex: 1 1 220px; min-width: 0"><p style="font-size: 15px; font-weight: 700; color: #16232b">No pudimos cargar los datos</p><p style="font-size: 14px; line-height: 1.5; color: #41565e; margin-top: 2px">Puede ser un problema de conexión. Probá de nuevo en unos segundos.</p></div>
+<button type="button" onClick="{{retry}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 44px; border-color: #a3261b; color: #a3261b">Reintentar</button>
+</div>
+</sc-if>
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 8px; background: #042f34; color: #ffffff; font-size: 14px"><span aria-hidden="true" style="font-weight: 800; color: #b3f0d9">✓</span><span style="flex: 1; font-weight: 600">{{toastText}}</span><button type="button" onClick="{{closeToast}}" aria-label="Cerrar aviso" style="width: 40px; height: 40px; border: 0; background: transparent; color: #ffffff; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div></sc-if>
+<sc-if value="{{showFilters}}" hint-placeholder-val="{{ true }}"><form role="search" aria-label="Filtrar" onSubmit="{{noSubmit}}" style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 10px; padding: 12px; display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end"><sc-for list="{{filters}}" as="f" hint-placeholder-count="3"><label style="display: flex; flex-direction: column; gap: 4px; flex: 1 1 150px; min-width: 0"><span class="lbl">{{f.label}}</span><select class="fld" value="{{f.val}}" onChange="{{f.on}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="3"><option>{{o}}</option></sc-for></select></label></sc-for><label style="display: flex; flex-direction: column; gap: 4px; flex: 2 1 240px; min-width: 0"><span class="lbl">Buscar</span><input class="fld" type="search" value="{{q}}" onChange="{{onQ}}" placeholder="Número de reporte, aviso o código"></label></form><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px"><p class="num" style="margin: 0; font-size: 13px; color: #41565e">{{countTxt}}</p><sc-if value="{{filtered}}" hint-placeholder-val="{{ false }}"><button type="button" class="linkbtn" onClick="{{clearF}}">Borrar filtros</button></sc-if></div></sc-if>
+<sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}"><div aria-busy="true" style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 10px; overflow: hidden"><p class="sr" role="status">Cargando…</p><div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 16px; padding: 14px 12px; border-bottom: 1px solid #eef3f4"><span class="sk" style="height: 14px"></span><span class="sk" style="height: 14px"></span><span class="sk" style="height: 14px; width: 60%"></span><span class="sk" style="height: 14px; width: 40%"></span></div><div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 16px; padding: 14px 12px; border-bottom: 1px solid #eef3f4"><span class="sk" style="height: 14px"></span><span class="sk" style="height: 14px"></span><span class="sk" style="height: 14px; width: 60%"></span><span class="sk" style="height: 14px; width: 40%"></span></div><div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 16px; padding: 14px 12px; border-bottom: 1px solid #eef3f4"><span class="sk" style="height: 14px"></span><span class="sk" style="height: 14px"></span><span class="sk" style="height: 14px; width: 60%"></span><span class="sk" style="height: 14px; width: 40%"></span></div><div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 16px; padding: 14px 12px; border-bottom: 1px solid #eef3f4"><span class="sk" style="height: 14px"></span><span class="sk" style="height: 14px"></span><span class="sk" style="height: 14px; width: 60%"></span><span class="sk" style="height: 14px; width: 40%"></span></div><div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 16px; padding: 14px 12px; border-bottom: 1px solid #eef3f4"><span class="sk" style="height: 14px"></span><span class="sk" style="height: 14px"></span><span class="sk" style="height: 14px; width: 60%"></span><span class="sk" style="height: 14px; width: 40%"></span></div><div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 16px; padding: 14px 12px; border-bottom: 1px solid #eef3f4"><span class="sk" style="height: 14px"></span><span class="sk" style="height: 14px"></span><span class="sk" style="height: 14px; width: 60%"></span><span class="sk" style="height: 14px; width: 40%"></span></div></div></sc-if>
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}"><div role="status" style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 10px; padding: 40px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px"><h2 style="font-family: Archivo, sans-serif; font-size: 19px; font-weight: 700; margin: 0">{{emptyTitle}}</h2><p style="margin: 0; font-size: 14px; color: #41565e; max-width: 460px">{{emptyText}}</p></div></sc-if>
+<sc-if value="{{isNoRes}}" hint-placeholder-val="{{ false }}"><div role="status" style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 10px; padding: 40px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px"><h2 style="font-family: Archivo, sans-serif; font-size: 19px; font-weight: 700; margin: 0">No hay resultados con estos filtros</h2><p style="margin: 0; font-size: 14px; color: #41565e; max-width: 460px">Probá con otros filtros o borrá la búsqueda.</p><button type="button" onClick="{{clearF}}" style="min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 14px; border-radius: 6px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none; white-space: nowrap; border: 1px solid #9fb8be; background: #ffffff; color: #042f34;">Borrar filtros</button></div></sc-if>
+<sc-if value="{{showList}}" hint-placeholder-val="{{ true }}"><div style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 10px; overflow-x: auto"><table class="tbl num" style="min-width: 920px"><caption class="sr">Reportes</caption><thead><tr><sc-for list="{{cols}}" as="c" hint-placeholder-count="5"><th scope="col">{{c}}</th></sc-for><th scope="col" style="text-align: right">Acciones</th></tr></thead><tbody><sc-for list="{{rows}}" as="r" hint-placeholder-count="6"><tr style="{{r.rowBg}}"><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="5"><td><sc-if value="{{c.isLink}}" hint-placeholder-val="{{ false }}"><button type="button" class="cellbtn" onClick="{{c.open}}">{{c.t}}</button></sc-if><sc-if value="{{c.isText}}" hint-placeholder-val="{{ true }}"><span style="{{c.style}}">{{c.t}}</span></sc-if><sc-if value="{{c.isChip}}" hint-placeholder-val="{{ false }}"><span style="{{c.chipS}}">{{c.chipL}}</span></sc-if><sc-if value="{{c.hasSub}}" hint-placeholder-val="{{ false }}"><span style="display: block; margin-top: 2px; font-size: 12px; color: #41565e">{{c.s}}</span></sc-if></td></sc-for><td style="text-align: right"><sc-if value="{{r.noConf}}" hint-placeholder-val="{{ true }}"><div style="display: inline-flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px"><sc-for list="{{r.acts}}" as="a" hint-placeholder-count="2"><sc-if value="{{a.isLink}}" hint-placeholder-val="{{ false }}"><a href="{{a.href}}" style="{{a.style}}">{{a.label}}</a></sc-if><sc-if value="{{a.isBtn}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{a.fn}}" style="{{a.style}}">{{a.label}}</button></sc-if></sc-for><sc-if value="{{r.noActs}}" hint-placeholder-val="{{ false }}"><span style="color: #41565e">—</span></sc-if></div></sc-if><sc-if value="{{r.confirming}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Confirmar acción" style="display: inline-flex; flex-direction: column; align-items: flex-end; gap: 6px; max-width: 320px; text-align: right"><span style="font-size: 13px; font-weight: 600; color: #a3261b">{{r.confText}}</span><span style="display: inline-flex; gap: 6px"><button type="button" onClick="{{r.doConf}}" style="{{r.confStyle}}">{{r.confLbl}}</button><button type="button" onClick="{{r.cancelConf}}" style="min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 14px; border-radius: 6px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none; white-space: nowrap; border: 1px solid #9fb8be; background: #ffffff; color: #042f34;">Cancelar</button></span></div></sc-if></td></tr></sc-for></tbody></table></div><div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px"><p class="num" style="margin: 0; font-size: 13px; color: #41565e">{{pageTxt}}</p><div style="display: flex; gap: 6px"><button type="button" disabled="" style="min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 14px; border-radius: 6px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none; white-space: nowrap; border: 1px solid #9fb8be; background: #ffffff; color: #042f34;; opacity: .5">Anterior</button><button type="button" disabled="{{onePage}}" style="min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 14px; border-radius: 6px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none; white-space: nowrap; border: 1px solid #9fb8be; background: #ffffff; color: #042f34;">Siguiente</button></div></div></sc-if>
+
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["con-datos","vacio","cargando","error-servidor","exito"],"default":"con-datos"},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var self = this, st = this.state || {};
+    var TONE = { danger: ['#a3261b', '#fde6e3'], warning: ['#6b4e00', '#fdf3cf'], info: ['#0b4a7a', '#e1effa'], neutral: ['#41565e', '#e4eef0'], success: ['#042f34', '#b3f0d9'], premium: ['#16232b', '#fdc732'], dest: ['#ffffff', '#042f34'] };
+    function chip(t, label) { return { label: label, style: 'height: 22px; padding: 0 8px; border-radius: 4px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; white-space: nowrap; color: ' + TONE[t][0] + '; background: ' + TONE[t][1] + ';' }; }
+    var BS = {"d": "min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 14px; border-radius: 6px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none; white-space: nowrap; border: 0; background: #042f34; color: #ffffff;", "g": "min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 14px; border-radius: 6px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none; white-space: nowrap; border: 1px solid #9fb8be; background: #ffffff; color: #042f34;", "r": "min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 14px; border-radius: 6px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none; white-space: nowrap; border: 1px solid #a3261b; background: #ffffff; color: #a3261b;", "rf": "min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 14px; border-radius: 6px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none; white-space: nowrap; border: 0; background: #a3261b; color: #ffffff;", "y": "min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 14px; border-radius: 6px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none; white-space: nowrap; border: 0; background: #fdc732; color: #16232b;"};
+    var MONO = "font-family: 'IBM Plex Mono', monospace; font-size: 13px;";
+    var E = this.props.estado || 'con-datos';
+    var REPLY = false;
+    var NOUN = ["reporte", "reportes"];
+    var EXTRA = function () { return {}; }, INIT_EXTRA = {}, TOTAL = null, LINKFIRST = true;
+
+    var ROWS = [
+      { id: 1, code: 'R-0418', when: '05/12/2026 09:30', ad: 'Alquiler de grupos electrógenos', adc: 'VM-4102', why: 'Precio engañoso', st: 'Abierto', n: 2, mail: 'denunciante@email-ejemplo.com', text: 'El precio publicado no es el real: al llamar piden el triple.' },
+      { id: 2, code: 'R-0417', when: '04/12/2026 22:14', ad: 'Alquiler de grupos electrógenos', adc: 'VM-4102', why: 'Datos de contacto falsos', st: 'Abierto', n: 2, mail: '', text: 'El teléfono no corresponde a la empresa.' },
+      { id: 3, code: 'R-0416', when: '04/12/2026 18:02', ad: 'Toyota Hilux SRX 4x4 (2023)', adc: 'VM-3127', why: 'Posible estafa', st: 'Abierto', n: 1, mail: 'm.r@email-ejemplo.com', text: 'Pide una seña por transferencia antes de mostrar la camioneta.' },
+      { id: 4, code: 'R-0412', when: '29/11/2026 11:40', ad: 'Catering para campamentos petroleros', adc: 'VM-4071', why: 'Contenido inapropiado', st: 'Pausó el aviso', n: 3, auto: true, mail: '', text: 'Las fotos no son del servicio, son de otra empresa.' },
+      { id: 5, code: 'R-0405', when: '20/11/2026 08:15', ad: 'Departamento de 2 ambientes en Añelo', adc: 'VM-2031', why: 'Ya no está disponible', st: 'Descartado', n: 1, mail: '', text: 'Llamé y me dijeron que ya está alquilado.' }
+    ];
+    TOTAL = null;
+    var EMPTY = ['No hay reportes', 'Cuando alguien use «Denunciar» en un aviso, el reporte llega acá con su número R-xxxx.'];
+    var OK_TOAST = 'Descartaste el reporte R-0416. El aviso sigue publicado.';
+    var COLS = ['Reporte', 'Aviso', 'Motivo', 'Reportes del aviso', 'Fecha', 'Estado'];
+    var TN = { Abierto: 'warning', 'Pausó el aviso': 'danger', Resuelto: 'success', Descartado: 'neutral' };
+    var FILTERS = [
+      { key: 'st', label: 'Estado', opts: ['Todos', 'Abierto', 'Pausó el aviso', 'Resuelto', 'Descartado'], test: function (r, v) { return r.st === v; } },
+      { key: 'why', label: 'Motivo', opts: ['Todos', 'Posible estafa', 'Precio engañoso', 'Datos de contacto falsos', 'Contenido inapropiado', 'Ya no está disponible'], test: function (r, v) { return r.why === v; } }
+    ];
+    var SEARCH = function (r) { return r.code + ' ' + r.ad + ' ' + r.adc; };
+    var CELLS = function (r) { return [{ t: r.code }, { t: r.ad, s: '#' + r.adc }, { t: r.why }, { t: r.n + ' de 3', b: r.n >= 2, s: r.n >= 3 ? 'Llegó al límite' : '' }, { t: r.when }, { chip: [TN[r.st], r.auto ? 'Pausó el aviso (automático)' : r.st] }]; };
+    var ACTS = function (r, h) { var a = [];
+      if (r.st === 'Abierto') {
+        a.push({ label: 'Pausar aviso', danger: true, confirm: '¿Pausar #' + r.adc + '? Deja de verse al instante y el anunciante recibe un email con el motivo.', confirmLbl: 'Sí, pausar', run: function () { h.upd(r, { st: 'Pausó el aviso' }, 'Pausaste #' + r.adc + ' por el reporte ' + r.code + '. Le avisamos por email al anunciante.'); } });
+        a.push({ label: 'Descartar', run: function () { h.upd(r, { st: 'Descartado' }, 'Descartaste el reporte ' + r.code + '. El aviso sigue publicado.'); } });
+      } else a.push({ label: 'Reabrir', run: function () { h.upd(r, { st: 'Abierto', auto: false }, 'Reabriste el reporte ' + r.code + '.'); } });
+      return a; };
+    var DETAIL = function (r) { return { title: 'Reporte ' + r.code, sub: r.why + ' · ' + r.when,
+      fields: [{ k: 'Aviso', v: r.ad + ' (#' + r.adc + ')' }, { k: 'Motivo', v: r.why }, { k: 'Reportes abiertos del aviso', v: r.n + ' de 3' }, { k: 'Email del denunciante', v: r.mail || 'No lo dejó' }, { k: 'Estado', v: r.st }],
+      textLbl: 'Descripción', text: r.text }; };
+
+    var t = st.t;
+    var base0 = Object.assign({ t: true, mode: E === 'cargando' ? 'loading' : (E === 'vacio' ? 'empty' : 'ok'), srv: E === 'error-servidor', f: {}, q: '', over: {}, conf: null, dconf: null,
+      det: (REPLY && (E === 'error-validacion' || E === 'exito')) ? ROWS[0].id : null, toast: (E === 'exito' && !REPLY) ? OK_TOAST : null,
+      rep: E === 'error-validacion' ? 'Hola' : '', rTried: E === 'error-validacion', rOk: REPLY && E === 'exito', rBusy: false, rSrv: false }, INIT_EXTRA);
+    function set(x) { var b = self.state && self.state.t ? self.state : base0; self.setState(Object.assign({}, b, { t: true }, x)); }
+    var S = t ? st : base0;
+    var all = (S.mode === 'empty' ? [] : ROWS).map(function (r) { return Object.assign({}, r, S.over[r.id] || {}); }).filter(function (r) { return !r.gone; });
+    function upd(r, patch, msg) { var o = Object.assign({}, S.over); o[r.id] = Object.assign({}, o[r.id] || {}, patch); set({ over: o, conf: null, dconf: null, toast: msg || null }); }
+    var H = { set: set, upd: upd, S: S };
+    var q = String(S.q || '').toLowerCase().trim();
+    var vis = all.filter(function (r) {
+      for (var i = 0; i < FILTERS.length; i++) { var f = FILTERS[i], v = S.f[f.key] || f.opts[0]; if (v !== f.opts[0] && !f.test(r, v)) return false; }
+      return !q || SEARCH(r).toLowerCase().indexOf(q) >= 0;
+    });
+    function mapAct(a, i, onConf) { return { label: a.label, style: BS[a.tone || 'g'], isLink: !!a.href, isBtn: !a.href, href: a.href || '', fn: function () { if (a.confirm) onConf(i); else if (a.run) a.run(); } }; }
+    var rows = vis.map(function (r) {
+      var acts = ACTS(r, H), conf = S.conf && S.conf.id === r.id ? acts[S.conf.i] : null;
+      var open = function () { set({ det: r.id, dconf: null, rep: '', rTried: false, rOk: false, rSrv: false }); };
+      return {
+        cells: CELLS(r).map(function (c, i) { var lk = i === 0 && LINKFIRST; return { isLink: lk, isText: !lk && !c.chip, isChip: !!c.chip, t: c.t || '', s: c.s || '', hasSub: !!c.s,
+          chipL: c.chip ? c.chip[1] : '', chipS: c.chip ? chip(c.chip[0], c.chip[1]).style : '', style: c.mono ? MONO : (c.b ? 'font-weight: 700;' : ''), open: open }; }),
+        acts: acts.map(function (a, i) { return mapAct(a, i, function (k) { set({ conf: { id: r.id, i: k } }); }); }), noActs: acts.length === 0,
+        confirming: !!conf, noConf: !conf, confText: conf ? conf.confirm : '', confLbl: conf ? (conf.confirmLbl || 'Confirmar') : '', confStyle: BS[conf && conf.danger ? 'rf' : 'd'],
+        doConf: function () { if (conf && conf.run) conf.run(); }, cancelConf: function () { set({ conf: null }); }, rowBg: conf ? 'background: #fdf6f5;' : ''
+      };
+    });
+    var dr = all.filter(function (r) { return r.id === S.det; })[0];
+    var D = dr ? DETAIL(dr, H) : null, dacts = dr ? ACTS(dr, H).filter(function (a) { return !a.rowOnly; }) : [], dc = D && S.dconf !== null && S.dconf !== undefined ? dacts[S.dconf] : null;
+    var rep = String(S.rep || ''), badR = rep.trim().length < 10;
+    var filtered = !!q || FILTERS.some(function (f) { var v = S.f[f.key]; return v && v !== f.opts[0]; });
+    var ok = S.mode === 'ok' && !S.srv;
+    var tot = TOTAL && !filtered ? TOTAL : vis.length;
+    var base = {
+      srvErr: S.srv, retry: function () { set({ srv: false, mode: 'loading' }); setTimeout(function () { set({ mode: 'ok' }); }, 900); },
+      isLoading: S.mode === 'loading', isEmpty: S.mode === 'empty' && !S.srv, showFilters: ok, isNoRes: ok && vis.length === 0, showList: ok && vis.length > 0,
+      emptyTitle: EMPTY[0], emptyText: EMPTY[1],
+      filters: FILTERS.map(function (f) { return { label: f.label, opts: f.opts, val: S.f[f.key] || f.opts[0], on: function (e) { var o = Object.assign({}, S.f); o[f.key] = e.target.value; set({ f: o }); } }; }),
+      q: S.q, onQ: function (e) { set({ q: e.target.value }); }, noSubmit: function (e) { if (e && e.preventDefault) e.preventDefault(); },
+      filtered: filtered, clearF: function () { set({ f: {}, q: '' }); },
+      countTxt: vis.length + ' ' + (vis.length === 1 ? NOUN[0] : NOUN[1]) + (filtered ? ' con estos filtros' : ''),
+      pageTxt: 'Mostrando 1–' + vis.length + ' de ' + tot, onePage: tot <= vis.length,
+      cols: COLS, rows: rows,
+      hasToast: !!S.toast, toastText: S.toast || '', closeToast: function () { set({ toast: null }); },
+      exportCsv: function () { set({ toast: 'Descargamos ' + vis.length + ' ' + NOUN[1] + ' en CSV.' }); },
+      detOpen: !!D, dTitle: D ? D.title : '', dSub: D ? D.sub : '', closeDet: function () { set({ det: null, dconf: null }); },
+      det: D ? [{ fields: D.fields || [], hasText: !!D.text, textLbl: D.textLbl || 'Detalle', text: D.text || '', hasThread: !!(D.thread && D.thread.length),
+        thread: (D.thread || []).map(function (m) { return { who: m.who, when: m.when, text: m.text, style: 'padding: 12px 14px; border-radius: 8px; ' + (m.us ? 'background: #e4eef0; margin-left: 24px; border-left: 3px solid #0b555f;' : 'background: #f4f8f9; margin-right: 24px;') }; }) }] : [],
+      dActs: dacts.map(function (a, i) { return mapAct(a, i, function (k) { set({ dconf: k }); }); }),
+      dNoConf: !dc, dConfirming: !!dc, dConfText: dc ? dc.confirm : '', dConfLbl: dc ? (dc.confirmLbl || 'Confirmar') : '', dConfStyle: BS[dc && dc.danger ? 'rf' : 'd'],
+      dDoConf: function () { if (dc && dc.run) dc.run(); }, dCancel: function () { set({ dconf: null }); },
+      rep: rep, onRep: function (e) { set({ rep: e.target.value, rOk: false }); }, eRep: S.rTried && badR, aRep: S.rTried && badR ? 'true' : 'false',
+      rOk: !!S.rOk, rSrv: !!S.rSrv, rBusy: S.rBusy ? 'true' : 'false', repLbl: S.rBusy ? 'Enviando…' : 'Enviar respuesta',
+      sendRep: function () { if (badR) { set({ rTried: true }); return; } set({ rBusy: true, rSrv: false }); setTimeout(function () { var o = Object.assign({}, S.over); if (dr) o[dr.id] = Object.assign({}, o[dr.id] || {}, { st: 'Respondida', replied: rep }); set({ rBusy: false, rOk: true, rep: '', rTried: false, over: o }); }, 900); }
+    };
+    return Object.assign(base, EXTRA(H, base));
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>vacamuerta.co · Ficha de inmueble</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Public+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0b555f}a:hover{color:#042f34}
+.vm *{box-sizing:border-box}
+.vm h1,.vm h2,.vm h3,.vm p{margin:0}
+.vm .num{font-variant-numeric:tabular-nums}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vm a:focus-visible,.vm button:focus-visible,.vm input:focus-visible,.vm select:focus-visible{outline:2px solid #fdc732;outline-offset:2px}
+.vm .navl{color:#ffffff;text-decoration:none;opacity:.86}
+.vm .navl:hover{opacity:1;color:#ffffff;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#fdc732}
+.vm .btn-y{transition:background .15s}
+.vm .btn-y:hover{background:#ffd75a !important}
+.vm .btn-d:hover{background:#0b555f !important}
+.vm .btn-g:hover{background:#042f34 !important;color:#ffffff !important}
+.vm .card{transition:box-shadow .18s, transform .18s}
+.vm .card:hover{box-shadow:0 10px 32px rgba(4,47,52,.12) !important;transform:translateY(-1px)}
+.vm .card{position:relative;cursor:pointer}
+.vm .stretch::after{content:"";position:absolute;inset:0;border-radius:12px;z-index:1}
+.vm .lift{position:relative;z-index:2}
+.vm .ttl{color:#042f34;text-decoration:none}
+.vm .ttl:hover{text-decoration:underline;text-underline-offset:3px}
+.vm .lnk{color:#0b555f;font-weight:600}
+.vm .lnk:hover{color:#042f34}
+.vm .flink{color:#41565e;text-decoration:none}
+.vm .flink:hover{color:#042f34;text-decoration:underline}
+.vm .hero-bg{background-color:#042f34;background-image:url(./assets/c1b67d2e0cdeb9f0f9115ce139cd7e0a.jpg);background-size:cover;background-position:center 64%}
+.vm .hero-txt{text-shadow:0 2px 18px rgba(2,24,27,.45)}
+.vm .opt{display:flex;align-items:center;gap:10px;min-height:32px;font-size:14px;color:#16232b;cursor:pointer}
+.vm .opt input{width:18px;height:18px;margin:0;accent-color:#042f34;flex:0 0 auto}
+.vm .btn-l:hover{background:#e4eef0 !important}
+.vm textarea:focus-visible{outline:2px solid #fdc732;outline-offset:2px}
+.vm .save:hover{background:#e4eef0 !important}
+@container (max-width:1100px){.vm .g3{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .ubi{grid-template-columns:minmax(0,1fr) !important}.vm .proprow{grid-template-columns:200px minmax(0,1fr) !important}.vm .propside{grid-column:1 / -1;flex-direction:row !important;align-items:center !important;justify-content:space-between}.vm .g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .jobrow{grid-template-columns:56px minmax(0,1fr) !important}.vm .jobside{grid-column:1 / -1;flex-direction:row !important;align-items:center !important;justify-content:space-between}}
+@container (max-width:700px){.vm .g3{grid-template-columns:minmax(0,1fr) !important}.vm .gal{grid-template-columns:minmax(0,1fr) !important;grid-template-rows:240px !important}.vm .gal > div:not(:first-child){display:none !important}.vm .proprow{grid-template-columns:minmax(0,1fr) !important}.vm .g4{grid-template-columns:minmax(0,1fr) !important}.vm .nav-links{display:none !important}.vm .srch{flex-direction:column !important;align-items:stretch !important}.vm .h1{font-size:32px !important}}
+.vm{container-type:inline-size}
+.vm .only-mob{display:none !important}
+.vm .mnav{position:relative}
+.vm .mnav summary{list-style:none;cursor:pointer}
+.vm .mnav summary::-webkit-details-marker{display:none}
+.vm .mnav-panel{position:absolute;right:0;top:54px;z-index:40;min-width:260px;background:#042f34;border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px;display:flex;flex-direction:column;box-shadow:0 18px 48px rgba(0,0,0,.35)}
+.vm .mnav-panel a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:8px;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px}
+.vm .mnav-panel a:hover{background:#0b555f}
+@container (max-width:860px){
+.vm .nav-links,.vm .hide-tab{display:none !important}
+.vm .only-mob{display:block !important}
+.vm .filters{display:none !important;max-width:none !important;flex-basis:100% !important}
+.vm .filters.open{display:flex !important}
+.vm aside[style*="sticky"]{position:static !important;max-width:none !important;flex-basis:100% !important}
+.vm .hdr-r{gap:10px !important}
+}
+@container (max-width:700px){
+.vm .hide-mob{display:none !important}
+.vm .logo{font-size:20px !important}
+.vm .srch{flex-direction:column !important;align-items:stretch !important}
+.vm .srch > *{flex:0 0 auto !important;width:100% !important}
+.vm .h1{font-size:30px !important}
+.vm [style*="justify-content: space-between"]{flex-wrap:wrap}
+.vm [style*="max-width: 1268px"]{padding-left:16px !important;padding-right:16px !important}
+.vm .pad-mob{padding:32px 22px !important}
+.vm .tabs{overflow-x:auto;flex-wrap:nowrap}
+.vm .tabs > *{flex:0 0 auto}
+.vm #inicio{padding:48px 0 56px !important}
+.vm dl.g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.vm dl.g4 > div{border-right:0 !important;border-bottom:1px solid #d5e2e5}
+.vm .jobrow,.vm .proprow{padding:16px !important}
+}
+
+.vm .g5{display:grid}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@container (max-width:1100px){.vm .g5{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+@container (max-width:700px){.vm .g5{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .g5 > :first-child{grid-column:1 / -1}}
+@container (max-width:860px){.vm .filters.open{display:none !important}}
+.vm .sk{background:linear-gradient(90deg,#e4eef0 0%,#f1f6f7 50%,#e4eef0 100%);background-size:200% 100%;border-radius:6px;animation:vmsk 1.4s ease-in-out infinite}
+@keyframes vmsk{from{background-position:100% 0}to{background-position:-100% 0}}
+.vm .sheet{animation:vmsheet .26s cubic-bezier(.32,.72,0,1)}
+@keyframes vmsheet{from{transform:translateY(100%)}to{transform:none}}
+.vm .scrim{animation:vmfade .2s ease-out}
+@keyframes vmfade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.vm .sk,.vm .sheet,.vm .scrim{animation:none}}
+.vm .chipx{height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 6px 0 12px;border-radius:999px;border:1px solid #9fb8be;background:#ffffff;color:#042f34;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.vm .chipx:hover{border-color:#042f34;background:#e4eef0}
+.vm .chipx span{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.vm .linkbtn{border:0;background:none;padding:0 4px;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:#0b555f;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vm .linkbtn:hover{color:#042f34}
+
+
+.vm .fld{width:100%;box-sizing:border-box;min-height:48px;padding:0 14px;border:1px solid #9fb8be;border-radius:8px;font:inherit;font-size:16px;color:#16232b;background:#ffffff}
+.vm textarea.fld{padding:12px 14px;min-height:120px;resize:vertical;line-height:1.5}
+.vm .fld:focus{outline:2px solid #0b555f;outline-offset:1px;border-color:#0b555f}
+.vm .fld[aria-invalid="true"]{border:2px solid #a3261b;background:#fffafa}
+.vm .lbl{font-size:15px;font-weight:600;color:#16232b}
+.vm .req{color:#a3261b;font-weight:700}
+.vm .hint{font-size:13px;line-height:1.45;color:#41565e}
+.vm .ferr{font-size:14px;line-height:1.4;color:#a3261b;font-weight:600;display:flex;gap:6px;align-items:flex-start}
+.vm .sk{background:linear-gradient(90deg,#e4eef0 0%,#f1f6f7 50%,#e4eef0 100%);background-size:200% 100%;border-radius:6px;animation:vmsk 1.4s ease-in-out infinite}
+@keyframes vmsk{from{background-position:100% 0}to{background-position:-100% 0}}
+.vm .so{animation:vmso .28s cubic-bezier(.32,.72,0,1)}
+@keyframes vmso{from{transform:translateX(100%)}to{transform:none}}
+.vm .scrim{animation:vmfade .2s ease-out}
+@keyframes vmfade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.vm .sk,.vm .so,.vm .scrim{animation:none}}
+.vm .linkbtn{border:0;background:none;padding:0 4px;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:#0b555f;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vm .linkbtn:hover{color:#042f34}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vm .tgl{position:relative;flex:0 0 52px;width:52px;height:30px;border-radius:999px;border:0;padding:0;cursor:pointer;transition:background-color .2s ease-out}
+.vm .tgl span{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s ease-out}
+.vm .tgl[aria-checked="true"]{background:#042f34}.vm .tgl[aria-checked="false"]{background:#9fb8be}
+.vm .tgl[aria-checked="true"] span{transform:translateX(22px)}
+
+</style>
+</helmet>
+<div class="vm" style="width: 100%; font-family: 'Public Sans', system-ui, sans-serif; color: #16232b; background: #ffffff">
+<div class="demo-flag" role="note" style="background: #fdc732; color: #16232b; padding: 7px 16px; font-size: 13px; line-height: 1.4; text-align: center"><strong>Datos de ejemplo.</strong> Avisos, empresas, personas y cifras de esta pantalla son ilustrativos.</div>
+<sc-if value="{{repOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: sticky; top: 0; height: 0; z-index: 90">
+<button type="button" class="scrim" tabIndex="-1" aria-label="Cerrar panel" onClick="{{closeRep}}" style="position: absolute; left: 0; right: 0; top: 0; height: 100vh; border: 0; padding: 0; background: rgba(4,47,52,.5); cursor: pointer"></button>
+<section class="so" role="dialog" aria-labelledby="so-den" style="position: absolute; top: 0; right: 0; height: 100vh; width: min(480px, 100%); box-sizing: border-box; display: flex; flex-direction: column; background: #ffffff; box-shadow: -16px 0 48px rgba(4,47,52,.28); font-family: 'Public Sans', system-ui, sans-serif; color: #16232b">
+<header style="flex: 0 0 auto; padding: 16px 20px; border-bottom: 1px solid #d5e2e5; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+<div style="min-width: 0"><h2 id="so-den" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 21px; line-height: 1.25; margin: 0">Denunciar publicación</h2><p class="num" style="font-size: 14px; color: #41565e; margin: 4px 0 0">Publicación #VM-2045</p></div>
+<button type="button" aria-label="Cerrar" onClick="{{closeRep}}" style="flex: 0 0 44px; width: 44px; height: 44px; border: 0; border-radius: 8px; background: #e4eef0; color: #042f34; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</header>
+<div style="flex: 1 1 auto; overflow-y: auto; padding: 20px">
+<sc-if value="{{isRepForm}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<sc-if value="{{repSrv}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid #f1c4bd; background: #fdf3f1">
+<span style="color: #a3261b; display: inline-flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg></span>
+<div style="flex: 1 1 220px; min-width: 0"><p style="font-size: 15px; font-weight: 700; color: #16232b">No pudimos enviar la denuncia</p><p style="font-size: 14px; line-height: 1.5; color: #41565e; margin-top: 2px">Puede ser un problema de conexión. Lo que escribiste sigue acá.</p></div>
+<button type="button" onClick="{{sendRep}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 44px; border-color: #a3261b; color: #a3261b">Reintentar</button>
+</div>
+</sc-if>
+<sc-if value="{{repBad}}" hint-placeholder-val="{{ false }}"><p role="alert" style="padding: 12px 14px; border-radius: 10px; background: #fdf3f1; border: 1px solid #f1c4bd; font-size: 14px; font-weight: 600; color: #a3261b">Revisá los campos marcados para enviar la denuncia.</p></sc-if>
+<div style="display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 10px; background: #f4f8f9"><span aria-hidden="true" style="flex: 0 0 40px; height: 40px; border-radius: 10px; background: #e4eef0; color: #042f34; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"></path></svg></span><div style="min-width: 0"><p style="font-size: 15px; font-weight: 700; line-height: 1.35">Casa de 3 dormitorios con quincho en Añelo</p><p class="num" style="font-size: 13px; color: #41565e">Publicación <code style="font-family: 'IBM Plex Mono', monospace; color: #042f34">#VM-2045</code></p></div></div>
+<fieldset aria-describedby="e-mot" aria-invalid="{{aMot}}" style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px">
+<legend class="lbl" style="float: left; width: 100%; padding: 0; margin-bottom: 8px">Motivo <span class="req" aria-hidden="true">*</span><span class="sr"> (obligatorio)</span></legend>
+<sc-for list="{{repMotivos}}" as="m" hint-placeholder-count="7"><label style="min-height: 44px; display: flex; align-items: center; gap: 12px; font-size: 15px; cursor: pointer"><input type="radio" name="rep-motivo" checked="{{m.checked}}" onChange="{{m.pick}}" style="width: 20px; height: 20px; margin: 0; accent-color: #042f34">{{m.label}}</label></sc-for>
+<sc-if value="{{eMot}}" hint-placeholder-val="{{ false }}"><p id="e-mot" class="ferr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg><span>Elegí un motivo.</span></p></sc-if>
+</fieldset>
+<label style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">Descripción <span class="req" aria-hidden="true">*</span><span class="sr"> (obligatorio)</span></span><textarea class="fld" value="{{repDesc}}" onChange="{{onRepDesc}}" aria-invalid="{{aDesc}}" aria-describedby="h-desc e-desc" maxLength="1000" placeholder="Qué te pidieron, cuándo y por qué medio."></textarea><span style="display: flex; justify-content: space-between; gap: 12px"><span id="h-desc" class="hint">Mínimo 10 caracteres.</span><span class="hint num">{{repCount}}</span></span><sc-if value="{{eDesc}}" hint-placeholder-val="{{ false }}"><p id="e-desc" class="ferr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg><span>Contanos qué pasó en al menos 10 caracteres.</span></p></sc-if></label>
+<label style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">Tu email <span style="font-weight: 400; color: #41565e">(opcional)</span></span><input class="fld" type="email" autocomplete="email" value="{{repEmail}}" onChange="{{onRepEmail}}" aria-invalid="{{aMail}}" aria-describedby="h-mail e-mail" placeholder="tu@email.com"><span id="h-mail" class="hint">Solo lo usamos para contarte qué pasó con la denuncia.</span><sc-if value="{{eMail}}" hint-placeholder-val="{{ false }}"><p id="e-mail" class="ferr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg><span>Revisá el email: parece incompleto.</span></p></sc-if></label>
+<p class="hint" style="padding: 12px 14px; border-radius: 10px; background: #e4eef0; color: #16232b">Si varias personas denuncian la misma publicación, se pausa automáticamente. No compartas datos personales ni transfieras dinero mientras tanto.</p>
+</div>
+</sc-if>
+<sc-if value="{{isRepOk}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start; padding-top: 8px">
+<span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #b3f0d9; color: #042f34; display: inline-flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<h3 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 24px; margin: 0">Gracias, recibimos tu denuncia</h3>
+<p class="num" style="font-size: 16px; line-height: 1.6; margin: 0">Número de denuncia: <code style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; color: #042f34">R-0418</code></p>
+<p style="font-size: 15px; line-height: 1.6; color: #41565e; margin: 0">Si la publicación junta varias denuncias, se pausa automáticamente. Si dejaste tu email, te avisamos qué pasó.</p>
+</div>
+</sc-if>
+
+</div>
+<footer style="flex: 0 0 auto; padding: 14px 20px 18px; border-top: 1px solid #d5e2e5; display: flex; flex-wrap: wrap; gap: 10px">
+<sc-if value="{{isRepForm}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{closeRep}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; flex: 1 1 140px">Cancelar</button><button type="button" onClick="{{sendRep}}" aria-busy="{{repBusy}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border: 0; border-radius: 8px; background: #fdc732; color: #16232b; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; flex: 2 1 200px">{{repBtn}}</button></sc-if><sc-if value="{{isRepOk}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{closeRep}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border: 0; border-radius: 8px; background: #042f34; color: #ffffff; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; flex: 1 1 100%">Cerrar</button></sc-if>
+</footer>
+</section>
+</div>
+</sc-if>
+
+<!-- HEADER -->
+<header style="background: #042f34; border-bottom: 1px solid rgba(255,255,255,.08)">
+<div style="max-width: 1268px; margin: 0 auto; padding: 0 24px; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<div style="display: flex; align-items: center; gap: 48px">
+<a href="Main.dc.html" class="logo" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; color: #ffffff; text-decoration: none">vacamuerta<span style="color: #fdc732">.co</span></a>
+<nav aria-label="Categorías" class="nav-links" style="display: flex; gap: 28px; font-size: 15px; font-weight: 500; height: 72px; align-items: stretch">
+<a class="navl" href="Empleos.dc.html" style="display: inline-flex; align-items: center">Empleos</a>
+<a class="navl" href="Inmuebles.dc.html" aria-current="page" style="display: inline-flex; align-items: center; opacity: 1; font-weight: 700; box-shadow: inset 0 -3px 0 #fdc732">Inmuebles</a>
+<a class="navl" href="Vehiculos.dc.html" style="display: inline-flex; align-items: center">Vehículos</a>
+<a class="navl" href="Proveedores.dc.html" style="display: inline-flex; align-items: center">Servicios</a>
+</nav>
+</div>
+<div class="hdr-r" style="display: flex; align-items: center; gap: 20px">
+<a class="navl hide-tab" href="Acceso.dc.html" style="font-size: 15px; font-weight: 600">Ingresar</a>
+<a class="btn-y" href="CrearCuenta.dc.html" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 8px; background: #fdc732; color: #16232b; font-weight: 700; font-size: 15px; text-decoration: none">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Publicar<span class="hide-mob"> aviso</span></a>
+<details class="mnav only-mob">
+<summary aria-label="Abrir menú" style="width: 44px; height: 44px; border-radius: 8px; border: 1px solid rgba(255,255,255,.35); color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
+<nav class="mnav-panel" aria-label="Menú">
+<a href="Empleos.dc.html">Empleos</a>
+<a href="Inmuebles.dc.html">Inmuebles</a>
+<a href="Vehiculos.dc.html">Vehículos</a>
+<a href="Proveedores.dc.html">Servicios</a>
+<a href="Acceso.dc.html" style="border-top: 1px solid rgba(255,255,255,.14); border-radius: 0; margin-top: 4px">Ingresar</a>
+<a href="CrearCuenta.dc.html">Crear cuenta</a>
+</nav>
+</details>
+</div>
+</div>
+</header>
+<sc-if value="{{showMain}}" hint-placeholder-val="{{ true }}">
+
+<!-- BARRA DE RUTA Y ACCIONES -->
+<div style="border-bottom: 1px solid #d5e2e5; background: #ffffff">
+<div style="max-width: 1268px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<nav aria-label="Ruta" style="font-size: 14px; color: #41565e; display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<a href="Main.dc.html" style="color: #0b555f">Inicio</a><span aria-hidden="true">›</span>
+<a href="Inmuebles.dc.html" style="color: #0b555f">Inmuebles</a><span aria-hidden="true">›</span>
+<a href="Inmuebles.dc.html" style="color: #0b555f">Casas en alquiler</a><span aria-hidden="true">›</span>
+<span aria-current="page">Añelo (NQ)</span>
+</nav>
+<div style="display: flex; gap: 4px">
+<a href="Inmuebles.dc.html" class="btn-l" style="height: 40px; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; border-radius: 8px; color: #042f34; font-size: 14px; font-weight: 600; text-decoration: none"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Volver a resultados</a>
+</div>
+</div>
+</div>
+
+<main style="max-width: 1268px; margin: 0 auto; padding: 24px 24px 88px">
+
+<!-- GALERÍA -->
+<section id="fotos" aria-label="Fotos del inmueble" class="gal" style="display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 210px 210px; gap: 8px; border-radius: 16px; overflow: hidden">
+<div role="img" aria-label="Foto: frente de la casa" style="grid-row: 1 / 3; position: relative; background: #b9cdd2; display: flex; align-items: center; justify-content: center; color: #41565e">
+<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg>
+<span style="position: absolute; left: 16px; bottom: 16px; height: 30px; padding: 0 12px; border-radius: 999px; background: rgba(4,47,52,.88); color: #ffffff; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center">Frente</span>
+</div>
+<div role="img" aria-label="Foto: living comedor" style="position: relative; background: #c9dade; display: flex; align-items: flex-end; padding: 12px"><span style="height: 26px; padding: 0 10px; border-radius: 999px; background: rgba(4,47,52,.88); color: #ffffff; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center">Living comedor</span></div>
+<div role="img" aria-label="Foto: cocina" style="position: relative; background: #d5e2e5; display: flex; align-items: flex-end; padding: 12px"><span style="height: 26px; padding: 0 10px; border-radius: 999px; background: rgba(4,47,52,.88); color: #ffffff; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center">Cocina</span></div>
+<div role="img" aria-label="Foto: dormitorio principal" style="position: relative; background: #d5e2e5; display: flex; align-items: flex-end; padding: 12px"><span style="height: 26px; padding: 0 10px; border-radius: 999px; background: rgba(4,47,52,.88); color: #ffffff; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center">Dormitorio principal</span></div>
+<div role="img" aria-label="Foto: cochera" style="position: relative; background: #c9dade; display: flex; align-items: flex-end; justify-content: space-between; padding: 12px; gap: 8px"><span style="height: 26px; padding: 0 10px; border-radius: 999px; background: rgba(4,47,52,.88); color: #ffffff; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center">Cochera</span>
+<a href="#fotos" class="lift" style="height: 40px; display: inline-flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: 8px; background: #ffffff; color: #042f34; font-size: 14px; font-weight: 700; text-decoration: none; box-shadow: 0 4px 14px rgba(4,47,52,.18)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>Ver las 12 fotos</a></div>
+</section>
+
+<div style="margin-top: 32px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px">
+
+<!-- COLUMNA PRINCIPAL -->
+<article style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 40px">
+
+<!-- 1. ENCABEZADO -->
+<header>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span style="height: 26px; padding: 0 11px; border-radius: 999px; background: #042f34; color: #ffffff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center">Alquiler</span>
+<span style="height: 26px; padding: 0 11px; border-radius: 999px; background: #b3f0d9; color: #042f34; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg>Disponible</span>
+<span style="height: 26px; padding: 0 11px; border-radius: 999px; background: #e4eef0; color: #042f34; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center">Apto empresas</span>
+</div>
+<h1 class="h1" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; margin-top: 14px">Casa de 3 dormitorios con cochera para camioneta</h1>
+<p style="font-size: 17px; color: #41565e; margin-top: 10px; display: flex; align-items: center; gap: 6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0b555f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Zona norte, Añelo (NQ)</p>
+<p style="font-size: 14px; color: #41565e; margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px">Publicado el 20/11/2026 <span aria-hidden="true">·</span> Actualizado el 20/11/2026 <span aria-hidden="true">·</span> Aviso <code style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; padding: 2px 7px; border-radius: 4px; background: #e4eef0; color: #042f34">VM-2045</code></p>
+</header>
+
+<!-- 2. DATOS CLAVE -->
+<section aria-labelledby="h-datos">
+<h2 id="h-datos" class="sr">Datos clave</h2>
+<dl class="g4" style="margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid #d5e2e5; border-radius: 12px; overflow: hidden">
+<div style="padding: 18px 20px; border-right: 1px solid #d5e2e5"><dt style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #41565e"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0b555f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"></path><path d="M4 9h5V4"></path></svg>Superficie</dt><dd class="num" style="margin: 6px 0 0; font-family: Archivo, sans-serif; font-weight: 700; font-size: 22px">140 m²<span style="font-family: 'Public Sans', sans-serif; font-size: 13px; font-weight: 500; color: #41565e"> · 300 m² terreno</span></dd></div>
+<div style="padding: 18px 20px; border-right: 1px solid #d5e2e5"><dt style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #41565e"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0b555f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-8v3"></path></svg>Dormitorios</dt><dd class="num" style="margin: 6px 0 0; font-family: Archivo, sans-serif; font-weight: 700; font-size: 22px">3<span style="font-family: 'Public Sans', sans-serif; font-size: 13px; font-weight: 500; color: #41565e"> · 2 baños</span></dd></div>
+<div style="padding: 18px 20px; border-right: 1px solid #d5e2e5"><dt style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #41565e"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0b555f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3 20a6 6 0 0 1 12 0"></path><path d="M16 4a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"></path></svg>Capacidad</dt><dd class="num" style="margin: 6px 0 0; font-family: Archivo, sans-serif; font-weight: 700; font-size: 22px">3 a 5<span style="font-family: 'Public Sans', sans-serif; font-size: 13px; font-weight: 500; color: #41565e"> personas</span></dd></div>
+<div style="padding: 18px 20px"><dt style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #41565e"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0b555f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16v-5h9V7h5l3 4h3v5h-2"></path><path d="M5 16H2"></path><circle cx="7" cy="17" r="2"></circle><circle cx="17" cy="17" r="2"></circle><path d="M9 17h6"></path></svg>Cochera</dt><dd class="num" style="margin: 6px 0 0; font-family: Archivo, sans-serif; font-weight: 700; font-size: 22px">2<span style="font-family: 'Public Sans', sans-serif; font-size: 13px; font-weight: 500; color: #41565e"> camionetas</span></dd></div>
+</dl>
+</section>
+
+<!-- 3. DESCRIPCIÓN -->
+<section aria-labelledby="h-desc" style="max-width: 720px">
+<h2 id="h-desc" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.01em">Sobre esta casa</h2>
+<p style="font-size: 17px; line-height: 1.65; margin-top: 14px">Casa de una planta en zona norte de Añelo, a pocos minutos del Parque Industrial. Tiene living comedor con salida al patio, cocina equipada, tres dormitorios (uno en suite) y lavadero independiente.</p>
+<p style="font-size: 17px; line-height: 1.65; margin-top: 12px">El portón y la cochera techada entran dos camionetas. Ideal para personal en diagrama o para empresas que necesitan alojar una cuadrilla chica con contrato a nombre de la empresa.</p>
+</section>
+
+<!-- 4. CARACTERÍSTICAS -->
+<section aria-labelledby="h-car">
+<h2 id="h-car" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.01em">Características y servicios</h2>
+<ul class="g3" style="list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; font-size: 15px">
+<li style="display: flex; align-items: center; gap: 10px"><span style="flex: 0 0 26px; height: 26px; border-radius: 999px; background: #b3f0d9; color: #042f34; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg></span>Calefacción a gas</li>
+<li style="display: flex; align-items: center; gap: 10px"><span style="flex: 0 0 26px; height: 26px; border-radius: 999px; background: #b3f0d9; color: #042f34; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg></span>Aire acondicionado</li>
+<li style="display: flex; align-items: center; gap: 10px"><span style="flex: 0 0 26px; height: 26px; border-radius: 999px; background: #b3f0d9; color: #042f34; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg></span>Cocina equipada</li>
+<li style="display: flex; align-items: center; gap: 10px"><span style="flex: 0 0 26px; height: 26px; border-radius: 999px; background: #b3f0d9; color: #042f34; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg></span>Lavadero independiente</li>
+<li style="display: flex; align-items: center; gap: 10px"><span style="flex: 0 0 26px; height: 26px; border-radius: 999px; background: #b3f0d9; color: #042f34; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg></span>Patio con parrilla</li>
+<li style="display: flex; align-items: center; gap: 10px"><span style="flex: 0 0 26px; height: 26px; border-radius: 999px; background: #b3f0d9; color: #042f34; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg></span>Wi-Fi</li>
+<li style="display: flex; align-items: center; gap: 10px"><span style="flex: 0 0 26px; height: 26px; border-radius: 999px; background: #b3f0d9; color: #042f34; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg></span>Portón eléctrico</li>
+<li style="display: flex; align-items: center; gap: 10px"><span style="flex: 0 0 26px; height: 26px; border-radius: 999px; background: #b3f0d9; color: #042f34; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg></span>Cochera techada</li>
+<li style="display: flex; align-items: center; gap: 10px; color: #41565e"><span style="flex: 0 0 26px; height: 26px; border-radius: 999px; background: #e4eef0; color: #41565e; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></span>Sin amoblar</li>
+</ul>
+</section>
+
+<!-- 5. CONDICIONES -->
+<section aria-labelledby="h-cond">
+<h2 id="h-cond" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.01em">Condiciones del alquiler</h2>
+<dl class="g3" style="margin: 16px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<div style="padding: 16px 18px; border-radius: 12px; background: #e4eef0"><dt style="font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #41565e">Contrato</dt><dd style="margin: 4px 0 0; font-size: 16px; font-weight: 600">12 meses, renovable</dd></div>
+<div style="padding: 16px 18px; border-radius: 12px; background: #e4eef0"><dt style="font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #41565e">Depósito</dt><dd style="margin: 4px 0 0; font-size: 16px; font-weight: 600">1 mes de alquiler</dd></div>
+<div style="padding: 16px 18px; border-radius: 12px; background: #e4eef0"><dt style="font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #41565e">Garantía</dt><dd style="margin: 4px 0 0; font-size: 16px; font-weight: 600">Seguro de caución</dd></div>
+<div style="padding: 16px 18px; border-radius: 12px; background: #e4eef0"><dt style="font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #41565e">Facturación</dt><dd style="margin: 4px 0 0; font-size: 16px; font-weight: 600">Factura A para empresas</dd></div>
+<div style="padding: 16px 18px; border-radius: 12px; background: #e4eef0"><dt style="font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #41565e">Disponible desde</dt><dd class="num" style="margin: 4px 0 0; font-size: 16px; font-weight: 600">01/12/2026</dd></div>
+<div style="padding: 16px 18px; border-radius: 12px; background: #e4eef0"><dt style="font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #41565e">Mascotas</dt><dd style="margin: 4px 0 0; font-size: 16px; font-weight: 600; color: #41565e">No informado</dd></div>
+</dl>
+</section>
+
+<!-- 6. UBICACIÓN -->
+<section aria-labelledby="h-ubi">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px">
+<h2 id="h-ubi" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.01em">Ubicación</h2>
+<p style="font-size: 14px; color: #41565e">Zona aproximada. La dirección exacta te la pasa el anunciante.</p>
+</div>
+<div style="margin-top: 16px; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px" class="ubi">
+<div role="img" aria-label="Mapa de la zona norte de Añelo" style="position: relative; height: 280px; border-radius: 12px; overflow: hidden; background: #e4eef0; border: 1px solid #d5e2e5">
+<div aria-hidden="true" style="position: absolute; inset: 0; background-image: linear-gradient(#d5e2e5 1px, transparent 1px), linear-gradient(90deg, #d5e2e5 1px, transparent 1px); background-size: 48px 48px"></div>
+<div aria-hidden="true" style="position: absolute; left: -20px; right: -20px; top: 168px; height: 14px; background: #ffffff; border-top: 1px solid #c9dade; border-bottom: 1px solid #c9dade; transform: rotate(-8deg)"></div>
+<span aria-hidden="true" style="position: absolute; left: 24px; top: 196px; font-size: 12px; font-weight: 700; color: #41565e">Ruta Provincial 7</span>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 42%; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; background: rgba(11,85,95,.16); border: 2px solid #0b555f"></div>
+<span aria-hidden="true" style="position: absolute; left: 50%; top: 42%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #042f34; border: 3px solid #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,.3)"></span>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=A%C3%B1elo%2C%20Neuqu%C3%A9n" target="_blank" rel="noopener" style="position: absolute; right: 12px; bottom: 12px; height: 40px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 8px; background: #ffffff; color: #042f34; font-size: 14px; font-weight: 700; text-decoration: none; box-shadow: 0 4px 14px rgba(4,47,52,.18)">Abrir mapa</a>
+</div>
+<div style="border: 1px solid #d5e2e5; border-radius: 12px; padding: 18px 20px">
+<p style="font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #41565e">Distancias aproximadas</p>
+<ul style="list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column">
+<li class="num" style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #d5e2e5; font-size: 15px"><span>Parque Industrial Añelo</span><strong>4 km</strong></li>
+<li class="num" style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #d5e2e5; font-size: 15px"><span>Centro de Añelo</span><strong>1,5 km</strong></li>
+<li class="num" style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #d5e2e5; font-size: 15px"><span>Ruta Provincial 7</span><strong>800 m</strong></li>
+<li class="num" style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; font-size: 15px"><span>Neuquén Capital</span><strong>100 km</strong></li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- 7. ANUNCIANTE -->
+<section aria-labelledby="h-anun" style="border: 1px solid #d5e2e5; border-radius: 12px; padding: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+<span aria-hidden="true" style="flex: 0 0 64px; height: 64px; border-radius: 14px; background: #042f34; color: #b3f0d9; font-family: Archivo, sans-serif; font-weight: 800; font-size: 22px; display: inline-flex; align-items: center; justify-content: center">IC</span>
+<div style="flex: 1 1 260px; min-width: 0">
+<p style="font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #41565e">Publicado por</p>
+<h2 id="h-anun" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 20px; margin-top: 2px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><a class="ttl" href="PerfilPublico.dc.html">Inmobiliaria Confluencia</a></h2>
+<p class="num" style="font-size: 14px; color: #41565e; margin-top: 6px">Inmobiliaria · Matrícula CPI Neuquén</p>
+</div>
+<a href="Inmuebles.dc.html" class="btn-g" style="height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 8px; border: 1.5px solid #042f34; color: #042f34; font-weight: 600; font-size: 14px; text-decoration: none">Ver sus 12 avisos</a>
+</section>
+
+<!-- 8. SIMILARES -->
+<section aria-labelledby="h-sim">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px">
+<h2 id="h-sim" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.01em">Otros inmuebles en la zona</h2>
+<a class="lnk" href="Inmuebles.dc.html" style="font-size: 15px; white-space: nowrap; text-decoration: none">Ver todos →</a>
+</div>
+<div class="g3" style="margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<article class="card" style="border: 1px solid #d5e2e5; border-radius: 12px; overflow: hidden; background: #ffffff">
+<div role="img" aria-label="Foto de la casa" style="aspect-ratio: 16 / 9; background: #c9dade"></div>
+<div style="padding: 14px 16px 16px">
+<p class="num" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px; color: #042f34">$ 1.100.000 <span style="font-family: 'Public Sans', sans-serif; font-size: 13px; font-weight: 500; color: #41565e">/mes</span></p>
+<h3 style="font-size: 15px; font-weight: 600; margin-top: 4px; line-height: 1.35"><a class="ttl stretch" href="FichaInmueble.dc.html">Casa de 2 dormitorios con patio</a></h3>
+<p style="font-size: 13px; color: #41565e; margin-top: 4px">Centenario (NQ) · 3 a 5 personas</p>
+</div>
+</article>
+<article class="card" style="border: 1px solid #d5e2e5; border-radius: 12px; overflow: hidden; background: #ffffff">
+<div role="img" aria-label="Foto de la casa" style="aspect-ratio: 16 / 9; background: #c9dade"></div>
+<div style="padding: 14px 16px 16px">
+<p style="font-size: 16px; font-weight: 600; color: #41565e">A convenir</p>
+<h3 style="font-size: 15px; font-weight: 600; margin-top: 4px; line-height: 1.35"><a class="ttl stretch" href="FichaInmueble.dc.html">Casa para cuadrilla de 8 personas</a></h3>
+<p style="font-size: 13px; color: #41565e; margin-top: 4px">Añelo (NQ) · 6 o más personas</p>
+</div>
+</article>
+<article class="card" style="border: 1px solid #d5e2e5; border-radius: 12px; overflow: hidden; background: #ffffff">
+<div role="img" aria-label="Foto del monoambiente" style="aspect-ratio: 16 / 9; background: #c9dade"></div>
+<div style="padding: 14px 16px 16px">
+<p class="num" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px; color: #042f34">$ 650.000 <span style="font-family: 'Public Sans', sans-serif; font-size: 13px; font-weight: 500; color: #41565e">/mes</span></p>
+<h3 style="font-size: 15px; font-weight: 600; margin-top: 4px; line-height: 1.35"><a class="ttl stretch" href="FichaInmueble.dc.html">Monoambiente con baño privado</a></h3>
+<p style="font-size: 13px; color: #41565e; margin-top: 4px">Añelo (NQ) · 1 o 2 personas</p>
+</div>
+</article>
+</div>
+</section>
+</article>
+
+<!-- COLUMNA LATERAL: PRECIO + CONTACTO -->
+<aside id="form" aria-label="Contactar al anunciante" style="flex: 1 1 360px; max-width: 390px; position: sticky; top: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="border: 1px solid #d5e2e5; border-radius: 12px; background: #ffffff; box-shadow: 0 4px 20px rgba(4,47,52,.08); overflow: hidden">
+<div style="padding: 22px 24px; background: #042f34; color: #ffffff">
+<p style="font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #b3f0d9">Alquiler mensual</p>
+<p class="num" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 34px; line-height: 1.1; margin-top: 4px">$ 1.800.000</p>
+<p style="font-size: 14px; color: rgba(255,255,255,.88); margin-top: 4px">Sin expensas · Disponible desde 01/12/2026</p>
+</div>
+<form style="padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 14px">
+<div>
+<p id="q-lbl" style="font-size: 14px; font-weight: 700">¿Qué querés saber?</p>
+<div role="group" aria-labelledby="q-lbl" style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{intents}}" as="t" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{t.sel}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+</sc-for>
+</div>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #16232b">Mensaje
+<textarea rows="4" value="{{msg}}" onChange="{{onMsg}}" style="resize: vertical; padding: 12px; border: 1px solid #b9cdd2; border-radius: 8px; font: inherit; font-size: 15px; line-height: 1.45; color: #16232b"></textarea>
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Nombre
+<input type="text" autocomplete="name" placeholder="Tu nombre" style="height: 46px; padding: 0 12px; border: 1px solid #b9cdd2; border-radius: 8px; font: inherit; font-size: 15px">
+</label>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Email
+<input type="email" autocomplete="email" placeholder="tu@email.com" style="height: 46px; padding: 0 12px; border: 1px solid #b9cdd2; border-radius: 8px; font: inherit; font-size: 15px; min-width: 0">
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Teléfono <span style="font-weight: 400; color: #41565e; font-size: 12px; margin-top: -4px">(opcional)</span>
+<input type="tel" autocomplete="tel" placeholder="299 555 0101" style="height: 46px; padding: 0 12px; border: 1px solid #b9cdd2; border-radius: 8px; font: inherit; font-size: 15px; min-width: 0">
+</label>
+</div>
+<button type="submit" class="btn-y" style="height: 52px; border: 0; border-radius: 8px; background: #fdc732; color: #16232b; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Contactar</button>
+<p style="font-size: 12px; line-height: 1.5; color: #41565e">Al enviar aceptás los <a href="Terminos.dc.html" style="color: #0b555f">Términos</a> y la <a href="Privacidad.dc.html" style="color: #0b555f">Política de privacidad</a>. El anunciante recibe tu nombre y tus datos de contacto.</p>
+<div style="display: flex; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px solid #d5e2e5">
+<a href="https://wa.me/5490000000000" target="_blank" rel="noopener" class="btn-l" style="flex: 1; height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; border: 1px solid #d5e2e5; color: #042f34; font-size: 14px; font-weight: 600; text-decoration: none"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"></path></svg>WhatsApp</a>
+<a href="tel:+540000000000" class="btn-l" style="flex: 1; height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; border: 1px solid #d5e2e5; color: #042f34; font-size: 14px; font-weight: 600; text-decoration: none"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>Ver teléfono</a>
+</div>
+</form>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button type="button" class="btn-l" style="height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; border-radius: 8px; border: 1px solid #d5e2e5; background: #ffffff; color: #042f34; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg>Guardar</button>
+<button type="button" class="btn-l" style="height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; border-radius: 8px; border: 1px solid #d5e2e5; background: #ffffff; color: #042f34; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"></path></svg>Compartir</button>
+</div>
+
+<div style="padding: 16px 18px; border-radius: 12px; background: #e4eef0; display: flex; gap: 12px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#042f34" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M12 8v5M12 16h.01"></path></svg>
+<p style="font-size: 13px; line-height: 1.5; color: #16232b"><strong>Consejo:</strong> no transfieras señas ni depósitos antes de visitar la casa y firmar. Si algo no te cierra, <a href="#denunciar" onClick="{{openRep}}" style="color: #0b555f; font-weight: 600">reportá este aviso</a>.</p>
+</div>
+
+<div style="width: 300px; height: 250px; align-self: center; border-radius: 16px; border: 1px dashed #b9cdd2; background: #f4f8f9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #41565e">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase">Publicidad</span>
+<span class="num" style="font-size: 13px">300 × 250</span>
+</div>
+</aside>
+</div>
+</main>
+<div class="only-mob" style="position: sticky; bottom: 0; z-index: 30; background: #ffffff; border-top: 1px solid #d5e2e5; box-shadow: 0 -6px 20px rgba(4,47,52,.12); padding: 12px 16px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: nowrap">
+<div style="min-width: 0"><p style="font-size: 12px; color: #41565e">Alquiler mensual</p><p class="num" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px; color: #042f34; white-space: nowrap">$ 1.800.000<span style="font-family: 'Public Sans', sans-serif; font-size: 13px; font-weight: 500; color: #41565e"> /mes</span></p></div>
+<a class="btn-y" href="#form" style="flex: 0 0 auto; height: 48px; display: inline-flex; align-items: center; padding: 0 22px; border-radius: 8px; background: #fdc732; color: #16232b; font-weight: 700; font-size: 16px; text-decoration: none">Contactar</a>
+</div>
+</div>
+
+<div style="max-width: 1268px; margin: 0 auto; padding: 8px 24px 40px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding-top: 16px; border-top: 1px solid #d5e2e5; font-size: 14px; color: #41565e"><span class="num">Publicación <code style="font-family: 'IBM Plex Mono', monospace; color: #042f34">#VM-2045</code></span><span aria-hidden="true">·</span><button type="button" class="linkbtn" onClick="{{openRep}}" style="display: inline-flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"></path></svg>Denunciar</button></div>
+</div>
+</sc-if>
+<sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}">
+<div aria-busy="true" style="max-width: 1268px; margin: 0 auto; padding: 40px 24px 80px; display: flex; flex-direction: column; gap: 20px">
+<p class="sr" role="status">Cargando el aviso…</p>
+<span class="sk" style="width: 260px; height: 14px"></span>
+<span class="sk" style="width: 62%; height: 40px"></span>
+<span class="sk" style="width: 40%; height: 18px"></span>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 12px">
+<div style="flex: 999 1 560px; display: flex; flex-direction: column; gap: 14px"><span class="sk" style="height: 320px; border-radius: 12px"></span><span class="sk" style="height: 16px"></span><span class="sk" style="height: 16px; width: 90%"></span><span class="sk" style="height: 16px; width: 75%"></span></div>
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 14px"><span class="sk" style="height: 220px; border-radius: 12px"></span><span class="sk" style="height: 52px; border-radius: 8px"></span></div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{isError}}" hint-placeholder-val="{{ false }}"><div style="max-width: 760px; margin: 0 auto; padding: 56px 24px 80px">
+<div role="alert" style="padding: 40px 24px; border-radius: 12px; border: 1px solid #f1c4bd; background: #fdf3f1; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<span style="width: 56px; height: 56px; border-radius: 50%; background: #fde6e3; color: #a3261b; display: inline-flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg></span>
+<h3 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 22px; color: #16232b">No pudimos cargar el aviso</h3>
+<p style="font-size: 15px; line-height: 1.55; color: #41565e; max-width: 460px">Puede ser un problema de conexión. Probá de nuevo en unos segundos.</p>
+<button type="button" class="btn-y" onClick="{{retry}}" style="height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0 22px; border: 0; border-radius: 8px; background: #fdc732; color: #16232b; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer">Reintentar</button>
+</div>
+</div></sc-if>
+<sc-if value="{{isGone}}" hint-placeholder-val="{{ false }}">
+<main style="max-width: 760px; margin: 0 auto; padding: 72px 24px 96px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
+<span style="width: 64px; height: 64px; border-radius: 50%; background: #e4eef0; color: #042f34; display: inline-flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path><path d="M8 11h6"></path></svg></span>
+<p class="num" style="font-size: 14px; color: #41565e">Aviso <code style="font-family: 'IBM Plex Mono', monospace; color: #042f34">VM-2045</code> · Finalizado</p>
+<h1 class="h1" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 38px; letter-spacing: -0.02em; color: #042f34">Ya no está disponible</h1>
+<p style="font-size: 17px; line-height: 1.6; color: #41565e">El aviso venció, se pausó o el anunciante lo dio de baja. Mirá inmuebles parecidos en la misma zona.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px">
+<a class="btn-y" href="Inmuebles.dc.html" style="height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0 22px; border: 0; border-radius: 8px; background: #fdc732; color: #16232b; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer">Ver inmuebles similares</a>
+<a class="btn-g" href="Main.dc.html" style="height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer">Ir al inicio</a>
+</div>
+</main>
+</sc-if>
+<!-- FOOTER -->
+<footer style="background: #e4eef0">
+<div class="g5" style="max-width: 1268px; margin: 0 auto; padding: 64px 24px 48px; display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; color: #042f34">vacamuerta.co</p>
+<p style="font-size: 14px; line-height: 1.6; color: #41565e">El hub de oportunidades de Vaca Muerta: empleo, inmuebles, vehículos y servicios en una sola búsqueda.</p>
+</div>
+<nav aria-label="Categorías" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<p style="font-weight: 700; font-size: 14px; color: #16232b; margin-bottom: 4px">Categorías</p>
+<a class="flink" href="Empleos.dc.html">Empleos</a>
+<a class="flink" href="Inmuebles.dc.html">Inmuebles</a>
+<a class="flink" href="Vehiculos.dc.html">Vehículos</a>
+<a class="flink" href="Proveedores.dc.html">Servicios</a>
+<a class="flink" href="Notas.dc.html">Notas</a>
+</nav>
+<nav aria-label="Localidades" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<p style="font-weight: 700; font-size: 14px; color: #16232b; margin-bottom: 4px">Localidades</p>
+<a class="flink" href="Empleos.dc.html">Neuquén Capital (NQ)</a>
+<a class="flink" href="Empleos.dc.html">Añelo (NQ)</a>
+<a class="flink" href="Empleos.dc.html">Cipolletti (RN)</a>
+<a class="flink" href="Empleos.dc.html">Rincón de los Sauces (NQ)</a>
+<a class="flink" href="Empleos.dc.html">San Patricio del Chañar (NQ)</a>
+</nav>
+<nav aria-label="Para anunciantes" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<p style="font-weight: 700; font-size: 14px; color: #16232b; margin-bottom: 4px">Para anunciantes</p>
+<a class="flink" href="ComoFunciona.dc.html">Planes</a>
+<a class="flink" href="CrearCuenta.dc.html">Publicar un aviso</a>
+<a class="flink" href="ComoFunciona.dc.html">Cómo funciona</a>
+</nav>
+<nav aria-label="Ayuda" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<p style="font-weight: 700; font-size: 14px; color: #16232b; margin-bottom: 4px">Ayuda</p>
+<a class="flink" href="PreguntasFrecuentes.dc.html">Preguntas frecuentes</a>
+<a class="flink" href="Contacto.dc.html">Contacto</a>
+<a class="flink" href="SobreNosotros.dc.html">Sobre vacamuerta.co</a>
+<a class="flink" href="ReportarAviso.dc.html">Reportar un aviso</a>
+</nav>
+</div>
+<div style="background: #042f34; color: rgba(255,255,255,.86)">
+<div style="max-width: 1268px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; font-size: 13px">
+<p>© 2026 Dibrand LLC · powered by <a href="https://dibrand.co" style="color: #ffffff">dibrand.co</a></p>
+<nav aria-label="Legales" style="display: flex; flex-wrap: wrap; gap: 4px 18px">
+<a href="Terminos.dc.html" style="color: #ffffff">Términos</a>
+<a href="Privacidad.dc.html" style="color: #ffffff">Privacidad</a>
+<a href="ReglasPublicacion.dc.html" style="color: #ffffff">Reglas de publicación</a>
+<a href="Cookies.dc.html" style="color: #ffffff">Cookies</a>
+</nav>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["publicado","cargando","error","no-disponible"],"default":"publicado"},"denuncia":{"editor":"enum","options":["cerrada","abierta","error-validacion","enviando","error-servidor","exito"],"default":"cerrada"},"$preview":{"width":1440,"height":3700}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { intent: 0, msg: null };
+  }
+  baseVals() {
+    var self = this;
+    var defs = [
+      { label: '¿Sigue disponible?', text: 'Hola, ¿la casa de Añelo (VM-2045) sigue disponible? Me interesa alquilarla.' },
+      { label: 'Quiero visitarla', text: 'Hola, quiero coordinar una visita a la casa de Añelo (VM-2045). ¿Qué días tienen disponibles?' },
+      { label: 'Alquiler para empresa', text: 'Hola, consulto por la casa de Añelo (VM-2045) para alojar personal de mi empresa. Necesitamos factura A.' },
+      { label: 'Otra consulta', text: '' }
+    ];
+    var cur = defs[this.state.intent] || defs[0];
+    var intents = defs.map(function (d, i) {
+      var sel = i === self.state.intent;
+      return {
+        label: d.label, sel: sel ? 'true' : 'false',
+        pick: function () { self.setState({ intent: i, msg: null }); },
+        style: 'min-height: 40px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid ' + (sel ? '#042f34' : '#b9cdd2') + '; background: ' + (sel ? '#042f34' : '#ffffff') + '; color: ' + (sel ? '#ffffff' : '#16232b') + ';'
+      };
+    });
+    return {
+      intents: intents,
+      msg: this.state.msg !== null ? this.state.msg : cur.text,
+      onMsg: function (e) { self.setState({ msg: e.target.value }); }
+    };
+  }
+  pubVals() {
+    var b = this.baseVals();
+    return Object.assign(b, this.uxVals(b));
+  }
+  uxVals(b) {
+    var self = this, st = this.state || {};
+    var mode = st.fmode || this.props.estado || 'publicado';
+    function retry() { self.setState({ fmode: 'cargando' }); setTimeout(function () { self.setState({ fmode: 'publicado' }); }, 900); }
+    var out = {
+      showMain: mode === 'publicado', isLoading: mode === 'cargando', isError: mode === 'error', isGone: mode === 'no-disponible',
+      retry: retry
+    };
+    
+    return out;
+  }
+  renderVals() {
+    var b = this.pubVals();
+    return Object.assign(b, this.repVals(b));
+  }
+  repVals(b) {
+    var self = this, st = this.state || {};
+    var MOT = ["Es falso o engañoso", "Pide dinero por adelantado", "Los datos de contacto no son reales", "Es ofensivo o discriminatorio", "Ya no está disponible", "Está en la categoría equivocada", "Otro motivo"];
+    var pr = this.props.denuncia || 'cerrada';
+    var r = st.rep;
+    if (!r) {
+      var filled = pr === 'enviando' || pr === 'error-servidor' || pr === 'exito';
+      r = { open: pr !== 'cerrada', step: pr === 'exito' ? 'ok' : (pr === 'enviando' ? 'sending' : 'form'),
+        motivo: filled ? MOT[1] : '', desc: filled ? 'Me pidieron una seña por transferencia antes de ver lo publicado.' : (pr === 'error-validacion' ? 'Raro' : ''),
+        email: pr === 'error-validacion' ? 'juan@' : '', tried: pr === 'error-validacion', srv: pr === 'error-servidor' };
+    }
+    function set(x) { self.setState({ rep: Object.assign({}, (self.state && self.state.rep) || r, x) }); }
+    var eM = !r.motivo, eD = String(r.desc || '').trim().length < 10, eE = !!r.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(r.email);
+    function send() {
+      if (eM || eD || eE) { set({ tried: true }); return; }
+      set({ step: 'sending', srv: false });
+      setTimeout(function () {
+        var cur = (self.state && self.state.rep) || r;
+        var fail = pr === 'error-servidor' && !cur.retried;
+        self.setState({ rep: Object.assign({}, cur, { step: fail ? 'form' : 'ok', srv: fail, retried: true }) });
+      }, 900);
+    }
+    return {
+      repOpen: !!r.open,
+      openRep: function (e) { if (e && e.preventDefault) e.preventDefault(); self.setState({ rep: { open: true, step: 'form', motivo: '', desc: '', email: '', tried: false, srv: false } }); },
+      closeRep: function () { set({ open: false }); },
+      isRepForm: r.step !== 'ok', isRepOk: r.step === 'ok', repBusy: r.step === 'sending' ? 'true' : 'false',
+      repBtn: r.step === 'sending' ? 'Enviando…' : 'Enviar denuncia',
+      repMotivos: MOT.map(function (m) { return { label: m, checked: r.motivo === m, pick: function () { set({ motivo: m }); } }; }),
+      repDesc: r.desc || '', onRepDesc: function (e) { set({ desc: e.target.value }); },
+      repEmail: r.email || '', onRepEmail: function (e) { set({ email: e.target.value }); },
+      repCount: String(r.desc || '').length + ' / 1000',
+      eMot: r.tried && eM, eDesc: r.tried && eD, eMail: r.tried && eE,
+      aMot: r.tried && eM ? 'true' : 'false', aDesc: r.tried && eD ? 'true' : 'false', aMail: r.tried && eE ? 'true' : 'false',
+      repBad: r.tried && (eM || eD || eE), repSrv: !!r.srv && r.step === 'form',
+      sendRep: send
+    };
+  }
+}
+</script>
+</body>
+</html>
