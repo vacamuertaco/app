@@ -3,9 +3,12 @@
 Prototipos hechos en Claude Design. Son **la fuente de verdad visual y de contenido: la implementación tiene que ser pixel perfect** respecto de estos archivos, en escritorio (1440 px) y en celular (390 px). No se inventa ni se «mejora» ningún diseño: si algo falta o parece un error, se pregunta antes de decidir. El HTML de los prototipos no se copia tal cual (usan un runtime propio): se reimplementa en React con los componentes de `packages/ui`, reproduciendo exactamente los valores de los archivos.
 
 - Lienzo completo (todas las pantallas, escritorio 1440 y celular 390): https://claude.ai/artifact/L4fz1hzfymubYM6sB2FGGy
-- Esta carpeta guarda solo las pantallas del ticket en curso, para que el desarrollo no dependa de acceder al lienzo. Se suman carpetas por tema a medida que se implementan (`cuenta/`, luego sitio público, panel, BackOffice).
-- Cada archivo `.dc.html` es un componente con estados (propiedad `estado`/`modo` en `data-props`). Abrirlo como texto: ahí están los textos exactos, los campos, las validaciones visibles y los estados.
-- Los envoltorios `Mobile*` (390 px) no se guardan: la versión celular es el mismo componente responsive.
+- `vacamuerta-diseno/` es el export completo de Claude Design del 05/12/2026 (133 pantallas, tokens, inventario, rutas, reglas de negocio, componentes). **Empezá por `vacamuerta-diseno/CLAUDE.md` y `vacamuerta-diseno/docs/`.** Tokens listos para usar en `vacamuerta-diseno/tokens/`.
+- Cada archivo `.dc.html` es un componente con estados (propiedad `estado`/`modo` en `data-props`). Abrirlo como texto: ahí están los textos exactos, los campos, las validaciones visibles y los estados. Sintaxis en `vacamuerta-diseno/docs/FORMATO-DC.md`.
+- Los envoltorios `Mobile*` (390 px) solo envuelven al componente de escritorio; el responsive está en las reglas `@container` del componente.
+- El export no incluye el runtime del prototipo: no se puede abrir en un navegador. La referencia son los valores de los archivos y los tokens.
+- **Rutas:** `vacamuerta-diseno/docs/RUTAS.md` es solo una sugerencia. Mandan el PRD y las decisiones del fundador (por ejemplo `/cuenta/…` y la URL de ficha `{slug}-{id}` de DA-37).
+- Decisiones del diseño aún abiertas: `vacamuerta-diseno/docs/PENDIENTES.md` (no implementar la parte afectada sin confirmar).
 
 ## Pixel perfect: qué significa
 - Cada valor sale del archivo: tamaños, márgenes y espaciados en px, colores hexadecimales, familias, pesos, tamaños, interlineado y espaciado de letras de cada texto, radios, bordes, sombras, anchos máximos, alturas de campos y botones, íconos.
