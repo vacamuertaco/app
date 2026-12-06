@@ -1,0 +1,1444 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Acceso.dc.html": {
+      "expand": "fill",
+      "guides": [
+        {
+          "count": 12,
+          "gutter": 20,
+          "hidden": true,
+          "kind": "columns",
+          "margin": 110
+        }
+      ],
+      "h": 1080,
+      "is_interactive": true,
+      "title": "Ingresar · Desktop 1440",
+      "w": 1440,
+      "x": 13680,
+      "y": 0
+    },
+    "Activacion.dc.html": {
+      "expand": "fill",
+      "guides": [
+        {
+          "count": 12,
+          "gutter": 20,
+          "hidden": true,
+          "kind": "columns",
+          "margin": 110
+        }
+      ],
+      "h": 1040,
+      "is_interactive": true,
+      "title": "Activar cuenta · Desktop 1440",
+      "w": 1440,
+      "x": 16720,
+      "y": 0
+    },
+    "Ajustes.dc.html": {
+      "expand": "fill",
+      "h": 1900,
+      "is_interactive": true,
+      "title": "Ajustes de la cuenta · Desktop 1440",
+      "w": 1440,
+      "x": 60900,
+      "y": 0
+    },
+    "AvisoPublicado.dc.html": {
+      "expand": "fill",
+      "h": 1300,
+      "is_interactive": true,
+      "title": "Aviso publicado · Desktop 1440",
+      "w": 1440,
+      "x": 73640,
+      "y": 0
+    },
+    "AyudaYConsultas.dc.html": {
+      "expand": "fill",
+      "h": 1600,
+      "is_interactive": true,
+      "title": "Ayuda y consultas · Desktop 1440",
+      "w": 1440,
+      "x": 69080,
+      "y": 0
+    },
+    "BOAnunciantes.dc.html": {
+      "expand": "fill",
+      "h": 1100,
+      "is_interactive": true,
+      "title": "BO-06 · Anunciantes · Desktop 1440",
+      "w": 1440,
+      "x": 90400,
+      "y": 0
+    },
+    "BOConfiguracion.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "title": "BO-12 · Configuración · Desktop 1440",
+      "w": 1440,
+      "x": 99520,
+      "y": 0
+    },
+    "BOContacto.dc.html": {
+      "expand": "fill",
+      "h": 1100,
+      "is_interactive": true,
+      "title": "BO-08 · Bandeja de contacto (C-xxxxx) · Desktop 1440",
+      "w": 1440,
+      "x": 93440,
+      "y": 0
+    },
+    "BOContactos.dc.html": {
+      "expand": "fill",
+      "h": 1100,
+      "is_interactive": true,
+      "title": "BO-05 · Contactos · Desktop 1440",
+      "w": 1440,
+      "x": 88880,
+      "y": 0
+    },
+    "BOLogin.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "BO-01 · Ingresar · Desktop 1440",
+      "w": 1440,
+      "x": 82800,
+      "y": 0
+    },
+    "BONotaEditor.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "BO-10 · Editor de notas · Desktop 1440",
+      "w": 1440,
+      "x": 96480,
+      "y": 0
+    },
+    "BONotas.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "title": "BO-09 · Notas · Desktop 1440",
+      "w": 1440,
+      "x": 94960,
+      "y": 0
+    },
+    "BOPagos.dc.html": {
+      "expand": "fill",
+      "h": 1100,
+      "is_interactive": true,
+      "title": "BO-07 · Pagos recibidos · Desktop 1440",
+      "w": 1440,
+      "x": 91920,
+      "y": 0
+    },
+    "BOPanel.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "title": "BO-02 · Panel con período · Desktop 1440",
+      "w": 1440,
+      "x": 84320,
+      "y": 0
+    },
+    "BOPublicaciones.dc.html": {
+      "expand": "fill",
+      "h": 1300,
+      "is_interactive": true,
+      "title": "BO-03 · Publicaciones · Desktop 1440",
+      "w": 1440,
+      "x": 85840,
+      "y": 0
+    },
+    "BOReportes.dc.html": {
+      "expand": "fill",
+      "h": 1100,
+      "is_interactive": true,
+      "title": "BO-04 · Bandeja de reportes (R-xxxx) · Desktop 1440",
+      "w": 1440,
+      "x": 87360,
+      "y": 0
+    },
+    "BORubros.dc.html": {
+      "expand": "fill",
+      "h": 1300,
+      "is_interactive": true,
+      "title": "BO-11 · Rubros y subrubros · Desktop 1440",
+      "w": 1440,
+      "x": 98000,
+      "y": 0
+    },
+    "BOUsuarios.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "BO-13 · Usuarios BO · Desktop 1440",
+      "w": 1440,
+      "x": 101040,
+      "y": 0
+    },
+    "ComoFunciona.dc.html": {
+      "expand": "fill",
+      "h": 2300,
+      "is_interactive": true,
+      "title": "Cómo funciona y planes · Desktop 1440",
+      "w": 1440,
+      "x": 37280,
+      "y": 0
+    },
+    "Contacto.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Contacto · Desktop 1440",
+      "w": 1440,
+      "x": 38800,
+      "y": 0
+    },
+    "Cookies.dc.html": {
+      "expand": "fill",
+      "h": 1400,
+      "is_interactive": true,
+      "title": "Cookies · Borrador · Desktop 1440",
+      "w": 1440,
+      "x": 50960,
+      "y": 0
+    },
+    "CrearCuenta.dc.html": {
+      "expand": "fill",
+      "guides": [
+        {
+          "count": 12,
+          "gutter": 20,
+          "hidden": true,
+          "kind": "columns",
+          "margin": 110
+        }
+      ],
+      "h": 1280,
+      "is_interactive": true,
+      "title": "Crear cuenta · Desktop 1440",
+      "w": 1440,
+      "x": 15200,
+      "y": 0
+    },
+    "CuentaActivada.dc.html": {
+      "expand": "fill",
+      "h": 1040,
+      "is_interactive": true,
+      "title": "Cuenta activada · Desktop 1440",
+      "w": 1440,
+      "x": 22080,
+      "y": 0
+    },
+    "EmailActivacion.dc.html": {
+      "h": 1230,
+      "title": "Email de activación",
+      "w": 720,
+      "x": 21280,
+      "y": 0
+    },
+    "EmailAvisoPausadoReportes.dc.html": {
+      "h": 1140,
+      "is_interactive": true,
+      "title": "Email · Aviso pausado por reportes",
+      "w": 680,
+      "x": 107560,
+      "y": 0
+    },
+    "EmailAvisoPublicado.dc.html": {
+      "h": 1000,
+      "is_interactive": true,
+      "title": "Email · Aviso publicado",
+      "w": 680,
+      "x": 103760,
+      "y": 0
+    },
+    "EmailConsultaRespondida.dc.html": {
+      "h": 980,
+      "is_interactive": true,
+      "title": "Email · Consulta respondida",
+      "w": 680,
+      "x": 108320,
+      "y": 0
+    },
+    "EmailDestaquePorVencer.dc.html": {
+      "h": 1060,
+      "is_interactive": true,
+      "title": "Email · Destaque por vencer (3 días antes)",
+      "w": 680,
+      "x": 104520,
+      "y": 0
+    },
+    "EmailDestaqueVencido.dc.html": {
+      "h": 1000,
+      "is_interactive": true,
+      "title": "Email · Destaque vencido",
+      "w": 680,
+      "x": 105280,
+      "y": 0
+    },
+    "EmailNuevoInteresado.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "title": "Email · Nuevo interesado",
+      "w": 680,
+      "x": 103000,
+      "y": 0
+    },
+    "EmailPagoAprobado.dc.html": {
+      "h": 1140,
+      "is_interactive": true,
+      "title": "Email · Pago aprobado",
+      "w": 680,
+      "x": 106040,
+      "y": 0
+    },
+    "EmailPagoRechazado.dc.html": {
+      "h": 1100,
+      "is_interactive": true,
+      "title": "Email · Pago rechazado",
+      "w": 680,
+      "x": 106800,
+      "y": 0
+    },
+    "EmailRecuperarContrasena.dc.html": {
+      "h": 980,
+      "title": "Email · Recuperar contraseña",
+      "w": 680,
+      "x": 58620,
+      "y": 0
+    },
+    "Empleos.dc.html": {
+      "expand": "fill",
+      "guides": [
+        {
+          "count": 12,
+          "gutter": 20,
+          "hidden": true,
+          "kind": "columns",
+          "margin": 110
+        }
+      ],
+      "h": 3350,
+      "is_interactive": true,
+      "title": "Empleos · Resultados · Desktop 1440",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "Error.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Componente de error (tipo: 404 / 500 / mantenimiento / sesión expirada)",
+      "w": 1440,
+      "x": 75160,
+      "y": 1100
+    },
+    "Error404.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Error 404 · Desktop 1440",
+      "w": 1440,
+      "x": 75160,
+      "y": 0
+    },
+    "Error500.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Error 500 · Desktop 1440",
+      "w": 1440,
+      "x": 76680,
+      "y": 0
+    },
+    "FichaEmpleo.dc.html": {
+      "expand": "fill",
+      "guides": [
+        {
+          "count": 12,
+          "gutter": 20,
+          "hidden": true,
+          "kind": "columns",
+          "margin": 110
+        }
+      ],
+      "h": 3050,
+      "is_interactive": true,
+      "title": "Ficha de empleo · Premium · Desktop 1440",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "FichaInmueble.dc.html": {
+      "expand": "fill",
+      "guides": [
+        {
+          "count": 12,
+          "gutter": 20,
+          "hidden": true,
+          "kind": "columns",
+          "margin": 110
+        }
+      ],
+      "h": 3700,
+      "is_interactive": true,
+      "title": "Ficha de inmueble · Desktop 1440",
+      "w": 1440,
+      "x": 6080,
+      "y": 0
+    },
+    "FichaNota.dc.html": {
+      "expand": "fill",
+      "h": 2600,
+      "is_interactive": true,
+      "title": "Ficha de nota · Desktop 1440",
+      "w": 1440,
+      "x": 54000,
+      "y": 0
+    },
+    "FichaProveedor.dc.html": {
+      "expand": "fill",
+      "guides": [
+        {
+          "count": 12,
+          "gutter": 20,
+          "hidden": true,
+          "kind": "columns",
+          "margin": 110
+        }
+      ],
+      "h": 3100,
+      "is_interactive": true,
+      "title": "Ficha de servicio · Desktop 1440",
+      "w": 1440,
+      "x": 12160,
+      "y": 0
+    },
+    "FichaVehiculo.dc.html": {
+      "expand": "fill",
+      "guides": [
+        {
+          "count": 12,
+          "gutter": 20,
+          "hidden": true,
+          "kind": "columns",
+          "margin": 110
+        }
+      ],
+      "h": 3800,
+      "is_interactive": true,
+      "title": "Ficha de vehículo · Desktop 1440",
+      "w": 1440,
+      "x": 9120,
+      "y": 0
+    },
+    "ImportarAvisos.dc.html": {
+      "expand": "fill",
+      "h": 1300,
+      "is_interactive": true,
+      "title": "Importar avisos · Fase posterior · Desktop 1440",
+      "w": 1440,
+      "x": 72120,
+      "y": 0
+    },
+    "Inmuebles.dc.html": {
+      "expand": "fill",
+      "guides": [
+        {
+          "count": 12,
+          "gutter": 20,
+          "hidden": true,
+          "kind": "columns",
+          "margin": 110
+        }
+      ],
+      "h": 3650,
+      "is_interactive": true,
+      "title": "Inmuebles · Resultados · Desktop 1440",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    },
+    "Interesados.dc.html": {
+      "expand": "fill",
+      "h": 1700,
+      "is_interactive": true,
+      "title": "Interesados · Desktop 1440",
+      "w": 1440,
+      "x": 64520,
+      "y": 0
+    },
+    "Legal.dc.html": {
+      "expand": "fill",
+      "h": 2200,
+      "is_interactive": true,
+      "title": "Componente · Legales (lo usan Términos, Privacidad, Reglas y Cookies)",
+      "w": 1440,
+      "x": 55520,
+      "y": 0
+    },
+    "LinkActivacionVencido.dc.html": {
+      "expand": "fill",
+      "h": 1040,
+      "is_interactive": true,
+      "title": "Link de activación vencido · Desktop 1440",
+      "w": 1440,
+      "x": 59380,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "guides": [
+        {
+          "count": 12,
+          "gutter": 20,
+          "hidden": true,
+          "kind": "columns",
+          "margin": 110
+        }
+      ],
+      "h": 5900,
+      "is_interactive": true,
+      "title": "Home · Desktop 1440",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Mantenimiento.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Mantenimiento · Desktop 1440",
+      "w": 1440,
+      "x": 78200,
+      "y": 0
+    },
+    "MiEmpresa.dc.html": {
+      "expand": "fill",
+      "h": 2640,
+      "is_interactive": true,
+      "title": "Mi empresa · Desktop 1440",
+      "w": 1440,
+      "x": 32720,
+      "y": 0
+    },
+    "MisAvisos.dc.html": {
+      "expand": "fill",
+      "h": 2600,
+      "is_interactive": true,
+      "title": "Mis avisos · Desktop 1440",
+      "w": 1440,
+      "x": 63000,
+      "y": 0
+    },
+    "MobileAcceso.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Ingresar · Celular 390",
+      "w": 390,
+      "x": 13680,
+      "y": 6400
+    },
+    "MobileActivacion.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Activar cuenta · Celular 390",
+      "w": 390,
+      "x": 16720,
+      "y": 6400
+    },
+    "MobileAjustes.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Ajustes · Celular 390",
+      "w": 390,
+      "x": 60900,
+      "y": 6400
+    },
+    "MobileAvisoPublicado.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Aviso publicado · Celular 390",
+      "w": 390,
+      "x": 73640,
+      "y": 6400
+    },
+    "MobileAyudaYConsultas.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Ayuda y consultas · Celular 390",
+      "w": 390,
+      "x": 69080,
+      "y": 6400
+    },
+    "MobileBOAnunciantes.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "BO-06 · Anunciantes · Celular 390",
+      "w": 390,
+      "x": 90400,
+      "y": 6400
+    },
+    "MobileBOConfiguracion.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "BO-12 · Configuración · Celular 390",
+      "w": 390,
+      "x": 99520,
+      "y": 6400
+    },
+    "MobileBOContacto.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "BO-08 · Bandeja de contacto · Celular 390",
+      "w": 390,
+      "x": 93440,
+      "y": 6400
+    },
+    "MobileBOContactos.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "BO-05 · Contactos · Celular 390",
+      "w": 390,
+      "x": 88880,
+      "y": 6400
+    },
+    "MobileBOLogin.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "BO-01 · Ingresar · Celular 390",
+      "w": 390,
+      "x": 82800,
+      "y": 6400
+    },
+    "MobileBONotaEditor.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "BO-10 · Editor de notas · Celular 390",
+      "w": 390,
+      "x": 96480,
+      "y": 6400
+    },
+    "MobileBONotas.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "BO-09 · Notas · Celular 390",
+      "w": 390,
+      "x": 94960,
+      "y": 6400
+    },
+    "MobileBOPagos.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "BO-07 · Pagos recibidos · Celular 390",
+      "w": 390,
+      "x": 91920,
+      "y": 6400
+    },
+    "MobileBOPanel.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "BO-02 · Panel con período · Celular 390",
+      "w": 390,
+      "x": 84320,
+      "y": 6400
+    },
+    "MobileBOPublicaciones.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "BO-03 · Publicaciones · Celular 390",
+      "w": 390,
+      "x": 85840,
+      "y": 6400
+    },
+    "MobileBOReportes.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "BO-04 · Bandeja de reportes · Celular 390",
+      "w": 390,
+      "x": 87360,
+      "y": 6400
+    },
+    "MobileBORubros.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "BO-11 · Rubros y subrubros · Celular 390",
+      "w": 390,
+      "x": 98000,
+      "y": 6400
+    },
+    "MobileBOUsuarios.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "BO-13 · Usuarios BO · Celular 390",
+      "w": 390,
+      "x": 101040,
+      "y": 6400
+    },
+    "MobileComoFunciona.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Cómo funciona · Celular 390",
+      "w": 390,
+      "x": 37280,
+      "y": 6400
+    },
+    "MobileContacto.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Contacto · Celular 390",
+      "w": 390,
+      "x": 38800,
+      "y": 6400
+    },
+    "MobileCrearCuenta.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Crear cuenta · Celular 390",
+      "w": 390,
+      "x": 15200,
+      "y": 6400
+    },
+    "MobileEmpleos.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Empleos · Celular 390",
+      "w": 390,
+      "x": 1520,
+      "y": 6400
+    },
+    "MobileError404.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Error 404 · Celular 390",
+      "w": 390,
+      "x": 75160,
+      "y": 6400
+    },
+    "MobileError500.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Error 500 · Celular 390",
+      "w": 390,
+      "x": 76680,
+      "y": 6400
+    },
+    "MobileFichaEmpleo.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Ficha de empleo · Celular 390",
+      "w": 390,
+      "x": 3040,
+      "y": 6400
+    },
+    "MobileFichaInmueble.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Ficha de inmueble · Celular 390",
+      "w": 390,
+      "x": 6080,
+      "y": 6400
+    },
+    "MobileFichaNota.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Ficha de nota · Celular 390",
+      "w": 390,
+      "x": 54000,
+      "y": 6400
+    },
+    "MobileFichaProveedor.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Ficha de servicio · Celular 390",
+      "w": 390,
+      "x": 12160,
+      "y": 6400
+    },
+    "MobileFichaVehiculo.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Ficha de vehículo · Celular 390",
+      "w": 390,
+      "x": 9120,
+      "y": 6400
+    },
+    "MobileImportarAvisos.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Importar avisos · Celular 390",
+      "w": 390,
+      "x": 72120,
+      "y": 6400
+    },
+    "MobileInmuebles.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Inmuebles · Celular 390",
+      "w": 390,
+      "x": 4560,
+      "y": 6400
+    },
+    "MobileInteresados.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Interesados · Celular 390",
+      "w": 390,
+      "x": 64520,
+      "y": 6400
+    },
+    "MobileLegal.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Legales · Celular 390",
+      "w": 390,
+      "x": 46400,
+      "y": 6400
+    },
+    "MobileLinkActivacionVencido.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Link de activación vencido · Celular 390",
+      "w": 390,
+      "x": 59380,
+      "y": 6400
+    },
+    "MobileMain.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Home · Celular 390",
+      "w": 390,
+      "x": 0,
+      "y": 6400
+    },
+    "MobileMantenimiento.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Mantenimiento · Celular 390",
+      "w": 390,
+      "x": 78200,
+      "y": 6400
+    },
+    "MobileMiEmpresa.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Mi empresa · Celular 390",
+      "w": 390,
+      "x": 32720,
+      "y": 6400
+    },
+    "MobileMisAvisos.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Mis avisos · Celular 390",
+      "w": 390,
+      "x": 63000,
+      "y": 6400
+    },
+    "MobileNotas.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Notas · Celular 390",
+      "w": 390,
+      "x": 52480,
+      "y": 6400
+    },
+    "MobileNotificaciones.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Notificaciones · Celular 390",
+      "w": 390,
+      "x": 70600,
+      "y": 6400
+    },
+    "MobilePagoResultado.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Resultado del pago · Celular 390",
+      "w": 390,
+      "x": 67560,
+      "y": 6400
+    },
+    "MobilePagos.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Pagos · Celular 390",
+      "w": 390,
+      "x": 66040,
+      "y": 6400
+    },
+    "MobilePanel.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Panel de control · Celular 390",
+      "w": 390,
+      "x": 18240,
+      "y": 6400
+    },
+    "MobilePerfilPublico.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Perfil público · Celular 390",
+      "w": 390,
+      "x": 34240,
+      "y": 6400
+    },
+    "MobilePreguntasFrecuentes.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Preguntas frecuentes · Celular 390",
+      "w": 390,
+      "x": 41840,
+      "y": 6400
+    },
+    "MobileProveedores.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Servicios · Celular 390",
+      "w": 390,
+      "x": 10640,
+      "y": 6400
+    },
+    "MobilePublicar.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Publicar · Celular 390",
+      "w": 390,
+      "x": 19760,
+      "y": 6400
+    },
+    "MobilePublicarEmpleo.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Cargar empleo · Celular 390",
+      "w": 390,
+      "x": 23600,
+      "y": 6400
+    },
+    "MobilePublicarInmueble.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Cargar inmueble · Celular 390",
+      "w": 390,
+      "x": 28160,
+      "y": 6400
+    },
+    "MobilePublicarRevisar.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Revisar y publicar · Celular 390",
+      "w": 390,
+      "x": 26640,
+      "y": 6400
+    },
+    "MobilePublicarServicio.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Publicar servicio · Celular 390",
+      "w": 390,
+      "x": 31200,
+      "y": 6400
+    },
+    "MobilePublicarTipo.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Tipo de aviso · Celular 390",
+      "w": 390,
+      "x": 25120,
+      "y": 6400
+    },
+    "MobilePublicarVehiculo.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Cargar vehículo · Celular 390",
+      "w": 390,
+      "x": 29680,
+      "y": 6400
+    },
+    "MobileRecuperarContrasena.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Recuperar contraseña · Celular 390",
+      "w": 390,
+      "x": 57100,
+      "y": 6400
+    },
+    "MobileReportarAviso.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Reportar un aviso · Celular 390",
+      "w": 390,
+      "x": 44880,
+      "y": 6400
+    },
+    "MobileSesionExpirada.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Sesión expirada · Celular 390",
+      "w": 390,
+      "x": 79720,
+      "y": 6400
+    },
+    "MobileSobreNosotros.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Sobre vacamuerta.co · Celular 390",
+      "w": 390,
+      "x": 40320,
+      "y": 6400
+    },
+    "MobileVehiculos.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Vehículos · Celular 390",
+      "w": 390,
+      "x": 7600,
+      "y": 6400
+    },
+    "Notas.dc.html": {
+      "expand": "fill",
+      "h": 2300,
+      "is_interactive": true,
+      "title": "Notas · Listado · Desktop 1440",
+      "w": 1440,
+      "x": 52480,
+      "y": 0
+    },
+    "Notificaciones.dc.html": {
+      "expand": "fill",
+      "h": 1400,
+      "is_interactive": true,
+      "title": "Notificaciones · Desktop 1440",
+      "w": 1440,
+      "x": 70600,
+      "y": 0
+    },
+    "PagoResultado.dc.html": {
+      "expand": "fill",
+      "h": 1200,
+      "is_interactive": true,
+      "title": "Resultado del pago (Mercado Pago) · Desktop 1440",
+      "w": 1440,
+      "x": 67560,
+      "y": 0
+    },
+    "Pagos.dc.html": {
+      "expand": "fill",
+      "h": 1400,
+      "is_interactive": true,
+      "title": "Pagos · Desktop 1440",
+      "w": 1440,
+      "x": 66040,
+      "y": 0
+    },
+    "Panel.dc.html": {
+      "expand": "fill",
+      "h": 1700,
+      "is_interactive": true,
+      "title": "Panel de control · Desktop 1440",
+      "w": 1440,
+      "x": 18240,
+      "y": 0
+    },
+    "PerfilPublico.dc.html": {
+      "expand": "fill",
+      "h": 3800,
+      "is_interactive": true,
+      "title": "Perfil público de empresa · Desktop 1440",
+      "w": 1440,
+      "x": 34240,
+      "y": 0
+    },
+    "PreguntasFrecuentes.dc.html": {
+      "expand": "fill",
+      "h": 4600,
+      "is_interactive": true,
+      "title": "Preguntas frecuentes · Desktop 1440",
+      "w": 1440,
+      "x": 41840,
+      "y": 0
+    },
+    "Privacidad.dc.html": {
+      "expand": "fill",
+      "h": 2100,
+      "is_interactive": true,
+      "title": "Privacidad · Borrador · Desktop 1440",
+      "w": 1440,
+      "x": 47920,
+      "y": 0
+    },
+    "PrototipoPremium.dc.html": {
+      "expand": "fill",
+      "h": 2240,
+      "is_interactive": true,
+      "title": "Prototipo · Tarjeta Premium (3 variantes)",
+      "w": 1440,
+      "x": 35760,
+      "y": 0
+    },
+    "Proveedores.dc.html": {
+      "expand": "fill",
+      "guides": [
+        {
+          "count": 12,
+          "gutter": 20,
+          "hidden": true,
+          "kind": "columns",
+          "margin": 110
+        }
+      ],
+      "h": 3750,
+      "is_interactive": true,
+      "title": "Servicios · Resultados · Desktop 1440",
+      "w": 1440,
+      "x": 10640,
+      "y": 0
+    },
+    "Publicar.dc.html": {
+      "expand": "fill",
+      "h": 1340,
+      "is_interactive": true,
+      "title": "Publicar · Elegir categoría · Desktop 1440",
+      "w": 1440,
+      "x": 19760,
+      "y": 0
+    },
+    "PublicarEmpleo.dc.html": {
+      "expand": "fill",
+      "h": 2960,
+      "is_interactive": true,
+      "title": "Publicar · Cargar empleo · Desktop 1440",
+      "w": 1440,
+      "x": 23600,
+      "y": 0
+    },
+    "PublicarInmueble.dc.html": {
+      "expand": "fill",
+      "h": 3560,
+      "is_interactive": true,
+      "title": "Publicar · Cargar inmueble · Desktop 1440",
+      "w": 1440,
+      "x": 28160,
+      "y": 0
+    },
+    "PublicarRevisar.dc.html": {
+      "expand": "fill",
+      "h": 2100,
+      "is_interactive": true,
+      "title": "Publicar · Revisar y publicar · Desktop 1440",
+      "w": 1440,
+      "x": 26640,
+      "y": 0
+    },
+    "PublicarServicio.dc.html": {
+      "expand": "fill",
+      "h": 3060,
+      "is_interactive": true,
+      "title": "Publicar · Servicio · Desktop 1440",
+      "w": 1440,
+      "x": 31200,
+      "y": 0
+    },
+    "PublicarTipo.dc.html": {
+      "expand": "fill",
+      "h": 1560,
+      "is_interactive": true,
+      "title": "Publicar · Tipo de aviso · Desktop 1440",
+      "w": 1440,
+      "x": 25120,
+      "y": 0
+    },
+    "PublicarVehiculo.dc.html": {
+      "expand": "fill",
+      "h": 3660,
+      "is_interactive": true,
+      "title": "Publicar · Cargar vehículo · Desktop 1440",
+      "w": 1440,
+      "x": 29680,
+      "y": 0
+    },
+    "RecuperarContrasena.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "title": "Recuperar contraseña · Desktop 1440",
+      "w": 1440,
+      "x": 57100,
+      "y": 0
+    },
+    "ReglasPublicacion.dc.html": {
+      "expand": "fill",
+      "h": 2000,
+      "is_interactive": true,
+      "title": "Reglas de publicación · Borrador · Desktop 1440",
+      "w": 1440,
+      "x": 49440,
+      "y": 0
+    },
+    "ReportarAviso.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Reportar un aviso · Desktop 1440",
+      "w": 1440,
+      "x": 44880,
+      "y": 0
+    },
+    "SesionExpirada.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Sesión expirada · Desktop 1440",
+      "w": 1440,
+      "x": 79720,
+      "y": 0
+    },
+    "SobreNosotros.dc.html": {
+      "expand": "fill",
+      "h": 1700,
+      "is_interactive": true,
+      "title": "Sobre vacamuerta.co · Desktop 1440",
+      "w": 1440,
+      "x": 40320,
+      "y": 0
+    },
+    "Terminos.dc.html": {
+      "expand": "fill",
+      "h": 2200,
+      "is_interactive": true,
+      "title": "Términos · Borrador · Desktop 1440",
+      "w": 1440,
+      "x": 46400,
+      "y": 0
+    },
+    "Vehiculos.dc.html": {
+      "expand": "fill",
+      "guides": [
+        {
+          "count": 12,
+          "gutter": 20,
+          "hidden": true,
+          "kind": "columns",
+          "margin": 110
+        }
+      ],
+      "h": 3450,
+      "is_interactive": true,
+      "title": "Vehículos · Resultados · Desktop 1440",
+      "w": 1440,
+      "x": 7600,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-20T12:30:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "mobile-row",
+    "nuevas",
+    "bloque1",
+    "bloque2",
+    "bloque3",
+    "bloque4"
+  ],
+  "notes": {
+    "bloque1": {
+      "kind": "title1",
+      "maxW": 5320,
+      "text": "Bloque 1 · Cuenta",
+      "w": 240,
+      "x": 57100,
+      "y": -300
+    },
+    "bloque2": {
+      "kind": "title1",
+      "maxW": 8000,
+      "text": "Bloque 2 · Panel del anunciante",
+      "w": 240,
+      "x": 63060,
+      "y": -300
+    },
+    "bloque3": {
+      "kind": "title1",
+      "maxW": 8000,
+      "text": "Bloque 3 · BackOffice (SuperAdmin)",
+      "w": 240,
+      "x": 82860,
+      "y": -300
+    },
+    "bloque4": {
+      "kind": "title1",
+      "maxW": 6000,
+      "text": "Bloque 4 · Emails transaccionales (600 px, desde no-responder@vacamuerta.co)",
+      "w": 240,
+      "x": 103000,
+      "y": -300
+    },
+    "mobile-row": {
+      "kind": "title1",
+      "maxW": 8000,
+      "text": "Vista celular · 390 px (scrolleá dentro de cada pantalla)",
+      "w": 240,
+      "x": 0,
+      "y": 6150
+    },
+    "nuevas": {
+      "kind": "title1",
+      "maxW": 8000,
+      "text": "Páginas institucionales, legales y notas",
+      "w": 240,
+      "x": 37280,
+      "y": -300
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Empleos.dc.html",
+    "FichaEmpleo.dc.html",
+    "Inmuebles.dc.html",
+    "FichaInmueble.dc.html",
+    "Vehiculos.dc.html",
+    "FichaVehiculo.dc.html",
+    "Proveedores.dc.html",
+    "FichaProveedor.dc.html",
+    "PerfilPublico.dc.html",
+    "Acceso.dc.html",
+    "CrearCuenta.dc.html",
+    "Activacion.dc.html",
+    "EmailActivacion.dc.html",
+    "CuentaActivada.dc.html",
+    "Panel.dc.html",
+    "Publicar.dc.html",
+    "PublicarEmpleo.dc.html",
+    "PublicarTipo.dc.html",
+    "PublicarRevisar.dc.html",
+    "PublicarInmueble.dc.html",
+    "PublicarVehiculo.dc.html",
+    "PublicarServicio.dc.html",
+    "MiEmpresa.dc.html",
+    "MobileMain.dc.html",
+    "MobileEmpleos.dc.html",
+    "MobileFichaEmpleo.dc.html",
+    "MobileInmuebles.dc.html",
+    "MobileFichaInmueble.dc.html",
+    "MobileVehiculos.dc.html",
+    "MobileFichaVehiculo.dc.html",
+    "MobileProveedores.dc.html",
+    "MobileFichaProveedor.dc.html",
+    "MobileAcceso.dc.html",
+    "MobileCrearCuenta.dc.html",
+    "MobileActivacion.dc.html",
+    "MobilePanel.dc.html",
+    "MobilePublicar.dc.html",
+    "MobilePublicarEmpleo.dc.html",
+    "MobilePublicarTipo.dc.html",
+    "MobilePublicarRevisar.dc.html",
+    "MobilePublicarInmueble.dc.html",
+    "MobilePublicarVehiculo.dc.html",
+    "MobilePublicarServicio.dc.html",
+    "MobileMiEmpresa.dc.html",
+    "MobilePerfilPublico.dc.html",
+    "PrototipoPremium.dc.html",
+    "ComoFunciona.dc.html",
+    "Contacto.dc.html",
+    "SobreNosotros.dc.html",
+    "PreguntasFrecuentes.dc.html",
+    "ReportarAviso.dc.html",
+    "Terminos.dc.html",
+    "Privacidad.dc.html",
+    "ReglasPublicacion.dc.html",
+    "Cookies.dc.html",
+    "Notas.dc.html",
+    "FichaNota.dc.html",
+    "Legal.dc.html",
+    "MobileComoFunciona.dc.html",
+    "MobileContacto.dc.html",
+    "MobileSobreNosotros.dc.html",
+    "MobilePreguntasFrecuentes.dc.html",
+    "MobileReportarAviso.dc.html",
+    "MobileLegal.dc.html",
+    "MobileNotas.dc.html",
+    "MobileFichaNota.dc.html",
+    "RecuperarContrasena.dc.html",
+    "EmailRecuperarContrasena.dc.html",
+    "LinkActivacionVencido.dc.html",
+    "Ajustes.dc.html",
+    "MobileRecuperarContrasena.dc.html",
+    "MobileLinkActivacionVencido.dc.html",
+    "MobileAjustes.dc.html",
+    "MisAvisos.dc.html",
+    "Interesados.dc.html",
+    "Pagos.dc.html",
+    "PagoResultado.dc.html",
+    "AyudaYConsultas.dc.html",
+    "Notificaciones.dc.html",
+    "ImportarAvisos.dc.html",
+    "AvisoPublicado.dc.html",
+    "Error404.dc.html",
+    "Error500.dc.html",
+    "Mantenimiento.dc.html",
+    "SesionExpirada.dc.html",
+    "MobileMisAvisos.dc.html",
+    "MobileInteresados.dc.html",
+    "MobilePagos.dc.html",
+    "MobilePagoResultado.dc.html",
+    "MobileAyudaYConsultas.dc.html",
+    "MobileNotificaciones.dc.html",
+    "MobileImportarAvisos.dc.html",
+    "MobileAvisoPublicado.dc.html",
+    "MobileError404.dc.html",
+    "MobileError500.dc.html",
+    "MobileMantenimiento.dc.html",
+    "MobileSesionExpirada.dc.html",
+    "Error.dc.html",
+    "BOLogin.dc.html",
+    "BOPanel.dc.html",
+    "BOPublicaciones.dc.html",
+    "BOReportes.dc.html",
+    "BOContactos.dc.html",
+    "BOAnunciantes.dc.html",
+    "BOPagos.dc.html",
+    "BOContacto.dc.html",
+    "BONotas.dc.html",
+    "BONotaEditor.dc.html",
+    "BORubros.dc.html",
+    "BOConfiguracion.dc.html",
+    "BOUsuarios.dc.html",
+    "MobileBOLogin.dc.html",
+    "MobileBOPanel.dc.html",
+    "MobileBOPublicaciones.dc.html",
+    "MobileBOReportes.dc.html",
+    "MobileBOContactos.dc.html",
+    "MobileBOAnunciantes.dc.html",
+    "MobileBOPagos.dc.html",
+    "MobileBOContacto.dc.html",
+    "MobileBONotas.dc.html",
+    "MobileBONotaEditor.dc.html",
+    "MobileBORubros.dc.html",
+    "MobileBOConfiguracion.dc.html",
+    "MobileBOUsuarios.dc.html",
+    "EmailNuevoInteresado.dc.html",
+    "EmailAvisoPublicado.dc.html",
+    "EmailDestaquePorVencer.dc.html",
+    "EmailDestaqueVencido.dc.html",
+    "EmailPagoAprobado.dc.html",
+    "EmailPagoRechazado.dc.html",
+    "EmailAvisoPausadoReportes.dc.html",
+    "EmailConsultaRespondida.dc.html"
+  ],
+  "pages": [],
+  "title": "vacamuerta.co — Home desktop"
+}

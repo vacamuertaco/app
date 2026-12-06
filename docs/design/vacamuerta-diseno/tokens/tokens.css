@@ -1,0 +1,76 @@
+/* vacamuerta.co · tokens de diseño
+   Fuente: prototipo en Claude Design («vacamuerta.co — Home desktop»), diciembre 2026.
+   Los nombres son propuestos; los valores son exactamente los usados en las pantallas. */
+
+:root {
+  /* ---------- Marca ---------- */
+  --vm-deep-teal: #042f34;      /* color principal: header, botón oscuro, textos de marca */
+  --vm-teal: #0b555f;           /* enlaces, acentos, foco en campos */
+  --vm-yellow: #fdc732;         /* botón principal (CTA), badge Premium, flag de datos de ejemplo */
+  --vm-yellow-hover: #ffd75a;
+  --vm-yellow-text: #c79a00;    /* «.co» del logo sobre fondo claro */
+  --vm-mint: #b3f0d9;           /* éxito, ítem activo del menú, chip «Activa» */
+  --vm-mist: #e4eef0;           /* fondo general de páginas de cuenta y panel */
+
+  /* ---------- Texto ---------- */
+  --vm-ink: #16232b;            /* texto principal; también menú lateral del BackOffice */
+  --vm-slate: #41565e;          /* texto secundario (cumple AA sobre blanco y #f4f8f9) */
+  --vm-slate-2: #5c7780;        /* texto deshabilitado o terciario */
+  --vm-on-dark: #ffffff;
+  --vm-on-dark-muted: #d5e2e5;
+
+  /* ---------- Superficies y bordes ---------- */
+  --vm-surface: #ffffff;
+  --vm-surface-alt: #f4f8f9;    /* filas, cajas internas, fondo del BackOffice */
+  --vm-surface-hover: #fafcfc;
+  --vm-line: #d5e2e5;           /* bordes de tarjetas y separadores */
+  --vm-line-soft: #eef3f4;      /* separadores internos de listas */
+  --vm-line-strong: #9fb8be;    /* bordes de campos y botones secundarios */
+  --vm-line-accent: #b9cdd2;
+
+  /* ---------- Estados (texto / fondo) ---------- */
+  --vm-danger: #a3261b;   --vm-danger-bg: #fde6e3;   --vm-danger-soft: #fdf3f1;  --vm-danger-border: #f1c4bd;  --vm-danger-field: #fffafa;
+  --vm-warning: #6b4e00;  --vm-warning-bg: #fdf3cf;
+  --vm-info: #0b4a7a;     --vm-info-bg: #e1effa;
+  --vm-success: #042f34;  --vm-success-bg: #b3f0d9;  --vm-success-text: #0b6b3a;
+  --vm-neutral: #41565e;  --vm-neutral-bg: #e4eef0;
+  --vm-premium: #16232b;  --vm-premium-bg: #fdc732;  /* chip Premium */
+  --vm-dest: #ffffff;     --vm-dest-bg: #042f34;     /* chip Destacado */
+
+  /* ---------- Tipografía ---------- */
+  --vm-font-display: 'Archivo', system-ui, sans-serif;        /* títulos, 700–800 */
+  --vm-font-body: 'Public Sans', system-ui, sans-serif;       /* texto, 400–700 */
+  --vm-font-mono: 'IBM Plex Mono', ui-monospace, monospace;   /* códigos #VM-1048, R-0418, C-10431 */
+  --vm-font-email: Arial, Helvetica, sans-serif;              /* solo emails */
+
+  --vm-text-11: 11px; --vm-text-12: 12px; --vm-text-13: 13px; --vm-text-14: 14px; --vm-text-15: 15px; --vm-text-16: 16px;
+  --vm-text-17: 17px; --vm-text-19: 19px; --vm-text-22: 22px; --vm-text-26: 26px; --vm-text-28: 28px; --vm-text-32: 32px; --vm-text-38: 38px;
+  --vm-tracking-tight: -0.02em;
+
+  /* ---------- Radios ---------- */
+  --vm-radius-chip: 4px; --vm-radius-sm: 6px; --vm-radius-md: 8px; --vm-radius-lg: 10px; --vm-radius-xl: 12px; --vm-radius-2xl: 16px; --vm-radius-pill: 999px;
+
+  /* ---------- Sombras ---------- */
+  --vm-shadow-card: 0 10px 40px rgba(4,47,52,.08);
+  --vm-shadow-hover: 0 10px 32px rgba(4,47,52,.12);
+  --vm-shadow-pop: 0 16px 48px rgba(4,47,52,.22);
+  --vm-shadow-panel: -16px 0 48px rgba(4,47,52,.28);
+  --vm-scrim: rgba(4,47,52,.5);
+
+  /* ---------- Tamaños ---------- */
+  --vm-target: 44px;            /* objetivo táctil mínimo (AA) */
+  --vm-btn-h: 48px;             /* botones del sitio y panel; el BackOffice usa 44px */
+  --vm-field-h: 48px;           /* campos; BackOffice 44px */
+  --vm-header-h: 64px;
+  --vm-container: 1268px;       /* ancho máximo del sitio público (con 24px de padding) */
+  --vm-panel-main: 1180px;      /* ancho máximo del contenido del panel */
+  --vm-sidebar-bo: 236px;
+  --vm-slideover-w: 480px;      /* en celular ocupa el 100% */
+
+  /* ---------- Movimiento ---------- */
+  --vm-ease-out: cubic-bezier(.32,.72,0,1);   /* entrada del slide-over, 280ms */
+  --vm-dur-fast: 150ms; --vm-dur: 200ms; --vm-dur-panel: 280ms;
+}
+
+/* Puntos de quiebre: se usan container queries sobre el contenedor raíz (.vm { container-type: inline-size }).
+   1100px · 1000px · 900px (BackOffice: menú lateral → botón «Menú») · 860px · 700px (una columna). */

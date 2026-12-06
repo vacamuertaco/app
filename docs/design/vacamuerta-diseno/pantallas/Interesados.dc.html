@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>vacamuerta.co · Interesados</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Public+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0b555f}a:hover{color:#042f34}
+.vm *{box-sizing:border-box}
+.vm h1,.vm h2,.vm h3,.vm p{margin:0}
+.vm .num{font-variant-numeric:tabular-nums}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vm a:focus-visible,.vm button:focus-visible,.vm input:focus-visible,.vm select:focus-visible{outline:2px solid #fdc732;outline-offset:2px}
+.vm .navl{color:#ffffff;text-decoration:none;opacity:.86}
+.vm .navl:hover{opacity:1;color:#ffffff;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#fdc732}
+.vm .btn-y{transition:background .15s}
+.vm .btn-y:hover{background:#ffd75a !important}
+.vm .btn-d:hover{background:#0b555f !important}
+.vm .btn-g:hover{background:#042f34 !important;color:#ffffff !important}
+.vm .card{transition:box-shadow .18s, transform .18s}
+.vm .card:hover{box-shadow:0 10px 32px rgba(4,47,52,.12) !important;transform:translateY(-1px)}
+.vm .card{position:relative;cursor:pointer}
+.vm .stretch::after{content:"";position:absolute;inset:0;border-radius:12px;z-index:1}
+.vm .lift{position:relative;z-index:2}
+.vm .ttl{color:#042f34;text-decoration:none}
+.vm .ttl:hover{text-decoration:underline;text-underline-offset:3px}
+.vm .lnk{color:#0b555f;font-weight:600}
+.vm .lnk:hover{color:#042f34}
+.vm .flink{color:#41565e;text-decoration:none}
+.vm .flink:hover{color:#042f34;text-decoration:underline}
+.vm .hero-bg{background-color:#042f34;background-image:url(/_blob/c1b67d2e0cdeb9f0f9115ce139cd7e0a);background-size:cover;background-position:center 64%}
+.vm .hero-txt{text-shadow:0 2px 18px rgba(2,24,27,.45)}
+.vm .opt{display:flex;align-items:center;gap:10px;min-height:32px;font-size:14px;color:#16232b;cursor:pointer}
+.vm .opt input{width:18px;height:18px;margin:0;accent-color:#042f34;flex:0 0 auto}
+.vm .btn-l:hover{background:#e4eef0 !important}
+.vm textarea:focus-visible{outline:2px solid #fdc732;outline-offset:2px}
+.vm .save:hover{background:#e4eef0 !important}
+@container (max-width:1100px){.vm .provrow{grid-template-columns:72px minmax(0,1fr) !important}.vm .provside{grid-column:1 / -1;flex-direction:row !important;flex-wrap:wrap}.vm .provside > *{flex:1 1 160px}.vm .g3{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .ubi{grid-template-columns:minmax(0,1fr) !important}.vm .proprow{grid-template-columns:200px minmax(0,1fr) !important}.vm .propside{grid-column:1 / -1;flex-direction:row !important;align-items:center !important;justify-content:space-between}.vm .g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .jobrow{grid-template-columns:56px minmax(0,1fr) !important}.vm .jobside{grid-column:1 / -1;flex-direction:row !important;align-items:center !important;justify-content:space-between}}
+@container (max-width:700px){.vm .g2{grid-template-columns:minmax(0,1fr) !important}.vm .g3{grid-template-columns:minmax(0,1fr) !important}.vm .gal{grid-template-columns:minmax(0,1fr) !important;grid-template-rows:240px !important}.vm .gal > div:not(:first-child){display:none !important}.vm .proprow{grid-template-columns:minmax(0,1fr) !important}.vm .g4{grid-template-columns:minmax(0,1fr) !important}.vm .nav-links{display:none !important}.vm .srch{flex-direction:column !important;align-items:stretch !important}.vm .h1{font-size:32px !important}}
+.vm{container-type:inline-size}
+.vm .only-mob{display:none !important}
+.vm .mnav{position:relative}
+.vm .mnav summary{list-style:none;cursor:pointer}
+.vm .mnav summary::-webkit-details-marker{display:none}
+.vm .mnav-panel{position:absolute;right:0;top:54px;z-index:40;min-width:260px;background:#042f34;border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px;display:flex;flex-direction:column;box-shadow:0 18px 48px rgba(0,0,0,.35)}
+.vm .mnav-panel a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:8px;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px}
+.vm .mnav-panel a:hover{background:#0b555f}
+@container (max-width:860px){
+.vm .nav-links,.vm .hide-tab{display:none !important}
+.vm .only-mob{display:block !important}
+.vm .filters{display:none !important;max-width:none !important;flex-basis:100% !important}
+.vm .filters.open{display:flex !important}
+.vm aside[style*="sticky"]{position:static !important;max-width:none !important;flex-basis:100% !important}
+.vm .hdr-r{gap:10px !important}
+}
+@container (max-width:700px){
+.vm .hide-mob{display:none !important}
+.vm .logo{font-size:20px !important}
+.vm .srch{flex-direction:column !important;align-items:stretch !important}
+.vm .srch > *{flex:0 0 auto !important;width:100% !important}
+.vm .h1{font-size:30px !important}
+.vm [style*="justify-content: space-between"]{flex-wrap:wrap}
+.vm [style*="max-width: 1268px"]{padding-left:16px !important;padding-right:16px !important}
+.vm .pad-mob{padding:32px 22px !important}
+.vm .tabs{overflow-x:auto;flex-wrap:nowrap}
+.vm .tabs > *{flex:0 0 auto}
+.vm #inicio{padding:48px 0 56px !important}
+.vm dl.g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.vm dl.g4 > div{border-right:0 !important;border-bottom:1px solid #d5e2e5}
+.vm .jobrow,.vm .proprow,.vm .provrow{padding:16px !important;gap:14px !important}
+.vm .provrow > span:first-child{width:56px !important;height:56px !important;font-size:19px !important}
+.vm .provrow{grid-template-columns:56px minmax(0,1fr) !important}
+}
+.vm .umenu{position:relative}
+.vm .umenu summary{list-style:none}
+.vm .umenu summary::-webkit-details-marker{display:none}
+.vm .umenu .mnav-panel{top:54px}
+@container (max-width:860px){
+.vm .brand{flex-basis:100% !important}
+.vm .brand-in{padding:32px 20px !important}
+.vm .brand-list{display:none !important}
+.vm .split{min-height:0 !important}
+}
+@container (max-width:700px){
+.vm .brand .h1{font-size:26px !important}
+.vm main{padding-top:28px !important}
+}
+.vm .pnav:hover{background:rgba(255,255,255,.08)}
+.vm .pnav.on:hover{background:#b3f0d9}
+@container (max-width:1100px){.vm .pcols{grid-template-columns:minmax(0,1fr) !important}}
+@container (max-width:860px){.vm .side{display:none !important}.vm .pmain{padding:24px 16px 48px !important}.vm .shell{min-height:0 !important}}
+@container (max-width:700px){.vm .pmain .g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm .pmain .num[style*="font-size: 34px"]{font-size:26px !important}}
+
+.vm .fld{width:100%;box-sizing:border-box;min-height:48px;padding:0 14px;border:1px solid #9fb8be;border-radius:8px;font:inherit;font-size:16px;color:#16232b;background:#ffffff}
+.vm textarea.fld{padding:12px 14px;min-height:120px;resize:vertical;line-height:1.5}
+.vm .fld:focus{outline:2px solid #0b555f;outline-offset:1px;border-color:#0b555f}
+.vm .fld[aria-invalid="true"]{border:2px solid #a3261b;background:#fffafa}
+.vm .lbl{font-size:15px;font-weight:600;color:#16232b}
+.vm .req{color:#a3261b;font-weight:700}
+.vm .hint{font-size:13px;line-height:1.45;color:#41565e}
+.vm .ferr{font-size:14px;line-height:1.4;color:#a3261b;font-weight:600;display:flex;gap:6px;align-items:flex-start}
+.vm .sk{background:linear-gradient(90deg,#e4eef0 0%,#f1f6f7 50%,#e4eef0 100%);background-size:200% 100%;border-radius:6px;animation:vmsk 1.4s ease-in-out infinite}
+@keyframes vmsk{from{background-position:100% 0}to{background-position:-100% 0}}
+.vm .so{animation:vmso .28s cubic-bezier(.32,.72,0,1)}
+@keyframes vmso{from{transform:translateX(100%)}to{transform:none}}
+.vm .scrim{animation:vmfade .2s ease-out}
+@keyframes vmfade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.vm .sk,.vm .so,.vm .scrim{animation:none}}
+.vm .linkbtn{border:0;background:none;padding:0 4px;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:#0b555f;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vm .linkbtn:hover{color:#042f34}
+.vm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vm .tgl{position:relative;flex:0 0 52px;width:52px;height:30px;border-radius:999px;border:0;padding:0;cursor:pointer;transition:background-color .2s ease-out}
+.vm .tgl span{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s ease-out}
+.vm .tgl[aria-checked="true"]{background:#042f34}.vm .tgl[aria-checked="false"]{background:#9fb8be}
+.vm .tgl[aria-checked="true"] span{transform:translateX(22px)}
+
+</style>
+</helmet>
+<div class="vm" style="width: 100%; min-height: 100%; font-family: 'Public Sans', system-ui, sans-serif; color: #16232b; background: #e4eef0">
+<div class="demo-flag" role="note" style="background: #fdc732; color: #16232b; padding: 7px 16px; font-size: 13px; line-height: 1.4; text-align: center"><strong>Datos de ejemplo.</strong> Avisos, empresas, personas y cifras de esta pantalla son ilustrativos.</div>
+<sc-if value="{{detOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: sticky; top: 0; height: 0; z-index: 90">
+<button type="button" class="scrim" tabIndex="-1" aria-label="Cerrar panel" onClick="{{closeDet}}" style="position: absolute; left: 0; right: 0; top: 0; height: 100vh; border: 0; padding: 0; background: rgba(4,47,52,.5); cursor: pointer"></button>
+<section class="so" role="dialog" aria-labelledby="so-int" style="position: absolute; top: 0; right: 0; height: 100vh; width: min(480px, 100%); box-sizing: border-box; display: flex; flex-direction: column; background: #ffffff; box-shadow: -16px 0 48px rgba(4,47,52,.28); font-family: 'Public Sans', system-ui, sans-serif; color: #16232b">
+<header style="flex: 0 0 auto; padding: 16px 20px; border-bottom: 1px solid #d5e2e5; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+<div style="min-width: 0"><h2 id="so-int" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 21px; line-height: 1.25; margin: 0">{{dName}}</h2><p class="num" style="font-size: 14px; color: #41565e; margin: 4px 0 0">{{dSub}}</p></div>
+<button type="button" aria-label="Cerrar" onClick="{{closeDet}}" style="flex: 0 0 44px; width: 44px; height: 44px; border: 0; border-radius: 8px; background: #e4eef0; color: #042f34; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</header>
+<div style="flex: 1 1 auto; overflow-y: auto; padding: 20px">
+<sc-for list="{{det}}" as="d" hint-placeholder-count="1"><div style="display: flex; flex-direction: column; gap: 18px"><div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="{{d.medStyle}}">{{d.med}}</span><span class="num" style="font-size: 14px; color: #41565e">{{d.when}}</span></div><div style="padding: 14px 16px; border-radius: 12px; background: #f4f8f9; font-size: 15px; line-height: 1.6; white-space: pre-line">{{d.msgFull}}</div><sc-if value="{{d.hasCv}}" hint-placeholder-val="{{ false }}"><a href="#cv" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 44px; align-self: flex-start">Descargar CV (PDF)</a></sc-if><sc-if value="{{d.hasQs}}" hint-placeholder-val="{{ false }}"><dl style="margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px"><sc-for list="{{d.qs}}" as="q" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; gap: 12px"><dt style="color: #41565e">{{q.q}}</dt><dd style="margin: 0; font-weight: 700">{{q.a}}</dd></div></sc-for></dl></sc-if><dl style="margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 15px"><div style="display: flex; justify-content: space-between; gap: 12px"><dt style="color: #41565e">Email</dt><dd style="margin: 0; overflow-wrap: anywhere">{{d.email}}</dd></div><div style="display: flex; justify-content: space-between; gap: 12px"><dt style="color: #41565e">Teléfono</dt><dd class="num" style="margin: 0">{{d.phone}}</dd></div></dl><label style="display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; font-weight: 600; cursor: pointer"><input type="checkbox" checked="{{d.readChk}}" onChange="{{d.toggleRead}}" style="width: 20px; height: 20px; accent-color: #042f34">Marcar como leído</label><div style="padding-top: 16px; border-top: 1px solid #d5e2e5; display: flex; flex-direction: column; gap: 10px"><p class="lbl" style="margin: 0">Respuesta rápida</p><sc-if value="{{replySrv}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid #f1c4bd; background: #fdf3f1">
+<span style="color: #a3261b; display: inline-flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg></span>
+<div style="flex: 1 1 220px; min-width: 0"><p style="font-size: 15px; font-weight: 700; color: #16232b">No pudimos enviar la respuesta</p><p style="font-size: 14px; line-height: 1.5; color: #41565e; margin-top: 2px">Tu texto sigue acá. Probá de nuevo.</p></div>
+<button type="button" onClick="{{sendReply}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 44px; border-color: #a3261b; color: #a3261b">Reintentar</button>
+</div>
+</sc-if>
+<sc-if value="{{replyOk}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; padding: 10px 12px; border-radius: 8px; background: #b3f0d9; color: #042f34; font-size: 14px; font-weight: 600">Le enviamos tu respuesta por email a {{d.email}}.</p></sc-if><div role="group" aria-label="Plantillas" style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{tpls}}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{p.use}}" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #9fb8be; background: #ffffff; color: #042f34; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{p.label}}</button></sc-for></div><label style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">Mensaje <span class="req" aria-hidden="true">*</span><span class="sr"> (obligatorio)</span></span><textarea class="fld" value="{{reply}}" onChange="{{onReply}}" aria-invalid="{{aReply}}" aria-describedby="e-rep" placeholder="Escribí tu respuesta"></textarea><sc-if value="{{eReply}}" hint-placeholder-val="{{ false }}"><p id="e-rep" class="ferr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg><span>Escribí al menos 10 caracteres.</span></p></sc-if></label></div></div></sc-for>
+</div>
+<footer style="flex: 0 0 auto; padding: 14px 20px 18px; border-top: 1px solid #d5e2e5; display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" onClick="{{sendReply}}" aria-busy="{{replyBusy}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border: 0; border-radius: 8px; background: #fdc732; color: #16232b; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; flex: 1 1 180px">{{replyBtn}}</button><a href="https://wa.me/5490000000000" target="_blank" rel="noopener" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; flex: 1 1 160px">Responder por WhatsApp</a>
+</footer>
+</section>
+</div>
+</sc-if>
+<div class="shell" style="display: flex; align-items: stretch; min-height: 1700px">
+
+<!-- BARRA LATERAL -->
+<aside class="side" aria-label="Menú de la cuenta" style="flex: 0 0 264px; background: #042f34; color: #ffffff; display: flex; flex-direction: column; padding: 24px 16px">
+<a href="Main.dc.html" class="logo" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; color: #ffffff; text-decoration: none; padding: 0 8px">vacamuerta<span style="color: #fdc732">.co</span></a>
+<p style="font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #b3f0d9; padding: 4px 8px 0">Cuenta de anunciante</p>
+<div style="margin-top: 20px; display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: rgba(255,255,255,.07)">
+<span aria-hidden="true" style="flex: 0 0 40px; height: 40px; border-radius: 50%; background: #b3f0d9; color: #042f34; font-family: Archivo, sans-serif; font-weight: 800; font-size: 15px; display: inline-flex; align-items: center; justify-content: center">MQ</span>
+<div style="min-width: 0"><p style="font-size: 15px; font-weight: 700">Mariela Quiroga</p><p style="font-size: 13px; color: rgba(255,255,255,.82)">Logística del Sur</p></div>
+</div>
+<nav aria-label="Secciones de la cuenta" style="margin-top: 20px; display: flex; flex-direction: column; gap: 4px">
+<a href="Panel.dc.html" class="pnav" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; color: #ffffff;"><span style="display: inline-flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V14M10 20V9M16 20V4M2 20h20"></path></svg>Panel de control</span></a>
+<a href="MisAvisos.dc.html" class="pnav" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; color: #ffffff;"><span style="display: inline-flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M8 9h8M8 13h8M8 17h5"></path></svg>Mis avisos</span><span class="num" style="min-width: 24px; height: 22px; padding: 0 7px; border-radius: 999px; background: #fdc732; color: #16232b; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">10</span></a>
+<a href="Interesados.dc.html" aria-current="page" class="pnav on" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; background: #b3f0d9; color: #042f34;"><span style="display: inline-flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>Interesados</span><span class="num" style="min-width: 24px; height: 22px; padding: 0 7px; border-radius: 999px; background: #fdc732; color: #16232b; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">7</span></a>
+<a href="MiEmpresa.dc.html" class="pnav" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; color: #ffffff;"><span style="display: inline-flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Mi empresa</span></a>
+<a href="Pagos.dc.html" class="pnav" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; color: #ffffff;"><span style="display: inline-flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M3 10h18"></path></svg>Pagos</span><span class="num" style="min-width: 24px; height: 22px; padding: 0 7px; border-radius: 999px; background: #fdc732; color: #16232b; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">1</span></a>
+<a href="Ajustes.dc.html" class="pnav" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; color: #ffffff;"><span style="display: inline-flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"></path></svg>Ajustes</span></a>
+<a href="AyudaYConsultas.dc.html" class="pnav" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; color: #ffffff;"><span style="display: inline-flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 0 1 4.6 1.3c0 1.7-2.1 2.2-2.1 3.7M12 17h.01"></path></svg>Ayuda y consultas</span></a>
+</nav>
+<div style="margin-top: auto; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.14); display: flex; flex-direction: column; gap: 4px">
+<a href="Main.dc.html" class="pnav" style="min-height: 44px; display: flex; align-items: center; gap: 12px; padding: 0 12px; border-radius: 8px; color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path></svg>Ver el sitio</a>
+<a href="Main.dc.html" class="pnav" style="min-height: 44px; display: flex; align-items: center; gap: 12px; padding: 0 12px; border-radius: 8px; color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg>Cerrar sesión</a>
+</div>
+</aside>
+
+<!-- CONTENIDO -->
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column">
+
+<!-- BARRA SUPERIOR EN CELULAR -->
+<header class="only-mob" style="background: #042f34">
+<div style="height: 64px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: nowrap">
+<a href="Main.dc.html" class="logo" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px; color: #ffffff; text-decoration: none">vacamuerta<span style="color: #fdc732">.co</span></a>
+<details class="mnav">
+<summary aria-label="Abrir menú de la cuenta" style="width: 44px; height: 44px; border-radius: 8px; border: 1px solid rgba(255,255,255,.35); color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
+<nav class="mnav-panel" aria-label="Secciones de la cuenta">
+<a href="Panel.dc.html">Panel de control</a><a href="MisAvisos.dc.html">Mis avisos (10)</a><a href="Interesados.dc.html">Interesados (7)</a><a href="MiEmpresa.dc.html">Mi empresa</a><a href="Pagos.dc.html">Pagos (1)</a><a href="Notificaciones.dc.html">Notificaciones (4)</a><a href="Ajustes.dc.html">Ajustes</a><a href="AyudaYConsultas.dc.html">Ayuda y consultas</a>
+<a href="Main.dc.html" style="border-top: 1px solid rgba(255,255,255,.14); border-radius: 0; margin-top: 4px">Ver el sitio</a><a href="Main.dc.html">Cerrar sesión</a>
+</nav>
+</details>
+</div>
+</header>
+
+<main class="pmain" style="padding: 32px 32px 56px; display: flex; flex-direction: column; gap: 24px; max-width: 1180px; width: 100%">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="min-width: 0"><h1 class="h1" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 38px; letter-spacing: -0.02em; margin: 0">Interesados</h1><p style="font-size: 16px; color: #41565e; margin: 4px 0 0">Las personas que te escribieron, se postularon o pidieron presupuesto.</p></div>
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="position: relative">
+<button type="button" onClick="{{bellToggle}}" aria-expanded="{{bellExp}}" aria-controls="notif-pop" aria-label="{{bellLabel}}" style="position: relative; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #b9cdd2; background: #ffffff; color: #042f34; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><sc-if value="{{bellHas}}" hint-placeholder-val="{{ true }}"><span class="num" style="position: absolute; top: -4px; right: -4px; min-width: 22px; height: 22px; border-radius: 999px; background: #a3261b; color: #ffffff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; border: 2px solid #e4eef0">{{bellCount}}</span></sc-if></button>
+<sc-if value="{{bellOpen}}" hint-placeholder-val="{{ false }}">
+<div id="notif-pop" role="region" aria-label="Notificaciones" style="position: absolute; top: 58px; right: 0; z-index: 60; width: 380px; max-width: calc(100vw - 32px); background: #ffffff; border: 1px solid #d5e2e5; border-radius: 12px; box-shadow: 0 16px 48px rgba(4,47,52,.22); overflow: hidden; text-align: left">
+<div style="padding: 12px 16px; border-bottom: 1px solid #d5e2e5; display: flex; align-items: center; justify-content: space-between; gap: 8px"><p style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 17px; margin: 0">Notificaciones</p><sc-if value="{{bellHas}}" hint-placeholder-val="{{ true }}"><button type="button" class="linkbtn" onClick="{{bellReadAll}}">Marcar todas como leídas</button></sc-if></div>
+<ul style="list-style: none; margin: 0; padding: 0; max-height: 360px; overflow-y: auto">
+<sc-for list="{{bellItems}}" as="n" hint-placeholder-count="5"><li style="border-bottom: 1px solid #eef3f4"><a href="{{n.href}}" onClick="{{n.read}}" style="display: flex; gap: 12px; padding: 12px 16px; text-decoration: none; color: #16232b; {{n.bg}}"><span aria-hidden="true" style="{{n.icon}}">{{n.mark}}</span><span style="min-width: 0; flex: 1"><span style="display: block; font-size: 14px; line-height: 1.4; font-weight: {{n.weight}}">{{n.text}}</span><span class="num" style="display: block; font-size: 12px; color: #41565e; margin-top: 2px">{{n.when}}</span></span><sc-if value="{{n.unread}}" hint-placeholder-val="{{ true }}"><span style="flex: 0 0 10px; height: 10px; border-radius: 50%; background: #0b555f; margin-top: 6px"><span class="sr">Sin leer</span></span></sc-if></a></li></sc-for>
+</ul>
+<a href="Notificaciones.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 48px; font-size: 15px; font-weight: 700; color: #0b555f; text-decoration: none; background: #f4f8f9">Ver todas las notificaciones</a>
+</div>
+</sc-if>
+</div>
+<a class="btn-y" href="Publicar.dc.html" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border: 0; border-radius: 8px; background: #fdc732; color: #16232b; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Publicar aviso</a>
+</div>
+</div>
+<sc-if value="{{srvErr}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid #f1c4bd; background: #fdf3f1">
+<span style="color: #a3261b; display: inline-flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg></span>
+<div style="flex: 1 1 220px; min-width: 0"><p style="font-size: 15px; font-weight: 700; color: #16232b">No pudimos cargar tus interesados</p><p style="font-size: 14px; line-height: 1.5; color: #41565e; margin-top: 2px">Puede ser un problema de conexión. Probá de nuevo en unos segundos.</p></div>
+<button type="button" onClick="{{retry}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 44px; border-color: #a3261b; color: #a3261b">Reintentar</button>
+</div>
+</sc-if>
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 16px; border-radius: 12px; background: #042f34; color: #ffffff; font-size: 15px"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: #b3f0d9; color: #042f34; display: inline-flex; align-items: center; justify-content: center; font-weight: 800">✓</span><span style="flex: 1 1 240px; font-weight: 600">{{toastText}}</span><sc-if value="{{canUndo}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{undo}}" style="min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,.5); background: transparent; color: #ffffff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Deshacer</button></sc-if><button type="button" onClick="{{closeToast}}" aria-label="Cerrar aviso" style="width: 40px; height: 40px; border: 0; border-radius: 8px; background: transparent; color: #ffffff; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div></sc-if>
+<sc-if value="{{showFilters}}" hint-placeholder-val="{{ true }}"><form role="search" aria-label="Filtrar interesados" onSubmit="{{noSubmit}}" style="background: #ffffff; border: 1px solid #d5e2e5; border-radius: 12px; padding: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
+<label style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 180px; min-width: 0; flex: 2 1 260px"><span class="lbl">Aviso</span><select class="fld" value="{{fAd}}" onChange="{{onAd}}"><option>Todos los avisos</option><sc-for list="{{adOpts}}" as="o" hint-placeholder-count="5"><option>{{o}}</option></sc-for></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 180px; min-width: 0"><span class="lbl">Medio</span><select class="fld" value="{{fMed}}" onChange="{{onMed}}"><option>Todos</option><option>Formulario</option><option>WhatsApp</option><option>Teléfono</option><option>Email</option></select></label>
+<label style="display: flex; align-items: center; gap: 10px; min-height: 48px; font-size: 15px; font-weight: 600; cursor: pointer"><input type="checkbox" checked="{{fUnread}}" onChange="{{onUnread}}" style="width: 20px; height: 20px; accent-color: #042f34">Solo sin leer</label>
+</form>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px"><p class="num" style="font-size: 14px; color: #41565e; margin: 0">{{countTxt}}</p><sc-if value="{{filtered}}" hint-placeholder-val="{{ false }}"><button type="button" class="linkbtn" onClick="{{clearF}}">Borrar filtros</button></sc-if></div></sc-if>
+<sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}"><div aria-busy="true" style="display: flex; flex-direction: column; gap: 12px"><p class="sr" role="status">Cargando interesados…</p>
+<div style="padding: 18px; border: 1px solid #d5e2e5; border-radius: 12px; background: #ffffff; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px"><span class="sk" style="width: 56px; height: 56px; border-radius: 10px"></span><div style="display: flex; flex-direction: column; gap: 10px"><span class="sk" style="width: 55%; height: 18px"></span><span class="sk" style="width: 35%; height: 14px"></span><span class="sk" style="width: 70%; height: 14px"></span></div></div>
+<div style="padding: 18px; border: 1px solid #d5e2e5; border-radius: 12px; background: #ffffff; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px"><span class="sk" style="width: 56px; height: 56px; border-radius: 10px"></span><div style="display: flex; flex-direction: column; gap: 10px"><span class="sk" style="width: 55%; height: 18px"></span><span class="sk" style="width: 35%; height: 14px"></span><span class="sk" style="width: 70%; height: 14px"></span></div></div>
+<div style="padding: 18px; border: 1px solid #d5e2e5; border-radius: 12px; background: #ffffff; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px"><span class="sk" style="width: 56px; height: 56px; border-radius: 10px"></span><div style="display: flex; flex-direction: column; gap: 10px"><span class="sk" style="width: 55%; height: 18px"></span><span class="sk" style="width: 35%; height: 14px"></span><span class="sk" style="width: 70%; height: 14px"></span></div></div>
+<div style="padding: 18px; border: 1px solid #d5e2e5; border-radius: 12px; background: #ffffff; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px"><span class="sk" style="width: 56px; height: 56px; border-radius: 10px"></span><div style="display: flex; flex-direction: column; gap: 10px"><span class="sk" style="width: 55%; height: 18px"></span><span class="sk" style="width: 35%; height: 14px"></span><span class="sk" style="width: 70%; height: 14px"></span></div></div>
+<div style="padding: 18px; border: 1px solid #d5e2e5; border-radius: 12px; background: #ffffff; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px"><span class="sk" style="width: 56px; height: 56px; border-radius: 10px"></span><div style="display: flex; flex-direction: column; gap: 10px"><span class="sk" style="width: 55%; height: 18px"></span><span class="sk" style="width: 35%; height: 14px"></span><span class="sk" style="width: 70%; height: 14px"></span></div></div>
+</div></sc-if>
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="padding: 48px 24px; border: 1px dashed #9fb8be; border-radius: 12px; background: #ffffff; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #e4eef0; color: #042f34; display: inline-flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800">@</span>
+<h2 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 22px; margin: 0">Todavía no tenés interesados</h2>
+<p style="font-size: 15px; line-height: 1.55; color: #41565e; max-width: 480px; margin: 0">Cuando alguien te escriba, se postule o pida presupuesto, lo vas a ver acá y te avisamos por email.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 4px"><a href="MisAvisos.dc.html" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer">Ver mis avisos</a></div>
+</div>
+</sc-if>
+<sc-if value="{{isNoRes}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="padding: 48px 24px; border: 1px dashed #9fb8be; border-radius: 12px; background: #ffffff; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #e4eef0; color: #042f34; display: inline-flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800">?</span>
+<h2 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 22px; margin: 0">No hay interesados con estos filtros</h2>
+<p style="font-size: 15px; line-height: 1.55; color: #41565e; max-width: 480px; margin: 0">Probá con otro aviso o con otro medio.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 4px"><button type="button" onClick="{{clearF}}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #042f34; background: #ffffff; color: #042f34; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer">Borrar filtros</button></div>
+</div>
+</sc-if>
+<sc-if value="{{showList}}" hint-placeholder-val="{{ true }}"><ul style="list-style: none; margin: 0; padding: 0; background: #ffffff; border: 1px solid #d5e2e5; border-radius: 12px; overflow: hidden">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6"><li style="border-top: 1px solid #eef3f4"><button type="button" onClick="{{r.open}}" style="width: 100%; border: 0; padding: 16px 18px; display: flex; gap: 14px; align-items: flex-start; text-align: left; font: inherit; color: #16232b; cursor: pointer; {{r.bg}}"><span aria-hidden="true" style="flex: 0 0 44px; height: 44px; border-radius: 50%; background: #e4eef0; color: #042f34; font-family: Archivo, sans-serif; font-weight: 800; display: inline-flex; align-items: center; justify-content: center">{{r.ini}}</span><span style="min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px"><span style="font-size: 16px; font-weight: {{r.weight}}">{{r.name}}</span><span style="{{r.medStyle}}">{{r.med}}</span><sc-if value="{{r.unread}}" hint-placeholder-val="{{ true }}"><span style="height: 22px; padding: 0 8px; border-radius: 999px; background: #0b555f; color: #ffffff; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center">Nuevo</span></sc-if></span><span class="num" style="font-size: 13px; color: #41565e">{{r.ad}} · <code style="font-family: 'IBM Plex Mono', monospace">#{{r.code}}</code></span><span style="font-size: 14px; color: #41565e; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%">{{r.msg}}</span></span><span class="num" style="flex: 0 0 auto; font-size: 13px; color: #41565e">{{r.when}}</span></button></li></sc-for>
+</ul></sc-if>
+
+</main>
+</div>
+</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["con-datos","vacio","cargando","error-validacion","error-servidor","exito"],"default":"con-datos"},"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+  pageVals() {
+    var self = this, st = this.state || {};
+    var TONE = { danger: ['#a3261b', '#fde6e3'], warning: ['#6b4e00', '#fdf3cf'], info: ['#0b4a7a', '#e1effa'], neutral: ['#41565e', '#e4eef0'], success: ['#042f34', '#b3f0d9'], premium: ['#16232b', '#fdc732'], dest: ['#ffffff', '#042f34'] };
+    function chip(t, label) { return { label: label, style: 'height: 24px; padding: 0 9px; border-radius: 4px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; white-space: nowrap; color: ' + TONE[t][0] + '; background: ' + TONE[t][1] + ';' }; }
+    var E = this.props.estado || 'con-datos';
+    var RAW = [
+      { id: 1, name: 'Lucas Ferreyra', ad: 'Operador de equipo de perforación', code: 'VM-2041', med: 'Formulario', when: 'Hoy, 10:42', unread: true, msg: 'Hola, tengo 4 años de experiencia en perforación y curso de control de pozos vigente.', email: 'lucas.ferreyra@email-ejemplo.com', phone: '+54 9 299 000-0001', cv: true, qs: [{ q: '¿Tenés carnet B1?', a: 'Sí' }, { q: '¿Podés hacer diagrama 14x14?', a: 'Sí' }] },
+      { id: 2, name: 'Marcelo Quintana', ad: 'Toyota Hilux SRX 4x4 (2023)', code: 'VM-3127', med: 'WhatsApp', when: 'Hoy, 09:15', unread: true, msg: '¿Acepta permuta por una Amarok 2020? Puedo ir a verla el sábado.', email: 'marcelo.q@email-ejemplo.com', phone: '+54 9 299 000-0002' },
+      { id: 3, name: 'Compras · Servicios del Norte', ad: 'Mantenimiento industrial integral', code: 'VM-4090', med: 'Formulario', when: 'Ayer, 16:30', unread: true, msg: 'Necesitamos presupuesto para mantenimiento preventivo de 3 bombas en Añelo, en enero.', email: 'compras@email-ejemplo.com', phone: '+54 9 299 000-0003' },
+      { id: 4, name: 'Diego Paredes', ad: 'Supervisor de seguridad e higiene', code: 'VM-1048', med: 'Email', when: 'Ayer, 11:05', unread: false, msg: 'Les envío mi CV. Soy licenciado en Higiene y Seguridad con matrícula vigente.', email: 'diego.paredes@email-ejemplo.com', phone: '+54 9 299 000-0004', cv: true, qs: [{ q: '¿Tenés matrícula vigente?', a: 'Sí' }] },
+      { id: 5, name: 'Romina Sosa', ad: 'Departamento de 2 ambientes en Añelo', code: 'VM-2031', med: 'Teléfono', when: '02/12/2026', unread: false, msg: 'Llamó para consultar si el alquiler incluye expensas. Le pasaste el dato por teléfono.', email: 'romina.sosa@email-ejemplo.com', phone: '+54 9 299 000-0005' },
+      { id: 6, name: 'Pablo Ortiz', ad: 'Departamento de 2 ambientes en Añelo', code: 'VM-2031', med: 'WhatsApp', when: '30/11/2026', unread: false, msg: 'Hola, ¿está disponible desde el 15 de diciembre? Somos dos personas.', email: 'pablo.ortiz@email-ejemplo.com', phone: '+54 9 299 000-0006' },
+      { id: 7, name: 'Natalia Ruiz', ad: 'Camión Mercedes-Benz Atego 1726', code: 'VM-3088', med: 'Formulario', when: '28/11/2026', unread: false, msg: '¿Tiene la VTV al día? ¿Se puede financiar una parte?', email: 'natalia.ruiz@email-ejemplo.com', phone: '+54 9 299 000-0007' }
+    ];
+    var MED = { Formulario: 'info', WhatsApp: 'success', 'Teléfono': 'neutral', Email: 'warning' };
+    var t = st.t;
+    var mode = t ? st.mode : (E === 'cargando' ? 'loading' : (E === 'vacio' ? 'empty' : 'ok'));
+    var srv = t ? st.srv : E === 'error-servidor';
+    var base0 = { t: true, mode: mode, srv: srv, fAd: 'Todos los avisos', fMed: 'Todos', fUnread: false, read: {}, det: (E === 'error-validacion' || E === 'exito') ? 1 : null,
+      reply: '', rTried: E === 'error-validacion', rSrv: false, rOk: E === 'exito', rBusy: false, toast: null };
+    function set(x) { var b = self.state && self.state.t ? self.state : base0; self.setState(Object.assign({}, b, { t: true }, x)); }
+    var S = t ? st : base0;
+    var rows = (mode === 'empty' ? [] : RAW).map(function (r) {
+      var unread = r.unread && !S.read[r.id], m = chip(MED[r.med], r.med);
+      return Object.assign({}, r, { unread: unread, weight: unread ? '800' : '600', bg: unread ? 'background: #f4f8f9;' : 'background: #ffffff;', medStyle: m.style,
+        ini: r.name.split(' ').slice(0, 2).map(function (w) { return w[0]; }).join('').toUpperCase(),
+        open: function () { var rd = Object.assign({}, S.read); rd[r.id] = true; set({ det: r.id, read: rd, reply: '', rTried: false, rSrv: false, rOk: false }); } });
+    });
+    var vis = rows.filter(function (r) { return (S.fAd === 'Todos los avisos' || r.ad === S.fAd) && (S.fMed === 'Todos' || r.med === S.fMed) && (!S.fUnread || r.unread); });
+    var filtered = S.fAd !== 'Todos los avisos' || S.fMed !== 'Todos' || S.fUnread;
+    var det = rows.filter(function (r) { return r.id === S.det; }).map(function (r) {
+      return Object.assign({}, r, { msgFull: r.msg, hasCv: !!r.cv, hasQs: !!(r.qs && r.qs.length), qs: r.qs || [], readChk: !!S.read[r.id] || !r.unread,
+        toggleRead: function () { var rd = Object.assign({}, S.read); rd[r.id] = !rd[r.id]; set({ read: rd }); } });
+    });
+    var reply = S.reply || '', bad = reply.trim().length < 10;
+    var unreadN = rows.filter(function (r) { return r.unread; }).length;
+    var who = det.length ? det[0].name.split(' ')[0] : '';
+    function send() {
+      if (bad) { set({ rTried: true }); return; }
+      set({ rBusy: true, rSrv: false });
+      setTimeout(function () { var fail = E === 'error-servidor' && !self._f; self._f = true; if (fail) set({ rBusy: false, rSrv: true }); else set({ rBusy: false, rOk: true, reply: '', rTried: false }); }, 900);
+    }
+    return {
+      srvErr: srv && !S.det, retry: function () { set({ srv: false, mode: 'loading' }); setTimeout(function () { set({ mode: 'ok' }); }, 900); },
+      isLoading: mode === 'loading', isEmpty: mode === 'empty', showFilters: mode === 'ok' && !srv,
+      isNoRes: mode === 'ok' && !srv && vis.length === 0, showList: mode === 'ok' && !srv && vis.length > 0,
+      adOpts: RAW.map(function (r) { return r.ad; }).filter(function (v, i, a) { return a.indexOf(v) === i; }),
+      fAd: S.fAd, fMed: S.fMed, fUnread: S.fUnread,
+      onAd: function (e) { set({ fAd: e.target.value }); }, onMed: function (e) { set({ fMed: e.target.value }); }, onUnread: function () { set({ fUnread: !S.fUnread }); },
+      noSubmit: function (e) { if (e && e.preventDefault) e.preventDefault(); },
+      clearF: function () { set({ fAd: 'Todos los avisos', fMed: 'Todos', fUnread: false }); }, filtered: filtered,
+      countTxt: vis.length + (vis.length === 1 ? ' interesado' : ' interesados') + ' · ' + unreadN + ' sin leer',
+      rows: vis,
+      hasToast: false, toastText: '', canUndo: false, undo: function () {}, closeToast: function () {},
+      detOpen: det.length > 0, det: det, dName: det.length ? det[0].name : '', dSub: det.length ? det[0].ad + ' · #' + det[0].code : '',
+      closeDet: function () { set({ det: null }); },
+      tpls: [
+        { label: 'Sigue disponible', use: function () { set({ reply: 'Hola ' + who + ', gracias por escribir. Sí, sigue disponible. ¿Cuándo te queda cómodo hablar?' }); } },
+        { label: 'Coordinar visita', use: function () { set({ reply: 'Hola ' + who + ', ¿te sirve coordinar una visita esta semana? Pasame días y horarios.' }); } },
+        { label: 'Pedir más datos', use: function () { set({ reply: 'Hola ' + who + ', gracias por tu interés. ¿Me pasás más detalles para responderte bien?' }); } }
+      ],
+      reply: reply, onReply: function (e) { set({ reply: e.target.value, rOk: false }); },
+      eReply: S.rTried && bad, aReply: S.rTried && bad ? 'true' : 'false',
+      replySrv: !!S.rSrv, replyOk: !!S.rOk, replyBusy: S.rBusy ? 'true' : 'false', replyBtn: S.rBusy ? 'Enviando…' : 'Responder por email', sendReply: send
+    };
+  }
+  bellVals() {
+    var self = this, st = this.state || {};
+    var N = [
+      { k: 'lead', text: 'Lucas Ferreyra se postuló a «Operador de equipo de perforación».', when: 'Hoy, 10:42', href: 'Interesados.dc.html', unread: true },
+      { k: 'lead', text: 'Marcelo Quintana te escribió por WhatsApp por la Toyota Hilux SRX.', when: 'Hoy, 09:15', href: 'Interesados.dc.html', unread: true },
+      { k: 'warn', text: 'El Destacado de «Camión Mercedes-Benz Atego 1726» vence en 3 días.', when: 'Ayer, 18:00', href: 'MisAvisos.dc.html', unread: true },
+      { k: 'bad', text: 'Mercado Pago rechazó el pago del destaque de «Mantenimiento industrial integral».', when: 'Ayer, 11:20', href: 'Pagos.dc.html', unread: true },
+      { k: 'ok', text: 'Respondimos tu consulta C-10482 sobre facturación.', when: '01/12/2026', href: 'AyudaYConsultas.dc.html', unread: false },
+      { k: 'pause', text: '«Catering para campamentos petroleros» se pausó por denuncias.', when: '29/11/2026', href: 'MisAvisos.dc.html', unread: false },
+      { k: 'ok', text: 'Pago aprobado: «Departamento de 2 ambientes en Añelo» ya es Premium.', when: '14/11/2026', href: 'Pagos.dc.html', unread: false }
+    ];
+    var IC = { lead: ['@', '#e1effa', '#0b4a7a'], warn: ['↻', '#fdf3cf', '#6b4e00'], bad: ['!', '#fde6e3', '#a3261b'], ok: ['✓', '#b3f0d9', '#042f34'], pause: ['Ⅱ', '#e4eef0', '#41565e'] };
+    var readAll = !!st.bellAll, readOne = st.bellRead || {};
+    var items = N.slice(0, 5).map(function (n, i) {
+      var unread = n.unread && !readAll && !readOne[i], ic = IC[n.k];
+      return { text: n.text, when: n.when, href: n.href, unread: unread, weight: unread ? '700' : '500', mark: ic[0],
+        bg: unread ? 'background: #f4f8f9;' : '',
+        icon: 'flex: 0 0 32px; height: 32px; border-radius: 50%; font-size: 14px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; background: ' + ic[1] + '; color: ' + ic[2] + ';',
+        read: function () { var r = Object.assign({}, readOne); r[i] = true; self.setState({ bellRead: r }); } };
+    });
+    var count = items.filter(function (x) { return x.unread; }).length;
+    return {
+      bellItems: items, bellCount: count, bellHas: count > 0, bellOpen: !!st.bellOpen, bellExp: st.bellOpen ? 'true' : 'false',
+      bellLabel: count ? 'Notificaciones, ' + count + ' sin leer' : 'Notificaciones',
+      bellToggle: function () { self.setState({ bellOpen: !st.bellOpen }); },
+      bellReadAll: function () { self.setState({ bellAll: true }); }
+    };
+  }
+  renderVals() {
+    return Object.assign(this.pageVals(), this.bellVals());
+  }
+}
+</script>
+</body>
+</html>
