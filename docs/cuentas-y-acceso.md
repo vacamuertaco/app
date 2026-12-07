@@ -1,7 +1,7 @@
 # Cuentas y acceso (VM1-T28 y VM1-T29)
 
 Cuenta de anunciante: registro, activación por email, ingreso, recuperación de contraseña y panel
-protegido. Base: PRD §7.1, §7.2, §7.11 y §12, F-01 a F-15 y los diseños de `docs/design/cuenta`.
+protegido. Base: PRD §7.1, §7.2, §7.11 y §12, F-01 a F-15 y los diseños de `docs/design/vacamuerta-diseno` (capturas en `docs/design/capturas/cuenta`).
 
 ## Modelo (migración `20261205120000_cuentas_anunciante`)
 
