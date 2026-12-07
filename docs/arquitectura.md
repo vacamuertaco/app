@@ -44,9 +44,29 @@ Otros comandos: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm verificar` (to
 
 ## Máquinas de estado
 
-Aviso: `borrador, pendiente, activa, pausada, vencida, rechazada`.
-Pago: `pendiente, acreditado, rechazado, reembolsado`.
+Aviso: `borrador, activa, pausada, vencida, eliminada` (PRD §9.1 ajustado por F-01: se publica al
+instante, sin `pendiente` ni `rechazada`). Pago: `pendiente, acreditado, rechazado, reembolsado`.
 
-Aristas, guardas y estados finales están en `packages/reglas/src/{aviso,pago}.ts` y se prueban
-exhaustivamente (matrices 6×6 y 4×4). **Provisorias** hasta contrastarlas con PRD §9.1 y §9.2.
-"En revisión" no es un estado: es `pendiente` con pago acreditado (o sin pago requerido).
+Aristas, actores (`anunciante`, `moderacion`, `sistema`), guardas y estados finales están en
+`packages/reglas/src/{aviso,pago}.ts` y se prueban exhaustivamente (matriz 5×5×3 contra una tabla
+escrita a mano, y 4×4 para pagos). La misma tabla vive en la base (`public.aviso_transicion_permitida`
++ trigger en `aviso`), así que una transición fuera de la tabla es imposible tanto por la API como por
+SQL directo; pgTAP lo prueba en `supabase/tests/database/08_avisos.test.sql`.
+
+## Avisos (Fase 3)
+
+- **Motor genérico por categoría.** `aviso` tiene los campos comunes como columnas y lo propio de
+  cada categoría en `atributos` (jsonb), validado por la base contra `seccion_campo` y en el
+  servidor por la misma definición (`packages/validacion/src/empleos.ts`; una prueba compara las
+  dos). Inmuebles entra sembrando sus filas en `seccion_campo` y escribiendo su definición.
+- **Quién es quién** sale del rol de la conexión, no de datos del cliente: `authenticated` =
+  anunciante, `service_role` = moderación (o sistema si el servidor lo declara), `postgres`/pg_cron =
+  sistema.
+- **Lectura pública:** anon solo ve avisos activos y vigentes, y solo columnas públicas (sin nombre
+  real de una empresa confidencial, sin contacto, sin el salario oculto). Los listados y fichas
+  (Fase 4) consultan `aviso_publico` con `crearClientePublico()` (sin la sesión del usuario): con la
+  sesión, RLS solo muestra los avisos propios.
+- **Descripción:** HTML saneado en el servidor con lista blanca (`sanearHtml`) y verificado otra vez
+  por un CHECK en la base; el texto plano lo calcula la base.
+- **Antispam (DA-20):** límite diario y duplicados en la base (misma transacción que la
+  publicación); ráfagas, en el limitador del servidor, que falla cerrado.

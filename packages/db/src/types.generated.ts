@@ -133,6 +133,162 @@ export type Database = {
         }
         Relationships: []
       }
+      aviso: {
+        Row: {
+          actualizado_en: string
+          anunciante_id: string
+          atributos: Json
+          busqueda: unknown | null
+          categoria_id: number | null
+          codigo: string
+          contacto_email: string | null
+          contacto_telefono: string | null
+          creado_en: string
+          descripcion_html: string | null
+          descripcion_texto: string | null
+          destaque_vence_en: string | null
+          eliminado_en: string | null
+          estado: Database["public"]["Enums"]["aviso_estado"]
+          huella: string | null
+          id: number
+          localidad_id: number | null
+          nombre_anunciante: string | null
+          nombre_publico: string | null
+          ocultar_anunciante: boolean
+          pausada_por: string | null
+          pausado_en: string | null
+          pedir_cv: boolean
+          precio_desde: number | null
+          precio_desde_publico: number | null
+          precio_hasta: number | null
+          precio_hasta_publico: number | null
+          precio_moneda: string
+          precio_oculto: boolean
+          provincia_id: number | null
+          publicado_en: string | null
+          recibir_email: boolean
+          recibir_whatsapp: boolean
+          redireccion_url: string | null
+          seccion_id: number
+          slug: string | null
+          tipo_aviso_id: number
+          tipo_elegido_id: number | null
+          tipo_snapshot: Json | null
+          titulo: string | null
+          vence_en: string | null
+        }
+        Insert: {
+          actualizado_en?: string
+          anunciante_id?: string
+          atributos?: Json
+          busqueda?: never
+          categoria_id?: number | null
+          codigo?: never
+          contacto_email?: string | null
+          contacto_telefono?: string | null
+          creado_en?: string
+          descripcion_html?: string | null
+          descripcion_texto?: string | null
+          destaque_vence_en?: string | null
+          eliminado_en?: string | null
+          estado?: Database["public"]["Enums"]["aviso_estado"]
+          huella?: never
+          id?: never
+          localidad_id?: number | null
+          nombre_anunciante?: string | null
+          nombre_publico?: never
+          ocultar_anunciante?: boolean
+          pausada_por?: string | null
+          pausado_en?: string | null
+          pedir_cv?: boolean
+          precio_desde?: number | null
+          precio_desde_publico?: never
+          precio_hasta?: number | null
+          precio_hasta_publico?: never
+          precio_moneda?: string
+          precio_oculto?: boolean
+          provincia_id?: number | null
+          publicado_en?: string | null
+          recibir_email?: boolean
+          recibir_whatsapp?: boolean
+          redireccion_url?: string | null
+          seccion_id: number
+          slug?: string | null
+          tipo_aviso_id?: number
+          tipo_elegido_id?: number | null
+          tipo_snapshot?: Json | null
+          titulo?: string | null
+          vence_en?: string | null
+        }
+        Update: {
+          actualizado_en?: string
+          anunciante_id?: string
+          atributos?: Json
+          busqueda?: never
+          categoria_id?: number | null
+          codigo?: never
+          contacto_email?: string | null
+          contacto_telefono?: string | null
+          creado_en?: string
+          descripcion_html?: string | null
+          descripcion_texto?: string | null
+          destaque_vence_en?: string | null
+          eliminado_en?: string | null
+          estado?: Database["public"]["Enums"]["aviso_estado"]
+          huella?: never
+          id?: never
+          localidad_id?: number | null
+          nombre_anunciante?: string | null
+          nombre_publico?: never
+          ocultar_anunciante?: boolean
+          pausada_por?: string | null
+          pausado_en?: string | null
+          pedir_cv?: boolean
+          precio_desde?: number | null
+          precio_desde_publico?: never
+          precio_hasta?: number | null
+          precio_hasta_publico?: never
+          precio_moneda?: string
+          precio_oculto?: boolean
+          provincia_id?: number | null
+          publicado_en?: string | null
+          recibir_email?: boolean
+          recibir_whatsapp?: boolean
+          redireccion_url?: string | null
+          seccion_id?: number
+          slug?: string | null
+          tipo_aviso_id?: number
+          tipo_elegido_id?: number | null
+          tipo_snapshot?: Json | null
+          titulo?: string | null
+          vence_en?: string | null
+        }
+        Relationships: []
+      }
+      aviso_pregunta: {
+        Row: {
+          aviso_id: number
+          creado_en: string
+          id: number
+          orden: number
+          texto: string
+        }
+        Insert: {
+          aviso_id: number
+          creado_en?: string
+          id?: never
+          orden: number
+          texto: string
+        }
+        Update: {
+          aviso_id?: number
+          creado_en?: string
+          id?: never
+          orden?: number
+          texto?: string
+        }
+        Relationships: []
+      }
       categoria: {
         Row: {
           activo: boolean
@@ -176,6 +332,33 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      configuracion: {
+        Row: {
+          actualizado_en: string
+          destacado_duracion_dias: number
+          id: boolean
+          limite_avisos_diarios: number | null
+          premium_duracion_dias: number
+          simple_duracion_dias: number | null
+        }
+        Insert: {
+          actualizado_en?: string
+          destacado_duracion_dias?: number
+          id?: boolean
+          limite_avisos_diarios?: number | null
+          premium_duracion_dias?: number
+          simple_duracion_dias?: number | null
+        }
+        Update: {
+          actualizado_en?: string
+          destacado_duracion_dias?: number
+          id?: boolean
+          limite_avisos_diarios?: number | null
+          premium_duracion_dias?: number
+          simple_duracion_dias?: number | null
+        }
+        Relationships: []
       }
       lista_item: {
         Row: {
@@ -311,6 +494,54 @@ export type Database = {
         }
         Relationships: []
       }
+      seccion_campo: {
+        Row: {
+          activo: boolean
+          clave: string
+          exime_ubicacion: string | null
+          id: number
+          lista: string | null
+          max_items: number | null
+          max_largo: number | null
+          max_valor: number | null
+          min_valor: number | null
+          obligatorio: boolean
+          orden: number
+          seccion_id: number
+          tipo: string
+        }
+        Insert: {
+          activo?: boolean
+          clave: string
+          exime_ubicacion?: string | null
+          id?: never
+          lista?: string | null
+          max_items?: number | null
+          max_largo?: number | null
+          max_valor?: number | null
+          min_valor?: number | null
+          obligatorio?: boolean
+          orden?: number
+          seccion_id: number
+          tipo: string
+        }
+        Update: {
+          activo?: boolean
+          clave?: string
+          exime_ubicacion?: string | null
+          id?: never
+          lista?: string | null
+          max_items?: number | null
+          max_largo?: number | null
+          max_valor?: number | null
+          min_valor?: number | null
+          obligatorio?: boolean
+          orden?: number
+          seccion_id?: number
+          tipo?: string
+        }
+        Relationships: []
+      }
       subcategoria: {
         Row: {
           activo: boolean
@@ -357,6 +588,7 @@ export type Database = {
           activo: boolean
           codigo: string
           created_at: string
+          duracion_config: string | null
           duracion_dias: number
           id: number
           nombre: string
@@ -368,6 +600,7 @@ export type Database = {
           activo?: boolean
           codigo: string
           created_at?: string
+          duracion_config?: string | null
           duracion_dias: number
           id?: never
           nombre: string
@@ -379,6 +612,7 @@ export type Database = {
           activo?: boolean
           codigo?: string
           created_at?: string
+          duracion_config?: string | null
           duracion_dias?: number
           id?: never
           nombre?: string
@@ -411,9 +645,45 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      aviso_publico: {
+        Row: {
+          actualizado_en: string | null
+          atributos: Json | null
+          categoria_id: number | null
+          codigo: string | null
+          descripcion_html: string | null
+          descripcion_texto: string | null
+          destaque_vence_en: string | null
+          id: number | null
+          localidad_id: number | null
+          nombre_publico: string | null
+          ocultar_anunciante: boolean | null
+          pedir_cv: boolean | null
+          precio_desde: number | null
+          precio_hasta: number | null
+          precio_moneda: string | null
+          precio_oculto: boolean | null
+          provincia_id: number | null
+          publicado_en: string | null
+          redireccion_url: string | null
+          seccion_id: number | null
+          slug: string | null
+          tipo_aviso_id: number | null
+          titulo: string | null
+          vence_en: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
+      aviso_atributos_error: {
+        Args: { p_atributos: Json; p_publicar: boolean; p_seccion: number }
+        Returns: string
+      }
+      aviso_transicion_permitida: {
+        Args: { p_a: Database["public"]["Enums"]["aviso_estado"]; p_actor: string; p_de: Database["public"]["Enums"]["aviso_estado"] }
+        Returns: boolean
+      }
       consumir_limite: {
         Args: { p_accion: string; p_clave: string; p_maximo: number; p_ventana_segundos: number }
         Returns: { permitido: boolean; reintentar_en: number }[]
@@ -423,6 +693,7 @@ export type Database = {
       reiniciar_limite: { Args: { p_accion: string; p_clave: string }; Returns: undefined }
     }
     Enums: {
+      aviso_estado: "borrador" | "activa" | "pausada" | "vencida" | "eliminada"
       publico_destino: "hogar" | "empresas" | "ambos"
     }
     CompositeTypes: {
@@ -551,6 +822,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      aviso_estado: ["borrador", "activa", "pausada", "vencida", "eliminada"],
       publico_destino: ["hogar", "empresas", "ambos"],
     },
   },

@@ -53,7 +53,9 @@ select results_eq(
   $$values ('dias_fijos', 'Días fijos'), ('rotativo_14x14', 'Rotativo 14x14'), ('rotativo_7x7', 'Rotativo 7x7'), ('otro', 'Otro')$$,
   'Empleos, régimen: días fijos, rotativo 14x14, rotativo 7x7, otro');
 
-select is((select count(*)::int from public.lista_item), 10, 'solo hay las 3 listas de Empleos (10 valores)');
+-- Fase 3 agrega `empleo_presencialidad` (08_avisos); las 3 listas de DA-06 siguen con sus 10 valores.
+select is((select count(*)::int from public.lista_item where lista <> 'empleo_presencialidad'), 10,
+  'solo hay las 3 listas de Empleos de DA-06 (10 valores)');
 
 select * from finish();
 rollback;
