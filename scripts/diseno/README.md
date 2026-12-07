@@ -31,8 +31,14 @@ y `vm-p2032`.
 python3 scripts/diseno/estilos.py > packages/ui/src/diseno/estilos.css
 ```
 
-- Junta los bloques `<style>` de las pantallas.
-- Separa las reglas de nivel superior (incluidas `@media` y `@container`) y elimina duplicados.
+- Junta los bloques `<style>` de las pantallas por **grupo**. El bloque Cuenta es un grupo (`.p-cuenta`)
+  y cada pantalla del sitio público tiene el suyo (`.p-main`, `.p-contacto`, …).
+- Acota cada regla a la raíz de su grupo con `:where()`: `.vm .h1` pasa a `.vm:where(.p-main) .h1`, con la
+  misma especificidad. Hace falta porque el diseño repite selectores con valores distintos entre
+  pantallas (por ejemplo `.h1` mide 36 px en celular en la home y 30 px en Cuenta). La raíz de cada
+  pantalla lleva su clase (`className="vm p-main"`).
+- Separa las reglas de nivel superior (incluidas `@media` y `@container`) y elimina duplicados dentro
+  del grupo.
 - Mapea colores a tokens y los selectores `[style*=…]` a las clases de arriba.
 - El archivo generado no se edita a mano.
 - `tokens.css` es copia literal de los tokens del diseño. Agrega solo `--vm-skeleton-shine`, porque el
@@ -53,3 +59,6 @@ Las pantallas se verificaron contra la referencia navegable con Playwright y pix
 
 Resultado: 50 capturas (25 estados × 2 anchos) y los 2 emails con diferencia 0 px. Las capturas de la
 implementación están en `docs/design/verificacion/`.
+
+El sitio público (inicio, páginas estáticas, legales, mantenimiento y errores) se verificó igual, a 1440, 768 y
+390 px, y se sumó una comparación de valores calculados. El detalle está en `docs/design/verificacion/sitio/`.

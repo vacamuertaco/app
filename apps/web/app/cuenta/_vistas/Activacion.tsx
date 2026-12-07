@@ -57,7 +57,7 @@ export function Activacion(p: PropsActivacion) {
   return (
     <>
       <div
-        className="vm"
+        className="vm p-cuenta"
         data-fondo="niebla"
         style={{
           width: "100%",

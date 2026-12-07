@@ -21,6 +21,8 @@ export const LIMITES = {
   recupero_ip: { maximo: 10, ventana: 60 * 60 },
   contrasena_usuario: { maximo: 10, ventana: 15 * 60 },
   activacion_consulta: { maximo: 400, ventana: 60 * 60 },
+  contacto_ip: { maximo: 5, ventana: 60 * 60 },
+  contacto_email: { maximo: 3, ventana: 60 * 60 },
 } as const;
 
 export type AccionLimitada = keyof typeof LIMITES;

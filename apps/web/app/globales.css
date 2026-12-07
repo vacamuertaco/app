@@ -33,3 +33,21 @@ body:has([data-fondo="niebla"]) {
 .vm .mnav-panel button.vm-boton-menu:hover {
   background: var(--vm-teal);
 }
+
+/*
+ * Contacto: el diseño no trae estados de error. Se usan los de COMPONENTES.md (campo con borde 2 px
+ * --vm-danger y fondo --vm-danger-field; mensaje .ferr), con los mismos valores que el bloque Cuenta.
+ */
+.vm:where(.p-contacto) .fld[aria-invalid="true"] {
+  border: 2px solid var(--vm-danger);
+  background: var(--vm-danger-field);
+}
+.vm:where(.p-contacto) .ferr {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--vm-danger);
+  font-weight: 600;
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+}

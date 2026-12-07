@@ -55,6 +55,23 @@ export const mensajes = {
     texto: "Hiciste muchos intentos. Esperá unos minutos y probá de nuevo.",
     fuente: "Propio: limitador de intentos (PRD §7.1, bloqueo tras intentos fallidos)",
   },
+  contactoNombreObligatorio: {
+    texto: "Ingresá tu nombre.",
+    fuente: "Propio: el diseño Contacto no trae errores; mismo patrón que PRD §7.11",
+  },
+  contactoMotivo: { texto: "Elegí un motivo.", fuente: "Propio: el diseño Contacto no trae errores" },
+  contactoCodigo: {
+    texto: "Revisá el código del aviso: usá solo letras, números y guiones (Ej.: VM-2045).",
+    fuente: "Propio: el diseño Contacto no trae errores; el ejemplo es del diseño",
+  },
+  contactoMensajeObligatorio: {
+    texto: "Escribí tu consulta.",
+    fuente: "Propio: el diseño Contacto no trae errores",
+  },
+  contactoMensajeLargo: {
+    texto: "La consulta puede tener hasta 2000 caracteres.",
+    fuente: "Propio: límite técnico",
+  },
   errorServidor: {
     texto: "No pudimos completar el pedido. Probá de nuevo en unos segundos.",
     fuente: "Propio: mismo patrón que los errores de servidor del diseño",

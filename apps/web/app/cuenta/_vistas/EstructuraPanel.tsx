@@ -20,7 +20,7 @@ export function EstructuraPanel(p: PropsEstructuraPanel) {
   return (
     <>
       <div
-        className="vm"
+        className="vm p-cuenta"
         style={{
           width: "100%",
           minHeight: "100%",
