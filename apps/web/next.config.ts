@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { ENCABEZADOS_SEGURIDAD } from "./lib/seguridad";
+import { encabezadosIndexacion } from "./lib/indexacion";
 
 const config: NextConfig = {
   // Los paquetes internos se consumen como TypeScript fuente (sin paso de build propio).
@@ -7,8 +8,11 @@ const config: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   // La CSP lleva un nonce por request: la arma proxy.ts. El resto de los encabezados son fijos.
+  // Fuera de producción (VERCEL_ENV !== "production") se suma X-Robots-Tag: noindex, nofollow.
   async headers() {
-    return [{ source: "/:path*", headers: [...ENCABEZADOS_SEGURIDAD] }];
+    return [
+      { source: "/:path*", headers: [...ENCABEZADOS_SEGURIDAD, ...encabezadosIndexacion(process.env.VERCEL_ENV)] },
+    ];
   },
 };
 
