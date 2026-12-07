@@ -14,6 +14,86 @@ export type Database = {
   }
   public: {
     Tables: {
+      anunciante: {
+        Row: {
+          actualizado_en: string
+          anios_en_la_zona: number | null
+          condicion_iva: string | null
+          creado_en: string
+          cuit: string | null
+          direccion: string | null
+          domicilio_fiscal: string | null
+          email_consultas: string | null
+          email_facturas: string | null
+          facturacion_cuit: string | null
+          facturacion_nombre: string | null
+          id: string
+          localidad_base_id: number | null
+          nombre_visible: string
+          personal_rango: string | null
+          presentacion: string | null
+          razon_social: string | null
+          sitio_web: string | null
+          terminos_aceptados_en: string | null
+          tipo: string
+          whatsapp: string | null
+        }
+        Insert: {
+          actualizado_en?: string
+          anios_en_la_zona?: number | null
+          condicion_iva?: string | null
+          creado_en?: string
+          cuit?: string | null
+          direccion?: string | null
+          domicilio_fiscal?: string | null
+          email_consultas?: string | null
+          email_facturas?: string | null
+          facturacion_cuit?: string | null
+          facturacion_nombre?: string | null
+          id: string
+          localidad_base_id?: number | null
+          nombre_visible: string
+          personal_rango?: string | null
+          presentacion?: string | null
+          razon_social?: string | null
+          sitio_web?: string | null
+          terminos_aceptados_en?: string | null
+          tipo: string
+          whatsapp?: string | null
+        }
+        Update: {
+          actualizado_en?: string
+          anios_en_la_zona?: number | null
+          condicion_iva?: string | null
+          creado_en?: string
+          cuit?: string | null
+          direccion?: string | null
+          domicilio_fiscal?: string | null
+          email_consultas?: string | null
+          email_facturas?: string | null
+          facturacion_cuit?: string | null
+          facturacion_nombre?: string | null
+          id?: string
+          localidad_base_id?: number | null
+          nombre_visible?: string
+          personal_rango?: string | null
+          presentacion?: string | null
+          razon_social?: string | null
+          sitio_web?: string | null
+          terminos_aceptados_en?: string | null
+          tipo?: string
+          whatsapp?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "anunciante_localidad_base_id_fkey"
+            columns: ["localidad_base_id"]
+            isOneToOne: false
+            referencedRelation: "localidad"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       auditoria: {
         Row: {
           accion: string
@@ -334,8 +414,13 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      consumir_limite: {
+        Args: { p_accion: string; p_clave: string; p_maximo: number; p_ventana_segundos: number }
+        Returns: { permitido: boolean; reintentar_en: number }[]
+      }
       f_slug: { Args: { texto: string }; Returns: string }
       f_unaccent: { Args: { texto: string }; Returns: string }
+      reiniciar_limite: { Args: { p_accion: string; p_clave: string }; Returns: undefined }
     }
     Enums: {
       publico_destino: "hogar" | "empresas" | "ambos"

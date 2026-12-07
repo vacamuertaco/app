@@ -8,7 +8,7 @@ apps/admin    admin.vacamuerta.co  (Next.js, backoffice en /bo)
 packages/db          cliente Supabase (público, SSR con cookies HttpOnly, service role) + tipos generados
 packages/validacion  esquemas zod y mensajes de error textuales del PRD
 packages/reglas      máquinas de estado (aviso, pago) y reglas de publicación. Sin dependencias.
-packages/ui          tokens CSS y componentes base (Cabecera, Pie, Boton, Contenedor)
+packages/ui          tokens del diseño y componentes (Boton, Campo, Selector, Aviso, Cabecera, Pie, estructura de la cuenta)
 packages/config      configuración compartida de ESLint
 supabase/            migraciones versionadas y pruebas pgTAP
 ```
@@ -33,8 +33,12 @@ Otros comandos: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm verificar` (to
 - **Dos barreras.** La lógica de negocio vive en `/api/v1` (web) y `/bo` (admin) y usa la
   service role solo en servidor. RLS está activa en toda tabla y es la segunda barrera.
 - **Sesión en servidor.** `@supabase/ssr` con cookies HttpOnly; `proxy.ts` refresca el token y
-  el layout resuelve la sesión con `getClaims()` antes de renderizar. No hay cliente de auth en el
-  navegador.
+  protege el área de la cuenta, y el servidor valida la sesión con `getUser()` (nunca
+  `getSession()`). No hay cliente de auth en el navegador: registro, ingreso y recuperación son
+  server actions. Detalle en [cuentas-y-acceso.md](cuentas-y-acceso.md).
+- **CSP con nonce.** `proxy.ts` arma una Content-Security-Policy con nonce por request; por eso
+  todas las páginas de apps/web se renderizan dinámicamente. Los demás encabezados de seguridad
+  están en `next.config.ts`.
 - **Paquetes como fuente.** Los paquetes internos exportan TypeScript sin paso de build y las
   apps los transpilan (`transpilePackages`).
 

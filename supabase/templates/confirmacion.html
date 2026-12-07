@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<title>Activá tu cuenta de vacamuerta.co</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&amp;family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<!--
+  Plantilla de Supabase Auth (confirmation). Basada en docs/design/vacamuerta-diseno/pantallas/
+  EmailActivacion.dc.html, pasada a tablas con las mismas medidas (640 px, como el diseño), según
+  su nota: «maquetar con tablas y estilos en línea… fuentes de respaldo Arial o Helvetica».
+  Sin el bloque «Tu borrador te espera» (publicar es de una fase posterior). Colores literales: los
+  clientes de correo no entienden variables CSS.
+  El link lleva a /auth/callback con token_hash (verifyOtp en el servidor, vence en 24 horas).
+-->
+</head>
+<body style="margin: 0; padding: 0; background: #e4eef0">
+<span style="display: none; max-height: 0; overflow: hidden; mso-hide: all">Un clic y ya podés publicar. El link vence en 24 horas.</span>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#e4eef0" style="background: #e4eef0">
+<tr>
+<td align="center" style="padding: 32px 0 48px">
+<table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" align="center" bgcolor="#ffffff" style="width: 640px; margin: 0 auto; border-collapse: separate; border-spacing: 0; background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 24px rgba(4,47,52,.10); font-family: 'Public Sans', Arial, sans-serif; color: #16232b">
+<tr>
+<td bgcolor="#042f34" style="padding: 24px 40px; background: #042f34">
+<p style="margin: 0; font-family: Archivo, Arial, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; color: #ffffff">vacamuerta<span style="color: #fdc732">.co</span></p>
+</td>
+</tr>
+<tr>
+<td style="padding: 40px 40px 8px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #0b555f">Último paso</p>
+<h1 style="margin: 10px 0 0; font-family: Archivo, Arial, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.15; letter-spacing: -0.015em; color: #16232b">{{ if .Data.nombre }}Hola {{ .Data.nombre }}, activá{{ else }}Hola, activá{{ end }} tu cuenta</h1>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.6">Tocá el botón para confirmar tu email. Con la cuenta activa publicás en Empleos, Inmuebles, Vehículos y Servicios.</p>
+</td>
+</tr>
+<tr>
+<td style="padding: 28px 40px 8px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse: separate; border-spacing: 0">
+<tr>
+<td align="center" bgcolor="#fdc732" style="border-radius: 8px; background: #fdc732">
+<a href="{{ .RedirectTo }}&amp;token_hash={{ .TokenHash }}&amp;type=email" style="display: block; padding: 18px 24px; border-radius: 8px; color: #16232b; font-size: 18px; font-weight: 700; text-align: center; text-decoration: none">Activar mi cuenta</a>
+</td>
+</tr>
+</table>
+<p style="margin: 12px 0 0; font-size: 14px; color: #41565e; text-align: center">El link vence en 24 horas.</p>
+</td>
+</tr>
+<tr>
+<td style="padding: 28px 40px 0">
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #41565e">¿El botón no funciona? Copiá y pegá este link en tu navegador:</p>
+<p style="margin: 6px 0 0; padding: 10px 12px; border-radius: 6px; background: #f4f8f9; border: 1px solid #d5e2e5; font-family: 'IBM Plex Mono', Consolas, monospace; font-size: 13px; color: #0b555f; overflow-wrap: anywhere; word-break: break-all">{{ .RedirectTo }}&amp;token_hash={{ .TokenHash }}&amp;type=email</p>
+</td>
+</tr>
+<tr>
+<td style="padding: 32px 40px 32px">
+<p style="margin: 0; padding-top: 20px; border-top: 1px solid #d5e2e5; font-size: 14px; line-height: 1.6; color: #41565e">¿No creaste una cuenta en vacamuerta.co? Ignorá este email: sin activar, la cuenta no se usa y se borra en 7 días.</p>
+</td>
+</tr>
+<tr>
+<td bgcolor="#f4f8f9" style="padding: 24px 40px 28px; background: #f4f8f9; border-top: 1px solid #d5e2e5; font-size: 13px; line-height: 1.6; color: #41565e">
+<p style="margin: 0"><a href="{{ .SiteURL }}" style="color: #0b555f; font-weight: 600">vacamuerta.co</a> · <a href="mailto:soporte@vacamuerta.co" style="color: #0b555f; font-weight: 600">Ayuda</a> · <a href="{{ .SiteURL }}/privacidad" style="color: #0b555f; font-weight: 600">Privacidad</a></p>
+<p style="margin: 8px 0 0">Recibiste este email porque alguien se registró con {{ .Email }}.</p>
+<p style="margin: 8px 0 0">© 2026 Dibrand LLC · Sitio independiente, no oficial.</p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</body>
+</html>

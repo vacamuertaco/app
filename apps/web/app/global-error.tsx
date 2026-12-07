@@ -1,15 +1,18 @@
 "use client";
 
+import "@vm/ui/diseno/tokens.css";
+import "@vm/ui/diseno/estilos.css";
+import "./globales.css";
+import { clasesFuentes } from "./fuentes";
+import { Acciones500 } from "./_vistas/Acciones500";
+import { PantallaError } from "./_vistas/PantallaError";
+
 // Último recurso: se renderiza si falla el layout raíz, por eso trae su propio <html>.
 export default function GlobalError({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
-    <html lang="es-AR">
-      <body style={{ fontFamily: "system-ui, sans-serif", padding: "3rem 1rem", textAlign: "center" }}>
-        <h1>Algo salió mal</h1>
-        <p>Ocurrió un error inesperado. Probá de nuevo en unos instantes.</p>
-        <button type="button" onClick={() => reset()}>
-          Reintentar
-        </button>
+    <html lang="es-AR" className={clasesFuentes}>
+      <body>
+        <PantallaError tipo="500" acciones500={<Acciones500 reintentar={reset} />} />
       </body>
     </html>
   );
