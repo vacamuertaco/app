@@ -16,7 +16,13 @@ const form = (datos: Record<string, string>) => {
   for (const [k, v] of Object.entries(datos)) fd.set(k, v);
   return fd;
 };
-const valido = { nombre: "Martín", email: "Martin@Ejemplo.com", motivo: "Consulta general", codigo: "", mensaje: "Hola" };
+const valido = {
+  nombre: "Martín",
+  email: "Martin@Ejemplo.com",
+  motivo: "Consulta general",
+  codigo: "",
+  mensaje: "Hola",
+};
 
 describe("enviarContacto", () => {
   beforeEach(() => {

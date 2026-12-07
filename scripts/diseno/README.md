@@ -59,3 +59,6 @@ Las pantallas se verificaron contra la referencia navegable con Playwright y pix
 
 Resultado: 50 capturas (25 estados × 2 anchos) y los 2 emails con diferencia 0 px. Las capturas de la
 implementación están en `docs/design/verificacion/`.
+
+El sitio público (inicio, páginas estáticas, legales, mantenimiento y errores) se verificó igual, a 1440, 768 y
+390 px, y se sumó una comparación de valores calculados. El detalle está en `docs/design/verificacion/sitio/`.
