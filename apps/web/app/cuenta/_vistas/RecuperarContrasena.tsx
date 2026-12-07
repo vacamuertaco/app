@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ErrorCampo, css } from "@vm/ui/diseno";
 import { esquemaNuevaContrasena, esquemaRecuperar, validar } from "@vm/validacion";
 import { guardarNuevaContrasena, recuperar } from "../acciones";
+import { pasoRecuperacion } from "../_lib/paso-recuperacion";
 import type { EstadoEnvio, EstadoNuevaContrasena } from "../tipos";
 import { useCuentaRegresiva } from "./useCuentaRegresiva";
 
@@ -60,16 +61,11 @@ export function RecuperarContrasena(p: PropsRecuperar) {
   const secs = useCuentaRegresiva(reenvio.estado === "enviado" ? reenvio.espera : 0, reenvio);
 
   const vigente = pedido !== descartado;
-  const step =
-    p.vista === "pedir"
-      ? pedido.estado === "enviado" && vigente
-        ? "enviado"
-        : "pedir"
-      : p.vista === "vencido" || nueva.estado === "vencido"
-        ? "vencido"
-        : nueva.estado === "exito"
-          ? "exito"
-          : "nueva";
+  const step = pasoRecuperacion({
+    vista: p.vista,
+    pedidoEnviado: pedido.estado === "enviado" && vigente,
+    estadoNueva: nueva.estado,
+  });
 
   const okEmail = validar(esquemaRecuperar, { email }).ok;
   const errEmailServidor = vigente ? pedido.errores?.email : undefined;
