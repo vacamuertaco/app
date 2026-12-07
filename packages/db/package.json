@@ -6,7 +6,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./next": "./src/next.ts",
-    "./admin": "./src/admin.ts"
+    "./admin": "./src/admin.ts",
+    "./catalogo": "./src/catalogo.ts"
   },
   "scripts": {
     "lint": "eslint src",
@@ -18,7 +19,9 @@
     "@supabase/supabase-js": "^2.119.0",
     "server-only": "^0.0.1"
   },
-  "peerDependencies": { "next": "^16" },
+  "peerDependencies": {
+    "next": "^16"
+  },
   "devDependencies": {
     "@types/node": "^22.20.0",
     "@vm/config": "workspace:*",

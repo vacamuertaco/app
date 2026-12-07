@@ -218,13 +218,13 @@ export function CabeceraSitio({ Enlace = "a", inicio = false, actual, conSesion 
 const sTituloPie = { fontWeight: "700", fontSize: "14px", color: "var(--vm-ink)", marginBottom: "4px" } as const;
 const sColPie = { display: "flex", flexDirection: "column", gap: "10px", fontSize: "14px" } as const;
 
-/** Localidades del pie (Main.dc.html): llevan al listado de Empleos filtrado por localidad. */
-const LOCALIDADES_PIE = [
-  "Neuquén Capital (NQ)",
-  "Añelo (NQ)",
-  "Cipolletti (RN)",
-  "Rincón de los Sauces (NQ)",
-  "San Patricio del Chañar (NQ)",
+/** Localidades del pie (Main.dc.html): llevan al listado de Empleos filtrado por localidad (slug de la base). */
+const LOCALIDADES_PIE: ReadonlyArray<[string, string]> = [
+  ["neuquen-capital", "Neuquén Capital (NQ)"],
+  ["anelo", "Añelo (NQ)"],
+  ["cipolletti", "Cipolletti (RN)"],
+  ["rincon-de-los-sauces", "Rincón de los Sauces (NQ)"],
+  ["san-patricio-del-chanar", "San Patricio del Chañar (NQ)"],
 ];
 
 function ColumnaPie({
@@ -292,7 +292,7 @@ export function PieSitio({ Enlace = "a", anio }: { Enlace?: ElementType; anio: n
         <ColumnaPie
           Enlace={Enlace}
           titulo="Localidades"
-          enlaces={LOCALIDADES_PIE.map((l) => ({ href: `/empleos?localidad=${encodeURIComponent(l)}`, etiqueta: l }))}
+          enlaces={LOCALIDADES_PIE.map(([slug, nombre]) => ({ href: `/empleos?localidad=${slug}`, etiqueta: nombre }))}
         />{" "}
         <ColumnaPie
           Enlace={Enlace}
@@ -332,7 +332,8 @@ export function PieSitio({ Enlace = "a", anio }: { Enlace?: ElementType; anio: n
         >
           {" "}
           <p>
-            © {anio} Dibrand LLC · powered by{" "}
+            {/* Un solo nodo de texto, como en el diseño (partirlo cambia el kerning en el borde). */}
+            {`© ${anio} Dibrand LLC · powered by `}
             <a href="https://dibrand.co" style={{ color: "var(--vm-on-dark)" }}>
               dibrand.co
             </a>
