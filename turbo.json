@@ -4,7 +4,7 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build", "typecheck"],
-      "env": ["NEXT_PUBLIC_*", "SUPABASE_SERVICE_ROLE_KEY"],
+      "env": ["NEXT_PUBLIC_*", "SUPABASE_SERVICE_ROLE_KEY", "MANTENIMIENTO_VUELVE"],
       "outputs": [".next/**", "!.next/cache/**"]
     },
     "dev": { "cache": false, "persistent": true },
