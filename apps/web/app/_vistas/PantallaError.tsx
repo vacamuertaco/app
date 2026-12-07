@@ -114,7 +114,7 @@ export function PantallaError({
   const eIconStyle = `width: 72px; height: 72px; border-radius: 50%; background: ${D.bg}; color: ${D.fg}; display: inline-flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 800`;
   return (
     <div
-      className="vm"
+      className="vm p-cuenta"
       data-fondo="niebla"
       style={{
         width: "100%",
