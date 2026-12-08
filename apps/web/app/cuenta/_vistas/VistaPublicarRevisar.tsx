@@ -692,8 +692,7 @@ export function VistaPublicarRevisar(props: PropsPublicarRevisar) {
                     <div>
                       <p style={{ fontWeight: "700" }}>El destaque se activa cuando habilitemos los pagos</p>
                       <p style={{ color: "var(--vm-slate)", marginTop: "2px" }}>
-                        Por ahora el aviso se publica como Simple, gratis. Guardamos que elegiste {v.planCorto} y te avisamos por
-                        email cuando puedas activarlo.
+                        Por ahora el aviso se publica como Simple, gratis. Guardamos que elegiste {v.planCorto}.
                       </p>
                     </div>{" "}
                   </div>

@@ -35,7 +35,7 @@ function estilo(s: string): React.CSSProperties {
 
 export function VistaAvisoPublicado(p: PropsAvisoPublicado) {
   const texto = p.elegido
-    ? `Lo publicamos al instante como Simple: es gratis y no vence. Guardamos que elegiste ${p.elegido}: el destaque se activa cuando habilitemos los pagos y te avisamos por email.`
+    ? `Lo publicamos al instante como Simple: es gratis y no vence. Guardamos que elegiste ${p.elegido}: el destaque se activa cuando habilitemos los pagos.`
     : "Lo publicamos al instante como Simple: es gratis y no vence. Te avisamos por email cada vez que alguien se interese.";
   return (
     <EstructuraPanel

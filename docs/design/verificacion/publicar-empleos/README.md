@@ -10,7 +10,7 @@ Cada `*.jpg` muestra referencia | implementación | mapa de diferencias (1440 al
 | Pantalla | Referencia | 1440 | 390 |
 | --- | --- | --- | --- |
 | Publicar | Publicar.dc.html | 0,08 % | 0,15 % |
-| Datos del empleo | PublicarEmpleo.dc.html | 14,6 % | 18,8 % |
+| Datos del empleo | PublicarEmpleo.dc.html | 14,0 % | 18,5 % |
 | Tipo de aviso | PublicarTipo.dc.html (Simple) | 0,00 % | 0,11 % |
 | Revisar y publicar | PublicarRevisar.dc.html (Simple) | 0,07 % | 0,13 % |
 | Aviso publicado | AvisoPublicado.dc.html | 0,57 % | 1,44 % |

@@ -274,12 +274,18 @@ describe("resumirAvisos (Panel)", () => {
 
 // ------------------------------------------------------------------------------------------
 /** Cliente falso: registra cada llamada en orden y responde según la tabla. */
-function clienteDb(respuestas: Partial<Record<string, { data: unknown; error: unknown }>> = {}) {
+type Respuesta = { data: unknown; error: unknown };
+/** Una respuesta fija, o una cola (cada llamada toma la siguiente; la última se repite). */
+function clienteDb(respuestas: Partial<Record<string, Respuesta | Respuesta[]>> = {}) {
   const llamadas: string[] = [];
   const from = (tabla: string) => {
     let op = "select";
     const q: Record<string, unknown> = {};
-    const resp = () => respuestas[`${tabla}.${op}`] ?? { data: op === "update" ? { id: 7 } : null, error: null };
+    const resp = () => {
+      const r = respuestas[`${tabla}.${op}`];
+      const uno = Array.isArray(r) ? (r.length > 1 ? r.shift() : r[0]) : r;
+      return uno ?? { data: op === "update" ? { id: 7 } : null, error: null };
+    };
     for (const m of ["delete", "update", "insert", "select"])
       q[m] = (...args: unknown[]) => {
         if (m !== "select" || op === "select") op = m;
@@ -287,6 +293,7 @@ function clienteDb(respuestas: Partial<Record<string, { data: unknown; error: un
         return q;
       };
     q.eq = (c: string, v: unknown) => (llamadas.push(`${tabla}.eq:${c}=${String(v)}`), q);
+    q.order = () => q;
     q.maybeSingle = async () => resp();
     q.single = async () => resp();
     q.then = (ok: (v: unknown) => unknown) => Promise.resolve(resp()).then(ok);
@@ -339,6 +346,60 @@ describe("server actions: solo avisos propios (IDOR) y orden de guardado", () =>
     sesion.db = db;
     propios.leerAvisoPropio.mockResolvedValueOnce({ aviso: AVISO, preguntas: [] });
     expect(await guardarDatos({}, formulario())).toEqual({ mensaje: "traducido:aviso_redireccion_con_preguntas" });
+  });
+
+  const PREVIAS = { data: [{ texto: "¿Tenés matrícula?", orden: 1 }, { texto: "¿Tenés carnet B1?", orden: 2 }], error: null };
+  const REINSERCION = `aviso_pregunta.insert:${JSON.stringify([
+    { aviso_id: 7, orden: 1, texto: "¿Tenés matrícula?" },
+    { aviso_id: 7, orden: 2, texto: "¿Tenés carnet B1?" },
+  ])}`;
+
+  it("guardarDatos: si el update del aviso falla, las preguntas anteriores se vuelven a cargar", async () => {
+    const { db, llamadas } = clienteDb({
+      "aviso_pregunta.select": PREVIAS,
+      "aviso.update": { data: null, error: { message: "fallo de red" } },
+    });
+    sesion.db = db;
+    propios.leerAvisoPropio.mockResolvedValueOnce({ aviso: { ...AVISO, estado: "activa" }, preguntas: [] });
+    expect(await guardarDatos({}, formulario())).toEqual({ mensaje: "traducido:fallo de red" });
+    const i = (p: string) => llamadas.findIndex((l) => l.startsWith(p));
+    expect(i("aviso_pregunta.select")).toBeLessThan(i("aviso_pregunta.delete"));
+    expect(i("aviso_pregunta.delete")).toBeLessThan(i("aviso.update"));
+    // Lo único que se inserta después de la falla son las preguntas previas, con su orden.
+    expect(llamadas.filter((l) => l.startsWith("aviso_pregunta.insert"))).toEqual([REINSERCION]);
+    expect(i(REINSERCION)).toBeGreaterThan(i("aviso.update"));
+  });
+
+  it("guardarDatos: si las preguntas nuevas no se cargan, vuelven las anteriores", async () => {
+    const { db, llamadas } = clienteDb({
+      "aviso_pregunta.select": PREVIAS,
+      "aviso_pregunta.insert": [{ data: null, error: { code: "23514" } }, { data: null, error: null }],
+    });
+    sesion.db = db;
+    propios.leerAvisoPropio.mockResolvedValueOnce({ aviso: AVISO, preguntas: [] });
+    expect(await guardarDatos({}, formulario())).toEqual({ mensaje: msg("errorServidor") });
+    const inserts = llamadas.filter((l) => l.startsWith("aviso_pregunta.insert"));
+    expect(inserts).toHaveLength(2);
+    expect(inserts[1]).toBe(REINSERCION);
+  });
+
+  it("guardarDatos: si no se pueden leer las preguntas actuales, no borra nada", async () => {
+    const { db, llamadas } = clienteDb({ "aviso_pregunta.select": { data: null, error: { code: "08006" } } });
+    sesion.db = db;
+    propios.leerAvisoPropio.mockResolvedValueOnce({ aviso: AVISO, preguntas: [] });
+    expect(await guardarDatos({}, formulario())).toEqual({ mensaje: msg("errorServidor") });
+    expect(llamadas.some((l) => l.startsWith("aviso_pregunta.delete") || l.startsWith("aviso.update"))).toBe(false);
+  });
+
+  it("guardarDatos con redirección: borra las preguntas y no inserta ninguna", async () => {
+    const { db, llamadas } = clienteDb({ "aviso_pregunta.select": PREVIAS });
+    sesion.db = db;
+    propios.leerAvisoPropio.mockResolvedValueOnce({ aviso: AVISO, preguntas: [] });
+    await expect(
+      guardarDatos({}, formulario({ canal: "web", redireccionUrl: "https://empresa.com.ar/empleos" })),
+    ).rejects.toMatchObject({ url: "/cuenta/publicar/7/tipo" });
+    expect(llamadas.some((l) => l.startsWith("aviso_pregunta.delete"))).toBe(true);
+    expect(llamadas.some((l) => l.startsWith("aviso_pregunta.insert"))).toBe(false);
   });
 
   it("publicar sin la confirmación pide marcarla", async () => {

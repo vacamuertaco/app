@@ -1390,8 +1390,10 @@ export function VistaPublicarEmpleo(p: PropsPublicarEmpleo) {
               </>
             )}
             <label style={ETIQUETA}>
-              {canal === "email" ? "Avisarme de cada postulación a" : "Email de contacto"}
-              <Req />{" "}
+              <span>
+                {canal === "email" ? "Avisarme de cada postulación a" : "Email de contacto"}
+                <Req />
+              </span>{" "}
               <input
                 type="email"
                 name="contactoEmail"
