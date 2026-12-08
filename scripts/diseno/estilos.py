@@ -23,6 +23,12 @@ GRUPOS = {
     "preguntas-frecuentes": ["PreguntasFrecuentes"],
     "sobre-nosotros": ["SobreNosotros"],
     "legal": ["Legal"],
+    "publicar": ["Publicar"],
+    "publicar-empleo": ["PublicarEmpleo"],
+    "publicar-tipo": ["PublicarTipo"],
+    "publicar-revisar": ["PublicarRevisar"],
+    "aviso-publicado": ["AvisoPublicado"],
+    "mis-avisos": ["MisAvisos"],
 }
 TOKENS = (RAIZ / "packages/ui/src/diseno/tokens.css").read_text()
 DESTINO = RAIZ / "packages/ui/src/diseno/estilos.css"

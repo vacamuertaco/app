@@ -33,13 +33,15 @@ export const DEFINICION_EMPLEOS = {
     },
     { clave: "vacantes", tipo: "entero", obligatorio: false, min: 1, max: 99, mensaje: "avisoVacantes" },
     { clave: "tareas", tipo: "texto_multiple", obligatorio: false, maxItems: 20, maxLargo: 200, mensaje: "avisoItemLargo" },
+    // «Qué buscamos *»: obligatorio en el diseño (PublicarEmpleo). La base lo tiene opcional
+    // (seccion_campo): la app es más estricta hasta que se decida si se siembra obligatorio.
     {
       clave: "requisitos",
       tipo: "texto_multiple",
-      obligatorio: false,
+      obligatorio: true,
       maxItems: 20,
       maxLargo: 200,
-      mensaje: "avisoItemLargo",
+      mensaje: "avisoRequisitos",
     },
     {
       clave: "beneficios",

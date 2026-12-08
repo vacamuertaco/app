@@ -1,26 +1,68 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 
 /**
  * Estructura del panel del anunciante: barra lateral (264 px) y barra superior en celular.
  * Portado de docs/design/vacamuerta-diseno/pantallas/Panel.dc.html con scripts/diseno/dc2jsx.py
- * (mismo DOM y estilos). En esta fase el menú solo tiene «Panel de control»: el resto de las
- * secciones (Mis avisos, Interesados, Mi empresa, Pagos, Ajustes, Ayuda) llega con sus tickets.
+ * (mismo DOM y estilos). El menú tiene «Panel de control» y «Mis avisos»: el resto de las
+ * secciones (Interesados, Mi empresa, Pagos, Ajustes, Ayuda) llega con sus fases.
  */
 export interface PropsEstructuraPanel {
   nombreCompleto: string;
   iniciales: string;
   /** Razón social (cuentas de empresa). */
   empresa?: string | null;
-  saludo: string;
+  /** Clase de la pantalla (CSS acotado por grupo en estilos.css). Por defecto, `p-cuenta`. */
+  pantalla?: string;
+  /** Ítem del menú marcado como actual (las pantallas de Publicar no marcan ninguno). */
+  actual?: "panel" | "avisos" | null;
+  /** Avisos no eliminados del anunciante (número junto a «Mis avisos»). */
+  avisos?: number;
+  /** Título de la página (Panel, Mis avisos). Sin título, la página arma su propio encabezado. */
+  saludo?: string;
+  bajada?: ReactNode;
+  accionesEncabezado?: ReactNode;
+  estiloMain?: CSSProperties;
   children?: ReactNode;
 }
+
+const ICONO = (d: ReactNode) => (
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.75"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    {d}
+  </svg>
+);
+
+/** Secciones del menú implementadas. El resto (Interesados, Mi empresa, Pagos…) llega con sus fases. */
+const ITEMS = [
+  { clave: "panel", href: "/cuenta", texto: "Panel de control", icono: ICONO(<path d="M4 20V14M10 20V9M16 20V4M2 20h20"></path>) },
+  {
+    clave: "avisos",
+    href: "/cuenta/avisos",
+    texto: "Mis avisos",
+    icono: ICONO(
+      <>
+        <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+        <path d="M8 9h8M8 13h8M8 17h5"></path>
+      </>,
+    ),
+  },
+] as const;
 
 export function EstructuraPanel(p: PropsEstructuraPanel) {
   return (
     <>
       <div
-        className="vm p-cuenta"
+        className={`vm ${p.pantalla ?? "p-cuenta"}`}
         style={{
           width: "100%",
           minHeight: "100%",
@@ -118,48 +160,58 @@ export function EstructuraPanel(p: PropsEstructuraPanel) {
               }}
             >
               {" "}
-              <Link
-                href="/cuenta"
-                aria-current="page"
-                className="pnav on vm-sb"
-                style={{
-                  minHeight: "44px",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: "12px",
-                  padding: "0 12px",
-                  borderRadius: "8px",
-                  textDecoration: "none",
-                  fontSize: "15px",
-                  fontWeight: "600",
-                  background: "var(--vm-mint)",
-                  color: "var(--vm-deep-teal)",
-                }}
-              >
-                <span
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "12px",
-                  }}
-                >
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.75"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M4 20V14M10 20V9M16 20V4M2 20h20"></path>
-                  </svg>
-                  Panel de control
-                </span>
-              </Link>{" "}
+              {ITEMS.map((it) => {
+                const on = p.actual === it.clave;
+                return (
+                  <Fragment key={it.clave}>
+                    <Link
+                      href={it.href}
+                      aria-current={on ? "page" : undefined}
+                      className={on ? "pnav on vm-sb" : "pnav vm-sb"}
+                      style={{
+                        minHeight: "44px",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        gap: "12px",
+                        padding: "0 12px",
+                        borderRadius: "8px",
+                        textDecoration: "none",
+                        fontSize: "15px",
+                        fontWeight: "600",
+                        ...(on
+                          ? { background: "var(--vm-mint)", color: "var(--vm-deep-teal)" }
+                          : { color: "var(--vm-on-dark)" }),
+                      }}
+                    >
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: "12px" }}>
+                        {it.icono}
+                        {it.texto}
+                      </span>
+                      {it.clave === "avisos" && p.avisos !== undefined && p.avisos > 0 && (
+                        <span
+                          className="num"
+                          style={{
+                            minWidth: "24px",
+                            height: "22px",
+                            padding: "0 7px",
+                            borderRadius: "999px",
+                            background: "var(--vm-yellow)",
+                            color: "var(--vm-ink)",
+                            fontSize: "12px",
+                            fontWeight: "700",
+                            display: "inline-flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                          }}
+                        >
+                          {p.avisos}
+                        </span>
+                      )}
+                    </Link>{" "}
+                  </Fragment>
+                );
+              })}
             </nav>{" "}
             <div
               style={{
@@ -314,9 +366,12 @@ export function EstructuraPanel(p: PropsEstructuraPanel) {
                   </summary>{" "}
                   <nav className="mnav-panel" aria-label="Secciones de la cuenta">
                     {" "}
-                    <Link href="/cuenta" aria-current="page">
-                      Panel de control
-                    </Link>
+                    {ITEMS.map((it) => (
+                      <Link key={it.clave} href={it.href} aria-current={p.actual === it.clave ? "page" : undefined}>
+                        {it.texto}
+                        {it.clave === "avisos" && p.avisos ? ` (${p.avisos})` : ""}
+                      </Link>
+                    ))}
                     <Link
                       href="/"
                       style={{
@@ -338,42 +393,50 @@ export function EstructuraPanel(p: PropsEstructuraPanel) {
             </header>{" "}
             <main
               className="pmain"
-              style={{
-                padding: "32px 32px 56px",
-                display: "flex",
-                flexDirection: "column",
-                gap: "24px",
-                maxWidth: "1180px",
-                width: "100%",
-              }}
+              style={
+                p.estiloMain ?? {
+                  padding: "32px 32px 56px",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "24px",
+                  maxWidth: "1180px",
+                  width: "100%",
+                }
+              }
             >
               {" "}
-              <div
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  alignItems: "flex-end",
-                  justifyContent: "space-between",
-                  gap: "16px",
-                }}
-                className="vm-sb"
-              >
-                {" "}
-                <div>
-                  {" "}
-                  <h1
-                    className="h1"
+              {p.saludo !== undefined && (
+                <>
+                  <div
                     style={{
-                      fontFamily: "var(--vm-font-display)",
-                      fontWeight: "800",
-                      fontSize: "38px",
-                      letterSpacing: "-0.02em",
+                      display: "flex",
+                      flexWrap: "wrap",
+                      alignItems: "flex-end",
+                      justifyContent: "space-between",
+                      gap: "16px",
                     }}
+                    className="vm-sb"
                   >
-                    {p.saludo}
-                  </h1>{" "}
-                </div>{" "}
-              </div>{" "}
+                    {" "}
+                    <div>
+                      {" "}
+                      <h1
+                        className="h1"
+                        style={{
+                          fontFamily: "var(--vm-font-display)",
+                          fontWeight: "800",
+                          fontSize: "38px",
+                          letterSpacing: "-0.02em",
+                        }}
+                      >
+                        {p.saludo}
+                      </h1>{" "}
+                      {p.bajada}
+                    </div>{" "}
+                    {p.accionesEncabezado}
+                  </div>{" "}
+                </>
+              )}
               {p.children}
             </main>{" "}
           </div>{" "}

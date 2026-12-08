@@ -31,6 +31,7 @@ const COMPLETO: EntradaAviso = {
     presencialidad: "presencial",
     vacantes: "3",
     tareas: "Operar el equipo\n\nControlar parámetros\n",
+    requisitos: "Experiencia de 3 años",
     beneficios: ["Alojamiento", "Viáticos"],
   },
   conPreguntas: "on",
@@ -101,6 +102,7 @@ describe("Empleos: obligatorios al publicar, con los textos del PRD §6.3", () =
       "atributos.experiencia": msg("avisoExperiencia"),
       "atributos.jornada": msg("avisoJornada"),
       "atributos.presencialidad": msg("avisoPresencialidad"),
+      "atributos.requisitos": msg("avisoRequisitos"),
       localidadId: "Elegí una localidad.",
       nombreAnunciante: "Escribí el nombre de la empresa.",
       contactoEmail: "Escribí un mail válido, por ejemplo nombre@empresa.com.",
@@ -296,15 +298,25 @@ describe("la definición coincide con la sembrada en la base (seccion_campo)", (
     (m) => ({ clave: m[1], tipo: m[2], lista: m[3] === "null" ? undefined : m[3]!.slice(1, -1), obligatorio: m[4] === "true" }),
   );
 
+  // La app puede ser MÁS estricta que la base, nunca menos. Las diferencias quedan listadas acá.
+  const MAS_ESTRICTOS_EN_LA_APP = ["requisitos"];
+
   it("mismos atributos, tipos, listas y obligatoriedad", () => {
     expect(filas).toEqual(
       DEFINICION_EMPLEOS.atributos.map((a) => ({
         clave: a.clave,
         tipo: a.tipo,
         lista: "lista" in a ? a.lista : undefined,
-        obligatorio: a.obligatorio,
+        obligatorio: a.obligatorio && !MAS_ESTRICTOS_EN_LA_APP.includes(a.clave),
       })),
     );
+  });
+
+  it("lo obligatorio en la base también lo es en la app", () => {
+    for (const f of filas.filter((x) => x.obligatorio))
+      expect(DEFINICION_EMPLEOS.atributos.find((a) => a.clave === f.clave)?.obligatorio).toBe(true);
+    for (const clave of MAS_ESTRICTOS_EN_LA_APP)
+      expect(DEFINICION_EMPLEOS.atributos.find((a) => a.clave === clave)?.obligatorio).toBe(true);
   });
 
   it("la lista de presencialidad está sembrada con las mismas claves", () => {
