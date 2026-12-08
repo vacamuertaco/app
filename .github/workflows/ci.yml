@@ -81,7 +81,9 @@ jobs:
         working-directory: apps/web
         run: |
           pnpm start > "$RUNNER_TEMP/next.log" 2>&1 &
-          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3000/ && break; sleep 1; done
+          # Espera con la sonda de salud, no con la Home: una visita a «/» antes de que las pruebas
+          # carguen sus datos dejaría la Home cacheada vacía (caché de datos de 120 s y 300 s).
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3000/api/v1/salud && break; sleep 1; done
           pnpm --dir ../.. exec playwright test -c apps/web/playwright.config.ts
       - name: Log del servidor (si falló)
         if: failure()

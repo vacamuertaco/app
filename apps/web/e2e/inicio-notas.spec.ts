@@ -7,6 +7,7 @@ import { crearUsuario, sql, type Usuario } from "./apoyo";
  * Las notas y los avisos se crean por SQL antes de la primera visita a la Home de la corrida: la
  * Home lee conteos, últimos Empleos y notas con caché de datos (120 s y 300 s), así que este
  * archivo corre primero (orden alfabético, un solo worker) para que la Home de la prueba ya los vea.
+ * Por lo mismo, el CI espera al servidor con /api/v1/salud y no con «/» (ver ci.yml).
  * El estado «sin notas» de la Home (bloque oculto) lo cubre la verificación de componentes
  * (caso inicio-sin-notas): dentro de una misma corrida la caché no permite ver los dos estados.
  */
@@ -146,6 +147,8 @@ test("notas: listado, filtro por sección en la URL, ficha saneada y Article", a
   await expect(page).toHaveURL(/\/notas\/\?seccion=inmuebles$/);
   await expect(page.getByText(`Alquiler ${PALABRA} en Añelo`).first()).toBeVisible();
   await expect(page.getByText(`Guía ${PALABRA} para trabajar en locación`)).toHaveCount(0);
+  // Los metadatos se miran en una carga completa de la URL compartida.
+  await page.reload();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 
   // Ficha: cuerpo saneado (h2 de intertítulo, el «<script>» como texto), fuente y JSON-LD Article.
