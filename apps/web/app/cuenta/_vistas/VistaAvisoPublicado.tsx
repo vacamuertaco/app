@@ -41,7 +41,7 @@ export function VistaAvisoPublicado(p: PropsAvisoPublicado) {
     <EstructuraPanel
       {...p.barra}
       pantalla="p-aviso-publicado"
-      actual={null}
+      actual="avisos"
       estiloMain={{
         padding: "32px 32px 56px",
         display: "flex",
