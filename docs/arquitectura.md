@@ -255,3 +255,36 @@ y las funciones del PR A.
     sección en la URL, ficha saneada, JSON-LD `Article`, canonical, 308 (slug viejo y sin barra) y
     404 (borrador, futura, inexistente). El estado «sin notas» de la Home lo cubre la verificación
     de componentes: la caché de datos no deja ver los dos estados en una misma corrida.
+
+## Datos de ejemplo de staging
+
+Todo en `supabase/semillas/`. Nada de esto es una migración: `supabase db push` no lo aplica, la
+base local y la de CI no lo cargan, y no va nunca a producción. Lo aplica a mano quien revisa.
+
+- **Patrón común de las semillas SQL:** cortan con error si la sesión no tiene
+  `set vm.entorno = 'staging'`, van en una transacción, son idempotentes y traen en el encabezado
+  las líneas para sacarlas.
+- **Empleos** (`staging_empleos.sql`): 14 avisos activos, todos Simple, de la cuenta de prueba de
+  staging («QA Persona Prueba»; no crea usuarios). Hay variedad de:
+  - rubros y localidades de Neuquén, Río Negro y Mendoza, y uno remoto;
+  - diagramas y jornadas, con y sin salario, y uno con el salario oculto;
+  - uno confidencial y dos con preguntas.
+
+  Pasan por el mismo trigger que la publicación: nacen borrador y se publican con
+  `estado = 'activa'`, así la base valida y calcula el código VM-nnnn, el slug, la búsqueda y la
+  provincia. Para escalonar `publicado_en` (siete en la última semana y otros hasta 41 días atrás),
+  el trigger se desactiva dentro de la transacción solo para corregir las fechas de los avisos
+  recién cargados. Los datos están en un bloque JSON que `packages/validacion/src/semilla-empleos.test.ts`
+  pasa por `validarAviso` y `sanearHtml`. Se reconocen por el mail `postulaciones@semilla.example.com`.
+- **Imágenes de las notas** (`imagenes-notas/`, `staging_notas_imagenes_subir.mjs`,
+  `staging_notas_imagenes.sql`): son 9 ilustraciones de ejemplo, una por nota de `staging_notas.sql`.
+  - `imagenes-notas/generar.mjs` las dibuja en SVG con los tokens del diseño y las pasa a WebP de
+    1600×900 (12 a 16 KB) con el Chromium de Playwright, sin dependencias nuevas.
+  - El script de Node las sube al bucket público `notas` (`ejemplos/<slug>.webp`) con la clave de
+    servicio de staging, que lee del entorno. Se niega a correr si la URL no es la de staging, y
+    crea el bucket solo con `--crear-bucket`.
+  - El SQL asocia `imagen_url`, `imagen_alt` (texto alternativo descriptivo) e `imagen_credito`
+    («Ilustración de ejemplo»). Desactiva el trigger de `actualizado_en` para no cambiar la fecha
+    «Actualizada» de las notas.
+  - El bucket de imágenes de notas no existía en ningún entorno. En producción lo tendrá que crear
+    una migración cuando llegue el BackOffice de notas (Fase 7).

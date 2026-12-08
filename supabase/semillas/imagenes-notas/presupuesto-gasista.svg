@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#042f34"/>
+      <stop offset="1" stop-color="#0b555f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#cielo)"/>
+  <circle cx="260" cy="220" r="120" fill="#fdc732" opacity=".9"/>
+  <circle cx="260" cy="220" r="190" fill="#fdc732" opacity=".12"/>
+  <path d="M0 560 L180 560 L240 500 L520 500 L580 560 L760 560 L820 520 L1100 520 L1150 470 L1400 470 L1460 540 L1600 540 L1600 900 L0 900 Z" fill="#5c7780" opacity=".55"/>
+  <path d="M0 640 L300 640 L360 590 L700 590 L760 650 L1000 650 L1060 600 L1350 600 L1410 660 L1600 660 L1600 900 L0 900 Z" fill="#41565e"/>
+  <rect y="760" width="1600" height="140" fill="#042f34"/>
+  <path d="M0 760 L1600 760" stroke="#b3f0d9" stroke-width="3" opacity=".35"/>
+  <g transform="translate(1080 520) scale(0.9)">
+    <rect x="-170" y="-250" width="340" height="440" rx="18" fill="#ffffff"/>
+    <circle cx="-90" cy="-170" r="42" fill="#b3f0d9"/><rect x="-30" y="-190" width="150" height="18" rx="9" fill="#0b555f"/><rect x="-30" y="-158" width="110" height="14" rx="7" fill="#b9cdd2"/>
+    <rect x="-120" y="-90" width="240" height="16" rx="8" fill="#b9cdd2"/><rect x="-120" y="-44" width="180" height="16" rx="8" fill="#b9cdd2"/><rect x="-120" y="2" width="240" height="16" rx="8" fill="#b9cdd2"/><rect x="-120" y="48" width="180" height="16" rx="8" fill="#b9cdd2"/><rect x="-120" y="94" width="240" height="16" rx="8" fill="#b9cdd2"/>
+  </g>
+      <g transform="translate(560 560)">
+        <circle r="210" fill="#042f34" opacity=".55"/>
+        <path d="M0 -170 C70 -90 120 -40 120 40 C120 115 65 170 0 170 C-65 170 -120 115 -120 40 C-120 -20 -80 -60 -50 -100 C-40 -40 -10 -20 0 -20 C10 -70 -10 -120 0 -170 Z" fill="#fdc732"/>
+        <path d="M0 10 C40 50 55 80 55 110 C55 145 30 170 0 170 C-30 170 -55 145 -55 110 C-55 80 -30 50 0 10 Z" fill="#ffffff"/>
+      </g>
+      <g transform="translate(760 760) rotate(-35)">
+        <rect x="-20" y="-200" width="40" height="230" rx="16" fill="#b3f0d9"/>
+        <path d="M-60 -260 a60 60 0 1 0 120 0 l-30 0 l0 40 l-60 0 l0 -40 Z" fill="#b3f0d9"/>
+      </g></svg>
