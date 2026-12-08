@@ -1,10 +1,24 @@
-import type { ReactNode } from "react";
+import { cache, type ReactNode } from "react";
 import Link from "next/link";
 import { obtenerUsuario } from "@vm/db/next";
 import { CabeceraSitio, PieSitio, type Categoria } from "@vm/ui/diseno";
 
 /** Pantallas del sitio con estilos propios (ver scripts/diseno/estilos.py): clase .p-{pantalla}. */
-export type PantallaSitio = "main" | "como-funciona" | "contacto" | "preguntas-frecuentes" | "sobre-nosotros" | "legal";
+export type PantallaSitio =
+  | "main"
+  | "como-funciona"
+  | "contacto"
+  | "preguntas-frecuentes"
+  | "sobre-nosotros"
+  | "legal"
+  | "empleos"
+  | "ficha-empleo";
+
+/** Contenedor (display: contents) al principio de la raíz, para portales. */
+export const ID_CAPA_SITIO = "vm-capa";
+
+/** Usuario de la request (getUser), una sola consulta aunque lo pidan la estructura y la página. */
+export const usuarioSitio = cache(obtenerUsuario);
 
 /**
  * Raíz de una página del sitio público: cabecera, contenido y pie, como en el diseño (todas las
@@ -21,7 +35,7 @@ export async function EstructuraSitio({
   actual?: Categoria;
   children: ReactNode;
 }) {
-  const usuario = await obtenerUsuario();
+  const usuario = await usuarioSitio();
   return (
     <div
       className={`vm p-${pantalla}`}
@@ -33,6 +47,8 @@ export async function EstructuraSitio({
       }}
     >
       {" "}
+      {/* Capa para hojas y diálogos que el diseño pone antes de la cabecera (sticky arriba de todo). */}
+      <div id={ID_CAPA_SITIO} style={{ display: "contents" }} />{" "}
       <CabeceraSitio Enlace={Link} inicio={pantalla === "main"} actual={actual} conSesion={Boolean(usuario)} />{" "}
       {children} <PieSitio Enlace={Link} anio={new Date().getFullYear()} />{" "}
     </div>

@@ -990,6 +990,58 @@ export type Database = {
         }
         Returns: boolean
       }
+      avisos_candidatos: {
+        Args: {
+          p_categoria_ids: number[]
+          p_categoria_ids_consulta: number[]
+          p_consulta: unknown
+          p_experiencia: string[]
+          p_fecha: string
+          p_hoy: string
+          p_jornada: string[]
+          p_localidad_ids: number[]
+          p_presencialidad: string[]
+          p_regimen: string[]
+          p_seccion_id: number
+          p_sin_localidad: boolean
+          p_tipo_ids: number[]
+        }
+        Returns: {
+          actualizado_en: string
+          atributos: Json
+          categoria_id: number
+          codigo: string
+          f_15: boolean
+          f_30: boolean
+          f_7: boolean
+          f_ayer: boolean
+          f_hoy: boolean
+          id: number
+          localidad_id: number
+          m_experiencia: boolean
+          m_fecha: boolean
+          m_jornada: boolean
+          m_localidad: boolean
+          m_presencialidad: boolean
+          m_regimen: boolean
+          m_rubro: boolean
+          m_tipo: boolean
+          nombre_publico: string
+          ocultar_anunciante: boolean
+          precio_desde: number
+          precio_hasta: number
+          precio_moneda: string
+          precio_oculto: boolean
+          provincia_id: number
+          publicado_en: string
+          rango: number
+          salario: number
+          slug: string
+          tipo_aviso_id: number
+          titulo: string
+        }[]
+      }
+      consulta_busqueda: { Args: { p_q: string }; Returns: unknown }
       consumir_limite: {
         Args: {
           p_accion: string
@@ -1017,6 +1069,25 @@ export type Database = {
           cantidad: number
           faceta: string
           valor: string
+        }[]
+      }
+      filtro_valores: { Args: { p_valor: Json }; Returns: string[] }
+      filtros_resueltos: {
+        Args: { p_filtros: Json; p_q: string; p_seccion: string }
+        Returns: {
+          categoria_ids: number[]
+          categoria_ids_consulta: number[]
+          consulta: unknown
+          experiencia: string[]
+          fecha: string
+          hoy: string
+          jornada: string[]
+          localidad_ids: number[]
+          presencialidad: string[]
+          regimen: string[]
+          seccion_id: number
+          sin_localidad: boolean
+          tipo_ids: number[]
         }[]
       }
       listar_avisos: {

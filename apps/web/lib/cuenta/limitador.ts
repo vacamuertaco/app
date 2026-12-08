@@ -27,6 +27,8 @@ export const LIMITES = {
   // automáticas antes de llegar a ella. Guardar incluye el autoguardado del borrador (cada 30 s).
   aviso_guardar_usuario: { maximo: 240, ventana: 60 * 60 },
   aviso_publicar_usuario: { maximo: 20, ventana: 60 * 60 },
+  // Vistas de la ficha: una persona navegando no pasa de esto; un script, sí.
+  vista_ip: { maximo: 120, ventana: 60 * 60 },
 } as const;
 
 export type AccionLimitada = keyof typeof LIMITES;

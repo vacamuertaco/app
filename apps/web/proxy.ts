@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { refrescarSesionConUsuario, tieneCookieDeSesion } from "@vm/db/next";
 import { esRutaProtegida } from "@vm/validacion";
+import { rutaConBarraCorrecta } from "./lib/listados/rutas";
 import { politicaContenido } from "./lib/seguridad";
 
 /**
@@ -8,9 +9,18 @@ import { politicaContenido } from "./lib/seguridad";
  * 1. Arma la CSP con un nonce nuevo (Next lo aplica a sus scripts).
  * 2. Refresca la sesión de Supabase (cookies HttpOnly) validándola con getUser().
  * 3. Protege el área de la cuenta: sin sesión, a Ingresar (o a "Tu sesión se cerró" si venció).
+ * Antes, normaliza la barra final (next.config: skipTrailingSlashRedirect): las secciones con URL
+ * amigable (/empleo/…, /notas/…) la llevan y el resto no (PRD §14).
  */
 export async function proxy(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
+
+  const barra = rutaConBarraCorrecta(pathname);
+  if (barra) {
+    const destino = request.nextUrl.clone();
+    destino.pathname = barra;
+    return NextResponse.redirect(destino, { status: 308 });
+  }
 
   // Si Supabase usa la URL del sitio (redirect no permitido), el link llega como "/?…" o "/&…":
   // se reenvía al callback, que valida todo.

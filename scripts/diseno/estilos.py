@@ -29,6 +29,8 @@ GRUPOS = {
     "publicar-revisar": ["PublicarRevisar"],
     "aviso-publicado": ["AvisoPublicado"],
     "mis-avisos": ["MisAvisos"],
+    "empleos": ["Empleos"],
+    "ficha-empleo": ["FichaEmpleo"],
 }
 TOKENS = (RAIZ / "packages/ui/src/diseno/tokens.css").read_text()
 DESTINO = RAIZ / "packages/ui/src/diseno/estilos.css"

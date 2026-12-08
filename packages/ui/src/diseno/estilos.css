@@ -925,3 +925,129 @@ body:has(.vm.p-mis-avisos){margin:0;background:var(--vm-on-dark)}
 .vm:where(.p-mis-avisos) .tgl[aria-checked="true"] span{transform:translateX(22px)}
 @container (max-width:1100px){.vm:where(.p-mis-avisos) .g3c{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
 @container (max-width:700px){.vm:where(.p-mis-avisos) .g3c{grid-template-columns:minmax(0,1fr) !important}}
+/* empleos: Empleos (.vm.p-empleos) */
+body:has(.vm.p-empleos){margin:0;background:var(--vm-on-dark)}
+:where(.p-empleos) a{color:var(--vm-teal)}
+:where(.p-empleos) a:hover{color:var(--vm-deep-teal)}
+.vm:where(.p-empleos) *{box-sizing:border-box}
+.vm:where(.p-empleos) h1,.vm:where(.p-empleos) h2,.vm:where(.p-empleos) h3,.vm:where(.p-empleos) p{margin:0}
+.vm:where(.p-empleos) .num{font-variant-numeric:tabular-nums}
+.vm:where(.p-empleos) .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vm:where(.p-empleos) a:focus-visible,.vm:where(.p-empleos) button:focus-visible,.vm:where(.p-empleos) input:focus-visible,.vm:where(.p-empleos) select:focus-visible{outline:2px solid var(--vm-yellow);outline-offset:2px}
+.vm:where(.p-empleos) .navl{color:var(--vm-on-dark);text-decoration:none;opacity:.86}
+.vm:where(.p-empleos) .navl:hover{opacity:1;color:var(--vm-on-dark);text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--vm-yellow)}
+.vm:where(.p-empleos) .btn-y{transition:background .15s}
+.vm:where(.p-empleos) .btn-y:hover{background:var(--vm-yellow-hover) !important}
+.vm:where(.p-empleos) .btn-d:hover{background:var(--vm-teal) !important}
+.vm:where(.p-empleos) .btn-g:hover{background:var(--vm-deep-teal) !important;color:var(--vm-on-dark) !important}
+.vm:where(.p-empleos) .card{transition:box-shadow .18s, transform .18s}
+.vm:where(.p-empleos) .card:hover{box-shadow:0 10px 32px rgba(4,47,52,.12) !important;transform:translateY(-1px)}
+.vm:where(.p-empleos) .card{position:relative;cursor:pointer}
+.vm:where(.p-empleos) .stretch::after{content:"";position:absolute;inset:0;border-radius:12px;z-index:1}
+.vm:where(.p-empleos) .lift{position:relative;z-index:2}
+.vm:where(.p-empleos) .ttl{color:var(--vm-deep-teal);text-decoration:none}
+.vm:where(.p-empleos) .ttl:hover{text-decoration:underline;text-underline-offset:3px}
+.vm:where(.p-empleos) .lnk{color:var(--vm-teal);font-weight:600}
+.vm:where(.p-empleos) .lnk:hover{color:var(--vm-deep-teal)}
+.vm:where(.p-empleos) .flink{color:var(--vm-slate);text-decoration:none}
+.vm:where(.p-empleos) .flink:hover{color:var(--vm-deep-teal);text-decoration:underline}
+.vm:where(.p-empleos) .hero-bg{background-color:var(--vm-deep-teal);background-image:url(/img/acceso-fondo.jpg);background-size:cover;background-position:center 64%}
+.vm:where(.p-empleos) .hero-txt{text-shadow:0 2px 18px rgba(2,24,27,.45)}
+.vm:where(.p-empleos) .opt{display:flex;align-items:center;gap:10px;min-height:32px;font-size:14px;color:var(--vm-ink);cursor:pointer}
+.vm:where(.p-empleos) .opt input{width:18px;height:18px;margin:0;accent-color:var(--vm-deep-teal);flex:0 0 auto}
+.vm:where(.p-empleos) .save:hover{background:var(--vm-mist) !important}
+@container (max-width:1100px){.vm:where(.p-empleos) .g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm:where(.p-empleos) .jobrow{grid-template-columns:56px minmax(0,1fr) !important}.vm:where(.p-empleos) .jobside{grid-column:1 / -1;flex-direction:row !important;align-items:center !important;justify-content:space-between}}
+@container (max-width:700px){.vm:where(.p-empleos) .g4{grid-template-columns:minmax(0,1fr) !important}.vm:where(.p-empleos) .nav-links{display:none !important}.vm:where(.p-empleos) .srch{flex-direction:column !important;align-items:stretch !important}.vm:where(.p-empleos) .h1{font-size:32px !important}}
+.vm:where(.p-empleos){container-type:inline-size}
+.vm:where(.p-empleos) .only-mob{display:none !important}
+.vm:where(.p-empleos) .mnav{position:relative}
+.vm:where(.p-empleos) .mnav summary{list-style:none;cursor:pointer}
+.vm:where(.p-empleos) .mnav summary::-webkit-details-marker{display:none}
+.vm:where(.p-empleos) .mnav-panel{position:absolute;right:0;top:54px;z-index:40;min-width:260px;background:var(--vm-deep-teal);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px;display:flex;flex-direction:column;box-shadow:0 18px 48px rgba(0,0,0,.35)}
+.vm:where(.p-empleos) .mnav-panel a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:8px;color:var(--vm-on-dark);text-decoration:none;font-weight:600;font-size:15px}
+.vm:where(.p-empleos) .mnav-panel a:hover{background:var(--vm-teal)}
+@container (max-width:860px){.vm:where(.p-empleos) .nav-links,.vm:where(.p-empleos) .hide-tab{display:none !important}.vm:where(.p-empleos) .only-mob{display:block !important}.vm:where(.p-empleos) .filters{display:none !important;max-width:none !important;flex-basis:100% !important}.vm:where(.p-empleos) .filters.open{display:flex !important}.vm:where(.p-empleos) aside.vm-sticky{position:static !important;max-width:none !important;flex-basis:100% !important}.vm:where(.p-empleos) .hdr-r{gap:10px !important}}
+@container (max-width:700px){.vm:where(.p-empleos) .hide-mob{display:none !important}.vm:where(.p-empleos) .logo{font-size:20px !important}.vm:where(.p-empleos) .srch{flex-direction:column !important;align-items:stretch !important}.vm:where(.p-empleos) .srch > *{flex:0 0 auto !important;width:100% !important}.vm:where(.p-empleos) .h1{font-size:30px !important}.vm:where(.p-empleos) .vm-sb{flex-wrap:wrap}.vm:where(.p-empleos) .vm-w1268{padding-left:16px !important;padding-right:16px !important}.vm:where(.p-empleos) .pad-mob{padding:32px 22px !important}.vm:where(.p-empleos) .tabs{overflow-x:auto;flex-wrap:nowrap}.vm:where(.p-empleos) .tabs > *{flex:0 0 auto}.vm:where(.p-empleos) #inicio{padding:48px 0 56px !important}.vm:where(.p-empleos) dl.g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm:where(.p-empleos) dl.g4 > div{border-right:0 !important;border-bottom:1px solid var(--vm-on-dark-muted)}.vm:where(.p-empleos) .jobrow,.vm:where(.p-empleos) .proprow{padding:16px !important}}
+.vm:where(.p-empleos) .g5{display:grid}
+@container (max-width:1100px){.vm:where(.p-empleos) .g5{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+@container (max-width:700px){.vm:where(.p-empleos) .g5{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm:where(.p-empleos) .g5 > :first-child{grid-column:1 / -1}}
+@container (max-width:860px){.vm:where(.p-empleos) .filters.open{display:none !important}}
+.vm:where(.p-empleos) .sk{background:linear-gradient(90deg,var(--vm-mist) 0%,var(--vm-skeleton-shine) 50%,var(--vm-mist) 100%);background-size:200% 100%;border-radius:6px;animation:vmsk 1.4s ease-in-out infinite}
+.vm:where(.p-empleos) .sheet{animation:vmsheet .26s cubic-bezier(.32,.72,0,1)}
+.vm:where(.p-empleos) .scrim{animation:vmfade .2s ease-out}
+@media (prefers-reduced-motion: reduce){.vm:where(.p-empleos) .sk,.vm:where(.p-empleos) .sheet,.vm:where(.p-empleos) .scrim{animation:none}}
+.vm:where(.p-empleos) .chipx{height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 6px 0 12px;border-radius:999px;border:1px solid var(--vm-line-strong);background:var(--vm-on-dark);color:var(--vm-deep-teal);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.vm:where(.p-empleos) .chipx:hover{border-color:var(--vm-deep-teal);background:var(--vm-mist)}
+.vm:where(.p-empleos) .chipx span{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.vm:where(.p-empleos) .linkbtn{border:0;background:none;padding:0 4px;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:var(--vm-teal);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vm:where(.p-empleos) .linkbtn:hover{color:var(--vm-deep-teal)}
+.vm:where(.p-empleos) .so{animation:vmso .28s cubic-bezier(.32,.72,0,1)}
+@media (prefers-reduced-motion: reduce){.vm:where(.p-empleos) .so{animation:none}}
+/* ficha-empleo: FichaEmpleo (.vm.p-ficha-empleo) */
+body:has(.vm.p-ficha-empleo){margin:0;background:var(--vm-on-dark)}
+:where(.p-ficha-empleo) a{color:var(--vm-teal)}
+:where(.p-ficha-empleo) a:hover{color:var(--vm-deep-teal)}
+.vm:where(.p-ficha-empleo) *{box-sizing:border-box}
+.vm:where(.p-ficha-empleo) h1,.vm:where(.p-ficha-empleo) h2,.vm:where(.p-ficha-empleo) h3,.vm:where(.p-ficha-empleo) p{margin:0}
+.vm:where(.p-ficha-empleo) .num{font-variant-numeric:tabular-nums}
+.vm:where(.p-ficha-empleo) a:focus-visible,.vm:where(.p-ficha-empleo) button:focus-visible{outline:2px solid var(--vm-yellow);outline-offset:2px}
+.vm:where(.p-ficha-empleo) .navl{color:var(--vm-on-dark);text-decoration:none;opacity:.86}
+.vm:where(.p-ficha-empleo) .navl:hover{opacity:1;color:var(--vm-on-dark);text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--vm-yellow)}
+.vm:where(.p-ficha-empleo) .btn-y{transition:background .15s}
+.vm:where(.p-ficha-empleo) .btn-y:hover{background:var(--vm-yellow-hover) !important}
+.vm:where(.p-ficha-empleo) .btn-o:hover{background:rgba(255,255,255,.12) !important}
+.vm:where(.p-ficha-empleo) .btn-l:hover{background:var(--vm-mist) !important}
+.vm:where(.p-ficha-empleo) .card{transition:box-shadow .18s, transform .18s}
+.vm:where(.p-ficha-empleo) .card:hover{box-shadow:0 10px 32px rgba(4,47,52,.12) !important;transform:translateY(-1px)}
+.vm:where(.p-ficha-empleo) .ttl{color:var(--vm-deep-teal);text-decoration:none}
+.vm:where(.p-ficha-empleo) .ttl:hover{text-decoration:underline;text-underline-offset:3px}
+.vm:where(.p-ficha-empleo) .lnk{color:var(--vm-teal);font-weight:600}
+.vm:where(.p-ficha-empleo) .lnk:hover{color:var(--vm-deep-teal)}
+.vm:where(.p-ficha-empleo) .flink{color:var(--vm-slate);text-decoration:none}
+.vm:where(.p-ficha-empleo) .flink:hover{color:var(--vm-deep-teal);text-decoration:underline}
+.vm:where(.p-ficha-empleo) .hero-bg{background-color:var(--vm-deep-teal);background-image:url(/img/acceso-fondo.jpg);background-size:cover;background-position:center 64%}
+.vm:where(.p-ficha-empleo) .hero-txt{text-shadow:0 2px 18px rgba(2,24,27,.45)}
+.vm:where(.p-ficha-empleo) .prose ul{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.vm:where(.p-ficha-empleo) .prose li{position:relative;padding-left:26px;font-size:16px;line-height:1.55;color:var(--vm-ink)}
+.vm:where(.p-ficha-empleo) .prose li::before{content:"";position:absolute;left:4px;top:10px;width:8px;height:8px;border-radius:2px;background:var(--vm-teal)}
+@container (max-width:1100px){.vm:where(.p-ficha-empleo) .g3{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm:where(.p-ficha-empleo) .g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+@container (max-width:700px){.vm:where(.p-ficha-empleo) .g3,.vm:where(.p-ficha-empleo) .g4{grid-template-columns:minmax(0,1fr) !important}.vm:where(.p-ficha-empleo) .nav-links{display:none !important}.vm:where(.p-ficha-empleo) .h1{font-size:32px !important}}
+.vm:where(.p-ficha-empleo){container-type:inline-size}
+.vm:where(.p-ficha-empleo) .only-mob{display:none !important}
+.vm:where(.p-ficha-empleo) .mnav{position:relative}
+.vm:where(.p-ficha-empleo) .mnav summary{list-style:none;cursor:pointer}
+.vm:where(.p-ficha-empleo) .mnav summary::-webkit-details-marker{display:none}
+.vm:where(.p-ficha-empleo) .mnav-panel{position:absolute;right:0;top:54px;z-index:40;min-width:260px;background:var(--vm-deep-teal);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px;display:flex;flex-direction:column;box-shadow:0 18px 48px rgba(0,0,0,.35)}
+.vm:where(.p-ficha-empleo) .mnav-panel a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:8px;color:var(--vm-on-dark);text-decoration:none;font-weight:600;font-size:15px}
+.vm:where(.p-ficha-empleo) .mnav-panel a:hover{background:var(--vm-teal)}
+@container (max-width:860px){.vm:where(.p-ficha-empleo) .nav-links,.vm:where(.p-ficha-empleo) .hide-tab{display:none !important}.vm:where(.p-ficha-empleo) .only-mob{display:block !important}.vm:where(.p-ficha-empleo) .filters{display:none !important;max-width:none !important;flex-basis:100% !important}.vm:where(.p-ficha-empleo) .filters.open{display:flex !important}.vm:where(.p-ficha-empleo) aside.vm-sticky{position:static !important;max-width:none !important;flex-basis:100% !important}.vm:where(.p-ficha-empleo) .hdr-r{gap:10px !important}}
+@container (max-width:700px){.vm:where(.p-ficha-empleo) .hide-mob{display:none !important}.vm:where(.p-ficha-empleo) .logo{font-size:20px !important}.vm:where(.p-ficha-empleo) .srch{flex-direction:column !important;align-items:stretch !important}.vm:where(.p-ficha-empleo) .srch > *{flex:0 0 auto !important;width:100% !important}.vm:where(.p-ficha-empleo) .h1{font-size:30px !important}.vm:where(.p-ficha-empleo) .vm-sb{flex-wrap:wrap}.vm:where(.p-ficha-empleo) .vm-w1268{padding-left:16px !important;padding-right:16px !important}.vm:where(.p-ficha-empleo) .pad-mob{padding:32px 22px !important}.vm:where(.p-ficha-empleo) .tabs{overflow-x:auto;flex-wrap:nowrap}.vm:where(.p-ficha-empleo) .tabs > *{flex:0 0 auto}.vm:where(.p-ficha-empleo) #inicio{padding:48px 0 56px !important}.vm:where(.p-ficha-empleo) dl.g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm:where(.p-ficha-empleo) dl.g4 > div{border-right:0 !important;border-bottom:1px solid var(--vm-on-dark-muted)}.vm:where(.p-ficha-empleo) .jobrow,.vm:where(.p-ficha-empleo) .proprow{padding:16px !important}}
+.vm:where(.p-ficha-empleo) .g5{display:grid}
+.vm:where(.p-ficha-empleo) .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@container (max-width:1100px){.vm:where(.p-ficha-empleo) .g5{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+@container (max-width:700px){.vm:where(.p-ficha-empleo) .g5{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm:where(.p-ficha-empleo) .g5 > :first-child{grid-column:1 / -1}}
+@container (max-width:860px){.vm:where(.p-ficha-empleo) .filters.open{display:none !important}}
+.vm:where(.p-ficha-empleo) .sk{background:linear-gradient(90deg,var(--vm-mist) 0%,var(--vm-skeleton-shine) 50%,var(--vm-mist) 100%);background-size:200% 100%;border-radius:6px;animation:vmsk 1.4s ease-in-out infinite}
+.vm:where(.p-ficha-empleo) .sheet{animation:vmsheet .26s cubic-bezier(.32,.72,0,1)}
+.vm:where(.p-ficha-empleo) .scrim{animation:vmfade .2s ease-out}
+@media (prefers-reduced-motion: reduce){.vm:where(.p-ficha-empleo) .sk,.vm:where(.p-ficha-empleo) .sheet,.vm:where(.p-ficha-empleo) .scrim{animation:none}}
+.vm:where(.p-ficha-empleo) .chipx{height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 6px 0 12px;border-radius:999px;border:1px solid var(--vm-line-strong);background:var(--vm-on-dark);color:var(--vm-deep-teal);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.vm:where(.p-ficha-empleo) .chipx:hover{border-color:var(--vm-deep-teal);background:var(--vm-mist)}
+.vm:where(.p-ficha-empleo) .chipx span{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.vm:where(.p-ficha-empleo) .linkbtn{border:0;background:none;padding:0 4px;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:var(--vm-teal);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vm:where(.p-ficha-empleo) .linkbtn:hover{color:var(--vm-deep-teal)}
+.vm:where(.p-ficha-empleo) .fld{width:100%;box-sizing:border-box;min-height:48px;padding:0 14px;border:1px solid var(--vm-line-strong);border-radius:8px;font:inherit;font-size:16px;color:var(--vm-ink);background:var(--vm-on-dark)}
+.vm:where(.p-ficha-empleo) textarea.fld{padding:12px 14px;min-height:120px;resize:vertical;line-height:1.5}
+.vm:where(.p-ficha-empleo) .fld:focus{outline:2px solid var(--vm-teal);outline-offset:1px;border-color:var(--vm-teal)}
+.vm:where(.p-ficha-empleo) .fld[aria-invalid="true"]{border:2px solid var(--vm-danger);background:var(--vm-danger-field)}
+.vm:where(.p-ficha-empleo) .lbl{font-size:15px;font-weight:600;color:var(--vm-ink)}
+.vm:where(.p-ficha-empleo) .req{color:var(--vm-danger);font-weight:700}
+.vm:where(.p-ficha-empleo) .hint{font-size:13px;line-height:1.45;color:var(--vm-slate)}
+.vm:where(.p-ficha-empleo) .ferr{font-size:14px;line-height:1.4;color:var(--vm-danger);font-weight:600;display:flex;gap:6px;align-items:flex-start}
+.vm:where(.p-ficha-empleo) .so{animation:vmso .28s cubic-bezier(.32,.72,0,1)}
+@media (prefers-reduced-motion: reduce){.vm:where(.p-ficha-empleo) .sk,.vm:where(.p-ficha-empleo) .so,.vm:where(.p-ficha-empleo) .scrim{animation:none}}
+.vm:where(.p-ficha-empleo) .tgl{position:relative;flex:0 0 52px;width:52px;height:30px;border-radius:999px;border:0;padding:0;cursor:pointer;transition:background-color .2s ease-out}
+.vm:where(.p-ficha-empleo) .tgl span{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--vm-on-dark);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s ease-out}
+.vm:where(.p-ficha-empleo) .tgl[aria-checked="true"]{background:var(--vm-deep-teal)}
+.vm:where(.p-ficha-empleo) .tgl[aria-checked="false"]{background:var(--vm-line-strong)}
+.vm:where(.p-ficha-empleo) .tgl[aria-checked="true"] span{transform:translateX(22px)}
