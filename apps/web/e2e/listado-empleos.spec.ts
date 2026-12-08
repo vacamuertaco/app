@@ -157,10 +157,17 @@ test.describe("vistas", () => {
     const id = ids[3]!;
     const contar = () => Number(sql(`select count(*) from public.aviso_vista where aviso_id = ${id}`));
     expect(contar()).toBe(0);
+    const esVista = (r: { url(): string; request(): { method(): string } }) =>
+      r.url().endsWith(`/api/v1/avisos/${id}/vista`) && r.request().method() === "POST";
+    const primera = page.waitForResponse(esVista);
     await page.goto(`/empleo/ofertas/${slugDe(id)}/`);
-    await expect.poll(contar).toBe(1);
+    expect((await primera).status()).toBe(204);
+    expect(contar()).toBe(1);
+    // Recargar vuelve a avisar, pero la cookie de la visita la descarta en el servidor. Se espera la
+    // respuesta del POST (no «networkidle»: la ficha precarga enlaces y la red no queda quieta).
+    const segunda = page.waitForResponse(esVista);
     await page.reload();
-    await page.waitForLoadState("networkidle");
+    await segunda;
     expect(contar()).toBe(1);
 
     // Otro origen: rechazado. Bot: no cuenta.
