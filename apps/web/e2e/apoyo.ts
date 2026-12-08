@@ -129,7 +129,7 @@ export async function completar(page: Page, d: DatosEmpleo): Promise<void> {
     if (!d.sinLocalidad)
       await page
         .locator('select[name="localidadId"]')
-        .selectOption({ label: "Añelo" });
+        .selectOption({ label: "Añelo (NQ)" });
   }
   const editor = page.locator(".ProseMirror");
   await editor.click();
