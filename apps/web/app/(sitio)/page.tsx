@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { CATEGORIAS_AVISO, textoAvisosActivos, type CategoriaAviso } from "@vm/db/catalogo";
 import { leerConteoInicio, leerEmpleosInicio } from "@/lib/inicio";
 import { leerCatalogoPublico } from "@/lib/listados/datos";
@@ -21,6 +22,9 @@ export const metadata: Metadata = {
  * y las insignias Premium/Destacado (se publican como Simple hasta la Fase 6).
  */
 export default async function Inicio() {
+  // Solo en cada pedido: sin esto, el build prerenderiza la Home, ejecuta las lecturas y deja en la
+  // caché de datos los valores del momento del build (en CI, la base vacía) hasta 120 s y 300 s.
+  await connection();
   const [conteo, empleos, catalogo, notas] = await Promise.all([
     leerConteoInicio(),
     leerEmpleosInicio(),

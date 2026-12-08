@@ -221,6 +221,8 @@ y las funciones del PR A.
 - **Home** (`app/(sitio)/page.tsx`, `lib/inicio.ts`):
   - Conteos reales por categoría con `contar_avisos_publicos` (caché 120 s, etiqueta
     `avisos-publicos`). Si la base falla, el conteo queda en blanco.
+  - La página llama a `connection()` antes de leer: sin eso, `next build` la prerenderiza, ejecuta
+    las lecturas y deja en la caché de datos los valores del momento del build.
   - Los 4 Empleos más recientes con `listar_avisos` (orden `recientes`, misma vista
     `aviso_publico`, sin contacto). Destacado y Premium se muestran como Simple hasta la Fase 6.
   - El buscador envía a `/empleo/ofertas/?q=&localidad=`.
