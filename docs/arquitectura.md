@@ -180,7 +180,9 @@ paginación.
   `catalogo-publico` (1 h). Las funciones cacheadas lanzan ante un error de la base (un error no se
   guarda); los envoltorios devuelven null y la pantalla muestra su estado de error. La ficha vuelve
   a mirar `vence_en` sobre lo cacheado. Publicar, editar, pausar, reactivar, republicar y eliminar
-  llaman a `updateTag("avisos-publicos")`, así que el cambio se ve al instante.
+  llaman a `updateTag("avisos-publicos")`, así que el cambio se ve al instante. Cualquier cambio de
+  estado por fuera de esas acciones (moderación del BackOffice, cron de vencimiento, SQL a mano)
+  tiene que invalidar la misma etiqueta. Si no, la ficha cacheada puede seguir visible hasta 300 s.
 - **Ficha** (`app/(sitio)/empleo/ofertas/[slugId]/`): el layout tiene la cabecera y el pie. Un aviso
   inexistente, no público o de otra sección da 404 (`not-found.tsx`, estado «no disponible»). Un
   error de la base va a `error.tsx` (estado «error», con «Reintentar»). No hay `loading.tsx`: con

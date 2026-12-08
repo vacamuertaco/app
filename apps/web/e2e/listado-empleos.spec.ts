@@ -19,6 +19,7 @@ const UA_NAVEGADOR =
 let anunciante: Usuario;
 const ids: number[] = [];
 let confidencial = 0;
+let pausado = 0;
 
 /** Crea y publica un aviso de Empleos (como el sistema: pasa por las reglas de estado). */
 function publicar(titulo: string, opciones: { oculta?: boolean; jornada?: string; localidad?: string } = {}): number {
@@ -56,6 +57,9 @@ test.beforeAll(async () => {
   for (let i = 1; i <= 11; i++) ids.push(publicar(`Operador ${PALABRA} ${i}`, { jornada: i % 2 ? "completa" : "parcial" }));
   confidencial = publicar(`Supervisor ${PALABRA} confidencial`, { oculta: true });
   ids.push(confidencial);
+  // Otra palabra: no aparece en el listado de las pruebas ni se prefetchea su ficha.
+  pausado = publicar(`Pausado ${PALABRA}x`);
+  sql(`update public.aviso set estado = 'pausada' where id = ${pausado}`);
 });
 
 const slugDe = (id: number) => sql(`select slug from public.aviso where id = ${id}`);
@@ -141,10 +145,8 @@ test("URLs: slug viejo y sin barra redirigen (308); inexistente, pausado o invá
   expect((await request.get(`/empleo/ofertas/no-existe-999999999/`)).status()).toBe(404);
   expect((await request.get(`/empleo/ofertas/sin-id/`)).status()).toBe(404);
 
-  // Pausado: deja de ser público (la caché de la ficha se invalida al pausar desde la app; acá se
-  // pausa por SQL, así que se usa un aviso que todavía no se pidió).
-  const pausado = ids[2]!;
-  sql(`update public.aviso set estado = 'pausada' where id = ${pausado}`);
+  // Pausado: deja de ser público. Desde la app, pausar invalida la caché (updateTag); acá se pausa
+  // por SQL, así que se usa un aviso aparte que nadie pidió todavía (ni el prefetch del listado).
   expect((await request.get(`/empleo/ofertas/${slugDe(pausado)}/`)).status()).toBe(404);
 });
 
@@ -170,7 +172,6 @@ test.describe("vistas", () => {
     expect(contar()).toBe(1);
 
     // Aviso pausado: no se registra.
-    const pausado = ids[2]!;
     await request.post(`/api/v1/avisos/${pausado}/vista`, { headers: { origin: base, "user-agent": UA_NAVEGADOR } });
     expect(Number(sql(`select count(*) from public.aviso_vista where aviso_id = ${pausado}`))).toBe(0);
   });
