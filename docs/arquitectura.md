@@ -105,3 +105,44 @@ SQL directo; pgTAP lo prueba en `supabase/tests/database/08_avisos.test.sql`.
 - **Pruebas:** unitarias en `apps/web/pruebas/publicar-empleos.test.ts` (validación, XSS, IDOR,
   orden de guardado, errores de la base) y E2E en `apps/web/e2e` (Playwright contra Supabase local,
   job «e2e» del CI; usuarios creados con la API de administración de la instancia local).
+
+## Listados públicos, notas y vistas (Fase 4, PR A)
+
+Migración `20261210120000_listados_notas_vistas.sql` (se aplica a mano en staging y producción).
+
+- **Todo pasa por `aviso_publico`** (security_invoker): las funciones del listado corren como quien
+  consulta (anon), así que la RLS (solo `activa` y no vencidos) y los permisos por columna (sin
+  mail, teléfono, nombre real ni salario oculto; DA-25) siguen mandando. Ninguna es SECURITY DEFINER.
+  Solo anon las ejecuta: el sitio público lee sin sesión (`crearClientePublico`).
+- **`listar_avisos(seccion, filtros, q, orden, cursor, limite)`**: una página (máx. 50) con
+  paginación por keyset (`cursor` de la última fila; nunca OFFSET). Orden `recientes`
+  (publicado_en desc, id desc), `relevancia` (solo con búsqueda) o `salario` (dólares, pesos, sin
+  salario al final: no hay tasa de cambio). Filtros como jsonb de listas de slugs/claves:
+  `localidad` (o `no-informada`), `rubro`, `experiencia`, `jornada`, `regimen`, `presencialidad`,
+  `tipo` y `fecha` (`hoy`/`ayer` en hora de Argentina, `7`/`15`/`30` días). O dentro de un filtro,
+  Y entre filtros.
+- **`facetas_avisos(seccion, filtros, q)`**: `('total', '', n)` y cada (faceta, valor, cantidad)
+  ignorando el filtro de su propia faceta (PRD §5.3.1).
+- **Cómo usa los índices:** `filtros_resueltos` traduce slugs a ids una vez; `avisos_candidatos` es
+  SQL simple sin `SET`, así que Postgres la expande dentro de la consulta con los filtros como
+  valores conocidos. Con 27.000 avisos activos (medido en local): página de recientes ~2 ms (recorre
+  `aviso_recientes_idx` y corta), con filtros ~5 ms, búsqueda ~15 ms, facetas ~95 ms sin filtros.
+  Índices parciales (`estado = 'activa'`) por orden, atributos de lista y tipo.
+- **Búsqueda (FTS en español):** `aviso.busqueda` = título (A) + empresa si no es confidencial (B)
+  + descripción (C), sin acentos. `consulta_busqueda` arma prefijos (`perfor` → perforación) de
+  hasta 8 palabras; el rubro también se busca por nombre. La vista expone `busqueda` (se deriva de
+  columnas públicas).
+- **Código VM-nnnn:** se corrigió la columna generada (`lpad` truncaba: el aviso 10000 daba
+  `VM-1000` y chocaba). Ahora rellena hasta 4 dígitos sin cortar.
+- **`contar_avisos_publicos()`**: avisos públicos por sección (Home).
+- **Notas (`nota`):** las escribe el BackOffice (Fase 7, clave de servicio). El público lee solo
+  `publicada` con `publicada_en <= now()` (una fecha futura se publica sola). No se puede publicar
+  sin fuente (nombre; el enlace es opcional y https), bajada, cuerpo, tema y fecha; con imagen, el
+  texto alternativo es obligatorio. El cuerpo usa la lista blanca del aviso más `h2`.
+- **Vistas de la ficha (`aviso_vista`):** una fila (aviso, hora) por visita deduplicada; sin IP,
+  usuario ni agente. anon solo inserta `aviso_id` y solo de avisos públicos; el anunciante lee las
+  de sus avisos.
+- **Tipos:** `packages/db/src/types.generated.ts` se completó a mano con lo nuevo (las bases todavía
+  no tienen la migración); se regenera desde staging cuando esté aplicada.
+- **Pruebas:** `supabase/tests/database/09_listados.test.sql` (RLS anónima, columnas públicas,
+  filtros, facetas, búsqueda, orden, keyset, notas y vistas).
