@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { escribirFiltros, esVariante, leerFiltros, MAX_PAGINA } from "@/lib/listados/filtros";
 import { leerSlugId, rutaConBarraCorrecta, rutaFichaEmpleo } from "@/lib/listados/rutas";
-import { antiguedad, fichaPublica, jobPosting, jsonLd, salarioPublico } from "@/lib/listados/vista";
-import type { AvisoPublico, CatalogoPublico } from "@/lib/listados/datos";
+import { antiguedad, fichaPublica, jobPosting, jsonLd, salarioPublico, tarjetaEmpleo } from "@/lib/listados/vista";
+import type { AvisoPublico, CatalogoPublico, FilaListado } from "@/lib/listados/datos";
 
 const CATALOGO: CatalogoPublico = {
   seccionId: 1,
@@ -128,5 +128,10 @@ describe("ficha pública", () => {
     expect(antiguedad("2026-12-08T04:00:00Z", ahora)).toBe("hoy");
     expect(antiguedad("2026-12-07T15:00:00Z", ahora)).toBe("ayer");
     expect(antiguedad("2026-11-28T15:00:00Z", ahora)).toBe("hace 10 días");
+  });
+
+  it("fechas de la tarjeta: «Actualizado» compara fechas, no texto dd/mm/aaaa", () => {
+    const fila = { ...AVISO, cursor: "x", publicado_en: "2026-11-30T15:00:00Z", actualizado_en: "2026-12-01T15:00:00Z" } as FilaListado;
+    expect(tarjetaEmpleo(fila, CATALOGO).fechas).toBe("Publicado el 30/11/2026 · Actualizado el 01/12/2026");
   });
 });

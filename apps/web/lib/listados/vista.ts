@@ -111,7 +111,7 @@ export function tarjetaEmpleo(f: FilaListado, c: CatalogoPublico, ahora = new Da
         : destaque === "destacado"
           ? BASE_TARJETA + "border: 1px solid #9fb8be; box-shadow: 0 4px 20px rgba(4,47,52,.06);"
           : BASE_TARJETA + "border: 1px solid #d5e2e5;",
-    fechas: `Publicado el ${pub} · Actualizado el ${act >= pub ? act : pub}`,
+    fechas: `Publicado el ${pub} · Actualizado el ${Date.parse(f.actualizado_en) > Date.parse(f.publicado_en) ? act : pub}`,
     lugar: lugar(c, f.localidad_id, presencialidad),
     jornada: etiqueta(c, "jornada", texto(at.jornada)) || "No informado",
     modo: [etiqueta(c, "presencialidad", presencialidad), regimen && regimen !== "otro" ? etiqueta(c, "regimen", regimen) : ""]
