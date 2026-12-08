@@ -358,6 +358,40 @@ export type Database = {
           },
         ]
       }
+      aviso_vista: {
+        Row: {
+          aviso_id: number
+          creado_en: string
+          id: number
+        }
+        ComputedFields: never
+        Insert: {
+          aviso_id: number
+          creado_en?: string
+          id?: never
+        }
+        Update: {
+          aviso_id?: number
+          creado_en?: string
+          id?: never
+        }
+        Relationships: [
+          {
+            foreignKeyName: "aviso_vista_aviso_id_fkey"
+            columns: ["aviso_id"]
+            isOneToOne: false
+            referencedRelation: "aviso"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "aviso_vista_aviso_id_fkey"
+            columns: ["aviso_id"]
+            isOneToOne: false
+            referencedRelation: "aviso_publico"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       categoria: {
         Row: {
           activo: boolean
@@ -512,6 +546,88 @@ export type Database = {
             columns: ["provincia_id"]
             isOneToOne: false
             referencedRelation: "provincia"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      nota: {
+        Row: {
+          actualizado_en: string
+          autor: string | null
+          bajada: string | null
+          creado_en: string
+          cuerpo_html: string | null
+          destacada: boolean
+          estado: string
+          fuente_nombre: string | null
+          fuente_url: string | null
+          id: number
+          imagen_alt: string | null
+          imagen_credito: string | null
+          imagen_url: string | null
+          localidad_id: number | null
+          orden_home: number | null
+          publicada_en: string | null
+          seccion_id: number | null
+          slug: string
+          titulo: string
+        }
+        ComputedFields: never
+        Insert: {
+          actualizado_en?: string
+          autor?: string | null
+          bajada?: string | null
+          creado_en?: string
+          cuerpo_html?: string | null
+          destacada?: boolean
+          estado?: string
+          fuente_nombre?: string | null
+          fuente_url?: string | null
+          id?: never
+          imagen_alt?: string | null
+          imagen_credito?: string | null
+          imagen_url?: string | null
+          localidad_id?: number | null
+          orden_home?: number | null
+          publicada_en?: string | null
+          seccion_id?: number | null
+          slug: string
+          titulo: string
+        }
+        Update: {
+          actualizado_en?: string
+          autor?: string | null
+          bajada?: string | null
+          creado_en?: string
+          cuerpo_html?: string | null
+          destacada?: boolean
+          estado?: string
+          fuente_nombre?: string | null
+          fuente_url?: string | null
+          id?: never
+          imagen_alt?: string | null
+          imagen_credito?: string | null
+          imagen_url?: string | null
+          localidad_id?: number | null
+          orden_home?: number | null
+          publicada_en?: string | null
+          seccion_id?: number | null
+          slug?: string
+          titulo?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "nota_localidad_id_fkey"
+            columns: ["localidad_id"]
+            isOneToOne: false
+            referencedRelation: "localidad"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "nota_seccion_id_fkey"
+            columns: ["seccion_id"]
+            isOneToOne: false
+            referencedRelation: "seccion"
             referencedColumns: ["id"]
           },
         ]
@@ -736,6 +852,7 @@ export type Database = {
         Row: {
           actualizado_en: string | null
           atributos: Json | null
+          busqueda: unknown
           categoria_id: number | null
           codigo: string | null
           descripcion_html: string | null
@@ -763,6 +880,7 @@ export type Database = {
         Insert: {
           actualizado_en?: string | null
           atributos?: Json | null
+          busqueda?: unknown
           categoria_id?: number | null
           codigo?: string | null
           descripcion_html?: string | null
@@ -789,6 +907,7 @@ export type Database = {
         Update: {
           actualizado_en?: string | null
           atributos?: Json | null
+          busqueda?: unknown
           categoria_id?: number | null
           codigo?: string | null
           descripcion_html?: string | null
@@ -883,8 +1002,54 @@ export type Database = {
           reintentar_en: number
         }[]
       }
+      contar_avisos_publicos: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          cantidad: number
+          seccion: string
+        }[]
+      }
       f_slug: { Args: { texto: string }; Returns: string }
       f_unaccent: { Args: { texto: string }; Returns: string }
+      facetas_avisos: {
+        Args: { p_filtros?: Json; p_q?: string; p_seccion: string }
+        Returns: {
+          cantidad: number
+          faceta: string
+          valor: string
+        }[]
+      }
+      listar_avisos: {
+        Args: {
+          p_cursor?: string
+          p_filtros?: Json
+          p_limite?: number
+          p_orden?: string
+          p_q?: string
+          p_seccion: string
+        }
+        Returns: {
+          id: number
+          codigo: string
+          slug: string
+          titulo: string
+          categoria_id: number
+          localidad_id: number
+          provincia_id: number
+          precio_moneda: string
+          precio_desde: number
+          precio_hasta: number
+          precio_oculto: boolean
+          nombre_publico: string
+          ocultar_anunciante: boolean
+          atributos: Json
+          tipo_aviso_id: number
+          publicado_en: string
+          actualizado_en: string
+          cursor: string
+        }[]
+      }
+      registrar_vista_aviso: { Args: { p_aviso_id: number }; Returns: boolean }
       reiniciar_limite: {
         Args: { p_accion: string; p_clave: string }
         Returns: undefined
