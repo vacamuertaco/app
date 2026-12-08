@@ -1,7 +1,8 @@
 "use client";
 
 import { Fragment, useState, type KeyboardEvent } from "react";
-import { css } from "@vm/ui/diseno";
+import { AlertaError, css } from "@vm/ui/diseno";
+import { msg } from "@vm/validacion";
 import { empezarEmpleo } from "../(panel)/publicar/acciones";
 import { EstructuraPanel, type PropsEstructuraPanel } from "./EstructuraPanel";
 
@@ -274,6 +275,12 @@ export function VistaPublicar(p: PropsPublicar) {
           4 · Revisar y publicar
         </li>{" "}
       </ol>{" "}
+      {p.error && (
+        <AlertaError
+          titulo="No pudimos empezar el aviso"
+          texto={msg(p.error === "limite" ? "demasiadosIntentos" : "errorServidor")}
+        />
+      )}
       {/* CATEGORÍA */}{" "}
       <section
         id="avisos"

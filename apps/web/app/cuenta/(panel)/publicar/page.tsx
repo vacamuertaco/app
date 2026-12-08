@@ -33,6 +33,7 @@ export default async function Publicar({
         premium: duracionTexto(tipo("premium")?.duracionDias ?? null),
       }}
       avisoId={actual?.id}
+      error={typeof sp.error === "string" ? sp.error : null}
       rubroInicial={catalogo?.rubros.find((r) => r.id === actual?.categoria_id)?.slug ?? null}
     />
   );

@@ -31,7 +31,7 @@ export default async function MisAvisos({
     const lugar = new Map((loc.data ?? []).map((l) => [l.id, `${l.nombre} (${SIGLAS[l.provincia_id] ?? ""})`]));
     const tipo = new Map((tipos.data ?? []).map((t) => [t.id, t.codigo]));
     const seccion = new Map(c.secciones.map((s) => [s.id, s.nombre]));
-    const ahora = Date.now();
+    const ahora = instante();
 
     lista = avisos.map((a) => {
       const presencialidad = (a.atributos as Record<string, unknown> | null)?.presencialidad;
@@ -77,4 +77,9 @@ export default async function MisAvisos({
       }}
     />
   );
+}
+
+/** Milisegundos actuales (fuera del componente: es impuro a propósito, se calcula por pedido). */
+function instante(): number {
+  return Date.now();
 }

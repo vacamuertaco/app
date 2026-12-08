@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Fragment, startTransition, useActionState, useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import { css } from "@vm/ui/diseno";
 import type { AccionAviso } from "@vm/reglas";
@@ -130,13 +131,18 @@ export function VistaMisAvisos({ barra, avisos, inicial }: PropsMisAvisos) {
   );
   const [estado, ejecutar, enCurso] = useActionState(cambiarEstadoAviso, null);
   const cerrarRef = useRef<HTMLButtonElement>(null);
-  const origenRef = useRef<HTMLElement | null>(null);
+  // Elemento que abrió el panel lateral (el foco vuelve ahí al cerrarlo).
+  const [origen, setOrigen] = useState<HTMLElement | null>(null);
 
-  useEffect(() => {
-    if (!estado) return;
-    setToast({ text: estado.mensaje, undo: estado.ok ? estado.deshacer : null });
-    if (estado.ok) setConfirm(null);
-  }, [estado]);
+  // Resultado de una acción: se muestra el toast (patrón «ajustar estado al cambiar una prop»).
+  const [ultimo, setUltimo] = useState(estado);
+  if (estado !== ultimo) {
+    setUltimo(estado);
+    if (estado) {
+      setToast({ text: estado.mensaje, undo: estado.ok ? estado.deshacer : null });
+      if (estado.ok) setConfirm(null);
+    }
+  }
 
   function hacer(id: number, accion: AccionAviso) {
     if (enCurso) return;
@@ -158,7 +164,7 @@ export function VistaMisAvisos({ barra, avisos, inicial }: PropsMisAvisos) {
   }, [detId]);
   function cerrarDetalle() {
     setDet(null);
-    origenRef.current?.focus();
+    origen?.focus();
   }
 
   const lista = useMemo(() => avisos ?? [], [avisos]);
@@ -234,7 +240,7 @@ export function VistaMisAvisos({ barra, avisos, inicial }: PropsMisAvisos) {
       cancelDel: () => setConfirm(null),
       doDel: () => hacer(a.id, "eliminar"),
       open: () => {
-        origenRef.current = document.activeElement as HTMLElement | null;
+        setOrigen(document.activeElement as HTMLElement | null);
         setDet(a.id);
       },
       hist,
@@ -758,7 +764,7 @@ export function VistaMisAvisos({ barra, avisos, inicial }: PropsMisAvisos) {
         </div>{" "}
         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
           {" "}
-          <a
+          <Link
             className="btn-y"
             href="/cuenta/publicar"
             style={{
@@ -792,7 +798,7 @@ export function VistaMisAvisos({ barra, avisos, inicial }: PropsMisAvisos) {
               <path d="M12 5v14M5 12h14"></path>
             </svg>
             Publicar aviso
-          </a>{" "}
+          </Link>{" "}
         </div>{" "}
       </div>{" "}
       {v.srvErr && (
@@ -1150,7 +1156,7 @@ export function VistaMisAvisos({ barra, avisos, inicial }: PropsMisAvisos) {
               Publicar es gratis y el aviso no vence. Empezá por el primero: tarda unos minutos.
             </p>{" "}
             <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "10px", marginTop: "4px" }}>
-              <a
+              <Link
                 href="/cuenta/publicar"
                 style={{
                   minHeight: "48px",
@@ -1183,7 +1189,7 @@ export function VistaMisAvisos({ barra, avisos, inicial }: PropsMisAvisos) {
                   <path d="M12 5v14M5 12h14"></path>
                 </svg>
                 Publicar aviso
-              </a>
+              </Link>
             </div>{" "}
           </div>
         </>
