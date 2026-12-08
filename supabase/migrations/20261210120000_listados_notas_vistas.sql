@@ -284,7 +284,7 @@ $$;
 -- Conteos del listado: ('total', '', n) y una fila por (faceta, valor) con lo que devolvería
 -- cada opción dado el resto de los filtros (se ignora el filtro de la propia faceta). Valores:
 -- slug de localidad (o 'no-informada'), slug de rubro, clave de la lista, código de tipo; en
--- 'fecha', hoy, ayer, 7, 15 y 30 ('total' sin el filtro de fecha sirve para «Cualquier fecha»).
+-- 'fecha', cualquiera («Cualquier fecha»), hoy, ayer, 7, 15 y 30.
 create or replace function public.facetas_avisos(
   p_seccion text,
   p_filtros jsonb default '{}'::jsonb,
@@ -354,7 +354,8 @@ begin
     group by 2
     union all
     select 'fecha', v.valor, count(*) filter (where v.cumple) from c
-    cross join lateral (values ('hoy', c.f_hoy), ('ayer', c.f_ayer), ('7', c.f_7), ('15', c.f_15), ('30', c.f_30)) as v(valor, cumple)
+    cross join lateral (values ('cualquiera', true), ('hoy', c.f_hoy), ('ayer', c.f_ayer), ('7', c.f_7), ('15', c.f_15),
+                               ('30', c.f_30)) as v(valor, cumple)
     where c.m_localidad and c.m_rubro and c.m_experiencia and c.m_jornada and c.m_regimen and c.m_presencialidad and c.m_tipo
     group by 2
   )

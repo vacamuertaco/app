@@ -122,7 +122,7 @@ Migración `20261210120000_listados_notas_vistas.sql` (se aplica a mano en stagi
   `tipo` y `fecha` (`hoy`/`ayer` en hora de Argentina, `7`/`15`/`30` días). O dentro de un filtro,
   Y entre filtros.
 - **`facetas_avisos(seccion, filtros, q)`**: `('total', '', n)` y cada (faceta, valor, cantidad)
-  ignorando el filtro de su propia faceta (PRD §5.3.1).
+  ignorando el filtro de su propia faceta (PRD §5.3.1). En `fecha`, `cualquiera` da «Cualquier fecha».
 - **Cómo usa los índices:** `filtros_resueltos` traduce slugs a ids una vez; `avisos_candidatos` es
   SQL simple sin `SET`, así que Postgres la expande dentro de la consulta con los filtros como
   valores conocidos. Con 27.000 avisos activos (medido en local): página de recientes ~2 ms (recorre

@@ -1,5 +1,5 @@
 begin;
-select plan(57);
+select plan(58);
 
 -- Fase 4: listado público de Empleos (filtros, facetas, búsqueda, orden, keyset), conteo por
 -- sección, notas y vistas de la ficha. Todo se revierte al final.
@@ -179,7 +179,9 @@ select is(public._t_faceta('jornada', '{"localidad":["anelo"]}'), 'completa=2', 
 select is(public._t_faceta('total', '{"localidad":["anelo"],"jornada":["parcial"]}'), '=0', 'total con filtros sin resultados');
 select is(public._t_faceta('presencialidad', '{"rubro":["petroleo-y-gas"]}'), 'hibrido=1,presencial=1', 'faceta presencialidad');
 select is(public._t_faceta('rubro', '{}', 'perforacion'), 'petroleo-y-gas=2', 'las facetas respetan la búsqueda');
-select is(public._t_faceta('fecha'), '15=4,30=4,7=3,ayer=0,hoy=2', 'faceta fecha (y total = cualquier fecha)');
+select is(public._t_faceta('fecha'), '15=4,30=4,7=3,ayer=0,cualquiera=5,hoy=2', 'faceta fecha');
+select is(public._t_faceta('fecha', '{"fecha":"hoy"}'), '15=4,30=4,7=3,ayer=0,cualquiera=5,hoy=2',
+  'la faceta fecha ignora su propio filtro («Cualquier fecha» sigue contando todo)');
 select is(public._t_faceta('tipo'), 'simple=5', 'faceta tipo');
 
 -- Orden y keyset
