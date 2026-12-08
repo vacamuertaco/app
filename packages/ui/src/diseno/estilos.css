@@ -1,5 +1,5 @@
-915 reglas en 13 grupos
-tallas del diseño. GENERADO con scripts/diseno/estilos.py: no editar a mano.
+/*
+ * Estilos de las pantallas del diseño. GENERADO con scripts/diseno/estilos.py: no editar a mano.
  * Fuente: los <style> de docs/design/vacamuerta-diseno/pantallas, acotados por grupo a la clase de la
  * raíz (.vm.p-cuenta, .vm.p-main, …) con :where(), sin reglas repetidas y con los colores en tokens.
  * Las reglas que miraban el atributo style ([style*="…"]) usan clases explícitas: vm-sb, vm-w1268,

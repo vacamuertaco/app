@@ -165,7 +165,6 @@ export function VistaPublicarTipo(props: PropsPublicarTipo) {
       "display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 12px; background: var(--vm-on-dark); " +
       cardBorder,
     ctaLabel: "Continuar: revisar y publicar",
-    notaPago: "Mientras no estén habilitados los pagos, todos los avisos se publican como Simple.",
     notaDuracion: `El destaque dura ${dias} días desde que se publica. Después el aviso vuelve a Simple y sigue publicado; te avisamos por email 3 días antes para que lo renueves.`,
   };
 
@@ -362,7 +361,7 @@ export function VistaPublicarTipo(props: PropsPublicarTipo) {
               ))}{" "}
             </div>{" "}
             <p style={{ fontSize: "13px", color: "var(--vm-slate)", marginTop: "14px" }}>
-              Destacado y Premium se pagan una sola vez por aviso. No es una suscripción y no se renuevan solos. {v.notaPago}
+              Destacado y Premium se pagan una sola vez por aviso. No es una suscripción y no se renuevan solos.
             </p>{" "}
           </section>{" "}
           {/* VISTA PREVIA */}{" "}
