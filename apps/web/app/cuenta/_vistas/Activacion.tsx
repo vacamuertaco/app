@@ -163,9 +163,9 @@ export function Activacion(p: PropsActivacion) {
                     }}
                   >
                     {" "}
-                    <a className="navl" href="/empleos">
+                    <Link className="navl" href="/empleo/ofertas/">
                       Empleos
-                    </a>{" "}
+                    </Link>{" "}
                     <a className="navl" href="/inmuebles">
                       Inmuebles
                     </a>{" "}

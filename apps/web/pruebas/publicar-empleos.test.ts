@@ -7,7 +7,8 @@ import { DEFINICION_EMPLEOS, LISTAS_EMPLEOS_SEMBRADAS, msg, validarAviso } from 
  */
 
 vi.mock("server-only", () => ({}));
-vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
+const cache = vi.hoisted(() => ({ revalidatePath: vi.fn(), updateTag: vi.fn(), unstable_cache: <T,>(fn: T) => fn }));
+vi.mock("next/cache", () => cache);
 const nav = vi.hoisted(() => ({
   redirect: vi.fn((url: string) => {
     throw Object.assign(new Error("NEXT_REDIRECT"), { url });
@@ -432,6 +433,8 @@ describe("server actions: solo avisos propios (IDOR) y orden de guardado", () =>
     fd.set("terminos", "on");
     await expect(publicar({}, fd)).rejects.toMatchObject({ url: "/cuenta/publicar/7/publicado" });
     expect(pub.publicarAviso).toHaveBeenCalledWith(expect.anything(), USUARIO.id, 7);
+    // El listado y la ficha públicos se invalidan al publicar.
+    expect(cache.updateTag).toHaveBeenCalledWith("avisos-publicos");
   });
 
   it("Mis avisos: acción sobre un aviso ajeno → mensaje genérico, sin update", async () => {

@@ -89,6 +89,8 @@ describe("POST /api/v1/avisos/[id]/vista", () => {
     expect((await pedido("42abc")).status).toBe(400);
     m.leerAvisoPublico.mockResolvedValueOnce(null);
     expect((await pedido("43")).status).toBe(204);
+    m.leerAvisoPublico.mockRejectedValueOnce(new Error("sin base"));
+    expect((await pedido("44")).status).toBe(204);
     expect(m.rpc).not.toHaveBeenCalled();
   });
 

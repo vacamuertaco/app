@@ -45,7 +45,11 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ id: string
   if (yaVisto(recordados, id)) return sinContenido();
 
   // Aviso público (lectura anónima cacheada); la función de la base lo vuelve a verificar.
-  if (!(await leerAvisoPublico(id))) return sinContenido();
+  try {
+    if (!(await leerAvisoPublico(id))) return sinContenido();
+  } catch {
+    return sinContenido();
+  }
 
   if (!process.env.SUPABASE_SERVICE_ROLE_KEY) return sinContenido();
   let permitido = false;

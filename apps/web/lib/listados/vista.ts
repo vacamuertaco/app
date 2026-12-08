@@ -267,7 +267,6 @@ export interface FichaPublica {
   titulo: string;
   empresa: string;
   confidencial: boolean;
-  iniciales: string;
   lugar: string;
   rubro: { nombre: string; href: string } | null;
   fechas: { publicado: string; actualizado: string };
@@ -313,7 +312,6 @@ export function fichaPublica(a: AvisoPublico, c: CatalogoPublico): FichaPublica 
     titulo: a.titulo,
     empresa: a.ocultar_anunciante ? "Empresa confidencial" : nombre,
     confidencial: a.ocultar_anunciante,
-    iniciales: iniciales(nombre),
     lugar: lugarTexto,
     rubro: rubro ? { nombre: rubro.nombre, href: hrefListado(`rubro=${rubro.slug}`) } : null,
     fechas: { publicado: fechaCorta(a.publicado_en), actualizado: fechaCorta(a.actualizado_en) },

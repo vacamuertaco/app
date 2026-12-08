@@ -39,11 +39,22 @@ export interface CatalogoPublico {
 
 const SIGLAS: Record<string, string> = { neuquen: "NQ", "rio-negro": "RN", mendoza: "MZ", "la-pampa": "LP" };
 
-async function catalogoSinCache(): Promise<CatalogoPublico | null> {
+/**
+ * Las funciones cacheadas lanzan ante un error de la base (unstable_cache no guarda lo que falla):
+ * si devolvieran null, un corte de un segundo quedaría guardado como «no hay datos» o «no existe».
+ */
+class ErrorLectura extends Error {}
+
+function cliente() {
   const db = crearClientePublico();
-  if (!db) return null;
-  const { data: seccion } = await db.from("seccion").select("id").eq("slug", "empleos").maybeSingle();
-  if (!seccion) return null;
+  if (!db) throw new ErrorLectura("Falta la configuración de Supabase.");
+  return db;
+}
+
+async function catalogoSinCache(): Promise<CatalogoPublico> {
+  const db = cliente();
+  const { data: seccion, error } = await db.from("seccion").select("id").eq("slug", "empleos").maybeSingle();
+  if (error || !seccion) throw new ErrorLectura("No se pudo leer la sección Empleos.");
   const [rubros, items, provincias, localidades, tipos] = await Promise.all([
     db.from("categoria").select("id, slug, nombre").eq("seccion_id", seccion.id).eq("activo", true).order("orden"),
     db
@@ -56,7 +67,9 @@ async function catalogoSinCache(): Promise<CatalogoPublico | null> {
     db.from("localidad").select("id, slug, nombre, provincia_id").eq("activo", true).order("orden").order("nombre"),
     db.from("tipo_aviso").select("id, codigo, nombre").eq("activo", true).order("orden"),
   ]);
-  if (rubros.error || items.error || provincias.error || localidades.error || tipos.error) return null;
+  if (rubros.error || items.error || provincias.error || localidades.error || tipos.error) {
+    throw new ErrorLectura("No se pudo leer el catálogo de Empleos.");
+  }
   const listas: CatalogoPublico["listas"] = { experiencia: [], jornada: [], regimen: [], presencialidad: [] };
   for (const i of items.data) {
     const clave = i.lista.replace("empleo_", "") as keyof CatalogoPublico["listas"];
@@ -82,10 +95,20 @@ async function catalogoSinCache(): Promise<CatalogoPublico | null> {
   };
 }
 
-export const leerCatalogoPublico = unstable_cache(catalogoSinCache, ["catalogo-publico-empleos"], {
+const catalogoCacheado = unstable_cache(catalogoSinCache, ["catalogo-publico-empleos"], {
   revalidate: SEGUNDOS_CATALOGO,
   tags: [ETIQUETA_CATALOGO],
 });
+
+/** Catálogo de Empleos (rubros, localidades, listas, tipos) o null si la base no responde. */
+export async function leerCatalogoPublico(): Promise<CatalogoPublico | null> {
+  try {
+    return await catalogoCacheado();
+  } catch (e) {
+    console.error("listados: catálogo no disponible", (e as Error).message);
+    return null;
+  }
+}
 
 export interface FilaListado {
   id: number;
@@ -125,12 +148,11 @@ export interface ResultadoListado {
  * Avisos de las páginas 1..n (keyset: cada página sigue desde el cursor de la anterior, nunca
  * OFFSET) y las facetas. `?pagina=n` muestra lo acumulado, como «Mostrar más avisos».
  */
-async function listadoSinCache(clave: string): Promise<ResultadoListado | null> {
+async function listadoSinCache(clave: string): Promise<ResultadoListado> {
   const f = JSON.parse(clave) as Pick<FiltrosEmpleo, "q" | "orden" | "pagina"> & {
     filtros: Record<string, string[] | string>;
   };
-  const db = crearClientePublico();
-  if (!db) return null;
+  const db = cliente();
   const q = f.q || undefined;
   const facetas = db.rpc("facetas_avisos", { p_seccion: "empleos", p_filtros: f.filtros, p_q: q });
   const filas: FilaListado[] = [];
@@ -145,7 +167,7 @@ async function listadoSinCache(clave: string): Promise<ResultadoListado | null> 
       p_cursor: cursor,
       p_limite: POR_PAGINA + 1,
     });
-    if (error) return null;
+    if (error) throw new ErrorLectura(`listar_avisos: ${error.code}`);
     const pagina = (data ?? []) as unknown as FilaListado[];
     hayMas = pagina.length > POR_PAGINA;
     filas.push(...pagina.slice(0, POR_PAGINA));
@@ -153,7 +175,7 @@ async function listadoSinCache(clave: string): Promise<ResultadoListado | null> 
     cursor = pagina[POR_PAGINA - 1]!.cursor;
   }
   const { data: conteos, error } = await facetas;
-  if (error) return null;
+  if (error) throw new ErrorLectura(`facetas_avisos: ${error.code}`);
   const lista = (conteos ?? []).map((c) => ({ faceta: c.faceta, valor: c.valor, cantidad: Number(c.cantidad) }));
   return {
     filas,
@@ -168,8 +190,14 @@ const listadoCacheado = unstable_cache(listadoSinCache, ["listado-empleos"], {
   tags: [ETIQUETA_AVISOS],
 });
 
-export function leerListadoEmpleos(f: FiltrosEmpleo): Promise<ResultadoListado | null> {
-  return listadoCacheado(JSON.stringify({ q: f.q, orden: f.orden, pagina: f.pagina, filtros: filtrosBase(f) }));
+/** Resultado del listado, o null si la base no responde (la pantalla muestra el estado de error). */
+export async function leerListadoEmpleos(f: FiltrosEmpleo): Promise<ResultadoListado | null> {
+  try {
+    return await listadoCacheado(JSON.stringify({ q: f.q, orden: f.orden, pagina: f.pagina, filtros: filtrosBase(f) }));
+  } catch (e) {
+    console.error("listados: listado no disponible", (e as Error).message);
+    return null;
+  }
 }
 
 /** Columnas públicas de la ficha (nunca contacto: anon no las puede leer, DA-25). */
@@ -202,15 +230,17 @@ export interface AvisoPublico {
 }
 
 async function fichaSinCache(id: number): Promise<AvisoPublico | null> {
-  const db = crearClientePublico();
-  if (!db) return null;
+  const db = cliente();
   const { data, error } = await db.from("aviso_publico").select(COLUMNAS_FICHA).eq("id", id).maybeSingle();
-  if (error || !data) return null;
-  const { data: preguntas } = await db
+  if (error) throw new ErrorLectura(`aviso_publico: ${error.code}`);
+  // No existe o no es público (pausado, vencido, eliminado): para anon es lo mismo.
+  if (!data) return null;
+  const { data: preguntas, error: errorPreguntas } = await db
     .from("aviso_pregunta")
     .select("texto, orden")
     .eq("aviso_id", id)
     .order("orden");
+  if (errorPreguntas) throw new ErrorLectura(`aviso_pregunta: ${errorPreguntas.code}`);
   return { ...(data as unknown as Omit<AvisoPublico, "preguntas">), preguntas: (preguntas ?? []).map((p) => p.texto) };
 }
 
@@ -219,7 +249,10 @@ const fichaCacheada = unstable_cache(fichaSinCache, ["ficha-aviso"], {
   tags: [ETIQUETA_AVISOS],
 });
 
-/** Aviso público por id (solo activos y vigentes: la vista y la RLS de anon lo garantizan). */
+/**
+ * Aviso público por id (solo activos y vigentes: la vista y la RLS de anon lo garantizan). null si
+ * no existe o no es público; si la base no responde, lanza (la ficha muestra su estado de error).
+ */
 export async function leerAvisoPublico(id: number): Promise<AvisoPublico | null> {
   const a = await fichaCacheada(id);
   // La caché puede guardar un aviso que venció después: se vuelve a mirar la fecha.
@@ -228,10 +261,10 @@ export async function leerAvisoPublico(id: number): Promise<AvisoPublico | null>
 }
 
 async function relacionadosSinCache(id: number, rubroSlug: string | null): Promise<FilaListado[]> {
-  const db = crearClientePublico();
-  if (!db) return [];
+  const db = cliente();
   const pedir = async (filtros: { [clave: string]: Json }) => {
-    const { data } = await db.rpc("listar_avisos", { p_seccion: "empleos", p_filtros: filtros, p_limite: 5 });
+    const { data, error } = await db.rpc("listar_avisos", { p_seccion: "empleos", p_filtros: filtros, p_limite: 5 });
+    if (error) throw new ErrorLectura(`listar_avisos: ${error.code}`);
     return ((data ?? []) as unknown as FilaListado[]).filter((f) => f.id !== id);
   };
   const delRubro = rubroSlug ? await pedir({ rubro: [rubroSlug] }) : [];
@@ -242,7 +275,17 @@ async function relacionadosSinCache(id: number, rubroSlug: string | null): Promi
 }
 
 /** Hasta 4 avisos del mismo rubro (sin el actual); si faltan, los más recientes. */
-export const leerRelacionados = unstable_cache(relacionadosSinCache, ["relacionados-aviso"], {
+const relacionadosCacheados = unstable_cache(relacionadosSinCache, ["relacionados-aviso"], {
   revalidate: SEGUNDOS_LISTADO,
   tags: [ETIQUETA_AVISOS],
 });
+
+/** Si fallan, la ficha se muestra igual, sin «Otros empleos». */
+export async function leerRelacionados(id: number, rubroSlug: string | null): Promise<FilaListado[]> {
+  try {
+    return await relacionadosCacheados(id, rubroSlug);
+  } catch (e) {
+    console.error("listados: relacionados no disponibles", (e as Error).message);
+    return [];
+  }
+}

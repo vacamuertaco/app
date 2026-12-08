@@ -17,8 +17,9 @@ export async function proxy(request: NextRequest) {
 
   const barra = rutaConBarraCorrecta(pathname);
   if (barra) {
-    const destino = request.nextUrl.clone();
-    destino.pathname = barra;
+    // URL común, no NextURL: NextURL quita la barra final al serializar (trailingSlash: false) y
+    // la redirección volvería a la misma ruta.
+    const destino = new URL(`${barra}${request.nextUrl.search}`, request.url);
     return NextResponse.redirect(destino, { status: 308 });
   }
 

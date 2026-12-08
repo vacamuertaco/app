@@ -146,7 +146,59 @@ Migración `20261210120000_listados_notas_vistas.sql` (se aplica a mano en stagi
   (service_role saltea RLS) y devuelve si registró. Antes, el servidor deduplica por cookie de
   visita, descarta bots por user-agent y limita por IP con el limitador de Contacto (falla
   cerrado). El anunciante lee solo las vistas de sus avisos.
-- **Tipos:** `packages/db/src/types.generated.ts` se completó a mano con lo nuevo (las bases todavía
-  no tienen la migración); se regenera desde staging cuando esté aplicada.
+- **Tipos:** `packages/db/src/types.generated.ts` regenerado desde staging con la migración aplicada.
 - **Pruebas:** `supabase/tests/database/09_listados.test.sql` (RLS anónima, columnas públicas,
   filtros, facetas, búsqueda, orden, keyset, notas y vistas).
+
+## Listado y ficha de Empleos (Fase 4, PR B)
+
+Sin migraciones nuevas. Diseño: `Empleos.dc.html` y `FichaEmpleo.dc.html` (verificación en
+`docs/design/verificacion/empleos/`).
+
+- **URLs (DA-37 A):** listado `/empleo/ofertas/`, ficha `/empleo/ofertas/{slug}-{id}/`
+  (`lib/listados/rutas.ts`). La ficha se busca por id. Si el slug de la URL no es el del aviso,
+  `permanentRedirect` lleva a la canónica con un 308 (Next usa 308, no 301: también es permanente y
+  conserva el método). `/empleos` redirige al listado (next.config). Las secciones con URL amigable
+  llevan barra final (`proxy.ts` redirige con 308; `skipTrailingSlashRedirect`). El resto del sitio
+  va sin barra. La redirección se arma con `URL` y no con `NextURL`, porque `NextURL` quita la barra
+  al serializar.
+- **Filtros en la URL, compartibles** (`lib/listados/filtros.ts`):
+  `?q=&localidad=a,b&rubro=&experiencia=&jornada=&regimen=&presencialidad=&tipo=&fecha=&orden=&pagina=`.
+  Lo inválido se ignora (lista blanca de formato, como mucho 30 valores, página entre 1 y 20).
+  Paginación por keyset: «Mostrar más avisos» suma páginas de 10 con el cursor de la última fila;
+  `?pagina=n` reconstruye las n páginas en el servidor. Cualquier variante (filtros, búsqueda, orden
+  o página) lleva `noindex, follow` y su canonical es el listado sin filtros.
+- **Caché:** la CSP con nonce hace que las páginas sean dinámicas, así que la caché es de datos:
+  `unstable_cache` con las etiquetas `avisos-publicos` (listado 120 s, ficha 300 s, relacionados) y
+  `catalogo-publico` (1 h). Las funciones cacheadas lanzan ante un error de la base (un error no se
+  guarda); los envoltorios devuelven null y la pantalla muestra su estado de error. La ficha vuelve
+  a mirar `vence_en` sobre lo cacheado. Publicar, editar, pausar, reactivar, republicar y eliminar
+  llaman a `updateTag("avisos-publicos")`, así que el cambio se ve al instante.
+- **Ficha** (`app/(sitio)/empleo/ofertas/[slugId]/`): el layout tiene la cabecera y el pie. Un aviso
+  inexistente, no público o de otra sección da 404 (`not-found.tsx`, estado «no disponible»). Un
+  error de la base va a `error.tsx` (estado «error», con «Reintentar»). No hay `loading.tsx`: con
+  streaming, el 404 y la redirección por slug viejo dejarían de ser respuestas HTTP reales. La
+  descripción se sanea otra vez con la lista blanca al mostrarse. La redirección a la web de la
+  empresa acepta solo http(s). JobPosting va en JSON-LD con el nonce y sin `<` crudo. Sin contacto
+  (DA-25); en un aviso confidencial, sin el nombre de la empresa.
+- **Postularse (Fase 5):** «Postularme» y «Guardar» quedan en su lugar, deshabilitados, con la línea
+  «Todavía no se puede postular desde vacamuerta.co.». Si el aviso redirige a la web de la empresa,
+  «Postularme» es un enlace a esa web (`rel="noopener noreferrer nofollow"`).
+- **Vistas:** la ficha hace un `POST /api/v1/avisos/{id}/vista` por carga. El handler:
+  1. exige el mismo origen (403);
+  2. descarta bots por user-agent;
+  3. deduplica 24 h con la cookie httpOnly `vm_vistas` (con path `/api/v1/avisos`, solo ids y horas,
+     hasta 100);
+  4. verifica que el aviso sea público;
+  5. limita a 120 por IP y por hora (`vista_ip`, limitador de Contacto: clave HMAC, falla cerrado,
+     429);
+  6. registra con la clave de servicio (`registrar_vista_aviso`).
+
+  Los logs no tienen datos personales (solo códigos de error).
+- **Pruebas:**
+  - Unitarias: `pruebas/listados.test.ts` (filtros, slug e id, barra final, saneado, JSON-LD,
+    confidencial, redirección http(s)) y `pruebas/vistas-aviso.test.ts`.
+  - E2E: `e2e/listado-empleos.spec.ts`, sin sesión. Cubre búsqueda, filtros en la URL, paginación,
+    estado vacío, ficha, JSON-LD, canonical, 308 por slug viejo y por barra, `/empleos`, 404
+    (inexistente, inválido, pausado), sin contacto, confidencial y vistas (una por cookie, origen
+    ajeno, bot, aviso pausado).

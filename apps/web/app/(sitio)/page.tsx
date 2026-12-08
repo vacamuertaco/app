@@ -120,7 +120,7 @@ export default async function Inicio() {
             </span>{" "}
             <Link
               className="chip"
-              href={`/empleos?q=${encodeURIComponent("Soldador calificado")}`}
+              href={`/empleo/ofertas/?q=${encodeURIComponent("Soldador calificado")}`}
               style={{
                 height: "34px",
                 display: "inline-flex",
@@ -137,7 +137,7 @@ export default async function Inicio() {
             </Link>{" "}
             <Link
               className="chip"
-              href={`/empleos?q=${encodeURIComponent("Chofer con licencia profesional")}`}
+              href={`/empleo/ofertas/?q=${encodeURIComponent("Chofer con licencia profesional")}`}
               style={{
                 height: "34px",
                 display: "inline-flex",
@@ -154,7 +154,7 @@ export default async function Inicio() {
             </Link>{" "}
             <Link
               className="chip"
-              href={`/empleos?q=${encodeURIComponent("Técnico en HSE")}`}
+              href={`/empleo/ofertas/?q=${encodeURIComponent("Técnico en HSE")}`}
               style={{
                 height: "34px",
                 display: "inline-flex",
@@ -368,7 +368,7 @@ export default async function Inicio() {
             {" "}
             <Link
               className="card"
-              href="/empleos"
+              href="/empleo/ofertas/"
               style={{
                 display: "flex",
                 flexDirection: "column",
