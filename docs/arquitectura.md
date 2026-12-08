@@ -140,8 +140,12 @@ Migración `20261210120000_listados_notas_vistas.sql` (se aplica a mano en stagi
   sin fuente (nombre; el enlace es opcional y https), bajada, cuerpo, tema y fecha; con imagen, el
   texto alternativo es obligatorio. El cuerpo usa la lista blanca del aviso más `h2`.
 - **Vistas de la ficha (`aviso_vista`):** una fila (aviso, hora) por visita deduplicada; sin IP,
-  usuario ni agente. anon solo inserta `aviso_id` y solo de avisos públicos; el anunciante lee las
-  de sus avisos.
+  usuario ni agente. Con la clave pública nadie escribe (ni anon ni authenticated: la clave anon es
+  pública y permitiría inundar la tabla contra la API). Registra solo el servidor con la clave de
+  servicio, vía `registrar_vista_aviso(aviso)`, que vuelve a verificar que el aviso sea público
+  (service_role saltea RLS) y devuelve si registró. Antes, el servidor deduplica por cookie de
+  visita, descarta bots por user-agent y limita por IP con el limitador de Contacto (falla
+  cerrado). El anunciante lee solo las vistas de sus avisos.
 - **Tipos:** `packages/db/src/types.generated.ts` se completó a mano con lo nuevo (las bases todavía
   no tienen la migración); se regenera desde staging cuando esté aplicada.
 - **Pruebas:** `supabase/tests/database/09_listados.test.sql` (RLS anónima, columnas públicas,

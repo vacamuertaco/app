@@ -463,26 +463,44 @@ create policy nota_lectura_publica on public.nota
 -- ---------------------------------------------------------------------------------------------
 -- 6. Vistas de la ficha
 -- ---------------------------------------------------------------------------------------------
--- Una fila por visita deduplicada en el sitio (cookie de la visita y filtro básico de bots). Sin
--- IP, sin usuario, sin agente: solo el aviso y la hora. anon solo puede insertar el aviso, y solo
--- si es público (RLS de aviso); no puede leer. El anunciante lee las de sus avisos.
+-- Una fila por visita deduplicada en el sitio. Sin IP, sin usuario, sin agente: solo el aviso y la
+-- hora. Nadie inserta con la clave pública (anon/authenticated): la clave anon es pública y se
+-- podría inundar la tabla directo contra la API. Registra solo el servidor, con la clave de
+-- servicio, después de deduplicar por cookie, filtrar bots y limitar por IP, y a través de
+-- `registrar_vista_aviso`, que vuelve a verificar que el aviso sea público. El anunciante lee las
+-- de sus avisos.
 create table public.aviso_vista (
   id         bigint generated always as identity primary key,
   aviso_id   bigint not null references public.aviso (id) on delete cascade,
   creado_en  timestamptz not null default now()
 );
 comment on table public.aviso_vista is
-  'Vistas anónimas de la ficha (sin datos personales). Se agregan por aviso y fecha.';
+  'Vistas anónimas de la ficha (sin datos personales). Solo las registra el servidor (service_role).';
 create index aviso_vista_aviso_idx on public.aviso_vista (aviso_id, creado_en);
 
 alter table public.aviso_vista enable row level security;
-revoke all on public.aviso_vista from public, anon, authenticated;
-grant insert (aviso_id) on public.aviso_vista to anon;
-grant select on public.aviso_vista to authenticated;
+revoke all on public.aviso_vista from public, anon, authenticated, service_role;
+grant select on public.aviso_vista to authenticated, service_role;
+grant insert (aviso_id) on public.aviso_vista to service_role;
 
-create policy aviso_vista_insert_publica on public.aviso_vista
-  for insert to anon
-  with check (exists (select 1 from public.aviso a where a.id = aviso_id));  -- RLS de aviso: solo públicos
+-- service_role saltea RLS: la condición de aviso público (la misma que la política anon de aviso)
+-- se verifica acá. Devuelve si registró la vista.
+create function public.registrar_vista_aviso(p_aviso_id bigint)
+returns boolean
+language sql
+volatile
+set search_path = ''
+as $$
+  with nueva as (
+    insert into public.aviso_vista (aviso_id)
+    select a.id from public.aviso a
+    where a.id = p_aviso_id and a.estado = 'activa' and (a.vence_en is null or a.vence_en > now())
+    returning 1
+  )
+  select exists (select 1 from nueva);
+$$;
+revoke execute on function public.registrar_vista_aviso(bigint) from public, anon, authenticated;
+grant execute on function public.registrar_vista_aviso(bigint) to service_role;
 
 create policy aviso_vista_select_propia on public.aviso_vista
   for select to authenticated

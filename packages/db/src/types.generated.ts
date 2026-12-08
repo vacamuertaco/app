@@ -1049,6 +1049,7 @@ export type Database = {
           cursor: string
         }[]
       }
+      registrar_vista_aviso: { Args: { p_aviso_id: number }; Returns: boolean }
       reiniciar_limite: {
         Args: { p_accion: string; p_clave: string }
         Returns: undefined

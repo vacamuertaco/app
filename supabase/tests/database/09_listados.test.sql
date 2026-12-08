@@ -1,5 +1,5 @@
 begin;
-select plan(58);
+select plan(66);
 
 -- Fase 4: listado público de Empleos (filtros, facetas, búsqueda, orden, keyset), conteo por
 -- sección, notas y vistas de la ficha. Todo se revierte al final.
@@ -36,8 +36,18 @@ select ok(not has_column_privilege('anon', 'public.nota', 'autor', 'select')
           and not has_column_privilege('anon', 'public.nota', 'estado', 'select'),
   'anon no lee el autor interno ni el estado de la nota');
 select ok(not has_table_privilege('anon', 'public.aviso_vista', 'select')
-          and not has_column_privilege('anon', 'public.aviso_vista', 'creado_en', 'insert'),
-  'anon no lee vistas ni elige la fecha');
+          and not has_any_column_privilege('anon', 'public.aviso_vista', 'insert')
+          and not has_any_column_privilege('authenticated', 'public.aviso_vista', 'insert')
+          and not has_any_column_privilege('anon', 'public.aviso_vista', 'update')
+          and not has_table_privilege('authenticated', 'public.aviso_vista', 'delete'),
+  'con la clave pública nadie escribe vistas y anon no las lee');
+select is((select count(*)::int from pg_policies where schemaname = 'public' and tablename = 'aviso_vista' and cmd <> 'SELECT'),
+  0, 'aviso_vista no tiene políticas de escritura');
+select ok(not has_function_privilege('anon', 'public.registrar_vista_aviso(bigint)', 'execute')
+          and not has_function_privilege('authenticated', 'public.registrar_vista_aviso(bigint)', 'execute')
+          and has_function_privilege('service_role', 'public.registrar_vista_aviso(bigint)', 'execute')
+          and not (select prosecdef from pg_proc where oid = 'public.registrar_vista_aviso(bigint)'::regprocedure),
+  'solo el servidor (service_role) registra vistas, sin SECURITY DEFINER');
 
 -- ---------------------------------------------------------------- código VM-nnnn (DA-19)
 insert into auth.users (id, email, raw_app_meta_data, raw_user_meta_data, email_confirmed_at) values
@@ -229,18 +239,52 @@ set local request.jwt.claims = '{"sub":"a0000000-0000-0000-0000-00000000000a","r
 select is((select string_agg(slug, ',') from public.nota), 'publicada', 'un anunciante tampoco ve borradores');
 
 -- ---------------------------------------------------------------- vistas
-set local role anon;
-set local request.jwt.claims = '{"role":"anon"}';
-select lives_ok($$insert into public.aviso_vista (aviso_id) select id from public.aviso_publico where titulo = 'Chofer de camión'$$,
-  'anon registra una vista de un aviso público');
+reset role;
+-- Otro anunciante (B) con un aviso público, para comprobar que A no ve sus vistas.
+insert into auth.users (id, email, raw_app_meta_data, raw_user_meta_data, email_confirmed_at) values
+  ('b0000000-0000-0000-0000-00000000000b', 'b@example.com', '{"provider":"email"}',
+   '{"tipo":"particular","nombre_visible":"Beto","acepta_terminos":true}', now());
+insert into public.aviso (anunciante_id, seccion_id, titulo, nombre_anunciante, atributos)
+select 'b0000000-0000-0000-0000-00000000000b', id, 'Aviso de B', 'Beto', '{}' from public.seccion where slug = 'empleos';
+alter table public.aviso disable trigger aviso_antes_de_escribir;
+update public.aviso set estado = 'activa', publicado_en = now() where titulo = 'Aviso de B';
+alter table public.aviso enable trigger aviso_antes_de_escribir;
+
 reset role;
 select throws_ok(format($$set local role anon; insert into public.aviso_vista (aviso_id) values (%s)$$,
-                        (select id from public.aviso where titulo = 'Pausado de perforación')),
-  '42501', null, 'no se registran vistas de avisos que no son públicos');
+                        (select id from public.aviso where titulo = 'Chofer de camión')),
+  '42501', null, 'anon no inserta vistas, ni siquiera de un aviso público');
 reset role;
+select throws_ok(format($$set local role anon; select public.registrar_vista_aviso(%s)$$,
+                        (select id from public.aviso where titulo = 'Chofer de camión')),
+  '42501', null, 'anon no puede llamar a registrar_vista_aviso');
+reset role;
+select throws_ok(format($$set local role authenticated; set local request.jwt.claims = '{"sub":"a0000000-0000-0000-0000-00000000000a","role":"authenticated"}'; insert into public.aviso_vista (aviso_id) values (%s)$$,
+                        (select id from public.aviso where titulo = 'Chofer de camión')),
+  '42501', null, 'el anunciante tampoco inserta vistas, ni de sus avisos');
+reset role;
+
+set local role service_role;
+select ok(public.registrar_vista_aviso((select id from public.aviso where titulo = 'Chofer de camión'))
+          and public.registrar_vista_aviso((select id from public.aviso where titulo = 'Chofer de camión'))
+          and public.registrar_vista_aviso((select id from public.aviso where titulo = 'Aviso de B')),
+  'el servidor registra vistas de avisos públicos');
+select ok(not public.registrar_vista_aviso((select id from public.aviso where titulo = 'Pausado de perforación'))
+          and not public.registrar_vista_aviso((select id from public.aviso where titulo = 'Borrador de perforación'))
+          and not public.registrar_vista_aviso(-1),
+  'no registra vistas de avisos vencidos, en borrador o inexistentes');
+reset role;
+select is((select count(*)::int from public.aviso_vista), 3, 'solo quedaron las tres vistas válidas');
+
 set local role authenticated;
 set local request.jwt.claims = '{"sub":"a0000000-0000-0000-0000-00000000000a","role":"authenticated"}';
-select is((select count(*)::int from public.aviso_vista), 1, 'el anunciante ve las vistas de sus avisos');
+select is((select count(*)::int from public.aviso_vista), 2, 'el anunciante ve las vistas de sus avisos');
+select is((select count(*)::int from public.aviso_vista v join public.aviso a on a.id = v.aviso_id
+           where a.titulo = 'Aviso de B'), 0, 'y no ve las de avisos ajenos');
+reset role;
+set local request.jwt.claims = '{"sub":"b0000000-0000-0000-0000-00000000000b","role":"authenticated"}';
+set local role authenticated;
+select is((select count(*)::int from public.aviso_vista), 1, 'B ve solo la vista de su aviso');
 
 reset role;
 select * from finish();
