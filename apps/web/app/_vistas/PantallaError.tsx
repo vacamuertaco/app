@@ -3,11 +3,11 @@ import type { CSSProperties, ReactNode } from "react";
 import { css } from "@vm/ui/diseno";
 
 /**
- * Pantallas de error (404, 500, sesión vencida). Portado de
+ * Pantallas de error (404, 500, mantenimiento, sesión vencida). Portado de
  * docs/design/vacamuerta-diseno/pantallas/Error.dc.html con scripts/diseno/dc2jsx.py: mismo DOM y
  * estilos. Sin hooks: sirve en Server Components y dentro de los error boundaries (cliente).
  */
-export type TipoError = "404" | "500" | "sesion-expirada";
+export type TipoError = "404" | "500" | "mantenimiento" | "sesion-expirada";
 
 const DATOS: Record<
   TipoError,
@@ -35,6 +35,15 @@ const DATOS: Record<
     icon: "!",
     bg: "var(--vm-danger-bg)",
     fg: "var(--vm-danger)",
+  },
+  mantenimiento: {
+    code: "Mantenimiento programado",
+    title: "Estamos haciendo mejoras",
+    // El texto real sale de textosMantenimiento() (lib/mantenimiento.ts), sin hora de ejemplo.
+    text: "",
+    icon: "⚙",
+    bg: "var(--vm-warning-bg)",
+    fg: "var(--vm-warning)",
   },
   "sesion-expirada": {
     code: "Sesión vencida",
@@ -103,18 +112,21 @@ export function PantallaError({
   rutaIngresar = "/cuenta/ingresar",
   mailtoEnlaceRoto,
   acciones500,
+  mantenimiento,
 }: {
   tipo: TipoError;
   rutaIngresar?: string;
   mailtoEnlaceRoto?: string;
   /** 500: el aviso «Sigue sin responder» y el botón Reintentar (componente de cliente). */
   acciones500?: ReactNode;
+  /** Mantenimiento: textos con la hora de vuelta real (lib/mantenimiento.ts). */
+  mantenimiento?: { texto: string; pildora: string | null };
 }) {
   const D = DATOS[tipo];
   const eIconStyle = `width: 72px; height: 72px; border-radius: 50%; background: ${D.bg}; color: ${D.fg}; display: inline-flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 800`;
   return (
     <div
-      className="vm"
+      className="vm p-cuenta"
       data-fondo="niebla"
       style={{
         width: "100%",
@@ -157,9 +169,11 @@ export function PantallaError({
           >
             vacamuerta<span style={{ color: "var(--vm-yellow)" }}>.co</span>
           </Link>{" "}
-          <Link href="/" className="navl" style={{ fontSize: "15px", fontWeight: "600" }}>
-            Volver al sitio
-          </Link>{" "}
+          {tipo !== "mantenimiento" && (
+            <Link href="/" className="navl" style={{ fontSize: "15px", fontWeight: "600" }}>
+              Volver al sitio
+            </Link>
+          )}{" "}
         </div>{" "}
       </header>{" "}
       <main
@@ -234,7 +248,7 @@ export function PantallaError({
                 margin: "0",
               }}
             >
-              {D.text}
+              {tipo === "mantenimiento" ? mantenimiento?.texto : D.text}
             </p>{" "}
             {tipo === "404" && (
               <>
@@ -276,6 +290,29 @@ export function PantallaError({
               </>
             )}{" "}
             {tipo === "500" && acciones500}{" "}
+            {tipo === "mantenimiento" && (
+              <>
+                {mantenimiento?.pildora && (
+                  <p
+                    className="num"
+                    style={{
+                      margin: "0",
+                      padding: "10px 16px",
+                      borderRadius: "999px",
+                      background: "var(--vm-surface-alt)",
+                      fontSize: "14px",
+                      fontWeight: "700",
+                      color: "var(--vm-deep-teal)",
+                    }}
+                  >
+                    {mantenimiento.pildora}
+                  </p>
+                )}
+                <p style={{ fontSize: "14px", color: "var(--vm-slate)", margin: "0" }}>
+                  Si recargás la página cuando volvamos, seguís donde estabas.
+                </p>
+              </>
+            )}{" "}
             {tipo === "sesion-expirada" && (
               <>
                 <div style={sAcciones}>

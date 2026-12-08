@@ -21,6 +21,12 @@ export const LIMITES = {
   recupero_ip: { maximo: 10, ventana: 60 * 60 },
   contrasena_usuario: { maximo: 10, ventana: 15 * 60 },
   activacion_consulta: { maximo: 400, ventana: 60 * 60 },
+  contacto_ip: { maximo: 5, ventana: 60 * 60 },
+  contacto_email: { maximo: 3, ventana: 60 * 60 },
+  // Avisos (DA-20). El límite de negocio (5 Simple por día) lo aplica la base; estos frenan ráfagas
+  // automáticas antes de llegar a ella. Guardar incluye el autoguardado del borrador (cada 30 s).
+  aviso_guardar_usuario: { maximo: 240, ventana: 60 * 60 },
+  aviso_publicar_usuario: { maximo: 20, ventana: 60 * 60 },
 } as const;
 
 export type AccionLimitada = keyof typeof LIMITES;

@@ -1,8 +1,12 @@
-"""Genera packages/ui/src/diseno/estilos.css: unión de los <style> de las pantallas del bloque Cuenta.
+"""Genera packages/ui/src/diseno/estilos.css: los <style> de las pantallas, acotados por grupo.
 
 Uso: python3 scripts/diseno/estilos.py
+- Cada grupo de pantallas (el bloque Cuenta comparte un grupo; cada pantalla del sitio público tiene
+  el suyo) se acota a la clase de su raíz con :where(), que no suma especificidad: «.vm .h1» pasa a
+  «.vm:where(.p-main) .h1». Así las reglas de una pantalla no se aplican en otra (el diseño repite
+  selectores con valores distintos entre pantallas) y la cascada dentro de cada pantalla no cambia.
 - Separa cada <style> en reglas de primer nivel (respetando @container/@media/@keyframes anidados)
-  y quita las repetidas, manteniendo el orden de aparición.
+  y quita las repetidas dentro del grupo, manteniendo el orden de aparición.
 - Pasa los colores a tokens (tokens.css) y reemplaza los selectores [style*="…"] por clases
   (React serializa el atributo style distinto: «prop:valor» sin espacio).
 """
@@ -11,7 +15,21 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
 PANTALLAS = RAIZ / "docs/design/vacamuerta-diseno/pantallas"
-PANTALLAS_CUENTA = ["Acceso", "Activacion", "RecuperarContrasena", "Error", "Panel", "Ajustes"]
+GRUPOS = {
+    "cuenta": ["Acceso", "Activacion", "RecuperarContrasena", "Error", "Panel", "Ajustes"],
+    "main": ["Main"],
+    "como-funciona": ["ComoFunciona"],
+    "contacto": ["Contacto"],
+    "preguntas-frecuentes": ["PreguntasFrecuentes"],
+    "sobre-nosotros": ["SobreNosotros"],
+    "legal": ["Legal"],
+    "publicar": ["Publicar"],
+    "publicar-empleo": ["PublicarEmpleo"],
+    "publicar-tipo": ["PublicarTipo"],
+    "publicar-revisar": ["PublicarRevisar"],
+    "aviso-publicado": ["AvisoPublicado"],
+    "mis-avisos": ["MisAvisos"],
+}
 TOKENS = (RAIZ / "packages/ui/src/diseno/tokens.css").read_text()
 DESTINO = RAIZ / "packages/ui/src/diseno/estilos.css"
 
@@ -60,27 +78,57 @@ def color(r: str) -> str:
     return re.sub(r"#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b", f, r)
 
 
-vistas, todas = set(), []
-for p in PANTALLAS_CUENTA:
-    src = (PANTALLAS / f"{p}.dc.html").read_text()
-    for bloque in re.findall(r"<style>(.*?)</style>", src, re.S):
-        for r in reglas(bloque):
-            if r not in vistas:
-                vistas.add(r)
-                todas.append(r)
+def acotar(regla: str, clase: str) -> str:
+    """Acota una regla (o un bloque @container/@media) a la raíz .vm.<clase>."""
+    if regla.startswith("@keyframes"):
+        return regla
+    if regla.startswith("@"):
+        h = regla[: regla.index("{")]
+        return h + "{" + "".join(acotar(r, clase) for r in reglas(regla[len(h) + 1 : -1])) + "}"
+    sel, decl = regla[: regla.index("{")], regla[regla.index("{") :]
+    partes = []
+    for s in sel.split(","):
+        s = s.strip()
+        if re.match(r"^\.vm\b(?![-\w])", s):
+            s = re.sub(r"^\.vm\b(?![-\w])", f".vm:where(.{clase})", s)
+        elif s.startswith("body"):
+            s = f"body:has(.vm.{clase})" + s[4:]
+        else:
+            s = f":where(.{clase}) {s}"
+        partes.append(s)
+    return ",".join(partes) + decl
 
-texto = "\n".join(todas)
+
+bloques, keyframes = [], {}
+for grupo, pantallas in GRUPOS.items():
+    vistas, todas = set(), []
+    for p in pantallas:
+        src = (PANTALLAS / f"{p}.dc.html").read_text()
+        for bloque in re.findall(r"<style>(.*?)</style>", src, re.S):
+            for r in reglas(bloque):
+                if r.startswith("@keyframes"):
+                    nombre = r.split()[1].split("{")[0]
+                    if keyframes.setdefault(nombre, r) != r:
+                        raise SystemExit(f"@keyframes {nombre} distinto entre pantallas")
+                    continue
+                if r not in vistas:
+                    vistas.add(r)
+                    todas.append(r)
+    clase = f"p-{grupo}"
+    bloques.append(f"/* {grupo}: {', '.join(pantallas)} (.vm.{clase}) */\n" + "\n".join(acotar(r, clase) for r in todas))
+
+texto = "\n".join(keyframes.values()) + "\n" + "\n".join(bloques)
 for patron, clase in CLASES:
     texto = re.sub(patron, clase, texto)
 texto = color(texto).replace("url(/_blob/c1b67d2e0cdeb9f0f9115ce139cd7e0a)", "url(/img/acceso-fondo.jpg)")
 texto = texto.replace("#f1f6f7", "var(--vm-skeleton-shine)")
 CABECERA = """/*
- * Estilos base del diseño (bloque Cuenta). GENERADO con scripts/diseno/estilos.py: no editar a mano.
- * Unión de los <style> de Acceso, Activacion, RecuperarContrasena, Error, Panel y Ajustes
- * (docs/design/vacamuerta-diseno/pantallas), sin reglas repetidas. Colores pasados a tokens. Las
- * reglas que miraban el atributo style ([style*="…"]) usan clases explícitas: vm-sb, vm-w1268,
+ * Estilos de las pantallas del diseño. GENERADO con scripts/diseno/estilos.py: no editar a mano.
+ * Fuente: los <style> de docs/design/vacamuerta-diseno/pantallas, acotados por grupo a la clase de la
+ * raíz (.vm.p-cuenta, .vm.p-main, …) con :where(), sin reglas repetidas y con los colores en tokens.
+ * Las reglas que miraban el atributo style ([style*="…"]) usan clases explícitas: vm-sb, vm-w1268,
  * vm-sticky, vm-fs34, vm-p2832, vm-p2032 (React serializa style distinto).
  */
 """
 DESTINO.write_text(CABECERA + texto + "\n")
-print(len(todas), "reglas")
+print(sum(b.count("\n") + 1 for b in bloques), "reglas en", len(bloques), "grupos")

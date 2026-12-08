@@ -9,7 +9,7 @@ import { TarjetaAcceso, type PropsTarjetaAcceso } from "./TarjetaAcceso";
 export function Acceso(props: PropsTarjetaAcceso) {
   return (
     <div
-      className="vm"
+      className="vm p-cuenta"
       data-fondo="niebla"
       style={{
         width: "100%",

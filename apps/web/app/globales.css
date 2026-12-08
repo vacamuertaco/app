@@ -33,3 +33,63 @@ body:has([data-fondo="niebla"]) {
 .vm .mnav-panel button.vm-boton-menu:hover {
   background: var(--vm-teal);
 }
+
+/*
+ * Contacto: el diseño no trae estados de error. Se usan los de COMPONENTES.md (campo con borde 2 px
+ * --vm-danger y fondo --vm-danger-field; mensaje .ferr), con los mismos valores que el bloque Cuenta.
+ */
+.vm:where(.p-contacto) .fld[aria-invalid="true"] {
+  border: 2px solid var(--vm-danger);
+  background: var(--vm-danger-field);
+}
+.vm:where(.p-contacto) .ferr {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--vm-danger);
+  font-weight: 600;
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+/*
+ * Publicar (datos del empleo): el diseño no trae estados de error. Se aplican los de COMPONENTES.md
+ * (borde 2 px --vm-danger, fondo --vm-danger-field, mensaje .ferr). Los campos del diseño tienen el
+ * borde en el atributo style, por eso el !important.
+ */
+.vm:where(.p-publicar-empleo) :is(input, select, textarea)[aria-invalid="true"] {
+  border: 2px solid var(--vm-danger) !important;
+  background: var(--vm-danger-field) !important;
+}
+.vm:where(.p-publicar-empleo) [role="radiogroup"][aria-invalid="true"] [role="radio"] {
+  border-color: var(--vm-danger) !important;
+}
+.vm:where(.p-publicar-empleo) .ferr {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--vm-danger);
+  font-weight: 600;
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+}
+.vm:where(.p-publicar-empleo) :is(input, select):disabled {
+  background: var(--vm-mist) !important;
+  color: var(--vm-slate);
+  cursor: not-allowed;
+}
+
+/* Revisar: la descripción es HTML saneado (p, h3, b, i, u, s, ul, ol, li, br). */
+.vm .vm-desc > * + * {
+  margin-top: 8px;
+}
+.vm .vm-desc :is(ul, ol) {
+  margin: 0;
+  padding-left: 20px;
+}
+.vm .vm-desc h3 {
+  font-family: var(--vm-font-display);
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0;
+}

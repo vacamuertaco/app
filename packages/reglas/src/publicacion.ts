@@ -6,26 +6,41 @@ export function requierePago(tipo: { precioArs: number }): boolean {
 }
 
 /**
- * Estado al que pasa un borrador cuando el usuario lo envía:
- * - sin pago (Simple): se publica directo y se revisa después -> "activa".
- * - con pago (Destacado, Premium): queda "pendiente" hasta que el pago se acredite.
+ * Estado al publicar (F-01, sin revisión previa):
+ * - sin pago: se publica al instante -> "activa".
+ * - con pago: queda en "borrador" hasta que el pago se acredite (Fase 6).
  */
-export function estadoAlEnviar(ctx: Pick<ContextoAviso, "requierePago">): EstadoAviso {
-  return ctx.requierePago ? "pendiente" : "activa";
+export function estadoAlPublicar(ctx: Pick<ContextoAviso, "requierePago" | "pago">): EstadoAviso {
+  return ctx.requierePago && ctx.pago !== "acreditado" ? "borrador" : "activa";
 }
 
 /**
- * "En revisión" no es un estado propio: es un aviso pendiente cuyo pago ya está
- * acreditado (o que no requiere pago). Es lo que ve la cola de moderación.
+ * Fecha de vencimiento = inicio + duración (UTC, días corridos).
+ * Duración nula = no vence (F-05: `simple_duracion_dias` vacío).
  */
-export function enRevision(estado: EstadoAviso, ctx: ContextoAviso): boolean {
-  if (estado !== "pendiente") return false;
-  return !ctx.requierePago || ctx.pago === "acreditado";
-}
-
-/** Fecha de vencimiento = inicio + duración del tipo de aviso (UTC, días corridos). */
-export function fechaVencimiento(inicio: Date, duracionDias: number): Date {
+export function fechaVencimiento(inicio: Date, duracionDias: number | null): Date | null {
+  if (duracionDias === null) return null;
+  if (!Number.isInteger(duracionDias) || duracionDias < 1)
+    throw new RangeError("La duración tiene que ser un entero positivo");
   const d = new Date(inicio.getTime());
   d.setUTCDate(d.getUTCDate() + duracionDias);
   return d;
+}
+
+/**
+ * Configuración de duraciones (F-05, F-08). Las claves son las de la tabla `configuracion`; el
+ * tipo de aviso decide cuál aplica por su `duracionClave`, no por su nombre.
+ */
+export interface DuracionesConfiguradas {
+  readonly [clave: string]: number | null;
+}
+
+export function duracionDelTipo(tipo: { duracionClave: string }, config: DuracionesConfiguradas): number | null {
+  if (!(tipo.duracionClave in config)) throw new RangeError(`Sin duración configurada: ${tipo.duracionClave}`);
+  return config[tipo.duracionClave] ?? null;
+}
+
+/** Límite antispam (DA-20): ¿puede publicar uno más hoy? Límite nulo = sin límite. */
+export function dentroDelLimiteDiario(publicadosHoy: number, limite: number | null): boolean {
+  return limite === null || publicadosHoy < limite;
 }

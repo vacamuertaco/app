@@ -55,6 +55,124 @@ export const mensajes = {
     texto: "Hiciste muchos intentos. Esperá unos minutos y probá de nuevo.",
     fuente: "Propio: limitador de intentos (PRD §7.1, bloqueo tras intentos fallidos)",
   },
+  contactoNombreObligatorio: {
+    texto: "Ingresá tu nombre.",
+    fuente: "Propio: el diseño Contacto no trae errores; mismo patrón que PRD §7.11",
+  },
+  contactoMotivo: { texto: "Elegí un motivo.", fuente: "Propio: el diseño Contacto no trae errores" },
+  contactoCodigo: {
+    texto: "Revisá el código del aviso: usá solo letras, números y guiones (Ej.: VM-2045).",
+    fuente: "Propio: el diseño Contacto no trae errores; el ejemplo es del diseño",
+  },
+  contactoMensajeObligatorio: {
+    texto: "Escribí tu consulta.",
+    fuente: "Propio: el diseño Contacto no trae errores",
+  },
+  contactoMensajeLargo: {
+    texto: "La consulta puede tener hasta 2000 caracteres.",
+    fuente: "Propio: límite técnico",
+  },
+  // Publicar aviso (Empleos). Los textos del PRD §6.3 van textuales.
+  avisoTitulo: { texto: "Escribí el título del puesto (mínimo 5 caracteres).", fuente: "PRD §6.3" },
+  avisoTituloLargo: {
+    texto: "El título puede tener hasta 80 caracteres.",
+    fuente: "Propio: el diseño PublicarEmpleo cuenta n/80 y no trae el texto",
+  },
+  avisoDescripcion: {
+    texto: "Contá un poco más: la descripción necesita al menos 40 caracteres.",
+    fuente: "PRD §6.3",
+  },
+  avisoDescripcionLarga: {
+    texto: "La descripción puede tener hasta 5.000 caracteres.",
+    fuente: "Propio: el PRD §6.3 propone 5.000 como máximo sin texto",
+  },
+  avisoCategoria: { texto: "Elegí una categoría.", fuente: "PRD §6.3" },
+  avisoSector: { texto: "Elegí un sector.", fuente: "PRD §6.3" },
+  avisoProvincia: { texto: "Elegí una provincia o región.", fuente: "PRD §6.3" },
+  avisoLocalidad: { texto: "Elegí una localidad.", fuente: "PRD §6.3" },
+  avisoExperiencia: {
+    texto: "Elegí el nivel de experiencia.",
+    fuente: "Propio: el PRD §6.3 lo marca obligatorio sin texto; mismo patrón que «Elegí un sector.»",
+  },
+  avisoJornada: {
+    texto: "Elegí la carga laboral.",
+    fuente: "Propio: el PRD §6.3 lo marca obligatorio sin texto; mismo patrón que «Elegí un sector.»",
+  },
+  avisoPresencialidad: {
+    texto: "Elegí la presencialidad.",
+    fuente: "Propio: el PRD §6.3 lo marca obligatorio sin texto; mismo patrón que «Elegí un sector.»",
+  },
+  avisoOpcionInvalida: {
+    texto: "Elegí una de las opciones de la lista.",
+    fuente: "Propio: valor fuera del catálogo (solo pasa si se manipula el formulario)",
+  },
+  avisoVacantes: {
+    texto: "Escribí un número de vacantes entre 1 y 99.",
+    fuente: "Propio: el diseño PublicarEmpleo trae el campo sin texto de error",
+  },
+  avisoItemLargo: {
+    texto: "Cada línea puede tener hasta 200 caracteres.",
+    fuente: "Propio: límite técnico de las listas («Qué va a hacer», «Qué buscamos», beneficios)",
+  },
+  avisoDemasiadosItems: {
+    texto: "Podés cargar hasta 20 líneas.",
+    fuente: "Propio: límite técnico de las listas",
+  },
+  avisoImporte: { texto: "Escribí el importe.", fuente: "PRD §6.3" },
+  avisoImporteDesde: { texto: "Escribí el importe desde.", fuente: "PRD §6.3" },
+  avisoImporteHasta: { texto: "Escribí el importe hasta.", fuente: "PRD §6.3" },
+  avisoImporteRango: { texto: "El importe hasta no puede ser menor al desde.", fuente: "PRD §6.3" },
+  avisoEmpresa: { texto: "Escribí el nombre de la empresa.", fuente: "PRD §6.3" },
+  avisoMail: { texto: "Escribí un mail válido, por ejemplo nombre@empresa.com.", fuente: "PRD §6.3" },
+  avisoTelefono: { texto: "Escribí un teléfono con código de área.", fuente: "PRD §6.3" },
+  avisoUrl: { texto: "Escribí la dirección completa, que empiece con https://.", fuente: "PRD §6.3" },
+  avisoCanales: { texto: "Elegí al menos una forma de recibir postulaciones.", fuente: "PRD §6.3" },
+  avisoWhatsappTipo: {
+    texto: "Con Aviso Simple las postulaciones llegan solo por mail: dejá marcado Mail.",
+    fuente: "PRD §6.3",
+  },
+  avisoPreguntas: { texto: "Escribí al menos una pregunta o apagá esta opción.", fuente: "PRD §6.3" },
+  avisoPreguntasMax: {
+    texto: "Podés hacer hasta 5 preguntas.",
+    fuente: "Propio: el PRD §6.3 fija hasta 5 sin texto",
+  },
+  avisoPreguntaLarga: {
+    texto: "Cada pregunta puede tener hasta 200 caracteres.",
+    fuente: "Propio: límite técnico",
+  },
+  avisoTerminos: { texto: "Aceptá las condiciones para publicar.", fuente: "PRD §6.3" },
+  avisoTipo: {
+    texto: "Elegí un tipo de aviso.",
+    fuente: "Propio: el diseño PublicarTipo no trae el texto",
+  },
+  avisoDuplicado: {
+    texto: "Ya tenés publicado un aviso igual. Editá ese o cambiá el contenido de este.",
+    fuente: "Propio: DA-20 (detección de duplicados) no trae el texto",
+  },
+  avisoLimiteDiario: {
+    texto: "Llegaste al límite de avisos que podés publicar hoy. Probá de nuevo mañana.",
+    fuente: "Propio: DA-20 (límite diario) no trae el texto",
+  },
+  avisoConfirmacion: {
+    texto: "Marcá la confirmación para poder publicar.",
+    fuente: "Diseño PublicarRevisar",
+  },
+  avisoFaltanDatos: {
+    texto: "Faltan datos del aviso. Completalos con «Editar» y probá de nuevo.",
+    fuente: "Propio: el diseño PublicarRevisar no trae el caso",
+  },
+  avisoRequisitos: {
+    texto: "Escribí al menos un requisito.",
+    fuente: "Propio: el diseño PublicarEmpleo marca «Qué buscamos» como obligatorio sin texto de error",
+  },
+  avisoNoDisponible: {
+    texto: "No encontramos ese aviso o ya no se puede cambiar.",
+    fuente: "Propio: acciones de Mis avisos sobre un aviso que ya cambió",
+  },
+  avisoPausadoModeracion: {
+    texto: "Lo pausó la moderación: solo la moderación lo puede reactivar. Escribinos desde Ayuda y consultas.",
+    fuente: "Propio: F-02 sin texto en el diseño",
+  },
   errorServidor: {
     texto: "No pudimos completar el pedido. Probá de nuevo en unos segundos.",
     fuente: "Propio: mismo patrón que los errores de servidor del diseño",

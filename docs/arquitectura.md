@@ -44,9 +44,59 @@ Otros comandos: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm verificar` (to
 
 ## Máquinas de estado
 
-Aviso: `borrador, pendiente, activa, pausada, vencida, rechazada`.
-Pago: `pendiente, acreditado, rechazado, reembolsado`.
+Aviso: `borrador, activa, pausada, vencida, eliminada` (PRD §9.1 ajustado por F-01: se publica al
+instante, sin `pendiente` ni `rechazada`). Pago: `pendiente, acreditado, rechazado, reembolsado`.
 
-Aristas, guardas y estados finales están en `packages/reglas/src/{aviso,pago}.ts` y se prueban
-exhaustivamente (matrices 6×6 y 4×4). **Provisorias** hasta contrastarlas con PRD §9.1 y §9.2.
-"En revisión" no es un estado: es `pendiente` con pago acreditado (o sin pago requerido).
+Aristas, actores (`anunciante`, `moderacion`, `sistema`), guardas y estados finales están en
+`packages/reglas/src/{aviso,pago}.ts` y se prueban exhaustivamente (matriz 5×5×3 contra una tabla
+escrita a mano, y 4×4 para pagos). La misma tabla vive en la base (`public.aviso_transicion_permitida`
++ trigger en `aviso`), así que una transición fuera de la tabla es imposible tanto por la API como por
+SQL directo; pgTAP lo prueba en `supabase/tests/database/08_avisos.test.sql`.
+
+## Avisos (Fase 3)
+
+- **Motor genérico por categoría.** `aviso` tiene los campos comunes como columnas y lo propio de
+  cada categoría en `atributos` (jsonb), validado por la base contra `seccion_campo` y en el
+  servidor por la misma definición (`packages/validacion/src/empleos.ts`; una prueba compara las
+  dos). Inmuebles entra sembrando sus filas en `seccion_campo` y escribiendo su definición.
+- **Quién es quién** sale del rol de la conexión, no de datos del cliente: `authenticated` =
+  anunciante, `service_role` = moderación (o sistema si el servidor lo declara), `postgres`/pg_cron =
+  sistema.
+- **Lectura pública:** anon solo ve avisos activos y vigentes, y solo columnas públicas (sin nombre
+  real de una empresa confidencial, sin contacto, sin el salario oculto). Los listados y fichas
+  (Fase 4) consultan `aviso_publico` con `crearClientePublico()` (sin la sesión del usuario): con la
+  sesión, RLS solo muestra los avisos propios.
+- **Descripción:** HTML saneado en el servidor con lista blanca (`sanearHtml`) y verificado otra vez
+  por un CHECK en la base; el texto plano lo calcula la base.
+- **Antispam (DA-20):** límite diario y duplicados en la base (misma transacción que la
+  publicación); ráfagas, en el limitador del servidor, que falla cerrado.
+
+## Publicación de Empleos (Fase 3, PR B)
+
+- **Rutas** (todas bajo `app/cuenta/(panel)`, con la sesión del usuario y RLS; nunca service role):
+  `publicar` (categoría y rubro: crea el borrador) → `publicar/[id]` (datos) → `[id]/tipo` →
+  `[id]/revisar` → `[id]/publicado`; `avisos` (Mis avisos) y el Panel real en `/cuenta`.
+- **IDOR:** cada paso lee el aviso con `leerAvisoPropio(db, usuario.id, id)` (filtra por
+  `anunciante_id` además de la RLS) y responde 404 si no es propio, no existe o está eliminado.
+  Las server actions repiten la lectura, filtran los `update` por id + dueño + estado actual y nunca
+  reciben dueño, estado ni actor desde el cliente.
+- **Borrador:** se crea una sola vez al elegir el rubro; cada «Continuar» guarda (orden: borrar
+  preguntas → `update` del aviso → insertar preguntas). Recargar no duplica: el id está en la URL.
+  Un borrador incompleto se guarda igual y vuelve con los errores marcados (`modo: "borrador"`).
+- **Validación:** `lib/avisos/formulario.ts` traduce el `FormData` a `EntradaAviso` y
+  `validarAviso` (packages/validacion) normaliza: beneficios sin repetir, preguntas vacías fuera
+  (máx. 5), remoto sin localidad, redirección que apaga email/WhatsApp/CV/preguntas. Los errores
+  `aviso_*` de la base se traducen con `interpretarErrorAviso` (nunca texto crudo).
+- **Editor de «Sobre el puesto»:** Tiptap con extensiones mínimas (p, h3, b, i, u, s, listas, br),
+  cargado con `next/dynamic` solo en el paso de datos. El HTML que manda el navegador no se confía:
+  `sanearHtml` en el servidor y el CHECK de la base. Las vistas que lo muestran sanean otra vez
+  antes de `dangerouslySetInnerHTML`.
+- **Tipos pagos sin checkout:** el tipo elegido se guarda en `tipo_elegido_id` y el aviso se
+  publica como Simple (`tipo_aviso_id` = simple); la base rechaza publicar un tipo pago si el actor
+  no es el sistema (`aviso_requiere_pago`).
+- **Mis avisos:** acciones según `accionesDisponibles` (packages/reglas). Lo pausado por la
+  moderación no se reactiva desde la cuenta; lo pausado por el anunciante o por denuncias, sí.
+  Republicar pasa por la misma publicación (cuenta para el límite diario).
+- **Pruebas:** unitarias en `apps/web/pruebas/publicar-empleos.test.ts` (validación, XSS, IDOR,
+  orden de guardado, errores de la base) y E2E en `apps/web/e2e` (Playwright contra Supabase local,
+  job «e2e» del CI; usuarios creados con la API de administración de la instancia local).
