@@ -90,7 +90,7 @@ test("flujo completo: crear, completar, revisar, publicar, pausar, reactivar y e
     .toBe("eliminada");
 });
 
-test("remoto: se publica sin localidad; presencial sin localidad muestra el error en el campo", async ({
+test("remoto: se publica sin localidad; sin localidad o sin «Qué buscamos» muestra el error en el campo", async ({
   page,
 }) => {
   const u = await crearUsuario("remoto");
@@ -101,6 +101,8 @@ test("remoto: se publica sin localidad; presencial sin localidad muestra el erro
     titulo: "Analista de datos de producción",
     sinLocalidad: true,
   });
+  // «Qué buscamos» vacío: obligatorio, con el error en el campo.
+  await page.locator('textarea[name="requisitos"]').fill("");
   await page
     .getByRole("button", { name: "Continuar: tipo de aviso" })
     .filter({ visible: true })
@@ -114,6 +116,12 @@ test("remoto: se publica sin localidad; presencial sin localidad muestra el erro
     "true",
   );
   await expect(page.getByText(msg("avisoLocalidad")).first()).toBeVisible();
+  const requisitos = page.locator('textarea[name="requisitos"]');
+  await expect(requisitos).toHaveAttribute("aria-invalid", "true");
+  await expect(
+    page.locator(`[id="${(await requisitos.getAttribute("aria-describedby"))!.split(" ")[0]}"]`),
+  ).toHaveText(msg("avisoRequisitos"));
+  await requisitos.fill("Experiencia en análisis de datos");
 
   // Con «Remoto» la localidad no se pide.
   await page.getByRole("radio", { name: "Remoto", exact: true }).click();

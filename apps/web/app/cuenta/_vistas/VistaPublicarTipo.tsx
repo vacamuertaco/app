@@ -660,7 +660,7 @@ export function VistaPublicarTipo(props: PropsPublicarTipo) {
                   <p style={{ fontWeight: "700" }}>El destaque se activa cuando habilitemos los pagos</p>{" "}
                   <p style={{ color: "var(--vm-slate)", marginTop: "4px" }}>
                     Por ahora tu aviso se publica como Simple: gratis, al instante y sin vencimiento. Guardamos que elegiste{" "}
-                    {v.planCorto} y te avisamos por email cuando puedas pagarlo para activar el destaque.
+                    {v.planCorto}.
                   </p>{" "}
                 </div>
               </>

@@ -33,8 +33,8 @@ export const DEFINICION_EMPLEOS = {
     },
     { clave: "vacantes", tipo: "entero", obligatorio: false, min: 1, max: 99, mensaje: "avisoVacantes" },
     { clave: "tareas", tipo: "texto_multiple", obligatorio: false, maxItems: 20, maxLargo: 200, mensaje: "avisoItemLargo" },
-    // «Qué buscamos *»: obligatorio en el diseño (PublicarEmpleo). La base lo tiene opcional
-    // (seccion_campo): la app es más estricta hasta que se decida si se siembra obligatorio.
+    // «Qué buscamos *»: obligatorio (diseño PublicarEmpleo y decisión del fundador); la base lo
+    // exige al publicar desde la migración 20261209120000.
     {
       clave: "requisitos",
       tipo: "texto_multiple",

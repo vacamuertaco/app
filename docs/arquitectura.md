@@ -80,13 +80,18 @@ SQL directo; pgTAP lo prueba en `supabase/tests/database/08_avisos.test.sql`.
   `anunciante_id` además de la RLS) y responde 404 si no es propio, no existe o está eliminado.
   Las server actions repiten la lectura, filtran los `update` por id + dueño + estado actual y nunca
   reciben dueño, estado ni actor desde el cliente.
-- **Borrador:** se crea una sola vez al elegir el rubro; cada «Continuar» guarda (orden: borrar
-  preguntas → `update` del aviso → insertar preguntas). Recargar no duplica: el id está en la URL.
+- **Borrador:** se crea una sola vez al elegir el rubro; cada «Continuar» guarda (orden: leer las
+  preguntas actuales → borrarlas → `update` del aviso → insertar las nuevas). Si el `update` o la
+  carga de las nuevas falla, se vuelven a insertar las anteriores; si no se pueden leer, no se borra
+  nada. Recargar no duplica: el id está en la URL.
   Un borrador incompleto se guarda igual y vuelve con los errores marcados (`modo: "borrador"`).
 - **Validación:** `lib/avisos/formulario.ts` traduce el `FormData` a `EntradaAviso` y
   `validarAviso` (packages/validacion) normaliza: beneficios sin repetir, preguntas vacías fuera
   (máx. 5), remoto sin localidad, redirección que apaga email/WhatsApp/CV/preguntas. Los errores
   `aviso_*` de la base se traducen con `interpretarErrorAviso` (nunca texto crudo).
+- **«Qué buscamos» (`requisitos`) es obligatorio** en la app y en la base desde la migración
+  `20261209120000_requisitos_obligatorio.sql` (publicar sin requisitos: `aviso_atributo_obligatorio:requisitos`).
+  La prueba de `empleos.test.ts` aplica esos `update` de `seccion_campo` al comparar con la definición.
 - **Editor de «Sobre el puesto»:** Tiptap con extensiones mínimas (p, h3, b, i, u, s, listas, br),
   cargado con `next/dynamic` solo en el paso de datos. El HTML que manda el navegador no se confía:
   `sanearHtml` en el servidor y el CHECK de la base. Las vistas que lo muestran sanean otra vez

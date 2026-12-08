@@ -1,5 +1,5 @@
 begin;
-select plan(117);
+select plan(121);
 
 -- Fase 3: avisos (Empleos). Configuración, definición por categoría, máquina de estados, RLS,
 -- IDOR, vista pública, código VM-nnnn, slug, duplicados y límite diario. Todo se revierte al final.
@@ -94,7 +94,7 @@ returns bigint language sql as $$
          '<p>Buscamos una persona con experiencia para sumarse al equipo de ' || p_titulo || '.</p>',
          (select l.id from public.localidad l where l.slug = p_localidad limit 1),
          'Petro Servicios SA', 'rrhh@petro.com.ar',
-         coalesce(p_atributos, '{"experiencia":"junior","jornada":"completa","presencialidad":"presencial"}'::jsonb)
+         coalesce(p_atributos, '{"experiencia":"junior","jornada":"completa","presencialidad":"presencial","requisitos":["Experiencia comprobable"]}'::jsonb)
   from public.seccion s where s.slug = 'empleos'
   returning id
 $$;
@@ -143,7 +143,7 @@ select throws_ok($$delete from public.aviso$$, '42501', null, 'no se borran avis
 select throws_ok($$update public.aviso set estado = 'activa'$$, 'P0001', 'aviso_atributo_obligatorio:experiencia',
   'un borrador incompleto no se publica (atributo obligatorio)');
 select throws_ok($$
-  update public.aviso set atributos = '{"experiencia":"junior","jornada":"completa","presencialidad":"presencial"}', estado = 'activa'
+  update public.aviso set atributos = '{"experiencia":"junior","jornada":"completa","presencialidad":"presencial","requisitos":["Experiencia comprobable"]}', estado = 'activa'
 $$, 'P0001', 'aviso_incompleto:titulo', 'un borrador incompleto no se publica (título)');
 
 -- Formato (también en borrador)
@@ -214,7 +214,7 @@ select ok((select pausada_por is null and pausado_en is null from public.aviso w
 -- Remoto: sin localidad (PRD §6.3)
 select lives_ok($$
   update public.aviso set estado = 'activa', localidad_id = null,
-    atributos = '{"experiencia":"senior","jornada":"completa","presencialidad":"remoto"}',
+    atributos = '{"experiencia":"senior","jornada":"completa","presencialidad":"remoto","requisitos":["Experiencia comprobable"]}',
     titulo = 'Analista de datos remoto', categoria_id = (select id from public.categoria where slug = 'administracion-y-oficina'),
     descripcion_html = '<p>Buscamos analista de datos para trabajar a distancia con el equipo.</p>',
     nombre_anunciante = 'Petro Servicios SA', contacto_email = 'rrhh@petro.com.ar'
@@ -223,7 +223,7 @@ $$, 'un aviso remoto se publica sin localidad');
 select ok((select localidad_id is null and provincia_id is null and slug = 'analista-datos-remoto-' || id
            from public.aviso where titulo = 'Analista de datos remoto'), 'remoto: sin ubicación y slug sin localidad');
 select throws_ok($$
-  update public.aviso set atributos = '{"experiencia":"senior","jornada":"completa","presencialidad":"presencial"}'
+  update public.aviso set atributos = '{"experiencia":"senior","jornada":"completa","presencialidad":"presencial","requisitos":["Experiencia comprobable"]}'
   where titulo = 'Analista de datos remoto'
 $$, 'P0001', 'aviso_incompleto:localidad', 'presencial sin localidad no puede estar activo');
 
@@ -275,6 +275,19 @@ select throws_ok($$
 $$, '42501', null, 'B no puede agregar preguntas a un aviso de A');
 select is(public._t_filas($q$delete from public.aviso_pregunta where aviso_id = current_setting('t.a_activo')::bigint$q$), 0, 'B no puede borrar preguntas de A');
 select is(public._t_filas($q$update public.aviso_pregunta set texto = 'x' where aviso_id = current_setting('t.a_activo')::bigint$q$), 0, 'B no puede editar preguntas de A');
+
+-- «Qué buscamos» (requisitos) es obligatorio al publicar (migración 20261209120000).
+-- Lo hace B (A ya está cerca del límite diario).
+select lives_ok($$select public._t_aviso('Soldador sin requisitos',
+  '{"experiencia":"junior","jornada":"completa","presencialidad":"presencial"}')$$, 'B carga un aviso sin requisitos');
+select throws_ok($$update public.aviso set estado = 'activa' where titulo = 'Soldador sin requisitos'$$,
+  'P0001', 'aviso_atributo_obligatorio:requisitos', 'sin requisitos no se publica');
+select lives_ok($$
+  update public.aviso set estado = 'activa', atributos = atributos || '{"requisitos":["Soldadura TIG"]}'
+  where titulo = 'Soldador sin requisitos'
+$$, 'con requisitos se publica');
+select lives_ok($$update public.aviso set estado = 'eliminada' where titulo = 'Soldador sin requisitos'$$,
+  'B lo elimina (no altera los conteos que siguen)');
 
 reset role;
 select is((select titulo from public.aviso where id = current_setting('t.a_activo')::bigint), 'Operador senior de perforación',

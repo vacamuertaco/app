@@ -290,16 +290,30 @@ describe("Empleos: empresa y postulación", () => {
 describe("la definición coincide con la sembrada en la base (seccion_campo)", () => {
   // Busca la migración que siembra seccion_campo y compara fila por fila.
   const dir = join(__dirname, "../../../supabase/migrations");
+  // En orden de aplicación (el nombre empieza con el timestamp).
   const sql = readdirSync(dir)
     .filter((f) => f.endsWith(".sql"))
+    .sort()
     .map((f) => readFileSync(join(dir, f), "utf8"))
     .join("\n");
   const filas = [...sql.matchAll(/\('empleos',\s*'(\w+)',\s*'(\w+)',\s*(null|'\w+'),\s*(true|false)\b[^)]*\)/g)].map(
     (m) => ({ clave: m[1], tipo: m[2], lista: m[3] === "null" ? undefined : m[3]!.slice(1, -1), obligatorio: m[4] === "true" }),
   );
+  // Migraciones posteriores que cambian la obligatoriedad (p. ej. 20261209120000: requisitos).
+  const CAMBIOS =
+    /update public\.seccion_campo\s+set obligatorio = (true|false)\s+where clave = '(\w+)'\s+and seccion_id = \(select id from public\.seccion where slug = 'empleos'\)/g;
+  for (const m of sql.matchAll(CAMBIOS)) {
+    const fila = filas.find((f) => f.clave === m[2]);
+    if (fila) fila.obligatorio = m[1] === "true";
+  }
 
   // La app puede ser MÁS estricta que la base, nunca menos. Las diferencias quedan listadas acá.
-  const MAS_ESTRICTOS_EN_LA_APP = ["requisitos"];
+  const MAS_ESTRICTOS_EN_LA_APP: string[] = [];
+
+  it("lee el cambio de «Qué buscamos» a obligatorio", () => {
+    expect([...sql.matchAll(CAMBIOS)].map((m) => `${m[2]}=${m[1]}`)).toContain("requisitos=true");
+    expect(filas.find((f) => f.clave === "requisitos")?.obligatorio).toBe(true);
+  });
 
   it("mismos atributos, tipos, listas y obligatoriedad", () => {
     expect(filas).toEqual(

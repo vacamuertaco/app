@@ -118,12 +118,25 @@ export async function guardarDatos(_: EstadoPaso, fd: FormData): Promise<EstadoP
   if (!borrador && !completo.ok) return { errores: erroresDelPasoDatos(completo.errores) };
 
   const { fila, preguntas } = formato.datos;
-  // Preguntas: primero se borran (con redirección la base no admite preguntas), después se
-  // guarda el aviso y al final se cargan las nuevas.
+  // Preguntas. La base no admite preguntas con redirección a la web, así que se borran antes de
+  // guardar el aviso; para no perderlas si algo falla, primero se leen las actuales y, si el
+  // aviso no se guarda (o las nuevas no se cargan), se vuelven a insertar.
+  const previas = await db.from("aviso_pregunta").select("texto, orden").eq("aviso_id", id).order("orden");
+  if (previas.error) return ERROR_SERVIDOR;
+  const restaurar = async (): Promise<void> => {
+    if (!previas.data?.length) return;
+    const r = await db
+      .from("aviso_pregunta")
+      .insert(previas.data.map((p) => ({ aviso_id: id, orden: p.orden, texto: p.texto })));
+    // Sin datos personales en el log: solo el código.
+    if (r.error) console.error("avisos.restaurar_preguntas", r.error.code);
+  };
+
   const borrado = await db.from("aviso_pregunta").delete().eq("aviso_id", id);
   if (borrado.error) return ERROR_SERVIDOR;
   const { error } = await db.from("aviso").update(fila).eq("id", id).eq("anunciante_id", usuario.id);
   if (error) {
+    await restaurar();
     const e = interpretarErrorAviso(error);
     return e.campo ? { errores: { [e.campo]: e.mensaje } } : { mensaje: e.mensaje };
   }
@@ -131,7 +144,12 @@ export async function guardarDatos(_: EstadoPaso, fd: FormData): Promise<EstadoP
     const r = await db
       .from("aviso_pregunta")
       .insert(preguntas.map((texto, i) => ({ aviso_id: id, orden: i + 1, texto })));
-    if (r.error) return ERROR_SERVIDOR;
+    if (r.error) {
+      // El aviso ya se guardó sin redirección (si no, no habría preguntas nuevas): las anteriores
+      // se pueden volver a cargar.
+      await restaurar();
+      return ERROR_SERVIDOR;
+    }
   }
   revalidatePath("/cuenta", "layout");
 
