@@ -92,7 +92,11 @@ export async function ingresar(page: Page, u: Usuario): Promise<void> {
   await page.goto("/cuenta/ingresar");
   await page.locator('input[name="email"]').fill(u.email);
   await page.locator('input[name="contrasena"]').fill(CONTRASENA);
-  await page.getByRole("button", { name: "Ingresar", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Ingresar", exact: true })
+    .filter({ visible: true })
+    .first()
+    .click();
   await page.waitForURL((url) => url.pathname === "/cuenta");
 }
 
@@ -111,7 +115,11 @@ export async function empezar(page: Page): Promise<number> {
   await page
     .getByRole("radio", { name: "Petróleo y gas", exact: true })
     .click();
-  await page.getByRole("button", { name: "Continuar con el empleo" }).click();
+  await page
+    .getByRole("button", { name: "Continuar con el empleo" })
+    .filter({ visible: true })
+    .first()
+    .click();
   await page.waitForURL(/\/cuenta\/publicar\/\d+$/);
   return Number(new URL(page.url()).pathname.split("/").pop());
 }
@@ -149,7 +157,11 @@ export async function completar(page: Page, d: DatosEmpleo): Promise<void> {
 }
 
 export async function continuarATipo(page: Page): Promise<void> {
-  await page.getByRole("button", { name: "Continuar: tipo de aviso" }).click();
+  await page
+    .getByRole("button", { name: "Continuar: tipo de aviso" })
+    .filter({ visible: true })
+    .first()
+    .click();
   await page.waitForURL(/\/tipo$/);
 }
 
@@ -162,7 +174,11 @@ export async function continuarARevisar(page: Page): Promise<void> {
 
 export async function publicarDesdeRevisar(page: Page): Promise<void> {
   await page.locator('input[name="terminos"]').check();
-  await page.getByRole("button", { name: "Publicar aviso" }).click();
+  await page
+    .getByRole("button", { name: "Publicar aviso" })
+    .filter({ visible: true })
+    .first()
+    .click();
 }
 
 /** Crear → completar → tipo → revisar. Deja la página en «Revisar». */

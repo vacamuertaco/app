@@ -61,7 +61,11 @@ test("flujo completo: crear, completar, revisar, publicar, pausar, reactivar y e
     "activa",
   );
 
-  await page.getByRole("link", { name: "Ir a Mis avisos" }).click();
+  await page
+    .getByRole("link", { name: "Ir a Mis avisos" })
+    .filter({ visible: true })
+    .first()
+    .click();
   await page.waitForURL("**/cuenta/avisos**");
   await boton(page, "Pausar").first().click();
   await expect(boton(page, "Reactivar").first()).toBeVisible();
@@ -97,7 +101,11 @@ test("remoto: se publica sin localidad; presencial sin localidad muestra el erro
     titulo: "Analista de datos de producción",
     sinLocalidad: true,
   });
-  await page.getByRole("button", { name: "Continuar: tipo de aviso" }).click();
+  await page
+    .getByRole("button", { name: "Continuar: tipo de aviso" })
+    .filter({ visible: true })
+    .first()
+    .click();
   await expect(
     page.getByRole("alert").filter({ hasText: "faltan datos" }),
   ).toBeVisible();
@@ -183,15 +191,13 @@ test("XSS en el editor: lo pegado y lo forzado se sanea en el servidor", async (
       `<p>Pegado</p><img src=x onerror="alert('xss-pegado')"><script>alert('xss')</script>`,
     );
     dt.setData("text/plain", "Pegado");
-    document
-      .querySelector(".ProseMirror")!
-      .dispatchEvent(
-        new ClipboardEvent("paste", {
-          clipboardData: dt,
-          bubbles: true,
-          cancelable: true,
-        }),
-      );
+    document.querySelector(".ProseMirror")!.dispatchEvent(
+      new ClipboardEvent("paste", {
+        clipboardData: dt,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
   });
   // Y además, un cliente manipulado que se saltea el editor y manda HTML crudo.
   await page.evaluate(() => {
