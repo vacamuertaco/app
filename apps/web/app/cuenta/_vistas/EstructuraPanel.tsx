@@ -23,6 +23,8 @@ export interface PropsEstructuraPanel {
   bajada?: ReactNode;
   accionesEncabezado?: ReactNode;
   estiloMain?: CSSProperties;
+  /** Capa sobre la página (panel lateral de detalle), antes de la estructura, como en el diseño. */
+  superpuesto?: ReactNode;
   children?: ReactNode;
 }
 
@@ -72,6 +74,7 @@ export function EstructuraPanel(p: PropsEstructuraPanel) {
         }}
       >
         {" "}
+        {p.superpuesto}
         {/* Alto mínimo: el diseño usa 1180 px por su contenido; acá, la ventana. */}
         <div className="shell" style={{ display: "flex", alignItems: "stretch", minHeight: "100vh" }}>
           {/* BARRA LATERAL */}{" "}
