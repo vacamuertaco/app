@@ -12,7 +12,7 @@ import { Fragment, type ElementType, type ReactNode } from "react";
 export type Categoria = "empleos" | "inmuebles" | "vehiculos" | "servicios";
 
 export const CATEGORIAS: ReadonlyArray<{ id: Categoria; etiqueta: string; href: string }> = [
-  { id: "empleos", etiqueta: "Empleos", href: "/empleos" },
+  { id: "empleos", etiqueta: "Empleos", href: "/empleo/ofertas/" },
   { id: "inmuebles", etiqueta: "Inmuebles", href: "/inmuebles" },
   { id: "vehiculos", etiqueta: "Vehículos", href: "/vehiculos" },
   { id: "servicios", etiqueta: "Servicios", href: "/servicios" },
@@ -292,7 +292,7 @@ export function PieSitio({ Enlace = "a", anio }: { Enlace?: ElementType; anio: n
         <ColumnaPie
           Enlace={Enlace}
           titulo="Localidades"
-          enlaces={LOCALIDADES_PIE.map(([slug, nombre]) => ({ href: `/empleos?localidad=${slug}`, etiqueta: nombre }))}
+          enlaces={LOCALIDADES_PIE.map(([slug, nombre]) => ({ href: `/empleo/ofertas/?localidad=${slug}`, etiqueta: nombre }))}
         />{" "}
         <ColumnaPie
           Enlace={Enlace}

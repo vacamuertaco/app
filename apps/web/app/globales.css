@@ -93,3 +93,18 @@ body:has([data-fondo="niebla"]) {
   font-weight: 700;
   margin: 0;
 }
+
+/* Ficha de Empleos: la descripción es HTML saneado. Hereda el párrafo del diseño (17 px, 1,65) y
+   las viñetas de .prose; se agrega solo el espacio entre bloques y los subtítulos. */
+.vm .vm-ficha-desc > * + * {
+  margin-top: 14px;
+}
+.vm .vm-ficha-desc h3 {
+  font-family: var(--vm-font-display);
+  font-weight: 700;
+  font-size: 19px;
+  margin-top: 28px;
+}
+.vm .vm-ficha-desc :is(ol) {
+  padding-left: 22px;
+}

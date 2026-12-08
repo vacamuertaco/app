@@ -184,7 +184,7 @@ export default function ComoFunciona() {
             </ol>{" "}
             <Link
               className="btn-g"
-              href="/empleos"
+              href="/empleo/ofertas/"
               style={{
                 height: "48px",
                 display: "inline-flex",

@@ -7,6 +7,11 @@ const config: NextConfig = {
   transpilePackages: ["@vm/ui", "@vm/db", "@vm/reglas", "@vm/validacion"],
   poweredByHeader: false,
   reactStrictMode: true,
+  // La barra final la normaliza proxy.ts: /empleo/… y /notas/… la llevan; el resto, no.
+  skipTrailingSlashRedirect: true,
+  async redirects() {
+    return [{ source: "/empleos", destination: "/empleo/ofertas/", permanent: true }];
+  },
   // La CSP lleva un nonce por request: la arma proxy.ts. El resto de los encabezados son fijos.
   // Fuera de producción (VERCEL_ENV !== "production") se suma X-Robots-Tag: noindex, nofollow.
   async headers() {

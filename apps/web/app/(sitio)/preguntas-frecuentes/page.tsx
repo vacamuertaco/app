@@ -655,7 +655,7 @@ export default function PreguntasFrecuentes() {
                   style={{ fontSize: "16px", lineHeight: "1.65", color: "var(--vm-slate)", marginTop: "8px" }}
                 >
                   Entrá a&#32;
-                  <Link className="lnk" href="/empleos">
+                  <Link className="lnk" href="/empleo/ofertas/">
                     Empleos
                   </Link>
                   &#32;y filtrá por localidad, sector, carga laboral y presencialidad. Hay puestos en petróleo y gas,

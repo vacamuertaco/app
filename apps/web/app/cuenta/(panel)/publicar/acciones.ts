@@ -1,7 +1,8 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { ETIQUETA_AVISOS } from "@/lib/listados/datos";
 import { crearClienteServidor, obtenerUsuario } from "@vm/db/next";
 import { DEFINICION_EMPLEOS, msg, validarAviso } from "@vm/validacion";
 import { clavesDeListas, leerCatalogoEmpleos } from "@/lib/avisos/catalogo";
@@ -152,6 +153,8 @@ export async function guardarDatos(_: EstadoPaso, fd: FormData): Promise<EstadoP
     }
   }
   revalidatePath("/cuenta", "layout");
+  // Listado, ficha y relacionados públicos: el cambio se ve al instante.
+  updateTag(ETIQUETA_AVISOS);
 
   if (!borrador) redirect(`/cuenta/avisos?hecho=editado&aviso=${id}`);
   if (!completo.ok) {
@@ -218,5 +221,7 @@ export async function publicar(_: EstadoPaso, fd: FormData): Promise<EstadoPaso>
   const p = await publicarAviso(db, usuario.id, id);
   if (!p.ok) return { mensaje: p.mensaje };
   revalidatePath("/cuenta", "layout");
+  // Listado, ficha y relacionados públicos: el cambio se ve al instante.
+  updateTag(ETIQUETA_AVISOS);
   redirect(`/cuenta/publicar/${id}/publicado`);
 }

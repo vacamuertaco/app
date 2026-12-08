@@ -1,7 +1,8 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { ETIQUETA_AVISOS } from "@/lib/listados/datos";
 import { crearClienteServidor, obtenerUsuario } from "@vm/db/next";
 import { accionesDisponibles, type AccionAviso, type EstadoAviso, type OrigenPausa } from "@vm/reglas";
 import { msg } from "@vm/validacion";
@@ -101,6 +102,8 @@ export async function cambiarEstadoAviso(_: EstadoAccion | null, fd: FormData): 
   }
 
   revalidatePath("/cuenta", "layout");
+  // Listado, ficha y relacionados públicos: el cambio se ve al instante.
+  updateTag(ETIQUETA_AVISOS);
   const titulo = aviso.titulo ?? aviso.codigo ?? "tu aviso";
   return {
     ok: true,
