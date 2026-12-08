@@ -108,3 +108,31 @@ body:has([data-fondo="niebla"]) {
 .vm .vm-ficha-desc :is(ol) {
   padding-left: 22px;
 }
+
+/* Ficha de nota: el cuerpo es HTML saneado (p, h2, h3, listas). La envoltura usa display: contents
+   para que cada bloque sea un hijo del contenedor del diseño (columna con 18 px entre bloques) y
+   tome los estilos del párrafo y el intertítulo de FichaNota.dc.html. */
+.vm .vm-cuerpo-nota {
+  display: contents;
+}
+.vm .vm-cuerpo-nota :is(p, li) {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--vm-ink);
+}
+.vm .vm-cuerpo-nota :is(h2, h3) {
+  font-family: var(--vm-font-display);
+  font-weight: 700;
+  color: var(--vm-deep-teal);
+  margin: 8px 0 0;
+}
+.vm .vm-cuerpo-nota h2 {
+  font-size: 24px;
+}
+.vm .vm-cuerpo-nota h3 {
+  font-size: 20px;
+}
+.vm .vm-cuerpo-nota :is(ul, ol) {
+  margin: 0;
+  padding-left: 22px;
+}
