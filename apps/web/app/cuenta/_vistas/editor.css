@@ -1,0 +1,99 @@
+/*
+ * Editor de la descripción (EditorDescripcion.tsx). La caja replica el <textarea> del diseño
+ * (PublicarEmpleo.dc.html: borde #b9cdd2, radio 8, 12px 14px, 16px/1.5, 4 líneas) y suma la barra
+ * de formato arriba, dentro del mismo borde. Se carga solo con el editor (import dinámico).
+ */
+.vm-editor {
+  border: 1px solid var(--vm-line-accent);
+  border-radius: 8px;
+  background: var(--vm-surface);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--vm-ink);
+}
+.vm-editor:focus-within {
+  outline: 2px solid var(--vm-teal);
+  outline-offset: 1px;
+  border-color: var(--vm-teal);
+}
+.vm-editor--invalido {
+  border: 2px solid var(--vm-danger);
+  background: #fffafa;
+}
+.vm-editor__barra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px;
+  border-bottom: 1px solid var(--vm-on-dark-muted);
+  background: var(--vm-surface-alt);
+  border-radius: 8px 8px 0 0;
+}
+.vm-editor__boton {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--vm-deep-teal);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.vm-editor__boton:hover {
+  background: var(--vm-mist);
+}
+.vm-editor__boton:focus-visible {
+  outline: 2px solid var(--vm-teal);
+  outline-offset: 1px;
+}
+.vm-editor__boton[aria-pressed="true"] {
+  background: var(--vm-deep-teal);
+  color: var(--vm-on-dark);
+}
+.vm-editor__area {
+  min-height: 96px;
+  padding: 12px 14px;
+  outline: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.vm-editor__area p {
+  margin: 0;
+}
+.vm-editor__area p + p,
+.vm-editor__area ul,
+.vm-editor__area ol,
+.vm-editor__area h3 {
+  margin-top: 8px;
+}
+.vm-editor__area h3 {
+  font-family: var(--vm-font-display);
+  font-size: 18px;
+  font-weight: 700;
+}
+.vm-editor__area ul,
+.vm-editor__area ol {
+  padding-left: 22px;
+}
+.vm-editor__area ul {
+  list-style: disc;
+}
+.vm-editor__area ol {
+  list-style: decimal;
+}
+.vm-editor__area p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: var(--vm-slate-2);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vm-editor * {
+    transition: none !important;
+  }
+}

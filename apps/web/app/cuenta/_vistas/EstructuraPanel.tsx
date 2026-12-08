@@ -23,6 +23,8 @@ export interface PropsEstructuraPanel {
   bajada?: ReactNode;
   accionesEncabezado?: ReactNode;
   estiloMain?: CSSProperties;
+  /** Clases del <main> (las pantallas de Publicar suman `vm-p2832`). */
+  claseMain?: string;
   /** Capa sobre la página (panel lateral de detalle), antes de la estructura, como en el diseño. */
   superpuesto?: ReactNode;
   children?: ReactNode;
@@ -395,7 +397,7 @@ export function EstructuraPanel(p: PropsEstructuraPanel) {
               </div>{" "}
             </header>{" "}
             <main
-              className="pmain"
+              className={p.claseMain ?? "pmain"}
               style={
                 p.estiloMain ?? {
                   padding: "32px 32px 56px",
