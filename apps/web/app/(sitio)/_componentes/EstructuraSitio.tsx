@@ -12,7 +12,9 @@ export type PantallaSitio =
   | "sobre-nosotros"
   | "legal"
   | "empleos"
-  | "ficha-empleo";
+  | "ficha-empleo"
+  | "notas"
+  | "ficha-nota";
 
 /** Contenedor (display: contents) al principio de la raíz, para portales. */
 export const ID_CAPA_SITIO = "vm-capa";

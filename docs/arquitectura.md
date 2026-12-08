@@ -211,3 +211,47 @@ paginación.
     estado vacío, ficha, JSON-LD, canonical, 308 por slug viejo y por barra, `/empleos`, 404
     (inexistente, inválido, pausado), sin contacto, confidencial y vistas (una por cookie, origen
     ajeno, bot, aviso pausado).
+
+## Home real y notas (Fase 4, PR C)
+
+Diseño: `Main.dc.html`, `Notas.dc.html` y `FichaNota.dc.html` (verificación en
+`docs/design/verificacion/inicio-notas/`). Sin migraciones nuevas: usa la tabla `nota`, las vistas
+y las funciones del PR A.
+
+- **Home** (`app/(sitio)/page.tsx`, `lib/inicio.ts`):
+  - Conteos reales por categoría con `contar_avisos_publicos` (caché 120 s, etiqueta
+    `avisos-publicos`). Si la base falla, el conteo queda en blanco.
+  - La página llama a `connection()` antes de leer: sin eso, `next build` la prerenderiza, ejecuta
+    las lecturas y deja en la caché de datos los valores del momento del build.
+  - Los 4 Empleos más recientes con `listar_avisos` (orden `recientes`, misma vista
+    `aviso_publico`, sin contacto). Destacado y Premium se muestran como Simple hasta la Fase 6.
+  - El buscador envía a `/empleo/ofertas/?q=&localidad=`.
+  - El bloque de Empleos se oculta si no hay avisos y el de notas si no hay notas publicadas. El
+    bloque Premium del diseño no está (Fase 6).
+- **Notas** (`lib/notas/`, `app/(sitio)/notas/`), solo lectura:
+  - URLs `/notas/` y `/notas/{slug}-{id}/`. Si el slug cambió o falta la barra, 308 a la canónica.
+    Borradores, futuras e inexistentes dan 404 (la RLS solo deja ver `publicada` con fecha cumplida).
+  - Listado con `?seccion=&pagina=` en la URL: 6 por página, «Mostrar más notas» pide las primeras
+    `pagina × 6` filas (límite, sin OFFSET), hasta la página 20. Con filtro o página, `noindex` y
+    canonical a `/notas/`.
+  - Ficha con JSON-LD `Article` (con nonce, sin `<` crudo), canonical y metadatos. El cuerpo se
+    sanea otra vez al mostrarse con `sanearHtmlNota` (`@vm/validacion`): la lista blanca de los
+    avisos más `h2`, lo mismo que el control `cuerpo_html` de la base. La fuente acepta solo https y
+    se enlaza con `rel="noopener noreferrer nofollow"`. Las fotos se muestran solo si son del
+    Storage público del mismo Supabase (`imagenPermitida`). Por eso la CSP suma ese origen a
+    `img-src`.
+  - Caché: `unstable_cache` con la etiqueta `notas-publicas` (300 s). Hasta que exista el
+    BackOffice de notas (Fase 7), una nota cargada o cambiada por SQL se ve en hasta 5 minutos. El
+    BackOffice tendrá que llamar a `updateTag("notas-publicas")`.
+- **Semilla de staging** (`supabase/semillas/staging_notas.sql`): las 9 notas de ejemplo del
+  diseño. No es una migración, la base local y la de CI no la cargan, y corta con error si la
+  sesión no tiene `set vm.entorno = 'staging'`. Nunca en producción. Es idempotente (por slug).
+- **Pruebas:**
+  - Unitarias: `pruebas/notas.test.ts` (filtros, URL, tarjetas, fechas, foto permitida, saneado,
+    fuente https, JSON-LD, tarjetas de la Home, «esta semana») y `sanearHtmlNota` en
+    `packages/validacion` (cargas XSS, control de la base, idempotencia).
+  - E2E: `e2e/inicio-notas.spec.ts`, sin sesión. Cubre conteo real, últimos Empleos sin contacto,
+    notas en la Home sin borradores ni futuras, buscador hacia el listado, listado y filtro por
+    sección en la URL, ficha saneada, JSON-LD `Article`, canonical, 308 (slug viejo y sin barra) y
+    404 (borrador, futura, inexistente). El estado «sin notas» de la Home lo cubre la verificación
+    de componentes: la caché de datos no deja ver los dos estados en una misma corrida.

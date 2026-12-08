@@ -1,13 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { avisosDestacados, contarAvisosActivos, notasRecientes, textoAvisosActivos } from "../catalogo";
+import { conteoPorCategoria, textoAvisosActivos } from "../catalogo";
 
-describe("catálogo de la home (antes de la tabla de avisos)", () => {
-  it("cuenta 0 avisos activos en cada categoría, sin inventar números", async () => {
-    expect(await contarAvisosActivos()).toEqual({ empleos: 0, inmuebles: 0, vehiculos: 0, servicios: 0 });
-  });
-  it("no hay destacados ni notas", async () => {
-    expect(await avisosDestacados("empleos")).toEqual([]);
-    expect(await notasRecientes()).toEqual([]);
+describe("catálogo de la home", () => {
+  it("arma el conteo por categoría desde contar_avisos_publicos, sin inventar números", () => {
+    expect(conteoPorCategoria([])).toEqual({ empleos: 0, inmuebles: 0, vehiculos: 0, servicios: 0 });
+    expect(
+      conteoPorCategoria([
+        { seccion: "empleos", cantidad: "12" },
+        { seccion: "vehiculos", cantidad: 3 },
+        { seccion: "otra", cantidad: 9 },
+        { seccion: "servicios", cantidad: "x" },
+      ]),
+    ).toEqual({ empleos: 12, inmuebles: 0, vehiculos: 3, servicios: 0 });
   });
   it("arma el texto del conteo como el diseño", () => {
     expect(textoAvisosActivos(0)).toBe("0 avisos activos");

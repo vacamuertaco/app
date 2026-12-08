@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cumpleListaBlanca, decodificarEntidades, sanearHtml, textoPlano } from "./html";
+import { cumpleListaBlanca, decodificarEntidades, sanearHtml, sanearHtmlNota, textoPlano } from "./html";
 
 /**
  * Cargas XSS conocidas (OWASP XSS Filter Evasion Cheat Sheet, PortSwigger XSS cheat sheet y
@@ -148,5 +148,30 @@ describe("decodificarEntidades", () => {
   });
   it("deja las desconocidas como texto", () => {
     expect(decodificarEntidades("&noexiste; &amp;")).toBe("&noexiste; &");
+  });
+});
+
+describe("sanearHtmlNota (cuerpo de las notas)", () => {
+  // Lo mismo que controla la base para `nota.cuerpo_html`: la lista blanca de avisos más h2.
+  const cumpleNota = (html: string) => /^(?:[^<]|<\/?(?:p|h2|h3|b|i|u|s|ul|ol|li)>|<br>)*$/.test(html);
+
+  it("conserva h2 como intertítulo y pasa h1 a h2", () => {
+    expect(sanearHtmlNota("<h1>A</h1><h2 class='x'>B</h2><h4>C</h4><p>D</p>")).toBe(
+      "<h2>A</h2><h2>B</h2><h3>C</h3><p>D</p>",
+    );
+  });
+  it("cierra el h2 abierto antes de otro bloque", () => {
+    expect(sanearHtmlNota("<h2>Título<p>texto")).toBe("<h2>Título</h2><p>texto</p>");
+  });
+  it("los avisos siguen sin h2", () => {
+    expect(sanearHtml("<h2>A</h2>")).toBe("<h3>A</h3>");
+  });
+  it.each(CARGAS)("neutraliza %s y cumple el control de la base", (carga) => {
+    const limpio = sanearHtmlNota(carga);
+    expect(cumpleNota(limpio)).toBe(true);
+    expect(sanearHtmlNota(limpio)).toBe(limpio);
+  });
+  it("textoPlano separa los h2", () => {
+    expect(textoPlano(sanearHtmlNota("<h2>A</h2><p>B</p>"))).toBe("A\nB");
   });
 });

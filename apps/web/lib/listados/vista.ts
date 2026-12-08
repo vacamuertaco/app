@@ -126,6 +126,64 @@ export function tarjetaEmpleo(f: FilaListado, c: CatalogoPublico, ahora = new Da
   };
 }
 
+/** Tarjeta de «Oportunidades laborales destacadas» de la Home (Main.dc.html, variante Simple). */
+export interface TarjetaInicio {
+  id: number;
+  href: string;
+  titulo: string;
+  /** «Andes Wellservice S.A.» o «Empresa confidencial · Petróleo y gas». */
+  subtitulo: string;
+  confidencial: boolean;
+  iniciales: string;
+  /** Colores del logo con iniciales (fijos por empresa). */
+  logoFondo: string;
+  logoLetra: string;
+  /** Primera línea: diagrama (régimen) o jornada, con la modalidad. */
+  icono: "diagrama" | "jornada";
+  condiciones: string;
+  lugar: string;
+  /** «Publicado 17/11/2026». */
+  publicado: string;
+  pub: string;
+  upd: string;
+}
+
+/** Si todos los avisos se publicaron en los últimos 7 días («Puestos publicados esta semana…»). */
+export function publicadosEstaSemana(filas: Pick<FilaListado, "publicado_en">[], ahora = new Date()): boolean {
+  return filas.every((f) => ahora.getTime() - Date.parse(f.publicado_en) <= 7 * 86_400_000);
+}
+
+export function tarjetaInicio(f: FilaListado, c: CatalogoPublico): TarjetaInicio {
+  const at = f.atributos ?? {};
+  const presencialidad = texto(at.presencialidad);
+  const regimen = texto(at.regimen);
+  const jornada = etiqueta(c, "jornada", texto(at.jornada));
+  const modo = etiqueta(c, "presencialidad", presencialidad);
+  const conRegimen = regimen !== "" && regimen !== "otro" && etiqueta(c, "regimen", regimen) !== "";
+  const primera = conRegimen ? etiqueta(c, "regimen", regimen) : jornada ? `Jornada ${jornada.toLowerCase()}` : "";
+  const nombre = f.ocultar_anunciante ? "" : (f.nombre_publico ?? "");
+  const [fondo, letra] = colorLogo(nombre);
+  const rubro = c.rubros.find((r) => r.id === f.categoria_id)?.nombre ?? "";
+  const pub = fechaCorta(f.publicado_en);
+  const upd = Date.parse(f.actualizado_en) > Date.parse(f.publicado_en) ? fechaCorta(f.actualizado_en) : pub;
+  return {
+    id: f.id,
+    href: rutaFichaEmpleo(f),
+    titulo: f.titulo,
+    subtitulo: f.ocultar_anunciante ? ["Empresa confidencial", rubro].filter(Boolean).join(" · ") : nombre,
+    confidencial: f.ocultar_anunciante,
+    iniciales: f.ocultar_anunciante ? "" : iniciales(nombre),
+    logoFondo: fondo,
+    logoLetra: letra,
+    icono: conRegimen ? "diagrama" : "jornada",
+    condiciones: [primera, modo].filter(Boolean).join(" · "),
+    lugar: lugar(c, f.localidad_id, presencialidad),
+    publicado: `Publicado ${pub}`,
+    pub,
+    upd,
+  };
+}
+
 // ------------------------------------------------------------------------------------- filtros
 
 export interface OpcionFiltro {

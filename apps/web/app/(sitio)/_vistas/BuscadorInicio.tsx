@@ -4,8 +4,8 @@ import { useState, type CSSProperties } from "react";
 
 /**
  * Buscador del hero de la home (Main.dc.html): pestañas por categoría + texto + localidad.
- * Por ahora solo navega al listado de la categoría con ?q= y ?localidad= (los listados son de la
- * Fase 3). Sin JS, el formulario envía igual a /empleo/ofertas/.
+ * Navega al listado de la categoría con ?q= y ?localidad= (en la Fase 4, solo Empleos tiene
+ * listado). Sin JS, el formulario envía igual a /empleo/ofertas/.
  */
 
 const PESTANAS = [

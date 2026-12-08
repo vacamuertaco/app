@@ -12,7 +12,8 @@
  */
 
 export const ETIQUETAS_PERMITIDAS = ["p", "h3", "b", "i", "u", "s", "ul", "ol", "li", "br"] as const;
-type Etiqueta = (typeof ETIQUETAS_PERMITIDAS)[number];
+/** Las notas además usan `h2` como intertítulo (FichaNota.dc.html, control `nota_cuerpo_html_ok`). */
+type Etiqueta = (typeof ETIQUETAS_PERMITIDAS)[number] | "h2";
 
 /** Sinónimos que se normalizan a una etiqueta permitida (lo que pegan los editores comunes). */
 const EQUIVALENTES: Record<string, Etiqueta> = {
@@ -52,7 +53,7 @@ const ELIMINAR_CON_CONTENIDO = new Set([
   "plaintext",
 ]);
 
-const BLOQUES = new Set<Etiqueta>(["p", "h3", "ul", "ol"]);
+const BLOQUES = new Set<Etiqueta>(["p", "h2", "h3", "ul", "ol"]);
 
 const ENTIDADES: Record<string, string> = {
   amp: "&",
@@ -126,6 +127,18 @@ const RE_CONTROLES = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g;
  * texto escapado. Idempotente: `sanearHtml(sanearHtml(x)) === sanearHtml(x)`.
  */
 export function sanearHtml(entrada: string): string {
+  return sanear(entrada, false);
+}
+
+/**
+ * Saneado del cuerpo de una nota: la misma lista blanca más `h2` (los `h1` pasan a `h2`; el resto
+ * de los títulos, a `h3`). Cumple el control de la base `nota_cuerpo_html_ok`. Idempotente.
+ */
+export function sanearHtmlNota(entrada: string): string {
+  return sanear(entrada, true);
+}
+
+function sanear(entrada: string, conH2: boolean): string {
   const html = entrada.replace(RE_CONTROLES, "").replace(/\r\n?/g, "\n");
   const salida: string[] = [];
   const abiertas: Etiqueta[] = [];
@@ -182,9 +195,12 @@ export function sanearHtml(entrada: string): string {
       continue;
     }
 
-    const etiqueta = (ETIQUETAS_PERMITIDAS as readonly string[]).includes(nombre)
-      ? (nombre as Etiqueta)
-      : EQUIVALENTES[nombre];
+    const etiqueta: Etiqueta | undefined =
+      conH2 && (nombre === "h1" || nombre === "h2")
+        ? "h2"
+        : (ETIQUETAS_PERMITIDAS as readonly string[]).includes(nombre)
+          ? (nombre as Etiqueta)
+          : EQUIVALENTES[nombre];
     if (!etiqueta) continue; // Desconocida o enlace: se desenvuelve (el texto queda).
 
     volcarTexto();
@@ -197,9 +213,9 @@ export function sanearHtml(entrada: string): string {
       if (indice !== -1) cerrarHasta(indice);
       continue;
     }
-    // Un bloque no va dentro de otro p/h3: se cierra el abierto antes.
+    // Un bloque no va dentro de otro p/h2/h3: se cierra el abierto antes.
     if (BLOQUES.has(etiqueta)) {
-      const indice = abiertas.findIndex((e) => e === "p" || e === "h3");
+      const indice = abiertas.findIndex((e) => e === "p" || e === "h2" || e === "h3");
       if (indice !== -1) cerrarHasta(indice);
     }
     // Un li solo vive dentro de una lista: si no hay, se abre una ul.
@@ -221,7 +237,7 @@ export function sanearHtml(entrada: string): string {
   let previo: string;
   do {
     previo = resultado;
-    resultado = resultado.replace(/<(p|h3|b|i|u|s|li|ul|ol)>\s*<\/\1>/g, "");
+    resultado = resultado.replace(/<(p|h2|h3|b|i|u|s|li|ul|ol)>\s*<\/\1>/g, "");
   } while (resultado !== previo);
   return resultado.trim();
 }
@@ -234,7 +250,7 @@ export function textoPlano(html: string): string {
   return decodificarEntidades(
     html
       .replace(/<br>/g, "\n")
-      .replace(/<\/(p|h3|li|ul|ol)>/g, "\n")
+      .replace(/<\/(p|h2|h3|li|ul|ol)>/g, "\n")
       .replace(/<[^>]*>/g, ""),
   )
     .split("\n")

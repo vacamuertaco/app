@@ -1,6 +1,7 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
 import { crearClientePublico, type Json } from "@vm/db";
+import { siglaProvincia } from "@vm/db/catalogo";
 import { filtrosBase, POR_PAGINA, type FiltrosEmpleo } from "./filtros";
 
 /**
@@ -36,8 +37,6 @@ export interface CatalogoPublico {
   listas: Record<"experiencia" | "jornada" | "regimen" | "presencialidad", OpcionCatalogo[]>;
   tipos: { id: number; codigo: string; nombre: string }[];
 }
-
-const SIGLAS: Record<string, string> = { neuquen: "NQ", "rio-negro": "RN", mendoza: "MZ", "la-pampa": "LP" };
 
 /**
  * Las funciones cacheadas lanzan ante un error de la base (unstable_cache no guarda lo que falla):
@@ -80,7 +79,7 @@ async function catalogoSinCache(): Promise<CatalogoPublico> {
     rubros: rubros.data,
     provincias: provincias.data
       .map((p) => {
-        const sigla = SIGLAS[p.slug] ?? p.nombre.slice(0, 2).toUpperCase();
+        const sigla = siglaProvincia(p.slug, p.nombre);
         return {
           nombre: p.nombre,
           sigla,
