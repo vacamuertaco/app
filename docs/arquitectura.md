@@ -152,8 +152,15 @@ Migración `20261210120000_listados_notas_vistas.sql` (se aplica a mano en stagi
 
 ## Listado y ficha de Empleos (Fase 4, PR B)
 
-Sin migraciones nuevas. Diseño: `Empleos.dc.html` y `FichaEmpleo.dc.html` (verificación en
+Diseño: `Empleos.dc.html` y `FichaEmpleo.dc.html` (verificación en
 `docs/design/verificacion/empleos/`).
+
+Migración `20261211120000_cursor_listado_numerico.sql` (se aplica a mano). Corrige
+`listar_avisos`: la clave del cursor era `double precision` en texto, y PostgREST conecta con
+`extra_float_digits = 0`. Con 15 dígitos, el rango leído de vuelta ya no coincidía con el de la
+fila, así que la página 2 por relevancia llegaba vacía. La clave ahora es `numeric`, de precisión
+fija, independiente de la conexión. Lo cubren el pgTAP (con `extra_float_digits = 0`) y el E2E de
+paginación.
 
 - **URLs (DA-37 A):** listado `/empleo/ofertas/`, ficha `/empleo/ofertas/{slug}-{id}/`
   (`lib/listados/rutas.ts`). La ficha se busca por id. Si el slug de la URL no es el del aviso,

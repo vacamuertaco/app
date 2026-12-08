@@ -1,5 +1,5 @@
 begin;
-select plan(66);
+select plan(68);
 
 -- Fase 4: listado público de Empleos (filtros, facetas, búsqueda, orden, keyset), conteo por
 -- sección, notas y vistas de la ficha. Todo se revierte al final.
@@ -207,6 +207,16 @@ select is(public._t_titulos(p_limite => 2, p_cursor =>
 select is(public._t_titulos(p_orden => 'salario', p_limite => 2, p_cursor =>
             (select cursor from public.listar_avisos('empleos', '{}', null, 'salario', null, 2) offset 1)),
   'Supervisor de perforación | Analista de datos', 'keyset también con orden por salario (empates por fecha)');
+-- El cursor no depende de cómo la conexión imprime los float (PostgREST usa extra_float_digits = 0:
+-- con 15 dígitos, el rango del cursor no volvía a coincidir y la página 2 llegaba vacía).
+set local extra_float_digits = 0;
+select is(public._t_titulos(p_q => 'perforacion', p_orden => 'relevancia', p_limite => 1, p_cursor =>
+            (select cursor from public.listar_avisos('empleos', '{}', 'perforacion', 'relevancia', null, 1))),
+  'Operador de perforación', 'keyset por relevancia con extra_float_digits = 0');
+select is(public._t_titulos(p_orden => 'salario', p_limite => 2, p_cursor =>
+            (select cursor from public.listar_avisos('empleos', '{}', null, 'salario', null, 2) offset 1)),
+  'Supervisor de perforación | Analista de datos', 'keyset por salario con extra_float_digits = 0');
+set local extra_float_digits = 1;
 select throws_ok($$select * from public.listar_avisos('empleos', '{}', null, 'recientes', '1;drop table x', 10)$$,
   '22023', 'cursor_invalido', 'un cursor mal formado se rechaza');
 select is((select count(*)::int from public.listar_avisos('empleos', '{}', null, 'recientes', null, 1000)), 5,
