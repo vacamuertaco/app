@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#042f34"/>
+      <stop offset="1" stop-color="#0b555f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#cielo)"/>
+  <circle cx="1320" cy="220" r="120" fill="#fdc732" opacity=".9"/>
+  <circle cx="1320" cy="220" r="190" fill="#fdc732" opacity=".12"/>
+  <path d="M0 560 L180 560 L240 500 L520 500 L580 560 L760 560 L820 520 L1100 520 L1150 470 L1400 470 L1460 540 L1600 540 L1600 900 L0 900 Z" fill="#5c7780" opacity=".55"/>
+  <path d="M0 640 L300 640 L360 590 L700 590 L760 650 L1000 650 L1060 600 L1350 600 L1410 660 L1600 660 L1600 900 L0 900 Z" fill="#41565e"/>
+  <rect y="760" width="1600" height="140" fill="#042f34"/>
+  <path d="M0 760 L1600 760" stroke="#b3f0d9" stroke-width="3" opacity=".35"/>
+  <g transform="translate(700 520) scale(1)">
+    <rect x="-170" y="-250" width="340" height="440" rx="18" fill="#ffffff"/>
+    <circle cx="-90" cy="-170" r="42" fill="#b3f0d9"/><rect x="-30" y="-190" width="150" height="18" rx="9" fill="#0b555f"/><rect x="-30" y="-158" width="110" height="14" rx="7" fill="#b9cdd2"/>
+    <rect x="-120" y="-90" width="240" height="16" rx="8" fill="#b9cdd2"/><rect x="-120" y="-44" width="180" height="16" rx="8" fill="#b9cdd2"/><rect x="-120" y="2" width="240" height="16" rx="8" fill="#b9cdd2"/><rect x="-120" y="48" width="180" height="16" rx="8" fill="#b9cdd2"/><rect x="-120" y="94" width="240" height="16" rx="8" fill="#b9cdd2"/>
+  </g><path transform="translate(640 450) scale(1)" d="M-28 0 L-8 22 L30 -24" fill="none" stroke="#0b555f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(640 542) scale(1)" d="M-28 0 L-8 22 L30 -24" fill="none" stroke="#0b555f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(1000 720) scale(0.9)">
+    <path d="M-120 20 C-120 -70 -60 -120 0 -120 C60 -120 120 -70 120 20 Z" fill="#fdc732"/>
+    <rect x="-150" y="10" width="300" height="34" rx="17" fill="#fdc732"/>
+    <path d="M-20 -118 L-20 10 M20 -118 L20 10" stroke="#042f34" stroke-width="10" opacity=".25"/>
+  </g></svg>

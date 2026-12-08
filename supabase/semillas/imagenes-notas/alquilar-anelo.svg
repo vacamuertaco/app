@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#042f34"/>
+      <stop offset="1" stop-color="#0b555f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#cielo)"/>
+  <circle cx="1300" cy="200" r="120" fill="#fdc732" opacity=".9"/>
+  <circle cx="1300" cy="200" r="190" fill="#fdc732" opacity=".12"/>
+  <path d="M0 560 L180 560 L240 500 L520 500 L580 560 L760 560 L820 520 L1100 520 L1150 470 L1400 470 L1460 540 L1600 540 L1600 900 L0 900 Z" fill="#5c7780" opacity=".55"/>
+  <path d="M0 640 L300 640 L360 590 L700 590 L760 650 L1000 650 L1060 600 L1350 600 L1410 660 L1600 660 L1600 900 L0 900 Z" fill="#41565e"/>
+  <rect y="760" width="1600" height="140" fill="#042f34"/>
+  <path d="M0 760 L1600 760" stroke="#b3f0d9" stroke-width="3" opacity=".35"/>
+  <g transform="translate(720 760) scale(1.05)">
+    <path d="M-220 -200 L0 -360 L220 -200 Z" fill="#b3f0d9"/>
+    <rect x="-200" y="-210" width="400" height="210" fill="#ffffff"/>
+    <rect x="-170" y="-150" width="60" height="60" rx="6" fill="#fdc732"/><rect x="110" y="-150" width="60" height="60" rx="6" fill="#fdc732"/>
+    <rect x="-35" y="-110" width="70" height="110" rx="6" fill="#0b555f"/>
+  </g>
+      <g transform="translate(1120 560) rotate(-30)">
+        <circle r="70" fill="none" stroke="#fdc732" stroke-width="30"/>
+        <rect x="60" y="-15" width="240" height="30" rx="10" fill="#fdc732"/>
+        <rect x="230" y="15" width="24" height="50" fill="#fdc732"/>
+        <rect x="270" y="15" width="24" height="36" fill="#fdc732"/>
+      </g></svg>
