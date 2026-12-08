@@ -168,6 +168,8 @@ export async function continuarATipo(page: Page): Promise<void> {
 export async function continuarARevisar(page: Page): Promise<void> {
   await page
     .getByRole("button", { name: "Continuar: revisar y publicar" })
+    .filter({ visible: true })
+    .first()
     .click();
   await page.waitForURL(/\/revisar$/);
 }
