@@ -89,7 +89,7 @@ export async function controlarRafaga(
 
 export interface AvisoPublicado {
   id: number;
-  codigo: string;
+  codigo: string | null;
   slug: string | null;
 }
 

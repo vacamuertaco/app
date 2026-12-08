@@ -16,6 +16,7 @@
     "db:types": "node scripts/db-types.mjs"
   },
   "devDependencies": {
+    "@playwright/test": "1.63.0",
     "turbo": "^2.11.13",
     "typescript": "^5.9.3"
   },

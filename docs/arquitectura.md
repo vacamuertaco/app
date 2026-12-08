@@ -70,3 +70,33 @@ SQL directo; pgTAP lo prueba en `supabase/tests/database/08_avisos.test.sql`.
   por un CHECK en la base; el texto plano lo calcula la base.
 - **Antispam (DA-20):** límite diario y duplicados en la base (misma transacción que la
   publicación); ráfagas, en el limitador del servidor, que falla cerrado.
+
+## Publicación de Empleos (Fase 3, PR B)
+
+- **Rutas** (todas bajo `app/cuenta/(panel)`, con la sesión del usuario y RLS; nunca service role):
+  `publicar` (categoría y rubro: crea el borrador) → `publicar/[id]` (datos) → `[id]/tipo` →
+  `[id]/revisar` → `[id]/publicado`; `avisos` (Mis avisos) y el Panel real en `/cuenta`.
+- **IDOR:** cada paso lee el aviso con `leerAvisoPropio(db, usuario.id, id)` (filtra por
+  `anunciante_id` además de la RLS) y responde 404 si no es propio, no existe o está eliminado.
+  Las server actions repiten la lectura, filtran los `update` por id + dueño + estado actual y nunca
+  reciben dueño, estado ni actor desde el cliente.
+- **Borrador:** se crea una sola vez al elegir el rubro; cada «Continuar» guarda (orden: borrar
+  preguntas → `update` del aviso → insertar preguntas). Recargar no duplica: el id está en la URL.
+  Un borrador incompleto se guarda igual y vuelve con los errores marcados (`modo: "borrador"`).
+- **Validación:** `lib/avisos/formulario.ts` traduce el `FormData` a `EntradaAviso` y
+  `validarAviso` (packages/validacion) normaliza: beneficios sin repetir, preguntas vacías fuera
+  (máx. 5), remoto sin localidad, redirección que apaga email/WhatsApp/CV/preguntas. Los errores
+  `aviso_*` de la base se traducen con `interpretarErrorAviso` (nunca texto crudo).
+- **Editor de «Sobre el puesto»:** Tiptap con extensiones mínimas (p, h3, b, i, u, s, listas, br),
+  cargado con `next/dynamic` solo en el paso de datos. El HTML que manda el navegador no se confía:
+  `sanearHtml` en el servidor y el CHECK de la base. Las vistas que lo muestran sanean otra vez
+  antes de `dangerouslySetInnerHTML`.
+- **Tipos pagos sin checkout:** el tipo elegido se guarda en `tipo_elegido_id` y el aviso se
+  publica como Simple (`tipo_aviso_id` = simple); la base rechaza publicar un tipo pago si el actor
+  no es el sistema (`aviso_requiere_pago`).
+- **Mis avisos:** acciones según `accionesDisponibles` (packages/reglas). Lo pausado por la
+  moderación no se reactiva desde la cuenta; lo pausado por el anunciante o por denuncias, sí.
+  Republicar pasa por la misma publicación (cuenta para el límite diario).
+- **Pruebas:** unitarias en `apps/web/pruebas/publicar-empleos.test.ts` (validación, XSS, IDOR,
+  orden de guardado, errores de la base) y E2E en `apps/web/e2e` (Playwright contra Supabase local,
+  job «e2e» del CI; usuarios creados con la API de administración de la instancia local).

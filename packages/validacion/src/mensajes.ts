@@ -153,6 +153,26 @@ export const mensajes = {
     texto: "Llegaste al límite de avisos que podés publicar hoy. Probá de nuevo mañana.",
     fuente: "Propio: DA-20 (límite diario) no trae el texto",
   },
+  avisoConfirmacion: {
+    texto: "Marcá la confirmación para poder publicar.",
+    fuente: "Diseño PublicarRevisar",
+  },
+  avisoFaltanDatos: {
+    texto: "Faltan datos del aviso. Completalos con «Editar» y probá de nuevo.",
+    fuente: "Propio: el diseño PublicarRevisar no trae el caso",
+  },
+  avisoRequisitos: {
+    texto: "Escribí al menos un requisito.",
+    fuente: "Propio: el diseño PublicarEmpleo marca «Qué buscamos» como obligatorio sin texto de error",
+  },
+  avisoNoDisponible: {
+    texto: "No encontramos ese aviso o ya no se puede cambiar.",
+    fuente: "Propio: acciones de Mis avisos sobre un aviso que ya cambió",
+  },
+  avisoPausadoModeracion: {
+    texto: "Lo pausó la moderación: solo la moderación lo puede reactivar. Escribinos desde Ayuda y consultas.",
+    fuente: "Propio: F-02 sin texto en el diseño",
+  },
   errorServidor: {
     texto: "No pudimos completar el pedido. Probá de nuevo en unos segundos.",
     fuente: "Propio: mismo patrón que los errores de servidor del diseño",

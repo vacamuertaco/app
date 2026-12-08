@@ -38,6 +38,7 @@ export type Database = {
           tipo: string
           whatsapp: string | null
         }
+        ComputedFields: never
         Insert: {
           actualizado_en?: string
           anios_en_la_zona?: number | null
@@ -104,9 +105,10 @@ export type Database = {
           entidad: string
           entidad_id: string | null
           id: number
-          meta: Json
+          meta: NonNullable<Json>
           ocurrido_en: string
         }
+        ComputedFields: never
         Insert: {
           accion: string
           actor_id?: string | null
@@ -116,7 +118,7 @@ export type Database = {
           entidad: string
           entidad_id?: string | null
           id?: never
-          meta?: Json
+          meta?: NonNullable<Json>
           ocurrido_en?: string
         }
         Update: {
@@ -128,7 +130,7 @@ export type Database = {
           entidad?: string
           entidad_id?: string | null
           id?: never
-          meta?: Json
+          meta?: NonNullable<Json>
           ocurrido_en?: string
         }
         Relationships: []
@@ -137,10 +139,10 @@ export type Database = {
         Row: {
           actualizado_en: string
           anunciante_id: string
-          atributos: Json
-          busqueda: unknown | null
+          atributos: NonNullable<Json>
+          busqueda: unknown
           categoria_id: number | null
-          codigo: string
+          codigo: string | null
           contacto_email: string | null
           contacto_telefono: string | null
           creado_en: string
@@ -177,10 +179,11 @@ export type Database = {
           titulo: string | null
           vence_en: string | null
         }
+        ComputedFields: never
         Insert: {
           actualizado_en?: string
           anunciante_id?: string
-          atributos?: Json
+          atributos?: NonNullable<Json>
           busqueda?: never
           categoria_id?: number | null
           codigo?: never
@@ -223,7 +226,7 @@ export type Database = {
         Update: {
           actualizado_en?: string
           anunciante_id?: string
-          atributos?: Json
+          atributos?: NonNullable<Json>
           busqueda?: never
           categoria_id?: number | null
           codigo?: never
@@ -263,7 +266,57 @@ export type Database = {
           titulo?: string | null
           vence_en?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "aviso_anunciante_id_fkey"
+            columns: ["anunciante_id"]
+            isOneToOne: false
+            referencedRelation: "anunciante"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "aviso_categoria_id_fkey"
+            columns: ["categoria_id"]
+            isOneToOne: false
+            referencedRelation: "categoria"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "aviso_localidad_id_fkey"
+            columns: ["localidad_id"]
+            isOneToOne: false
+            referencedRelation: "localidad"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "aviso_provincia_id_fkey"
+            columns: ["provincia_id"]
+            isOneToOne: false
+            referencedRelation: "provincia"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "aviso_seccion_id_fkey"
+            columns: ["seccion_id"]
+            isOneToOne: false
+            referencedRelation: "seccion"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "aviso_tipo_aviso_id_fkey"
+            columns: ["tipo_aviso_id"]
+            isOneToOne: false
+            referencedRelation: "tipo_aviso"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "aviso_tipo_elegido_id_fkey"
+            columns: ["tipo_elegido_id"]
+            isOneToOne: false
+            referencedRelation: "tipo_aviso"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       aviso_pregunta: {
         Row: {
@@ -273,6 +326,7 @@ export type Database = {
           orden: number
           texto: string
         }
+        ComputedFields: never
         Insert: {
           aviso_id: number
           creado_en?: string
@@ -287,7 +341,22 @@ export type Database = {
           orden?: number
           texto?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "aviso_pregunta_aviso_id_fkey"
+            columns: ["aviso_id"]
+            isOneToOne: false
+            referencedRelation: "aviso"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "aviso_pregunta_aviso_id_fkey"
+            columns: ["aviso_id"]
+            isOneToOne: false
+            referencedRelation: "aviso_publico"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       categoria: {
         Row: {
@@ -301,6 +370,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           created_at?: string
@@ -342,6 +412,7 @@ export type Database = {
           premium_duracion_dias: number
           simple_duracion_dias: number | null
         }
+        ComputedFields: never
         Insert: {
           actualizado_en?: string
           destacado_duracion_dias?: number
@@ -368,10 +439,11 @@ export type Database = {
           etiqueta: string
           id: number
           lista: string
-          metadata: Json
+          metadata: NonNullable<Json>
           orden: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           clave: string
@@ -379,7 +451,7 @@ export type Database = {
           etiqueta: string
           id?: never
           lista: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           orden?: number
           updated_at?: string
         }
@@ -390,7 +462,7 @@ export type Database = {
           etiqueta?: string
           id?: never
           lista?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           orden?: number
           updated_at?: string
         }
@@ -409,6 +481,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           created_at?: string
@@ -450,6 +523,7 @@ export type Database = {
           nombre: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: never
@@ -474,6 +548,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           created_at?: string
@@ -510,6 +585,7 @@ export type Database = {
           seccion_id: number
           tipo: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           clave: string
@@ -540,7 +616,15 @@ export type Database = {
           seccion_id?: number
           tipo?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "seccion_campo_seccion_id_fkey"
+            columns: ["seccion_id"]
+            isOneToOne: false
+            referencedRelation: "seccion"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       subcategoria: {
         Row: {
@@ -553,6 +637,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           categoria_id: number
@@ -596,6 +681,7 @@ export type Database = {
           precio_ars: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           codigo: string
@@ -629,6 +715,7 @@ export type Database = {
           id: string
           lang: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -672,25 +759,136 @@ export type Database = {
           titulo: string | null
           vence_en: string | null
         }
-        Relationships: []
+        ComputedFields: never
+        Insert: {
+          actualizado_en?: string | null
+          atributos?: Json | null
+          categoria_id?: number | null
+          codigo?: string | null
+          descripcion_html?: string | null
+          descripcion_texto?: string | null
+          destaque_vence_en?: string | null
+          id?: number | null
+          localidad_id?: number | null
+          nombre_publico?: string | null
+          ocultar_anunciante?: boolean | null
+          pedir_cv?: boolean | null
+          precio_desde?: number | null
+          precio_hasta?: number | null
+          precio_moneda?: string | null
+          precio_oculto?: boolean | null
+          provincia_id?: number | null
+          publicado_en?: string | null
+          redireccion_url?: string | null
+          seccion_id?: number | null
+          slug?: string | null
+          tipo_aviso_id?: number | null
+          titulo?: string | null
+          vence_en?: string | null
+        }
+        Update: {
+          actualizado_en?: string | null
+          atributos?: Json | null
+          categoria_id?: number | null
+          codigo?: string | null
+          descripcion_html?: string | null
+          descripcion_texto?: string | null
+          destaque_vence_en?: string | null
+          id?: number | null
+          localidad_id?: number | null
+          nombre_publico?: string | null
+          ocultar_anunciante?: boolean | null
+          pedir_cv?: boolean | null
+          precio_desde?: number | null
+          precio_hasta?: number | null
+          precio_moneda?: string | null
+          precio_oculto?: boolean | null
+          provincia_id?: number | null
+          publicado_en?: string | null
+          redireccion_url?: string | null
+          seccion_id?: number | null
+          slug?: string | null
+          tipo_aviso_id?: number | null
+          titulo?: string | null
+          vence_en?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "aviso_categoria_id_fkey"
+            columns: ["categoria_id"]
+            isOneToOne: false
+            referencedRelation: "categoria"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "aviso_localidad_id_fkey"
+            columns: ["localidad_id"]
+            isOneToOne: false
+            referencedRelation: "localidad"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "aviso_provincia_id_fkey"
+            columns: ["provincia_id"]
+            isOneToOne: false
+            referencedRelation: "provincia"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "aviso_seccion_id_fkey"
+            columns: ["seccion_id"]
+            isOneToOne: false
+            referencedRelation: "seccion"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "aviso_tipo_aviso_id_fkey"
+            columns: ["tipo_aviso_id"]
+            isOneToOne: false
+            referencedRelation: "tipo_aviso"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Functions: {
+      aviso_actor: { Args: Record<PropertyKey, never>; Returns: string }
       aviso_atributos_error: {
         Args: { p_atributos: Json; p_publicar: boolean; p_seccion: number }
         Returns: string
       }
+      aviso_slug: {
+        Args: { p_id: number; p_localidad: string; p_titulo: string }
+        Returns: string
+      }
+      aviso_texto_plano: { Args: { p_html: string }; Returns: string }
+      aviso_tipo_inicial: { Args: Record<PropertyKey, never>; Returns: number }
       aviso_transicion_permitida: {
-        Args: { p_a: Database["public"]["Enums"]["aviso_estado"]; p_actor: string; p_de: Database["public"]["Enums"]["aviso_estado"] }
+        Args: {
+          p_a: Database["public"]["Enums"]["aviso_estado"]
+          p_actor: string
+          p_de: Database["public"]["Enums"]["aviso_estado"]
+        }
         Returns: boolean
       }
       consumir_limite: {
-        Args: { p_accion: string; p_clave: string; p_maximo: number; p_ventana_segundos: number }
-        Returns: { permitido: boolean; reintentar_en: number }[]
+        Args: {
+          p_accion: string
+          p_clave: string
+          p_maximo: number
+          p_ventana_segundos: number
+        }
+        Returns: {
+          permitido: boolean
+          reintentar_en: number
+        }[]
       }
       f_slug: { Args: { texto: string }; Returns: string }
       f_unaccent: { Args: { texto: string }; Returns: string }
-      reiniciar_limite: { Args: { p_accion: string; p_clave: string }; Returns: undefined }
+      reiniciar_limite: {
+        Args: { p_accion: string; p_clave: string }
+        Returns: undefined
+      }
     }
     Enums: {
       aviso_estado: "borrador" | "activa" | "pausada" | "vencida" | "eliminada"
