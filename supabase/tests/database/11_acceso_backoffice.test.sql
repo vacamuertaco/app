@@ -2,6 +2,8 @@ begin;
 select plan(24);
 
 -- Acceso al BackOffice: public.mi_rol_bo() y public.email_con_rol_bo(). Todo se revierte al final.
+-- Desde 20261214120000, mi_rol_bo() exige aal2: las sesiones «con rol» de este archivo lo traen
+-- (el comportamiento con aal1 se prueba en 12_backoffice_mfa_e_intentos).
 --   A = anunciante común (sin rol) · B = superadmin · C = superadmin con rol inactivo
 --   D = moderador · E = anunciante con «rol: superadmin» en user_metadata (no vale)
 
@@ -55,13 +57,13 @@ set local role authenticated;
 set local request.jwt.claims = '{"sub":"a2000000-0000-0000-0000-0000000000a1","role":"authenticated"}';
 select is(public.mi_rol_bo(), null, 'un anunciante común no tiene rol de BackOffice');
 
-set local request.jwt.claims = '{"sub":"b2000000-0000-0000-0000-0000000000b1","role":"authenticated"}';
+set local request.jwt.claims = '{"sub":"b2000000-0000-0000-0000-0000000000b1","role":"authenticated","aal":"aal2"}';
 select is(public.mi_rol_bo(), 'superadmin', 'un superadmin activo recibe su rol');
 
 set local request.jwt.claims = '{"sub":"c2000000-0000-0000-0000-0000000000c1","role":"authenticated"}';
 select is(public.mi_rol_bo(), null, 'un rol inactivo no cuenta');
 
-set local request.jwt.claims = '{"sub":"d2000000-0000-0000-0000-0000000000d1","role":"authenticated"}';
+set local request.jwt.claims = '{"sub":"d2000000-0000-0000-0000-0000000000d1","role":"authenticated","aal":"aal2"}';
 select is(public.mi_rol_bo(), 'moderador', 'cada persona recibe solo el suyo (moderador)');
 
 set local request.jwt.claims = '{"sub":"e2000000-0000-0000-0000-0000000000e1","role":"authenticated","user_metadata":{"rol":"superadmin"},"app_metadata":{"rol":"superadmin"}}';
@@ -74,7 +76,7 @@ set local request.jwt.claims = '{"role":"authenticated"}';
 select is(public.mi_rol_bo(), null, 'sin sub en el JWT no hay rol');
 
 -- Una sesión no puede leer, escribir ni consultar por email.
-set local request.jwt.claims = '{"sub":"b2000000-0000-0000-0000-0000000000b1","role":"authenticated"}';
+set local request.jwt.claims = '{"sub":"b2000000-0000-0000-0000-0000000000b1","role":"authenticated","aal":"aal2"}';
 select throws_ok($$ select * from privado.rol_bo $$, '42501', null, 'una sesión no lee privado.rol_bo');
 select throws_ok($$ insert into privado.rol_bo (usuario_id, rol) values ('a2000000-0000-0000-0000-0000000000a1', 'superadmin') $$,
   '42501', null, 'una sesión no se da un rol');

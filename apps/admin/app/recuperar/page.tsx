@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Recuperá tu contraseña" };
 export default function Recuperar() {
   return (
     <PantallaBo>
-      <FormRecuperar rutaIngresar="/ingresar" />
+      <FormRecuperar rutaIngresar="/bo/ingresar" />
     </PantallaBo>
   );
 }

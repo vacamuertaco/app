@@ -1,11 +1,24 @@
 import { expect, test, type Page } from "@playwright/test";
-import { crearUsuario, darRol, enviarIngreso, ingresar, type Usuario } from "./apoyo";
+import {
+  crearUsuario,
+  darRol,
+  enviarCodigo,
+  enviarIngreso,
+  ingresar,
+  miRolPorApi,
+  prepararFactor,
+  reiniciarLimites,
+  type Usuario,
+} from "./apoyo";
+import { codigoSiguiente } from "./totp";
 
 /*
- * Acceso al BackOffice contra Supabase local: sin sesión va al ingreso, con sesión y sin rol ve
- * «acceso denegado», con rol de SuperAdmin entra a /bo, y no existe ninguna ruta de registro.
+ * Acceso al BackOffice contra Supabase local: sin sesión va al ingreso (/bo/ingresar), con sesión
+ * y sin rol ve «acceso denegado», con rol de SuperAdmin entra a /bo SOLO después de confirmar el
+ * código de la verificación en dos pasos (TOTP, sesión aal2), y no existe ninguna ruta de registro.
  * Los usuarios se crean en cada corrida con datos generados; el rol se da por SQL, como en la
- * operación real (la app no tiene alta de roles).
+ * operación real (la app no tiene alta de roles), y la clave de la app de autenticación se lee de
+ * la pantalla de alta o se da de alta por la API de Auth (`prepararFactor`).
  */
 
 test.describe.configure({ mode: "serial" });
@@ -25,7 +38,12 @@ test.beforeAll(async () => {
   darRol(superadmin, "superadmin");
   darRol(moderador, "moderador");
   darRol(inactivo, "superadmin", false);
+  // El SuperAdmin de las pruebas ya dio de alta su app de autenticación (la primera vez se prueba aparte).
+  await prepararFactor(superadmin);
 });
+
+// Los límites de intentos (por IP, por email y por código) arrancan en cero en cada prueba.
+test.beforeEach(() => reiniciarLimites());
 
 /** Aprieta «Salir» y verifica que el servidor respondió con el redirect al ingreso (si no, dice qué respondió). */
 async function salir(page: Page) {
@@ -34,14 +52,14 @@ async function salir(page: Page) {
     page.getByRole("button", { name: "Salir" }).click(),
   ]);
   expect(respuesta.status(), `POST /auth/salir: ${respuesta.status()} ${await respuesta.text().catch(() => "")}`.slice(0, 300)).toBe(303);
-  await expect(page).toHaveURL(/\/ingresar/);
+  await expect(page).toHaveURL(/\/bo\/ingresar/);
 }
 
 test.describe("sin sesión", () => {
   test("/bo y cualquier otra ruta redirigen al ingreso", async ({ page }) => {
     for (const ruta of ["/bo", "/bo/contrasena", "/", "/cualquier-cosa"]) {
       await page.goto(ruta);
-      await expect(page).toHaveURL(/\/ingresar/);
+      await expect(page).toHaveURL(/\/bo\/ingresar/);
       await expect(page.getByRole("heading", { name: "Ingresar" })).toBeVisible();
     }
   });
@@ -49,7 +67,7 @@ test.describe("sin sesión", () => {
   test("conserva el destino del BackOffice en el ingreso y nada más", async ({ page }) => {
     await page.goto("/bo/contrasena");
     expect(new URL(page.url()).searchParams.get("next")).toBe("/bo/contrasena");
-    await page.goto("/ingresar?next=https://example.com/robo");
+    await page.goto("/bo/ingresar?next=https://example.com/robo");
     await expect(page.locator('input[name="next"]')).toHaveValue("/bo");
   });
 
@@ -59,32 +77,53 @@ test.describe("sin sesión", () => {
   });
 
   test("el ingreso no ofrece crear cuenta y las rutas de registro no existen", async ({ page, request }) => {
-    await page.goto("/ingresar");
+    await page.goto("/bo/ingresar");
     await expect(page.getByText(/crear cuenta|registrate|registrarme|sumate/i)).toHaveCount(0);
     await expect(page.getByRole("link", { name: /crear|registr/i })).toHaveCount(0);
     for (const ruta of ["/registrar", "/registro", "/crear-cuenta", "/cuenta/registrar", "/signup", "/auth/registro"]) {
       const r = await request.get(ruta, { maxRedirects: 0 });
       // Sin sesión todo lleva al ingreso; nunca a una pantalla de alta.
       expect([307, 404], ruta).toContain(r.status());
-      if (r.status() === 307) expect(r.headers().location, ruta).toContain("/ingresar");
+      if (r.status() === 307) expect(r.headers().location, ruta).toContain("/bo/ingresar");
     }
   });
 
   test("credenciales incorrectas: mensaje genérico, igual para un email que existe y uno que no", async ({ page }) => {
-    await page.goto("/ingresar");
+    await page.goto("/bo/ingresar");
     await enviarIngreso(page, superadmin.email, "Otra-contrasena-1");
-    const alerta = page.getByRole("alert").filter({ hasText: "El email o la contraseña no coinciden." });
+    // Texto del diseño, con los intentos que quedan antes del bloqueo (5 por IP y email en 15 minutos).
+    const textoAlerta =
+      "El email o la contraseña no coinciden. Te quedan 4 intentos antes de que bloqueemos el acceso por 15 minutos.";
+    const alerta = page.getByRole("alert").filter({ hasText: textoAlerta });
     await expect(alerta).toBeVisible();
-    await expect(page).toHaveURL(/\/ingresar/);
+    await expect(page).toHaveURL(/\/bo\/ingresar/);
 
-    await page.goto("/ingresar");
+    await page.goto("/bo/ingresar");
     await enviarIngreso(page, "no-existe-e2e@e2e.vacamuerta.test", "Otra-contrasena-1");
-    await expect(page.getByRole("alert").filter({ hasText: "El email o la contraseña no coinciden." })).toBeVisible();
+    await expect(page.getByRole("alert").filter({ hasText: textoAlerta })).toBeVisible();
+  });
+
+  test("la ruta vieja /ingresar ya no existe: lleva a /bo/ingresar", async ({ request }) => {
+    const r = await request.get("/ingresar", { maxRedirects: 0 });
+    expect(r.status()).toBe(307);
+    expect(new URL(r.headers().location!, "http://x").pathname).toBe("/bo/ingresar");
+  });
+
+  test("después de 5 intentos fallidos bloquea el ingreso y avisa", async ({ page }) => {
+    await page.goto("/bo/ingresar");
+    for (let i = 0; i < 5; i++) {
+      await enviarIngreso(page, superadmin.email, "Otra-contrasena-1");
+      await expect(page.getByRole("alert")).toBeVisible();
+    }
+    // Con la contraseña correcta tampoco deja pasar mientras dura el bloqueo.
+    await enviarIngreso(page, superadmin.email, superadmin.contrasena);
+    await expect(page.getByRole("alert").filter({ hasText: "Hiciste muchos intentos." })).toBeVisible();
+    await expect(page.getByText("Escribí el código de 6 dígitos")).toHaveCount(0);
   });
 
   test("validación: email y contraseña obligatorios", async ({ page }) => {
-    await page.goto("/ingresar");
-    await page.getByRole("button", { name: "Ingresar", exact: true }).click();
+    await page.goto("/bo/ingresar");
+    await page.getByRole("button", { name: "Continuar", exact: true }).click();
     await expect(page.getByText("Escribí un email válido.")).toBeVisible();
     await expect(page.getByText("Escribí tu contraseña.")).toBeVisible();
   });
@@ -129,7 +168,7 @@ test.describe("con sesión y sin rol", () => {
 
       await salir(page);
       await page.goto("/acceso-denegado");
-      await expect(page).toHaveURL(/\/ingresar/);
+      await expect(page).toHaveURL(/\/bo\/ingresar/);
     });
   }
 });
@@ -140,8 +179,8 @@ test.describe("con rol de SuperAdmin", () => {
     await expect(page.getByRole("heading", { name: "Backoffice" })).toBeVisible();
     await expect(page.getByText(superadmin.email)).toBeVisible();
 
-    // /ingresar con sesión y rol lleva directo al panel; /acceso-denegado ya no corresponde.
-    await page.goto("/ingresar");
+    // /bo/ingresar con sesión completa (aal2) y rol lleva directo al panel; /acceso-denegado ya no corresponde.
+    await page.goto("/bo/ingresar");
     await expect(page).toHaveURL(/\/bo$/);
 
     // Cookies de sesión: HttpOnly y SameSite=Lax; ninguna legible desde el navegador.
@@ -171,7 +210,7 @@ test.describe("con rol de SuperAdmin", () => {
     const robots = await request.get("/robots.txt");
     expect(robots.ok()).toBe(true);
     expect(await robots.text()).toMatch(/User-agent: \*\s+Disallow: \/\s*$/im);
-    const sinSesion = await request.get("/ingresar");
+    const sinSesion = await request.get("/bo/ingresar");
     expect(sinSesion.headers()["x-robots-tag"]).toContain("noindex");
   });
 
@@ -181,12 +220,12 @@ test.describe("con rol de SuperAdmin", () => {
 
     await salir(page);
     await page.goto("/bo");
-    await expect(page).toHaveURL(/\/ingresar/);
+    await expect(page).toHaveURL(/\/bo\/ingresar/);
 
     // Quien se hubiera copiado las cookies de antes no puede volver a entrar: el token fue revocado.
     await context.addCookies(viejas);
     await page.goto("/bo");
-    await expect(page).toHaveURL(/\/ingresar/);
+    await expect(page).toHaveURL(/\/bo\/ingresar/);
   });
 
   test("salir solo se hace por POST desde el propio sitio", async ({ page, request }) => {
@@ -217,10 +256,138 @@ test.describe("con rol de SuperAdmin", () => {
     await page.locator('input[name="contrasena"]').fill(nueva);
     await page.locator('input[name="repetir"]').fill(nueva);
     await page.getByRole("button", { name: "Guardar contraseña" }).click();
-    await expect(page).toHaveURL(/\/ingresar\?aviso=contrasena/);
+    await expect(page).toHaveURL(/\/bo\/ingresar\?aviso=contrasena/);
     await expect(page.getByText("Cambiaste tu contraseña.")).toBeVisible();
 
     await enviarIngreso(page, u.email, nueva);
     await expect(page).toHaveURL(/\/bo$/);
+  });
+});
+
+test.describe("verificación en dos pasos (D-02)", () => {
+  test("primera vez: activa la app de autenticación con el QR y la clave, y entra", async ({ page, context }) => {
+    const u = await crearUsuario("bo-alta");
+    darRol(u, "superadmin");
+    await page.goto("/bo/ingresar");
+    await enviarIngreso(page, u.email, u.contrasena);
+
+    // Pantalla de alta: título, explicación, QR (SVG), clave en texto y el botón del paso.
+    await expect(page.getByRole("heading", { name: "Activá la verificación en dos pasos" })).toBeVisible();
+    await expect(
+      page.getByText("Escaneá este código con tu app de autenticación y escribí el código de 6 dígitos que te muestra."),
+    ).toBeVisible();
+    await expect(page.getByRole("img", { name: "Código QR para tu app de autenticación" })).toBeVisible();
+    await expect(page.getByText("Si no podés escanear, copiá esta clave:")).toBeVisible();
+    const secreto = (await page.locator("code").innerText()).replace(/\s/g, "");
+    expect(secreto).toMatch(/^[A-Z2-7]{16,}$/);
+
+    // Con la contraseña sola todavía no hay acceso a nada.
+    expect((await page.request.get("/api/v1/otra", { maxRedirects: 0 })).status()).toBe(401);
+
+    // Un código que no es el de la app: el aviso, y sigue en el alta con el mismo QR.
+    await enviarCodigo(page, "000000", "Activar e ingresar");
+    await expect(page.getByRole("alert").filter({ hasText: "El código no es correcto." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Activá la verificación en dos pasos" })).toBeVisible();
+    expect((await page.locator("code").innerText()).replace(/\s/g, "")).toBe(secreto);
+
+    await enviarCodigo(page, codigoSiguiente(secreto), "Activar e ingresar");
+    await page.waitForURL(/\/bo$/);
+    await expect(page.getByRole("heading", { name: "Backoffice" })).toBeVisible();
+
+    // La cookie de actividad (8 h de inactividad) existe y no se puede leer desde el navegador.
+    const act = (await context.cookies()).find((c) => c.name === "vm_bo_act");
+    expect(act?.httpOnly).toBe(true);
+    expect(act?.sameSite).toBe("Lax");
+    expect(await page.evaluate(() => document.cookie)).not.toMatch(/vm_bo_act/);
+
+    // La próxima vez ya no es el alta: pide el código.
+    u.secreto = secreto;
+    await salir(page);
+    await enviarIngreso(page, u.email, u.contrasena);
+    await expect(page.getByText("Escribí el código de 6 dígitos de tu app de autenticación.")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Activá la verificación en dos pasos" })).toHaveCount(0);
+  });
+
+  test("con la contraseña sola (aal1) no entra a nada: ni al panel, ni a la API, ni a «acceso denegado»", async ({ page }) => {
+    await page.goto("/bo/ingresar");
+    await enviarIngreso(page, superadmin.email, superadmin.contrasena);
+    await expect(page.getByText("Escribí el código de 6 dígitos de tu app de autenticación.")).toBeVisible();
+    await expect(page.getByLabel("Código de verificación")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Verificar e ingresar", exact: true })).toBeVisible();
+
+    for (const ruta of ["/bo", "/bo/contrasena", "/acceso-denegado"]) {
+      await page.goto(ruta);
+      await expect(page, ruta).toHaveURL(/\/bo\/ingresar/);
+      await expect(page.getByText("Escribí el código de 6 dígitos de tu app de autenticación.")).toBeVisible();
+    }
+    const api = await page.request.get("/api/v1/otra", { maxRedirects: 0 });
+    expect(api.status()).toBe(401);
+    expect(await api.json()).toEqual({ error: "mfa_requerida" });
+  });
+
+  test("la base también lo exige: mi_rol_bo() no responde con aal1 y responde con aal2", async () => {
+    const r = await miRolPorApi(superadmin);
+    expect(r.aal1).toBeNull();
+    expect(r.aal2).toBe("superadmin");
+  });
+
+  test("código mal escrito o incorrecto: avisos del diseño; con el correcto entra", async ({ page }) => {
+    await page.goto("/bo/ingresar");
+    await enviarIngreso(page, superadmin.email, superadmin.contrasena);
+    await enviarCodigo(page, "12345", "Verificar e ingresar");
+    await expect(page.getByText("El código tiene 6 números.")).toBeVisible();
+    await enviarCodigo(page, "000000", "Verificar e ingresar");
+    await expect(page.getByRole("alert").filter({ hasText: "El código no es correcto." })).toBeVisible();
+    await expect(page).toHaveURL(/\/bo\/ingresar/);
+    await enviarCodigo(page, codigoSiguiente(superadmin.secreto!), "Verificar e ingresar");
+    await page.waitForURL(/\/bo$/);
+  });
+
+  test("después de 5 códigos incorrectos bloquea el código (también el correcto)", async ({ page }) => {
+    await page.goto("/bo/ingresar");
+    await enviarIngreso(page, superadmin.email, superadmin.contrasena);
+    for (let i = 0; i < 5; i++) {
+      await enviarCodigo(page, "000000", "Verificar e ingresar");
+      await expect(page.getByRole("alert").filter({ hasText: "El código no es correcto." })).toBeVisible();
+    }
+    await enviarCodigo(page, codigoSiguiente(superadmin.secreto!), "Verificar e ingresar");
+    await expect(page.getByRole("alert").filter({ hasText: "Hiciste muchos intentos." })).toBeVisible();
+    await expect(page).toHaveURL(/\/bo\/ingresar/);
+  });
+});
+
+test.describe("inactividad de la sesión (8 h)", () => {
+  test("sin la cookie de actividad vigente, la sesión se cierra y se revoca", async ({ page, context }) => {
+    await ingresar(page, superadmin, /\/bo$/);
+    const antes = await context.cookies();
+    expect(antes.some((c) => c.name === "vm_bo_act")).toBe(true);
+
+    // Se vence la actividad (equivale a pasar 8 h sin entrar): el proxy cierra la sesión.
+    await context.clearCookies({ name: "vm_bo_act" });
+    await page.goto("/bo");
+    await expect(page).toHaveURL(/\/bo\/ingresar/);
+    expect((await context.cookies()).filter((c) => c.name.startsWith("sb-") || c.name === "vm_bo_act")).toHaveLength(0);
+
+    // Con las cookies de antes (incluida la de actividad) tampoco entra: los tokens se revocaron.
+    await context.addCookies(antes);
+    await page.goto("/bo");
+    await expect(page).toHaveURL(/\/bo\/ingresar/);
+  });
+
+  test("una cookie de actividad adulterada no sirve", async ({ page, context }) => {
+    await ingresar(page, superadmin, /\/bo$/);
+    const cookies = await context.cookies();
+    const act = cookies.find((c) => c.name === "vm_bo_act")!;
+    await context.addCookies([{ ...act, value: `${act.value.split(".")[0]}.firma-falsa` }]);
+    await page.goto("/bo");
+    await expect(page).toHaveURL(/\/bo\/ingresar/);
+  });
+});
+
+test.describe("recuperar la contraseña", () => {
+  test("un link inválido termina en «Este link venció o no es válido»", async ({ page }) => {
+    await page.goto("/auth/callback?token_hash=invalido&type=recovery");
+    await expect(page).toHaveURL(/\/nueva-contrasena/);
+    await expect(page.getByRole("heading", { name: "Este link venció o no es válido" })).toBeVisible();
   });
 });

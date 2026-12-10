@@ -49,8 +49,8 @@ export function FormRecuperar(p: { rutaIngresar: string }) {
       <TarjetaBo id="t-enviado" titulo="Revisá tu email">
         <div role="status" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           <Parrafo>
-            Si <strong>{estado.email}</strong> tiene acceso al BackOffice, te enviamos un link para crear una contraseña
-            nueva. El link vence en 1 hora.
+            Si <strong>{estado.email}</strong> tiene una cuenta en vacamuerta.co, te enviamos un link para crear una
+            contraseña nueva. El link vence en 1 hora.
           </Parrafo>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "4px 8px", fontSize: "14px" }}>

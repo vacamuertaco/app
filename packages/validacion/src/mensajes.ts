@@ -58,9 +58,70 @@ export const mensajes = {
   // BackOffice (apps/admin): ingreso con los textos de BOLogin y cambio de contraseña.
   boEmailInvalido: { texto: "Escribí un email válido.", fuente: "Diseño BOLogin" },
   boContrasenaObligatoria: { texto: "Escribí tu contraseña.", fuente: "Diseño BOLogin" },
-  boCredenciales: {
-    texto: "El email o la contraseña no coinciden.",
-    fuente: "Propio: Diseño BOLogin sin la cuenta de intentos restantes (el limitador no la informa y no se revela nada de la cuenta)",
+  boCredenciales: { texto: "El email o la contraseña no coinciden.", fuente: "Diseño BOLogin" },
+  // Intentos restantes (BOLogin: «Te quedan 4 intentos antes de que bloqueemos el acceso por 15 minutos.»).
+  boIntentosRestantes: {
+    texto: "Te quedan {n} intentos antes de que bloqueemos el acceso por 15 minutos.",
+    fuente: "Diseño BOLogin",
+  },
+  boIntentoRestante: {
+    texto: "Te queda 1 intento antes de que bloqueemos el acceso por 15 minutos.",
+    fuente: "Propio: singular del texto de BOLogin, que solo trae el plural",
+  },
+  // Verificación en dos pasos (BOLogin, paso 2) y alta del factor.
+  boCodigoInvalido: { texto: "El código tiene 6 números.", fuente: "Diseño BOLogin" },
+  boCodigoIncorrecto: {
+    texto: "El código no es correcto.",
+    fuente: "Propio: BOLogin solo trae el error de formato del código («El código tiene 6 números.»)",
+  },
+  boAltaTitulo: {
+    texto: "Activá la verificación en dos pasos",
+    fuente: "Propio: pantalla de alta del segundo factor que el diseño no trae (aprobada)",
+  },
+  boAltaTexto: {
+    texto: "Escaneá este código con tu app de autenticación y escribí el código de 6 dígitos que te muestra.",
+    fuente: "Propio: pantalla de alta del segundo factor que el diseño no trae (aprobada)",
+  },
+  boAltaQr: {
+    texto: "Código QR para tu app de autenticación",
+    fuente: "Propio: texto alternativo de la imagen del código QR (accesibilidad)",
+  },
+  boAltaClave: {
+    texto: "Si no podés escanear, copiá esta clave:",
+    fuente: "Propio: pantalla de alta del segundo factor que el diseño no trae (aprobada)",
+  },
+  boAltaBoton: {
+    texto: "Activar e ingresar",
+    fuente: "Propio: pantalla de alta del segundo factor que el diseño no trae (aprobada)",
+  },
+  // Pantallas que el diseño del BackOffice no trae (textos aprobados; marcados para revisión).
+  boDenegadoTitulo: {
+    texto: "No tenés acceso",
+    fuente: "Propio: pantalla de acceso denegado del BackOffice que el diseño no trae (aprobada)",
+  },
+  boDenegadoTexto: {
+    texto: "Esta cuenta no tiene permiso para entrar acá.",
+    fuente: "Propio: pantalla de acceso denegado del BackOffice que el diseño no trae (aprobada)",
+  },
+  boDenegadoSesion: {
+    texto: "Ingresaste como {email}.",
+    fuente: "Propio: pantalla de acceso denegado del BackOffice que el diseño no trae (aprobada)",
+  },
+  boSalir: {
+    texto: "Salir",
+    fuente: "Propio: cierre de sesión del BackOffice que el diseño no trae (aprobada)",
+  },
+  boCambiarTitulo: {
+    texto: "Cambiar contraseña",
+    fuente: "Propio: pantalla de cambio de contraseña del BackOffice que el diseño no trae (aprobada)",
+  },
+  boCambiarAviso: {
+    texto: "Al guardar, cerramos tu sesión en todos los dispositivos y tenés que ingresar de nuevo.",
+    fuente: "Propio: pantalla de cambio de contraseña del BackOffice que el diseño no trae (aprobada)",
+  },
+  boContrasenaActualEtiqueta: {
+    texto: "Contraseña actual",
+    fuente: "Propio: pantalla de cambio de contraseña del BackOffice que el diseño no trae (aprobada)",
   },
   boContrasenaActualObligatoria: { texto: "Ingresá tu contraseña actual.", fuente: "PRD §7.11" },
   boContrasenaActualIncorrecta: {
@@ -248,4 +309,16 @@ export type ClaveMensaje = keyof typeof mensajes;
 /** Texto de un mensaje del catálogo. */
 export function msg(clave: ClaveMensaje): string {
   return mensajes[clave].texto;
+}
+
+/**
+ * Error de credenciales del ingreso al BackOffice, con los intentos que quedan (BOLogin):
+ * «El email o la contraseña no coinciden. Te quedan 4 intentos antes de que bloqueemos el acceso
+ * por 15 minutos.» Sin cuenta de intentos, solo la primera frase. Con 0 intentos no se usa: el
+ * ingreso ya está bloqueado y se muestra el aviso del límite.
+ */
+export function msgCredencialesBo(restantes?: number): string {
+  if (restantes === undefined || !Number.isInteger(restantes) || restantes < 1) return msg("boCredenciales");
+  const resto = restantes === 1 ? msg("boIntentoRestante") : msg("boIntentosRestantes").replace("{n}", String(restantes));
+  return `${msg("boCredenciales")} ${resto}`;
 }

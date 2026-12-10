@@ -2,11 +2,12 @@
 
 import { crearClienteServidor } from "@vm/db/next";
 import { crearClienteServicio } from "@vm/db/admin";
-import { esquemaNuevaContrasena, esquemaRecuperar, msg, validar } from "@vm/validacion";
+import { esquemaCodigoBo, esquemaNuevaContrasena, esquemaRecuperar, msg, validar } from "@vm/validacion";
 import { resolverAcceso } from "@/lib/acceso";
 import { borrarRecuperacion, leerRecuperacion } from "@/lib/cookies";
 import { claveLimite, consumirLimite, consumirTodos, ipCliente } from "@/lib/limitador";
 import { urlRetorno } from "@/lib/origen";
+import { factorVerificado, verificarCodigo } from "@/lib/mfa";
 import { OPCIONES_SESION_BO } from "@/lib/roles";
 import type { EstadoContrasena, EstadoRecuperar } from "./tipos";
 
@@ -75,31 +76,60 @@ export async function recuperar(_: EstadoRecuperar, fd: FormData): Promise<Estad
 
 /**
  * Contraseña nueva después de abrir el link del email: pide la recuperación vigente (cookie firmada
- * de /auth/callback, ligada a la persona) y que siga teniendo rol de BackOffice.
+ * de /auth/callback, ligada a la persona) y que siga teniendo rol de BackOffice. El link solo abre
+ * una sesión aal1: si la persona ya tiene la verificación en dos pasos, el link NO alcanza para
+ * cambiar la contraseña, hay que confirmar también el código (Auth lo exige: pide aal2).
  */
 export async function guardarNuevaContrasena(_: EstadoContrasena, fd: FormData): Promise<EstadoContrasena> {
   const acceso = await resolverAcceso();
   const recuperacion = await leerRecuperacion();
-  if (acceso.tipo !== "ok" || !recuperacion || recuperacion !== acceso.usuario.id) return { estado: "vencido" };
+  if ((acceso.tipo !== "ok" && acceso.tipo !== "mfa") || !recuperacion || recuperacion !== acceso.usuario.id) {
+    return { estado: "vencido" };
+  }
+  const requiereCodigo = acceso.tipo === "mfa" && acceso.tieneFactor;
 
   const v = validar(esquemaNuevaContrasena, { contrasena: texto(fd, "contrasena"), repetir: texto(fd, "repetir") });
-  if (!v.ok) return { estado: "inicial", errores: v.errores, error: msg("revisarCampos") };
+  const c = requiereCodigo ? validar(esquemaCodigoBo, { codigo: texto(fd, "codigo") }) : null;
+  if (!v.ok || (c && !c.ok)) {
+    return {
+      estado: "inicial",
+      errores: { ...(v.ok ? {} : v.errores), ...(c && !c.ok ? c.errores : {}) },
+      error: msg("revisarCampos"),
+    };
+  }
 
   const limite = await consumirLimite("bo_contrasena_usuario", claveLimite(acceso.usuario.id));
   if (!limite.permitido) return { estado: "inicial", error: msg("demasiadosIntentos") };
 
   const db = await crearClienteServidor(OPCIONES_SESION_BO);
   if (!db) return { estado: "error" };
+
+  let codigoOk = false;
+  if (requiereCodigo && c?.ok) {
+    const claveUsuario = claveLimite(acceso.usuario.id);
+    const intento = await consumirLimite("bo_codigo_usuario", claveUsuario);
+    if (!intento.permitido) return { estado: "inicial", error: msg("demasiadosIntentos") };
+    const factor = await factorVerificado(db);
+    if (factor.error || !factor.id) return { estado: "error" };
+    const r = await verificarCodigo(db, factor.id, c.datos.codigo);
+    if (r === "limite") return { estado: "inicial", error: msg("demasiadosIntentos") };
+    if (r === "servidor") return { estado: "error" };
+    if (r === "incorrecto") {
+      return { estado: "inicial", errores: { codigo: msg("boCodigoIncorrecto") }, error: msg("revisarCampos") };
+    }
+    codigoOk = true;
+  }
+
   const { error } = await db.auth.updateUser({ password: v.datos.contrasena });
   if (error) {
     if (error.code === "same_password") {
-      return { estado: "inicial", errores: { contrasena: msg("contrasenaIgualAnterior") }, error: msg("revisarCampos") };
+      return { estado: "inicial", errores: { contrasena: msg("contrasenaIgualAnterior") }, error: msg("revisarCampos"), codigoOk };
     }
     if (error.code === "weak_password") {
-      return { estado: "inicial", errores: { contrasena: msg("contrasenaReglas") }, error: msg("revisarCampos") };
+      return { estado: "inicial", errores: { contrasena: msg("contrasenaReglas") }, error: msg("revisarCampos"), codigoOk };
     }
     console.error("bo.guardarNuevaContrasena", error.code ?? error.status);
-    return { estado: "error" };
+    return { estado: "error", codigoOk };
   }
   // Cierra la sesión en todos los dispositivos (también en este) y consume la recuperación.
   await db.auth.signOut({ scope: "global" });

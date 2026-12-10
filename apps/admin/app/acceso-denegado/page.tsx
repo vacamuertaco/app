@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: { absolute: "Acceso denegado" } };
 export default async function AccesoDenegado() {
   const acceso = await resolverAcceso();
   if (acceso.tipo === "ok") redirect(RUTA_BO);
-  if (acceso.tipo === "sin_sesion") redirect(RUTA_INGRESAR);
+  if (acceso.tipo === "sin_sesion" || acceso.tipo === "mfa") redirect(RUTA_INGRESAR);
   return (
     <PantallaBo>
       <VistaDenegado email={acceso.tipo === "sin_rol" ? acceso.usuario.email : null} accionSalir="/auth/salir" />

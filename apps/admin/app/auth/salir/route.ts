@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { crearClienteServidor } from "@vm/db/next";
+import { COOKIE_ACTIVIDAD } from "@/lib/actividad";
 import { borrarRecuperacion } from "@/lib/cookies";
 import { origenPropio } from "@/lib/origen";
 import { OPCIONES_SESION_BO } from "@/lib/roles";
@@ -28,5 +29,7 @@ export async function POST(request: NextRequest) {
     }
   }
   await borrarRecuperacion();
-  return NextResponse.redirect(new URL("/ingresar", request.nextUrl.origin), { status: 303 });
+  const respuesta = NextResponse.redirect(new URL("/bo/ingresar", request.nextUrl.origin), { status: 303 });
+  respuesta.cookies.set(COOKIE_ACTIVIDAD, "", { path: "/", maxAge: 0 });
+  return respuesta;
 }

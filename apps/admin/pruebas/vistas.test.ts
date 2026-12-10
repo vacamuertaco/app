@@ -18,8 +18,58 @@ describe("VistaIngreso: estados del diseño (BOLogin)", () => {
     expect(h).toContain("(obligatorio)");
     expect(h).toContain('href="/recuperar"');
     expect(h).not.toMatch(/Creá tu cuenta|crear cuenta|Registrate|Crear cuenta/i);
-    expect(h).not.toContain("dos pasos");
+    // Paso 1 del diseño: el botón es «Continuar» y el pie explica el restablecimiento por el otro administrador.
+    expect(h).toContain(">Continuar</button>");
+    expect(h).not.toContain(">Ingresar</button>");
+    expect(h).toContain("¿Perdiste el acceso? ");
+    expect(h).toContain("La verificación en dos pasos se restablece desde la cuenta del otro administrador.");
+    expect(h).toContain('name="paso" value="credenciales"');
     expect(h).not.toContain("role=\"alert\"");
+  });
+
+  it("credenciales incorrectas con intentos: «Te quedan N intentos…» (texto del diseño)", () => {
+    const h = html({ error: "credenciales", restantes: 4 });
+    expect(h).toContain(
+      "El email o la contraseña no coinciden. Te quedan 4 intentos antes de que bloqueemos el acceso por 15 minutos.",
+    );
+    expect(html({ error: "credenciales", restantes: 1 })).toContain("Te queda 1 intento antes");
+    expect(html({ error: "credenciales" })).not.toContain("Te quedan");
+  });
+
+  it("verificación (paso 2): código de 6 números, mono, sin los campos del paso 1", () => {
+    const h = html({ paso: "verificacion", email: "ana@ejemplo.test" });
+    expect(h).toContain("Escribí el código de 6 dígitos de tu app de autenticación.");
+    expect(h).toContain("Código de verificación");
+    expect(h).toContain('placeholder="000000"');
+    expect(h).toMatch(/inputMode="numeric"/i);
+    expect(h).toMatch(/maxLength="6"/i);
+    expect(h).toMatch(/autoComplete="one-time-code"/i);
+    expect(h).toContain("letter-spacing:.3em");
+    expect(h).toContain(">Verificar e ingresar</button>");
+    expect(h).toContain('name="paso" value="verificacion"');
+    expect(h).not.toContain('name="contrasena"');
+    expect(h).not.toContain('type="password"');
+  });
+
+  it("verificación: el error de validación y el código incorrecto se anuncian", () => {
+    const e = html({ paso: "verificacion", errores: { codigo: "El código tiene 6 números." } });
+    expect(e).toContain("El código tiene 6 números.");
+    expect(e).toMatch(/aria-invalid="true"/);
+    const i = html({ paso: "verificacion", error: "codigo" });
+    expect(i).toContain('role="alert"');
+    expect(i).toContain("El código no es correcto.");
+  });
+
+  it("alta del factor (primera vez): QR, clave en texto y el botón «Activar e ingresar»", () => {
+    const h = html({ paso: "alta", alta: { factorId: "f2", qr: "data:image/svg+xml;utf8,%3Csvg%2F%3E", secret: "ABCD EFGH" } });
+    expect(h).toContain("Activá la verificación en dos pasos");
+    expect(h).toContain("Escaneá este código con tu app de autenticación y escribí el código de 6 dígitos que te muestra.");
+    expect(h).toContain('src="data:image/svg+xml;utf8,%3Csvg%2F%3E"');
+    expect(h).toContain("Si no podés escanear, copiá esta clave:");
+    expect(h).toContain("ABCD EFGH");
+    expect(h).toContain('name="factorId" value="f2"');
+    expect(h).toContain(">Activar e ingresar</button>");
+    expect(h).toMatch(/<img[^>]*alt="[^"]+"/);
   });
 
   it("error de validación: mensajes del diseño enlazados con aria-describedby", () => {
@@ -57,6 +107,16 @@ describe("VistaIngreso: estados del diseño (BOLogin)", () => {
     expect(h).toContain(">Ir ahora</a>");
     expect(h).not.toContain('name="contrasena"');
     expect(html({ fase: "exito", nombre: null })).toContain("Listo. Te llevamos al panel…");
+  });
+
+  it("éxito después del código: conserva el botón del paso del que viene (como el prototipo)", () => {
+    expect(html({ fase: "exito", nombre: "Ana", desde: "verificacion" })).toContain("Ir ahora");
+    expect(html({ fase: "exito", nombre: "Ana", desde: "verificacion", paso: "verificacion" })).toContain(">Verificar e ingresar</button>");
+    expect(html({ fase: "exito", nombre: "Ana" })).toContain(">Continuar</button>");
+  });
+
+  it("cargando en el paso 2: «Verificando…»", () => {
+    expect(html({ fase: "cargando", paso: "verificacion" })).toContain("Verificando…");
   });
 
   it("avisa que se cambió la contraseña", () => {

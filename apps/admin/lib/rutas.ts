@@ -2,7 +2,7 @@
  * Rutas del BackOffice y qué exige cada una. Es la única lista que mira proxy.ts: todo lo que no
  * está acá pide sesión de Supabase Auth Y rol de BackOffice (cierra por defecto).
  */
-export const RUTA_INGRESAR = "/ingresar";
+export const RUTA_INGRESAR = "/bo/ingresar";
 export const RUTA_DENEGADO = "/acceso-denegado";
 export const RUTA_BO = "/bo";
 
@@ -33,7 +33,7 @@ export function exigenciaDe(ruta: string): Exigencia {
   return "backoffice";
 }
 
-/** `next` del ingreso: solo rutas del propio BackOffice (nunca una URL externa). */
+/** `next` del ingreso: solo rutas del propio BackOffice (nunca una URL externa ni el ingreso mismo). */
 const DESTINO_BO = /^\/bo(?:\/[a-z0-9-]+)*\/?$/;
 
 export function destinoBo(valor: unknown, porDefecto: string = RUTA_BO): string {
@@ -41,5 +41,7 @@ export function destinoBo(valor: unknown, porDefecto: string = RUTA_BO): string 
   if (valor.includes("\\") || valor.includes("//")) return porDefecto;
   const ruta = valor.split(/[?#]/)[0] ?? "";
   if (!DESTINO_BO.test(ruta)) return porDefecto;
-  return sinBarraFinal(ruta);
+  const limpia = sinBarraFinal(ruta);
+  // Volver al ingreso después de ingresar sería un bucle.
+  return limpia === RUTA_INGRESAR ? porDefecto : limpia;
 }

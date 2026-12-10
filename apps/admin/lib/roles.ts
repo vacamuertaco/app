@@ -10,5 +10,10 @@ export function puedeEntrar(rol: string | null | undefined): boolean {
   return typeof rol === "string" && ROLES_CON_ACCESO.includes(rol);
 }
 
-/** Cookies de sesión del BackOffice: vencen a las 12 horas (la sesión se pide de nuevo cada día). */
-export const OPCIONES_SESION_BO: OpcionesSesion = { maxAge: 12 * 60 * 60 };
+/**
+ * Inactividad máxima de la sesión del BackOffice: 8 horas (PRD §10: «expiración de sesión (8 h
+ * inactividad)»). La controla el proxy con la cookie de actividad (`lib/actividad.ts`); las cookies
+ * de sesión de Supabase duran lo mismo, y cada request las renueva cuando se refresca el token.
+ */
+export const INACTIVIDAD_SEGUNDOS = 8 * 60 * 60;
+export const OPCIONES_SESION_BO: OpcionesSesion = { maxAge: INACTIVIDAD_SEGUNDOS };

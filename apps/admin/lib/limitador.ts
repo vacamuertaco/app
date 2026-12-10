@@ -16,6 +16,8 @@ export const LIMITES = {
   bo_recupero_email: { maximo: 5, ventana: 60 * 60 },
   bo_recupero_ip: { maximo: 10, ventana: 60 * 60 },
   bo_contrasena_usuario: { maximo: 10, ventana: 15 * 60 },
+  // Código de la verificación en dos pasos: 6 números, así que se limita por persona.
+  bo_codigo_usuario: { maximo: 5, ventana: 15 * 60 },
 } as const;
 
 export type AccionLimitada = keyof typeof LIMITES;
@@ -67,6 +69,23 @@ export async function consumirTodos(pares: ReadonlyArray<[AccionLimitada, string
     if (!r.permitido) return r;
   }
   return { permitido: true, reintentarEn: 0 };
+}
+
+/**
+ * Intentos que quedan en la ventana actual de un contador, sin consumir ninguno
+ * (`public.intentos_restantes`). Null si no se puede saber (el mensaje se muestra sin la cuenta).
+ */
+export async function intentosRestantes(accion: AccionLimitada, clave: string): Promise<number | null> {
+  if (!hayServicio()) return null;
+  const { maximo, ventana } = LIMITES[accion];
+  const { data, error } = await crearClienteServicio().rpc("intentos_restantes", {
+    p_clave: clave,
+    p_accion: accion,
+    p_maximo: maximo,
+    p_ventana_segundos: ventana,
+  });
+  if (error || typeof data !== "number") return null;
+  return data;
 }
 
 export async function reiniciarLimite(accion: AccionLimitada, clave: string): Promise<void> {

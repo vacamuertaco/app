@@ -4,7 +4,7 @@ import { ROLES_CON_ACCESO, puedeEntrar } from "../lib/roles";
 
 describe("exigenciaDe: todo pide sesión y rol salvo lo listado", () => {
   it("las pantallas de ingreso, la sonda de salud y robots no piden nada", () => {
-    for (const r of ["/ingresar", "/recuperar", "/nueva-contrasena", "/auth/callback", "/auth/salir", "/api/v1/salud", "/robots.txt"]) {
+    for (const r of ["/bo/ingresar", "/recuperar", "/nueva-contrasena", "/auth/callback", "/auth/salir", "/api/v1/salud", "/robots.txt"]) {
       expect(exigenciaDe(r), r).toBe("ninguna");
       expect(exigenciaDe(`${r}/`), `${r}/`).toBe("ninguna");
     }
@@ -15,7 +15,7 @@ describe("exigenciaDe: todo pide sesión y rol salvo lo listado", () => {
   });
 
   it("lo demás (conocido o no) pide rol de BackOffice", () => {
-    for (const r of ["/", "/bo", "/bo/", "/bo/contrasena", "/bo/notas", "/api/v1/otra", "/ingresar/otra", "/auth/otra", "/api/v1/salud/x", "/cualquiera"]) {
+    for (const r of ["/", "/bo", "/bo/", "/bo/contrasena", "/bo/notas", "/api/v1/otra", "/ingresar", "/bo/ingresar/otra", "/auth/otra", "/api/v1/salud/x", "/cualquiera"]) {
       expect(exigenciaDe(r), r).toBe("backoffice");
     }
   });
@@ -41,6 +41,8 @@ describe("destinoBo: next solo vuelve al BackOffice", () => {
       "/bo/../cuenta",
       "/cuenta",
       "/ingresar",
+      "/bo/ingresar",
+      "/bo/ingresar?x=1",
       "bo",
       "/bo\n/x",
       "/BO",

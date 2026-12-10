@@ -67,5 +67,5 @@ export async function cambiarContrasena(_: EstadoContrasena, fd: FormData): Prom
     return { estado: "error" };
   }
   await db.auth.signOut({ scope: "global" });
-  redirect("/ingresar?aviso=contrasena");
+  redirect("/bo/ingresar?aviso=contrasena");
 }

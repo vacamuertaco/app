@@ -10,15 +10,17 @@ export const metadata: Metadata = { title: "Creá una contraseña nueva" };
 export default async function NuevaContrasena() {
   const acceso = await resolverAcceso();
   const recuperacion = await leerRecuperacion();
-  const vigente = acceso.tipo === "ok" && recuperacion === acceso.usuario.id;
+  const conSesion = acceso.tipo === "ok" || acceso.tipo === "mfa";
+  const vigente = conSesion && recuperacion === acceso.usuario.id;
   return (
     <PantallaBo>
       <FormContrasena
         modo="nueva"
-        email={vigente ? acceso.usuario.email : undefined}
-        rutaIngresar="/ingresar"
+        email={vigente && conSesion ? acceso.usuario.email : undefined}
+        rutaIngresar="/bo/ingresar"
         rutaPedir="/recuperar"
         vencido={!vigente}
+        requiereCodigo={acceso.tipo === "mfa" && acceso.tieneFactor}
       />
     </PantallaBo>
   );

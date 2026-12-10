@@ -1,10 +1,11 @@
-import "server-only";
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
 /**
  * Firma HMAC para cookies propias y claves del limitador. La clave se deriva del secreto del
  * servidor (SUPABASE_SERVICE_ROLE_KEY): no hay una variable más que administrar y nunca llega al
  * cliente. Si se rota ese secreto, las cookies firmadas vencen solas (no guardan nada crítico).
+ * Sin `server-only`: también lo usa proxy.ts (cookie de actividad). El secreto no es `NEXT_PUBLIC_`,
+ * así que en un bundle del navegador sería `undefined`.
  */
 let claveDesarrollo: Buffer | null = null;
 

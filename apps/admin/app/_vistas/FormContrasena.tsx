@@ -4,6 +4,7 @@ import { useActionState, useEffect, useState, type FormEvent } from "react";
 import { AlertaError, estiloReintentar } from "@vm/ui/diseno";
 import {
   esquemaCambiarContrasena,
+  esquemaCodigoBo,
   esquemaNuevaContrasena,
   msg,
   validar,
@@ -71,13 +72,15 @@ interface Props {
   rutaPedir: string;
   /** El link ya venció o no es válido (la página lo sabe antes de mostrar el formulario). */
   vencido?: boolean;
+  /** Con la verificación en dos pasos activa, el link solo no alcanza: también se pide el código. */
+  requiereCodigo?: boolean;
 }
 
 /**
  * Contraseña nueva (después del link del email) o «Cambiar contraseña» con la sesión abierta.
  * Textos de RecuperarContrasena.dc.html. Al guardar se cierra la sesión en todos los dispositivos.
  */
-export function FormContrasena({ modo, email, rutaIngresar, rutaPedir, vencido }: Props) {
+export function FormContrasena({ modo, email, rutaIngresar, rutaPedir, vencido, requiereCodigo }: Props) {
   const cambiar = modo === "cambiar";
   const [estado, enviar, pendiente] = useActionState(
     cambiar ? cambiarContrasena : guardarNuevaContrasena,
@@ -87,6 +90,8 @@ export function FormContrasena({ modo, email, rutaIngresar, rutaPedir, vencido }
   const [ver, setVer] = useState(false);
   const [escrita, setEscrita] = useState("");
 
+  // Si el código ya se verificó y falló otra cosa, no hace falta pedirlo de nuevo.
+  const pideCodigo = Boolean(requiereCodigo) && !estado.codigoOk;
   const hayErrores = Boolean(erroresCliente) || Boolean(estado.errores);
   useEffect(() => {
     if (hayErrores) document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
@@ -96,9 +101,10 @@ export function FormContrasena({ modo, email, rutaIngresar, rutaPedir, vencido }
     const f = new FormData(e.currentTarget);
     const entrada = { actual: f.get("actual"), contrasena: f.get("contrasena"), repetir: f.get("repetir") };
     const r = cambiar ? validar(esquemaCambiarContrasena, entrada) : validar(esquemaNuevaContrasena, entrada);
-    if (!r.ok) {
+    const c = pideCodigo ? validar(esquemaCodigoBo, { codigo: f.get("codigo") }) : null;
+    if (!r.ok || (c && !c.ok)) {
       e.preventDefault();
-      setErroresCliente(r.errores);
+      setErroresCliente({ ...(r.ok ? {} : r.errores), ...(c && !c.ok ? c.errores : {}) });
       return;
     }
     setErroresCliente(null);
@@ -140,13 +146,13 @@ export function FormContrasena({ modo, email, rutaIngresar, rutaPedir, vencido }
   const errores = erroresCliente ?? estado.errores ?? {};
   const tipo = ver ? "text" : "password";
   return (
-    <TarjetaBo id="t-nueva" titulo={cambiar ? "Cambiar contraseña" : "Creá una contraseña nueva"}>
+    <TarjetaBo id="t-nueva" titulo={cambiar ? msg("boCambiarTitulo") : "Creá una contraseña nueva"}>
       {!cambiar && email && (
         <Parrafo>
           Para la cuenta <strong>{email}</strong>.
         </Parrafo>
       )}
-      {cambiar && <Parrafo>Al guardar, cerramos tu sesión en todos los dispositivos y tenés que ingresar de nuevo.</Parrafo>}
+      {cambiar && <Parrafo>{msg("boCambiarAviso")}</Parrafo>}
       <form action={enviar} onSubmit={alEnviar} noValidate style={estiloFormulario} aria-busy={pendiente}>
         {estado.estado === "error" && (
           <AlertaError
@@ -162,10 +168,27 @@ export function FormContrasena({ modo, email, rutaIngresar, rutaPedir, vencido }
         {(erroresCliente || estado.error) && (
           <MensajeError>{erroresCliente ? msg("revisarCampos") : estado.error}</MensajeError>
         )}
+        {pideCodigo && (
+          <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+            <p style={{ margin: "0", fontSize: "14px" }}>Escribí el código de 6 dígitos de tu app de autenticación.</p>
+            <CampoBo
+              id="pc"
+              etiqueta="Código de verificación"
+              nombre="codigo"
+              autoComplete="one-time-code"
+              placeholder="000000"
+              inputMode="numeric"
+              maxLength={6}
+              claseInput="num"
+              estiloInput={{ letterSpacing: ".3em", fontFamily: "'IBM Plex Mono', monospace" }}
+              error={errores.codigo}
+            />
+          </div>
+        )}
         {cambiar && (
           <CampoBo
             id="pa"
-            etiqueta="Contraseña actual"
+            etiqueta={msg("boContrasenaActualEtiqueta")}
             nombre="actual"
             tipo={tipo}
             autoComplete="current-password"

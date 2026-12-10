@@ -163,6 +163,10 @@ export function CampoBo({
   valor,
   error,
   autoFocus,
+  claseInput,
+  estiloInput,
+  inputMode,
+  maxLength,
 }: {
   id: string;
   etiqueta: string;
@@ -173,6 +177,11 @@ export function CampoBo({
   valor?: string;
   error?: string;
   autoFocus?: boolean;
+  /** Clases extra del input (el código de verificación lleva `num`). */
+  claseInput?: string;
+  estiloInput?: CSSProperties;
+  inputMode?: "numeric";
+  maxLength?: number;
 }) {
   return (
     <label style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
@@ -184,11 +193,14 @@ export function CampoBo({
         <span className="sr"> (obligatorio)</span>
       </span>
       <input
-        className="fld"
+        className={claseInput ? `fld ${claseInput}` : "fld"}
         id={id}
         name={nombre}
         type={tipo}
         autoComplete={autoComplete}
+        inputMode={inputMode}
+        maxLength={maxLength}
+        style={estiloInput}
         placeholder={placeholder}
         defaultValue={valor}
         autoFocus={autoFocus}

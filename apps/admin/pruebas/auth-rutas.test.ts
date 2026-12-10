@@ -12,7 +12,12 @@ const a = vi.hoisted(() => ({
 
 vi.mock("@vm/db/next", () => ({
   crearClienteServidor: async () => ({ auth: { signOut: a.signOut, verifyOtp: a.verifyOtp } }),
-  rolBackoffice: async () => a.rol,
+  rolBackofficeSinMfa: async () => a.rol,
+}));
+vi.mock("../lib/actividad", () => ({
+  COOKIE_ACTIVIDAD: "vm_bo_act",
+  valorActividad: () => "act-firmada",
+  opcionesCookieActividad: () => ({ httpOnly: true, sameSite: "lax", path: "/", maxAge: 28800 }),
 }));
 vi.mock("../lib/cookies", () => ({
   COOKIE_RECUPERACION: "vm_bo_recu",
@@ -45,8 +50,10 @@ describe("/auth/salir", () => {
     const r = await salir.POST(post({ origin: BASE }));
     expect(a.signOut).toHaveBeenCalledWith({ scope: "global" });
     expect(r.status).toBe(303);
-    expect(new URL(r.headers.get("location")!).pathname).toBe("/ingresar");
+    expect(new URL(r.headers.get("location")!).pathname).toBe("/bo/ingresar");
     expect(a.borrada).toBe(true);
+    // También se borra la cookie de actividad (8 h de inactividad).
+    expect(r.cookies.get("vm_bo_act")?.value).toBe("");
   });
 
   it("si Auth no puede revocar, borra igual las cookies locales y vuelve al ingreso", async () => {
@@ -55,7 +62,7 @@ describe("/auth/salir", () => {
     expect(a.signOut).toHaveBeenNthCalledWith(1, { scope: "global" });
     expect(a.signOut).toHaveBeenNthCalledWith(2, { scope: "local" });
     expect(r.status).toBe(303);
-    expect(new URL(r.headers.get("location")!).pathname).toBe("/ingresar");
+    expect(new URL(r.headers.get("location")!).pathname).toBe("/bo/ingresar");
     expect(a.borrada).toBe(true);
   });
 
@@ -87,7 +94,7 @@ describe("/auth/callback", () => {
   it("solo atiende el link de recuperación: sin token o con otro tipo va al ingreso", async () => {
     for (const q of ["", "code=abc", "token_hash=abc&type=signup", "token_hash=abc&type=email", "token_hash=abc&type=magiclink"]) {
       const r = await pedir(q);
-      expect(new URL(r.headers.get("location")!).pathname, q).toBe("/ingresar");
+      expect(new URL(r.headers.get("location")!).pathname, q).toBe("/bo/ingresar");
     }
     expect(a.verifyOtp).not.toHaveBeenCalled();
   });
@@ -117,6 +124,8 @@ describe("/auth/callback", () => {
     const r = await pedir("token_hash=abc&type=recovery&next=https://malo.test");
     expect(new URL(r.headers.get("location")!).pathname).toBe("/nueva-contrasena");
     expect(r.cookies.get("vm_bo_recu")?.value).toBe("firmada:u1");
+    // La sesión del link cuenta como actividad: sin esto el proxy la daría por vencida.
+    expect(r.cookies.get("vm_bo_act")?.value).toBe("act-firmada");
     expect(a.signOut).not.toHaveBeenCalled();
   });
 });

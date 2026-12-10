@@ -3,6 +3,7 @@ import {
   contrasenaCumpleReglas,
   cuitValido,
   esquemaCambiarContrasena,
+  esquemaCodigoBo,
   esquemaIngreso,
   esquemaIngresoBo,
   esquemaNuevaContrasena,
@@ -12,7 +13,7 @@ import {
   reglasContrasena,
   validar,
 } from "./cuenta";
-import { msg } from "./mensajes";
+import { msg, msgCredencialesBo } from "./mensajes";
 
 const registroValido = {
   tipo: "particular",
@@ -237,5 +238,38 @@ describe("cambiar la contraseña desde el BackOffice", () => {
   it("repetir tiene que coincidir", () => {
     const r = validar(esquemaCambiarContrasena, { ...valido, repetir: "Otra2026xx" });
     expect(r).toEqual({ ok: false, errores: { repetir: msg("contrasenasNoCoinciden") } });
+  });
+});
+
+describe("código de verificación en dos pasos (BackOffice)", () => {
+  it("acepta exactamente 6 números (el campo del diseño no deja escribir más)", () => {
+    expect(validar(esquemaCodigoBo, { codigo: "123456" })).toEqual({ ok: true, datos: { codigo: "123456" } });
+    expect(validar(esquemaCodigoBo, { codigo: "000000" })).toEqual({ ok: true, datos: { codigo: "000000" } });
+  });
+
+  it("todo lo demás: «El código tiene 6 números.» (texto del diseño)", () => {
+    for (const codigo of ["", "12345", "1234567", "12345a", "12 3456", " 123456", "١٢٣٤٥٦", "12345\n6"]) {
+      expect(validar(esquemaCodigoBo, { codigo }), JSON.stringify(codigo)).toEqual({
+        ok: false,
+        errores: { codigo: "El código tiene 6 números." },
+      });
+    }
+  });
+});
+
+describe("mensaje de credenciales con intentos que quedan (BOLogin)", () => {
+  it("texto del diseño con 4 intentos", () => {
+    expect(msgCredencialesBo(4)).toBe(
+      "El email o la contraseña no coinciden. Te quedan 4 intentos antes de que bloqueemos el acceso por 15 minutos.",
+    );
+  });
+
+  it("singular con 1; sin cuenta (o 0, o algo que no es un entero positivo) solo la primera frase", () => {
+    expect(msgCredencialesBo(1)).toBe(
+      "El email o la contraseña no coinciden. Te queda 1 intento antes de que bloqueemos el acceso por 15 minutos.",
+    );
+    for (const n of [undefined, 0, -1, 2.5, Number.NaN]) {
+      expect(msgCredencialesBo(n), String(n)).toBe("El email o la contraseña no coinciden.");
+    }
   });
 });

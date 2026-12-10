@@ -1,3 +1,4 @@
+import { msg } from "@vm/validacion";
 import { Ayuda, BotonBo, Parrafo, TarjetaBo, estiloFormulario } from "./piezas";
 
 /**
@@ -7,11 +8,11 @@ import { Ayuda, BotonBo, Parrafo, TarjetaBo, estiloFormulario } from "./piezas";
  */
 export function VistaDenegado({ email, accionSalir }: { email: string | null; accionSalir: string }) {
   return (
-    <TarjetaBo id="t-denegado" titulo="No tenés acceso" sinInsignia>
-      <Parrafo>Esta cuenta no tiene permiso para entrar acá.</Parrafo>
-      {email && <Ayuda>Ingresaste como {email}.</Ayuda>}
+    <TarjetaBo id="t-denegado" titulo={msg("boDenegadoTitulo")} sinInsignia>
+      <Parrafo>{msg("boDenegadoTexto")}</Parrafo>
+      {email && <Ayuda>{msg("boDenegadoSesion").replace("{email}", email)}</Ayuda>}
       <form action={accionSalir} method="post" style={estiloFormulario}>
-        <BotonBo>Salir</BotonBo>
+        <BotonBo>{msg("boSalir")}</BotonBo>
       </form>
     </TarjetaBo>
   );

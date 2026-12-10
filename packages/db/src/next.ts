@@ -132,10 +132,21 @@ export interface ResultadoRol {
 /**
  * Rol de BackOffice de quien tiene la sesión de `db`, desde `privado.rol_bo` (única fuente de
  * autorización administrativa; nunca user_metadata) vía `public.mi_rol_bo()`. El cliente nunca lo
- * decide: la función lee `auth.uid()` del token que el servidor ya validó.
+ * decide: la función lee `auth.uid()` del token que el servidor ya validó. Solo responde con una
+ * sesión que pasó la verificación en dos pasos (aal2): con solo la contraseña (aal1) es null.
  */
 export async function rolBackoffice(db: ClienteDb): Promise<ResultadoRol> {
   const { data, error } = await db.rpc("mi_rol_bo");
+  if (error) return { rol: null, error: true };
+  return { rol: typeof data === "string" && data.length > 0 ? data : null, error: false };
+}
+/**
+ * Rol de BackOffice de la sesión SIN mirar el nivel de aseguramiento (`public.mi_rol_bo_sin_mfa()`).
+ * Solo sirve para decidir si a una sesión con contraseña (aal1) hay que pedirle el código o dar de
+ * alta el segundo factor. NO autoriza nada: para eso está `rolBackoffice`.
+ */
+export async function rolBackofficeSinMfa(db: ClienteDb): Promise<ResultadoRol> {
+  const { data, error } = await db.rpc("mi_rol_bo_sin_mfa");
   if (error) return { rol: null, error: true };
   return { rol: typeof data === "string" && data.length > 0 ? data : null, error: false };
 }

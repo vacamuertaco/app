@@ -77,6 +77,11 @@ export const esquemaIngresoBo = z.object({
   ),
 });
 
+/** Código de verificación en dos pasos (BOLogin, paso 2): 6 números, como el prototipo (`/^\d{6}$/`). */
+export const esquemaCodigoBo = z.object({
+  codigo: texto.pipe(z.string().regex(/^\d{6}$/, msg("boCodigoInvalido"))),
+});
+
 /** Cambiar la contraseña con la sesión abierta (BackOffice): pide la actual y una nueva distinta. */
 export const esquemaCambiarContrasena = z
   .object({

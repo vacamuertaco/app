@@ -387,72 +387,128 @@ logo dentro de las cajas de iniciales de `Empleos`, `FichaEmpleo` y `Main`. Migr
 
 ## Acceso al BackOffice (apps/admin)
 
-Migración `20261213120000_acceso_backoffice.sql` (**se aplica a mano**, primero staging y después
-producción). No carga usuarios ni roles: las dos personas SuperAdmin se dan de alta por SQL
-(`insert into privado.rol_bo (usuario_id, rol, activo) values (…, 'superadmin', true)`) cuando cada
-una crea su cuenta.
+Dos migraciones, **se aplican a mano y en este orden**, primero staging y después producción:
+`20261213120000_acceso_backoffice.sql` y `20261214120000_backoffice_mfa_e_intentos.sql`. No cargan
+usuarios ni roles: las dos personas SuperAdmin se dan de alta por SQL
+(`insert into privado.rol_bo (usuario_id, rol, activo) values (…, 'superadmin', true)`), **recién
+cuando cada una está por completar el alta de su app de autenticación** (ver «Verificación en dos
+pasos»).
 
 - **Quién entra:** solo quien tiene una fila activa en `privado.rol_bo` con un rol de
-  `ROLES_CON_ACCESO` (`apps/admin/lib/roles.ts`, hoy solo `superadmin`). Es la única fuente de
-  autorización: nunca `user_metadata` ni nada que mande el cliente. Una cuenta de anunciante válida
-  ve «No tenés acceso» y nada más.
+  `ROLES_CON_ACCESO` (`apps/admin/lib/roles.ts`, hoy solo `superadmin`) **y** una sesión que pasó la
+  verificación en dos pasos (`aal2`). Es la única fuente de autorización: nunca `user_metadata` ni
+  nada que mande el cliente. Una cuenta de anunciante válida ve «No tenés acceso» y nada más.
 - **Base:** `public.mi_rol_bo()` (security definer, `search_path` vacío, sin parámetros, solo
-  `authenticated`) devuelve el rol del `auth.uid()` del JWT. `public.email_con_rol_bo(p_email)`
-  (solo `service_role`) deja que «Olvidé mi contraseña» mande el link únicamente a quien tiene rol.
-  `privado.rol_bo` sigue sin acceso para `anon` y `authenticated`. pgTAP `11_acceso_backoffice`
-  (24 aserciones: permisos, rol falso en metadata y en el JWT, inactivo, otros roles, cascada).
+  `authenticated`) devuelve el rol del `auth.uid()` del JWT **solo si el JWT es `aal2`**
+  (`auth.jwt() ->> 'aal' = 'aal2'`); con la contraseña sola (`aal1`) devuelve null.
+  `public.mi_rol_bo_sin_mfa()` responde el rol con cualquier nivel y existe **solo** para decidir si
+  hay que pedir el código o el alta: nada la usa para autorizar. `public.intentos_restantes(clave,
+  acción, máximo, ventana)` (solo `service_role`) lee el contador del limitador sin consumirlo, para
+  «Te quedan N intentos…». `public.email_con_rol_bo(p_email)` (solo `service_role`) deja que
+  «Olvidé mi contraseña» mande el link únicamente a quien tiene rol. `privado.rol_bo` sigue sin acceso
+  para `anon` y `authenticated`. pgTAP: `11_acceso_backoffice` (24 aserciones: permisos, rol falso en
+  metadata y en el JWT, inactivo, otros roles, cascada, ahora con claims `aal2`) y
+  `12_backoffice_mfa_e_intentos` (35: aal2/aal1/sin claim/«AAL2»/aal3, `mi_rol_bo_sin_mfa`,
+  permisos, `intentos_restantes` con lectura sin consumo, ventana vencida y parámetros inválidos).
+  `types.generated.ts` se editó a mano con las dos funciones nuevas (no se aplicó nada a ningún
+  entorno); regenerarlo con `pnpm db:types` cuando las migraciones estén en staging.
 - **Dos controles en el servidor, en cada request:**
   1. `apps/admin/proxy.ts` refresca la sesión con `getUser()` y decide según `lib/rutas.ts`: rutas
-     públicas (`/ingresar`, `/recuperar`, `/nueva-contrasena`, `/auth/callback`, `/auth/salir`,
+     públicas (`/bo/ingresar`, `/recuperar`, `/nueva-contrasena`, `/auth/callback`, `/auth/salir`,
      `/api/v1/salud`, `/robots.txt`), rutas solo con sesión (`/acceso-denegado`) y todo lo demás
-     (incluidas las rutas que no existen) exige rol. Sin sesión: 307 a `/ingresar?next=…` (401 en
-     `/api/`); con sesión sin rol: 307 a `/acceso-denegado` (403 en `/api/`); si falla la consulta
-     del rol: 503 (falla cerrado).
-  2. `exigirBackoffice()` (`lib/acceso.ts`) en `bo/layout.tsx`, en cada página y en cada server
-     action: un layout no se vuelve a ejecutar en las navegaciones del cliente, así que no alcanza
-     con él. El `next` del ingreso solo admite rutas `/bo…` (`destinoBo()`).
+     (incluidas las rutas que no existen) exige rol con `aal2`. Sin sesión: 307 a
+     `/bo/ingresar?next=…` (401 `sin_sesion` en `/api/`); sesión `aal1` de alguien con rol: 307 a
+     `/bo/ingresar` (401 `mfa_requerida`); con sesión sin rol: 307 a `/acceso-denegado` (403 en
+     `/api/`); si falla la consulta del rol: 503 (falla cerrado). La ruta vieja `/ingresar` ya no
+     existe (redirige al ingreso nuevo como cualquier ruta desconocida).
+  2. `exigirBackoffice()` (`lib/acceso.ts`, que usa `resolverAcceso()` con estados `sin_sesion |
+     sin_rol | mfa | error | ok`) en `bo/(panel)/layout.tsx`, en cada página y en cada server action:
+     un layout no se vuelve a ejecutar en las navegaciones del cliente, así que no alcanza con él. El
+     `next` del ingreso solo admite rutas `/bo…` y nunca el propio ingreso (`destinoBo()`).
 - **Sin registro:** no hay ruta, enlace ni acción de alta; el alta de usuarios no existe en admin.
   Prueba que lo vigila: `pruebas/sin-registro.test.ts` (no hay `signUp`, `getSession` ni
   `user_metadata` en el código) y el E2E.
-- **Ingreso:** email + contraseña con Supabase Auth (server action `ingresar`). Error siempre
-  genérico («El email o la contraseña no coinciden.»). Limitador propio con el mismo mecanismo que
-  web (`public.consumir_limite`/`reiniciar_limite`, clave HMAC de IP + email, sin guardar la IP) y
-  contadores `bo_*` más estrictos (`lib/limitador.ts`). Sin `SUPABASE_SERVICE_ROLE_KEY` en
-  producción el limitador falla cerrado.
+- **Ingreso (`/bo/ingresar`, docs/RUTAS.md):** una sola server action `ingresar` con tres pasos
+  (campo oculto `paso`): `credenciales` (email y contraseña, botón «Continuar»), `verificacion`
+  (código de 6 dígitos, «Verificar e ingresar») y `alta` (la primera vez, «Activar e ingresar»). Error
+  de credenciales siempre genérico, con los intentos que quedan («El email o la contraseña no
+  coinciden. Te quedan 4 intentos antes de que bloqueemos el acceso por 15 minutos.»; con 0 restantes
+  se muestra el aviso de límite). Limitador propio con el mismo mecanismo que web
+  (`public.consumir_limite`/`reiniciar_limite`, clave HMAC de IP + email, sin guardar la IP) y
+  contadores `bo_*` más estrictos (`lib/limitador.ts`), incluido `bo_codigo_usuario` (5 códigos cada
+  15 minutos por persona: el código tiene solo un millón de combinaciones). Sin
+  `SUPABASE_SERVICE_ROLE_KEY` en producción el limitador falla cerrado.
+- **Verificación en dos pasos (D-02, PRD):** TOTP de Supabase Auth (`lib/mfa.ts`, todo en el
+  servidor). Tras la contraseña (sesión `aal1`) y con rol: si la persona tiene un factor verificado se
+  pide el código (`challengeAndVerify`; recién entonces la sesión pasa a `aal2` y se confirma con
+  `getAuthenticatorAssuranceLevel`); si no, la pantalla de alta muestra el QR (SVG en data URI, la CSP
+  ya permite `img-src data:`) y la clave en texto y activa el factor con el primer código. El alta borra
+  antes los factores que quedaron sin verificar y el paso 3 solo activa un factor sin verificar de la
+  propia sesión (`esFactorPendiente`); con un factor ya verificado no se puede dar de alta otro. En
+  `supabase/config.toml` se activó `[auth.mfa.totp]` (en los proyectos de Supabase se activa en
+  Authentication → Multi-Factor).
+  **Riesgo y por qué el rol se da de alta tarde:** quien conozca la contraseña de una cuenta que ya
+  tiene rol y todavía no activó su app podría enrolar *su propio* TOTP. Por eso el rol se inserta por
+  SQL cuando la persona está por completar el alta, no antes.
+  **Factor perdido:** el restablecimiento lo hace la cuenta del otro administrador; hoy es manual
+  (borrar el factor del usuario en el dashboard de Supabase), porque la herramienta del BackOffice
+  no se construyó (fuera del alcance de este PR).
 - **Recuperar y cambiar contraseña:** «Olvidé mi contraseña» responde igual exista o no la cuenta
-  (demora mínima de 900 ms) y manda el link solo si el email tiene rol. El link vuelve a
-  `/auth/callback` (solo `token_hash` + `type=recovery`, vence a la hora, exige rol) y lleva a
-  `/nueva-contrasena`. «Cambiar contraseña» (`/bo/contrasena`) pide la actual (se comprueba con un
-  cliente aparte), cierra todas las sesiones y vuelve a `/ingresar`.
-- **Sesión:** cookies de Supabase HttpOnly, `SameSite=Lax` (Strict rompería el link del email),
-  `Secure` en producción y vencimiento a las 12 h (`OPCIONES_SESION_BO`, opción nueva `OpcionesSesion`
-  en `packages/db`). Salir es solo `POST /auth/salir` desde el propio sitio (se verifica el `Origin`)
-  y hace `signOut({ scope: "global" })`: revoca los refresh tokens, no solo borra la cookie (si Auth no
-  responde, igual borra las cookies locales). La defensa CSRF usa `Sec-Fetch-Site: same-origin`, con `Origin`
-  de respaldo; el `Referrer-Policy` es `same-origin` porque con `no-referrer` el navegador manda
-  `Origin: null` en los formularios y el cierre de sesión daba 403 (lo detectó el E2E).
+  (demora mínima de 900 ms) y manda el link solo si el email tiene rol. El correo es el de
+  `EmailRecuperarContrasena.dc.html` (`supabase/templates/recuperacion.html`, sin plantillas nuevas).
+  El link vuelve a `/auth/callback` (solo `token_hash` + `type=recovery`, vence a la hora, exige rol sin
+  mirar el nivel) y lleva a `/nueva-contrasena`. Como Auth exige `aal2` para cambiar la contraseña de
+  quien tiene un factor, **el link solo no alcanza**: la pantalla pide también el código (y se
+  verifica antes de `updateUser`). «Cambiar contraseña» (`/bo/contrasena`, dentro del grupo
+  `bo/(panel)`) pide la actual (se comprueba con un cliente aparte), cierra todas las sesiones y
+  vuelve a `/bo/ingresar`.
+- **Sesión (8 h de inactividad, PRD):** cookies de Supabase HttpOnly, `SameSite=Lax` (Strict
+  rompería el link del email) y `Secure` en producción. La inactividad la lleva la cookie firmada
+  `vm_bo_act` (`lib/actividad.ts`, HttpOnly, `Lax`, 8 h): el proxy la renueva como mucho una vez por
+  minuto en cada request con sesión; si falta, venció o no tiene firma válida, hace `signOut` global,
+  borra las cookies `sb-*` y `vm_bo_act` y manda a `/bo/ingresar` (401 `sesion_vencida` en `/api/`).
+  Ingresar y volver del link de recuperación la inician; `/auth/callback` y `/auth/salir` están
+  exentos. Salir es solo `POST /auth/salir` desde el propio sitio y hace `signOut({ scope:
+  "global" })`: revoca los refresh tokens, no solo borra las cookies (si Auth no responde, igual
+  borra las locales). La defensa CSRF usa `Sec-Fetch-Site: same-origin`, con `Origin` de respaldo; el
+  `Referrer-Policy` es `same-origin` porque con `no-referrer` el navegador manda `Origin: null` en los
+  formularios y el cierre de sesión daba 403 (lo detectó el E2E).
 - **Encabezados:** CSP con nonce por request (sin orígenes externos, `connect-src 'self'`,
   `frame-ancestors 'none'`), HSTS, `X-Frame-Options`, `nosniff`, `Referrer-Policy: same-origin`,
   `Permissions-Policy`, `Cache-Control: no-store` y `X-Robots-Tag: noindex, nofollow, noarchive,
   nosnippet` en todos los entornos y en toda respuesta (también las redirecciones y los errores).
   `robots.txt` bloquea todo y `metadata.robots` también (`lib/seguridad.ts`, `app/robots.ts`).
-- **Pantallas:** `BOLogin.dc.html` (BO-01) replicada pixel perfect (0 px de diferencia en
-  con datos, error de validación, credenciales incorrectas, cargando, error de servidor y éxito, a
-  1440 y 390), con CSS generado por `scripts/diseno/estilos.py` en
-  `packages/ui/src/diseno/estilos-bo.css` (grupo `bo`, raíz `vm p-bo`). **El diseño no trae** acceso
-  denegado, recuperar ni cambiar contraseña: usan la tarjeta de BOLogin con los textos de
-  `RecuperarContrasena.dc.html` y los del PRD §7.11.
-- **Desvíos del diseño de BOLogin:** botón «Ingresar» en vez de «Continuar» y sin la frase sobre
-  la verificación en dos pasos, porque **la verificación en dos pasos no está implementada**
-  (pendiente en `docs/design/vacamuerta-diseno/docs/PENDIENTES.md`); sin «Te quedan N intentos…»
-  (el limitador no informa los restantes).
+- **Pantallas:** `BOLogin.dc.html` y `MobileBOLogin.dc.html` (BO-01; el de celular es el mismo
+  componente en un marco de 390 px) replicadas pixel perfect: **0 px de diferencia en los 7 estados
+  del prototipo** (con datos, error de validación, credenciales incorrectas, cargando, verificación,
+  error de servidor y éxito) **a 1440 y a 390**, sin desvíos de texto: «Continuar», «Verificar e
+  ingresar», «Verificando…», «Te quedan 4 intentos…» y el pie sobre el restablecimiento por el otro
+  administrador. No se agregó el banner «Datos de ejemplo» (a pedido). El CSS lo genera
+  `scripts/diseno/estilos.py` en `packages/ui/src/diseno/estilos-bo.css` (grupo `bo`, raíz `vm
+  p-bo`).
+- **Textos que el diseño no trae (marcados «Propio» en `packages/validacion/src/mensajes.ts`, para
+  revisar):** acceso denegado («No tenés acceso», «Esta cuenta no tiene permiso para entrar acá.»,
+  «Ingresaste como {email}.», «Salir»); cambiar contraseña («Cambiar contraseña», «Contraseña
+  actual», «Contraseña nueva», «Repetí la contraseña», «Guardar contraseña» y el aviso de cierre de
+  sesión); alta del factor («Activá la verificación en dos pasos», el texto del QR, «Si no podés
+  escanear, copiá esta clave:», «Activar e ingresar», el texto alternativo del QR); «El código no es
+  correcto.» y el singular «Te queda 1 intento…». Recuperar y contraseña nueva reutilizan
+  `RecuperarContrasena.dc.html` dentro de la tarjeta de BOLogin. Acceso denegado y alta no tienen
+  diseño de referencia (alta usa los tokens y la tarjeta de BOLogin; se revisó a 390 px sin
+  desbordes).
 - **Variables en el proyecto de Vercel de admin:** `NEXT_PUBLIC_SUPABASE_URL`,
-  `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (solo servidor) y
-  `NEXT_PUBLIC_SITE_URL=https://admin.vacamuerta.co`. En Supabase Auth hay que agregar
-  `https://admin.vacamuerta.co/auth/callback**` (y los de staging y previews de admin) a Redirect URLs.
-- **Pruebas:** unitarias en `apps/admin/pruebas` (proxy, rutas, seguridad, robots, acciones, acceso,
-  rutas de auth, vistas, sin registro) y esquemas en `packages/validacion`. E2E en `apps/admin/e2e`
-  (`acceso.spec.ts`: sin sesión al ingreso, sin rol «acceso denegado», con rol `/bo`, sin ruta de
-  registro, encabezados, cookies, cierre de sesión que revoca, cambio de contraseña). El job «e2e»
-  del CI compila y arranca también `@vm/admin` en el puerto 3001; los usuarios y sus contraseñas se
-  generan en cada corrida y el rol se da por SQL.
+  `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (solo servidor; sin ella el limitador
+  y las cookies firmadas fallan cerrado en producción) y `NEXT_PUBLIC_SITE_URL=https://admin.vacamuerta.co`.
+  En Supabase Auth hay que agregar `https://admin.vacamuerta.co/auth/callback**` (y los de staging y
+  previews de admin) a Redirect URLs, y activar MFA TOTP en cada proyecto.
+- **Pruebas:** unitarias en `apps/admin/pruebas` (proxy con inactividad y aal1, rutas, seguridad,
+  robots, acciones con los tres pasos, acceso, `actividad`, `mfa`, `totp` con los vectores del RFC 6238,
+  rutas de auth, vistas, sin registro) y esquemas en `packages/validacion` (`esquemaCodigoBo`,
+  `msgCredencialesBo`). E2E en `apps/admin/e2e` (`acceso.spec.ts` + `apoyo.ts` + `totp.ts`: sin sesión
+  al ingreso, alta del factor con QR y clave, código incorrecto y bloqueo, `aal1` que no entra a nada
+  (ni a `/bo`, ni a la API, ni a la base: `mi_rol_bo()` por la API de datos), sin rol «acceso
+  denegado», con rol `/bo`, inactividad, sin ruta de registro, encabezados, cookies, cierre de
+  sesión que revoca, cambio de contraseña). El job «e2e» del CI compila y arranca también `@vm/admin`
+  en el puerto 3001; los usuarios, sus contraseñas y las claves TOTP se generan en cada corrida, el
+  rol se da por SQL y `supabase/config.toml` sube el tope local de ingresos por IP (solo la instancia
+  de pruebas). No hay E2E de «Olvidé mi contraseña» completo: el CI no levanta el servidor de correo.
