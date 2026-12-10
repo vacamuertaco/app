@@ -7,7 +7,7 @@ import { Ayuda, BotonBo, Parrafo, TarjetaBo, estiloFormulario } from "./piezas";
  */
 export function VistaDenegado({ email, accionSalir }: { email: string | null; accionSalir: string }) {
   return (
-    <TarjetaBo id="t-denegado" titulo="No tenés acceso">
+    <TarjetaBo id="t-denegado" titulo="No tenés acceso" sinInsignia>
       <Parrafo>Esta cuenta no tiene permiso para entrar acá.</Parrafo>
       {email && <Ayuda>Ingresaste como {email}.</Ayuda>}
       <form action={accionSalir} method="post" style={estiloFormulario}>

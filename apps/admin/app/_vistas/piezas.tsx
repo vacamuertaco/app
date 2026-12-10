@@ -37,8 +37,21 @@ export function PantallaBo({ children }: { children: ReactNode }) {
   );
 }
 
-/** Tarjeta blanca de 420 px: marca + «BackOffice», título y contenido. */
-export function TarjetaBo({ id, titulo, children }: { id: string; titulo: string; children: ReactNode }) {
+/**
+ * Tarjeta blanca de 420 px: marca + «BackOffice», título y contenido. `sinInsignia` quita la
+ * insignia «BackOffice» (la pantalla de acceso denegado no nombra el BackOffice).
+ */
+export function TarjetaBo({
+  id,
+  titulo,
+  sinInsignia = false,
+  children,
+}: {
+  id: string;
+  titulo: string;
+  sinInsignia?: boolean;
+  children: ReactNode;
+}) {
   return (
     <section
       aria-labelledby={id}
@@ -66,23 +79,25 @@ export function TarjetaBo({ id, titulo, children }: { id: string; titulo: string
         >
           vacamuerta<span style={{ color: "var(--vm-yellow-text)" }}>.co</span>
         </span>
-        <span
-          style={{
-            height: "22px",
-            padding: "0 8px",
-            borderRadius: "4px",
-            background: "var(--vm-ink)",
-            color: "var(--vm-on-dark)",
-            fontSize: "11px",
-            fontWeight: "700",
-            letterSpacing: ".06em",
-            textTransform: "uppercase",
-            display: "inline-flex",
-            alignItems: "center",
-          }}
-        >
-          BackOffice
-        </span>
+        {!sinInsignia && (
+          <span
+            style={{
+              height: "22px",
+              padding: "0 8px",
+              borderRadius: "4px",
+              background: "var(--vm-ink)",
+              color: "var(--vm-on-dark)",
+              fontSize: "11px",
+              fontWeight: "700",
+              letterSpacing: ".06em",
+              textTransform: "uppercase",
+              display: "inline-flex",
+              alignItems: "center",
+            }}
+          >
+            BackOffice
+          </span>
+        )}
       </div>
       <h1 id={id} style={{ fontFamily: "var(--vm-font-display)", fontWeight: "800", fontSize: "26px", margin: "0" }}>
         {titulo}

@@ -81,5 +81,6 @@ describe("VistaDenegado", () => {
   it("no revela nada del BackOffice: sin enlaces a /bo ni herramientas", () => {
     expect(h).not.toMatch(/href="\/bo/);
     expect(h).not.toMatch(/Notas|Pagos|Moderación|Usuarios|Panel/);
+    expect(h).not.toMatch(/back\s?office/i);
   });
 });
