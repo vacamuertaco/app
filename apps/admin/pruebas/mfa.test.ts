@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
-const { esFactorPendiente, factorVerificado, iniciarAlta, verificarCodigo } = await import("../lib/mfa");
+const { factorVerificado, iniciarAlta, verificarCodigo } = await import("../lib/mfa");
 
 type Factor = { id: string; factor_type: string; status: string };
 const f = vi.hoisted(() => ({
@@ -52,7 +52,16 @@ describe("iniciarAlta", () => {
     const r = await iniciarAlta(db, "ana@ejemplo.test");
     expect(r).toEqual({ factorId: "nuevo", qr: "data:image/svg+xml;utf8,<svg/>", secret: "SECRETO" });
     expect(f.unenroll).toHaveBeenCalledTimes(2);
-    expect(f.enroll).toHaveBeenCalledWith({ factorType: "totp", issuer: "vacamuerta.co", friendlyName: "ana@ejemplo.test" });
+    expect(f.enroll).toHaveBeenCalledWith({
+      factorType: "totp",
+      issuer: "vacamuerta.co",
+      friendlyName: expect.stringMatching(/^ana@ejemplo\.test · [0-9a-f]{6}$/),
+    });
+    // Dos altas seguidas no repiten el nombre (Auth no admite factores con el mismo nombre).
+    f.lista = { data: { totp: [], all: [] }, error: null };
+    await iniciarAlta(db, "ana@ejemplo.test");
+    const nombres = f.enroll.mock.calls.map((c) => (c[0] as { friendlyName: string }).friendlyName);
+    expect(new Set(nombres).size).toBe(2);
   });
 
   it("nunca pisa un factor ya verificado", async () => {
@@ -68,18 +77,6 @@ describe("iniciarAlta", () => {
     f.lista = { data: { totp: [], all: [] }, error: null };
     f.enroll.mockResolvedValue({ data: null, error: { status: 500 } });
     expect(await iniciarAlta(db, null)).toBeNull();
-  });
-});
-
-describe("esFactorPendiente", () => {
-  it("solo un TOTP sin verificar de esta sesión", async () => {
-    f.lista = { data: { totp: [totp("a", "verified")], all: [totp("a", "verified"), totp("p", "unverified"), { id: "w", factor_type: "phone", status: "unverified" }] }, error: null };
-    expect(await esFactorPendiente(db, "p")).toBe(true);
-    expect(await esFactorPendiente(db, "a")).toBe(false);
-    expect(await esFactorPendiente(db, "w")).toBe(false);
-    expect(await esFactorPendiente(db, "ajeno")).toBe(false);
-    f.lista = { data: null, error: { message: "x" } };
-    expect(await esFactorPendiente(db, "p")).toBe(false);
   });
 });
 

@@ -176,3 +176,18 @@ export async function miRolPorApi(u: Usuario): Promise<{ aal1: unknown; aal2: un
   const { access_token: aal2 } = (await verificado.json()) as { access_token: string };
   return { aal1: await rol(aal1), aal2: await rol(aal2) };
 }
+
+/** Texto visible de la tarjeta: para que un fallo diga qué mostraba la pantalla en vez de «no encontrado». */
+export async function textoDePantalla(page: Page): Promise<string> {
+  return (await page.locator("main, body").first().innerText().catch(() => "(sin pantalla)")).replace(/\s+/g, " ").slice(0, 600);
+}
+
+/** Espera un aviso de la pantalla; si no aparece, el error trae lo que se veía. */
+export async function esperarAviso(page: Page, texto: string): Promise<void> {
+  const aviso = page.getByRole("alert").filter({ hasText: texto });
+  try {
+    await expect(aviso).toBeVisible();
+  } catch (e) {
+    throw new Error(`No apareció «${texto}». La pantalla mostraba: ${await textoDePantalla(page)}\n${(e as Error).message}`);
+  }
+}

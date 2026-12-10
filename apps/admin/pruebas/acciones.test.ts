@@ -30,7 +30,6 @@ const m = vi.hoisted(() => ({
   restantes: 4 as number | null,
   factor: { id: "f1" as string | null, error: false },
   alta: { factorId: "f2", qr: "data:image/svg+xml;utf8,<svg/>", secret: "ABCDEF" } as null | { factorId: string; qr: string; secret: string },
-  pendiente: true,
   codigo: "ok" as "ok" | "incorrecto" | "limite" | "servidor",
   codigosVerificados: [] as string[][],
   nombre: "Ana Pérez" as string | null,
@@ -63,7 +62,6 @@ vi.mock("../lib/actividad", () => ({
 vi.mock("../lib/mfa", () => ({
   factorVerificado: async () => m.factor,
   iniciarAlta: async () => m.alta,
-  esFactorPendiente: async () => m.pendiente,
   verificarCodigo: async (_db: unknown, factorId: string, codigo: string) => (m.codigosVerificados.push([factorId, codigo]), m.codigo),
 }));
 vi.mock("../lib/cookies", () => ({
@@ -127,7 +125,6 @@ beforeEach(() => {
   m.restantes = 4;
   m.factor = { id: "f1", error: false };
   m.alta = { factorId: "f2", qr: "data:image/svg+xml;utf8,<svg/>", secret: "ABCDEF" };
-  m.pendiente = true;
   m.codigo = "ok";
   m.codigosVerificados = [];
   m.nombre = "Ana Pérez";
@@ -345,16 +342,20 @@ describe("ingresar · pasos 2 y 3 (código de la app de autenticación)", () => 
     expect(r).toMatchObject({ estado: "alta", error: "codigo", alta: { factorId: "f2", secret: "ABCDEF" } });
   });
 
-  it("alta con un factor que no es de esta sesión, o cuando ya hay uno activo: no activa nada", async () => {
-    m.acceso = { tipo: "mfa", usuario, tieneFactor: false };
-    m.pendiente = false;
-    expect((await ingresar(alta, con({ paso: "alta", codigo: "654321", factorId: "ajeno" }))).error).toBe("servidor");
-    m.pendiente = true;
+  it("alta cuando ya hay un factor activo, o sin factor en el formulario: no activa nada", async () => {
     m.acceso = { tipo: "mfa", usuario, tieneFactor: true };
     expect((await ingresar(alta, con({ paso: "alta", codigo: "654321", factorId: "f2" }))).error).toBe("servidor");
     m.acceso = { tipo: "mfa", usuario, tieneFactor: false };
     expect((await ingresar(alta, con({ paso: "alta", codigo: "654321" }))).error).toBe("servidor");
     expect(m.codigosVerificados).toEqual([]);
+  });
+
+  it("alta con un factor que Auth no reconoce como de esta persona: error del servidor, no entra", async () => {
+    m.acceso = { tipo: "mfa", usuario, tieneFactor: false };
+    m.codigo = "servidor";
+    const r = await ingresar(alta, con({ paso: "alta", codigo: "654321", factorId: "ajeno" }));
+    expect(r).toMatchObject({ estado: "alta", error: "servidor" });
+    expect(m.reiniciados).toEqual([]);
   });
 });
 

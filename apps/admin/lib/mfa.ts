@@ -1,4 +1,5 @@
 import "server-only";
+import { randomBytes } from "node:crypto";
 import type { ClienteDb } from "@vm/db";
 
 /**
@@ -39,20 +40,14 @@ export async function iniciarAlta(db: ClienteDb, email: string | null): Promise<
   const { data, error } = await db.auth.mfa.enroll({
     factorType: "totp",
     issuer: "vacamuerta.co",
-    friendlyName: email ?? "BackOffice",
+    // Auth no admite dos factores con el mismo nombre: uno distinto en cada alta evita trabar a quien reintenta.
+    friendlyName: `${email ?? "BackOffice"} · ${randomBytes(3).toString("hex")}`,
   });
   if (error || !data?.totp) {
     console.error("bo.mfa.alta", error?.code ?? error?.status);
     return null;
   }
   return { factorId: data.id, qr: data.totp.qr_code, secret: data.totp.secret };
-}
-
-/** ¿Es `factorId` un factor TOTP sin verificar de esta sesión? (lo que el alta puede activar) */
-export async function esFactorPendiente(db: ClienteDb, factorId: string): Promise<boolean> {
-  const { data, error } = await db.auth.mfa.listFactors();
-  if (error || !data) return false;
-  return data.all.some((f) => f.id === factorId && f.factor_type === "totp" && f.status === "unverified");
 }
 
 export type ResultadoCodigo = "ok" | "incorrecto" | "limite" | "servidor";

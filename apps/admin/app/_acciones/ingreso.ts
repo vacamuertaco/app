@@ -7,7 +7,7 @@ import { esquemaCodigoBo, esquemaIngresoBo, validar } from "@vm/validacion";
 import { COOKIE_ACTIVIDAD, opcionesCookieActividad, valorActividad } from "@/lib/actividad";
 import { resolverAcceso } from "@/lib/acceso";
 import { claveLimite, consumirLimite, consumirTodos, intentosRestantes, ipCliente, reiniciarLimite } from "@/lib/limitador";
-import { esFactorPendiente, factorVerificado, iniciarAlta, verificarCodigo } from "@/lib/mfa";
+import { factorVerificado, iniciarAlta, verificarCodigo } from "@/lib/mfa";
 import { OPCIONES_SESION_BO, puedeEntrar } from "@/lib/roles";
 import { RUTA_DENEGADO, destinoBo } from "@/lib/rutas";
 import type { EstadoIngreso } from "./tipos";
@@ -138,9 +138,10 @@ async function confirmarCodigo(
     if (f.error) return sigue({ error: "servidor" });
     factorId = f.id;
   } else {
-    // Alta: el factor tiene que ser uno de esta sesión y estar sin verificar.
+    // Alta: solo mientras no haya un factor verificado. Que el factor sea de esta persona lo comprueba
+    // Auth al verificarlo (con el de otra responde que no existe y se muestra como error del servidor).
     const pedido = texto(fd, "factorId");
-    if (acceso.tieneFactor || !pedido || !(await esFactorPendiente(db, pedido))) return sigue({ error: "servidor" });
+    if (acceso.tieneFactor || !pedido) return sigue({ error: "servidor" });
     factorId = pedido;
   }
   if (!factorId) return sigue({ error: "servidor" });

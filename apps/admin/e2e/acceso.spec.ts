@@ -4,6 +4,7 @@ import {
   darRol,
   enviarCodigo,
   enviarIngreso,
+  esperarAviso,
   ingresar,
   intentar,
   intentosContados,
@@ -303,7 +304,7 @@ test.describe("verificación en dos pasos (D-02)", () => {
 
     // Un código que no es el de la app: el aviso, y sigue en el alta con el mismo QR.
     await enviarCodigo(page, "000000", "Activar e ingresar");
-    await expect(page.getByRole("alert").filter({ hasText: "El código no es correcto." })).toBeVisible();
+    await esperarAviso(page, "El código no es correcto.");
     await expect(page.getByRole("heading", { name: "Activá la verificación en dos pasos" })).toBeVisible();
     expect((await page.locator("code").innerText()).replace(/\s/g, "")).toBe(secreto);
 

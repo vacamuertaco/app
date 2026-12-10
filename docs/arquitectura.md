@@ -443,8 +443,10 @@ pasos»).
   pide el código (`challengeAndVerify`; recién entonces la sesión pasa a `aal2` y se confirma con
   `getAuthenticatorAssuranceLevel`); si no, la pantalla de alta muestra el QR (SVG en data URI, la CSP
   ya permite `img-src data:`) y la clave en texto y activa el factor con el primer código. El alta borra
-  antes los factores que quedaron sin verificar y el paso 3 solo activa un factor sin verificar de la
-  propia sesión (`esFactorPendiente`); con un factor ya verificado no se puede dar de alta otro. En
+  antes los factores que quedaron sin verificar, le pone a cada factor un nombre distinto (Auth no
+  admite dos iguales) y el paso 3 solo corre mientras no haya un factor verificado (con uno ya
+  verificado no se puede dar de alta otro); que el factor sea de esa persona lo comprueba Auth al
+  verificarlo. En
   `supabase/config.toml` se activó `[auth.mfa.totp]` (en los proyectos de Supabase se activa en
   Authentication → Multi-Factor).
   **Riesgo y por qué el rol se da de alta tarde:** quien conozca la contraseña de una cuenta que ya
