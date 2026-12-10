@@ -7,8 +7,9 @@ protegido. Base: PRD §7.1, §7.2, §7.11 y §12, F-01 a F-15 y los diseños de 
 
 - `public.anunciante`: una fila por usuario de Auth (`id` = `auth.users.id`, borrado en cascada).
   `tipo` particular|empresa, `nombre_visible`, `razon_social` (obligatoria si es empresa), `cuit`
-  opcional con dígito verificador (mismo algoritmo que `@vm/validacion`), campos de Mi empresa
-  (nulos hasta su ticket) y `creado_en`/`actualizado_en`.
+  opcional con dígito verificador (mismo algoritmo que `@vm/validacion`), contacto y facturación,
+  y `creado_en`/`actualizado_en`. El perfil público (nombre comercial, logo, verificación) está en
+  `public.empresa` desde la migración `20261212120000_mi_empresa` (ver `arquitectura.md`).
 - **Alta automática:** el trigger `privado.crear_anunciante` (SECURITY DEFINER, `search_path`
   vacío, sin EXECUTE para la API) crea la fila al registrarse. Como cualquiera puede llamar a Auth
   con la clave pública, valida los datos igual que el servidor: sin tipo válido o sin aceptar los

@@ -2,6 +2,9 @@ import { sanearHtmlNota } from "@vm/validacion";
 import { siglaProvincia } from "@vm/db/catalogo";
 import { fechaCorta } from "../avisos/formulario";
 import { RUTA_NOTAS } from "../listados/rutas";
+import { imagenPermitida } from "../imagenes";
+
+export { imagenPermitida };
 import type { FilaNota, NotaCompleta } from "./datos";
 
 /**
@@ -20,24 +23,6 @@ const FONDOS = [
   "linear-gradient(135deg, #5c7780 0%, #0b555f 100%)",
   "linear-gradient(135deg, #41565e 0%, #042f34 100%)",
 ];
-
-/**
- * Solo imágenes del Storage público de Supabase (las sube el BackOffice): es el único origen
- * externo que la CSP deja cargar (img-src). Cualquier otra URL se trata como «sin foto».
- */
-export function imagenPermitida(url: string | null, supabaseUrl: string | undefined): string | null {
-  if (!url || !supabaseUrl) return null;
-  let u: URL;
-  let base: URL;
-  try {
-    u = new URL(url);
-    base = new URL(supabaseUrl);
-  } catch {
-    return null;
-  }
-  if (u.protocol !== "https:" || u.origin !== base.origin || !u.pathname.startsWith("/storage/v1/object/public/")) return null;
-  return u.href;
-}
 
 /** `url("…")` seguro para un estilo en línea (la URL ya viene validada y normalizada por URL). */
 function fondoImagen(href: string): string {

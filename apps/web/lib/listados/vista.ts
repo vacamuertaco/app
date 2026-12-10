@@ -1,5 +1,6 @@
 import { sanearHtml } from "@vm/validacion";
 import { fechaCorta, iniciales } from "../avisos/formulario";
+import { imagenPermitida } from "../imagenes";
 import type { AvisoPublico, CatalogoPublico, Faceta, FilaListado } from "./datos";
 import { alternar, escribirFiltros, FILTROS_LISTA, type FiltroLista, type FiltrosEmpleo } from "./filtros";
 import { RUTA_EMPLEOS, rutaFichaEmpleo } from "./rutas";
@@ -62,6 +63,16 @@ function colorLogo(nombre: string): [string, string] {
 
 export type Destaque = "premium" | "destacado" | null;
 
+/**
+ * Logo de «Mi empresa» para mostrar: nunca en un aviso confidencial y solo si la URL es del Storage
+ * de este Supabase (misma regla que las imágenes de las notas y la CSP).
+ */
+export function logoPublico(f: { ocultar_anunciante: boolean; logo_url?: string | null }): string | null {
+  if (f.ocultar_anunciante) return null;
+  const url = imagenPermitida(f.logo_url ?? null, process.env.NEXT_PUBLIC_SUPABASE_URL);
+  return url && new URL(url).pathname.startsWith("/storage/v1/object/public/logos/") ? url : null;
+}
+
 export interface TarjetaEmpleo {
   id: number;
   href: string;
@@ -69,6 +80,8 @@ export interface TarjetaEmpleo {
   empresa: string;
   confidencial: boolean;
   iniciales: string;
+  /** Logo de «Mi empresa» (sin logo: iniciales). */
+  logo: string | null;
   logoStyle: string;
   destaque: Destaque;
   cardStyle: string;
@@ -103,6 +116,7 @@ export function tarjetaEmpleo(f: FilaListado, c: CatalogoPublico, ahora = new Da
     empresa: f.ocultar_anunciante ? "Empresa confidencial" : nombre,
     confidencial: f.ocultar_anunciante,
     iniciales: iniciales(nombre),
+    logo: logoPublico(f),
     logoStyle: `width: 56px; height: 56px; border-radius: 12px; background: ${fondo}; color: ${letra}; font-family: Archivo, sans-serif; font-weight: 800; font-size: 19px; display: inline-flex; align-items: center; justify-content: center`,
     destaque,
     cardStyle:
@@ -135,6 +149,8 @@ export interface TarjetaInicio {
   subtitulo: string;
   confidencial: boolean;
   iniciales: string;
+  /** Logo de «Mi empresa» (sin logo: iniciales). */
+  logo: string | null;
   /** Colores del logo con iniciales (fijos por empresa). */
   logoFondo: string;
   logoLetra: string;
@@ -173,6 +189,7 @@ export function tarjetaInicio(f: FilaListado, c: CatalogoPublico): TarjetaInicio
     subtitulo: f.ocultar_anunciante ? ["Empresa confidencial", rubro].filter(Boolean).join(" · ") : nombre,
     confidencial: f.ocultar_anunciante,
     iniciales: f.ocultar_anunciante ? "" : iniciales(nombre),
+    logo: logoPublico(f),
     logoFondo: fondo,
     logoLetra: letra,
     icono: conRegimen ? "diagrama" : "jornada",
@@ -325,6 +342,8 @@ export interface FichaPublica {
   titulo: string;
   empresa: string;
   confidencial: boolean;
+  /** Logo de «Mi empresa» (sin logo: el ícono del diseño). Nunca si es confidencial. */
+  logo: string | null;
   lugar: string;
   rubro: { nombre: string; href: string } | null;
   fechas: { publicado: string; actualizado: string };
@@ -370,6 +389,7 @@ export function fichaPublica(a: AvisoPublico, c: CatalogoPublico): FichaPublica 
     titulo: a.titulo,
     empresa: a.ocultar_anunciante ? "Empresa confidencial" : nombre,
     confidencial: a.ocultar_anunciante,
+    logo: logoPublico(a),
     lugar: lugarTexto,
     rubro: rubro ? { nombre: rubro.nombre, href: hrefListado(`rubro=${rubro.slug}`) } : null,
     fechas: { publicado: fechaCorta(a.publicado_en), actualizado: fechaCorta(a.actualizado_en) },
@@ -427,7 +447,7 @@ export function jobPosting(f: FichaPublica, a: AvisoPublico, urlFicha: string): 
     description: descripcion || escapar(f.titulo),
     identifier: { "@type": "PropertyValue", name: "vacamuerta.co", value: f.codigo },
     datePosted: a.publicado_en,
-    hiringOrganization: { "@type": "Organization", name: f.confidencial ? "Empresa confidencial" : f.empresa },
+    hiringOrganization: { "@type": "Organization", name: f.confidencial ? "Empresa confidencial" : f.empresa, ...(f.logo ? { logo: f.logo } : {}) },
     directApply: false,
     url: urlFicha,
   };

@@ -9,6 +9,9 @@ const config: NextConfig = {
   reactStrictMode: true,
   // La barra final la normaliza proxy.ts: /empleo/… y /notas/… la llevan; el resto, no.
   skipTrailingSlashRedirect: true,
+  // El logo de «Mi empresa» llega por server action: hasta 2 MB más el envoltorio del formulario.
+  // El tamaño real se valida en el servidor (prepararLogo) y el bucket repite el límite.
+  experimental: { serverActions: { bodySizeLimit: "3mb" } },
   async redirects() {
     return [{ source: "/empleos", destination: "/empleo/ofertas/", permanent: true }];
   },

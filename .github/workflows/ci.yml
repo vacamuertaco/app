@@ -38,7 +38,7 @@ jobs:
         with:
           version: 2.56.1
       - name: Levantar Supabase local y aplicar todas las migraciones desde cero
-        run: supabase start -x studio,imgproxy,edge-runtime,logflare,vector,mailpit,realtime,storage-api
+        run: supabase start -x studio,imgproxy,edge-runtime,logflare,vector,mailpit,realtime
       - name: Pruebas de base (RLS, restricciones, datos iniciales)
         run: supabase test db
 
@@ -58,7 +58,7 @@ jobs:
         with:
           version: 2.56.1
       - name: Levantar Supabase local con todas las migraciones
-        run: supabase start -x studio,imgproxy,edge-runtime,logflare,vector,mailpit,realtime,storage-api
+        run: supabase start -x studio,imgproxy,edge-runtime,logflare,vector,mailpit,realtime
       # Claves de la instancia LOCAL y efímera del runner (no son secretos de ningún entorno real).
       - name: Variables de la instancia local
         run: |

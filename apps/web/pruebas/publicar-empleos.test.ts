@@ -26,6 +26,7 @@ vi.mock("@vm/db/next", () => ({
 const propios = vi.hoisted(() => ({
   leerAvisoPropio: vi.fn(),
   nombreDeLaCuenta: vi.fn(async () => "Logística del Sur"),
+  emailDeConsultas: vi.fn(async () => null),
   idDeRuta: (v: string | null) => (v && /^\d{1,12}$/.test(v) ? Number(v) : null),
 }));
 vi.mock("@/lib/avisos/propios", () => propios);

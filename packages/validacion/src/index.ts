@@ -6,3 +6,5 @@ export * from "./contacto";
 export * from "./html";
 export * from "./aviso";
 export * from "./empleos";
+export * from "./empresa";
+export * from "./imagen";

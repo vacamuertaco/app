@@ -4,6 +4,7 @@ import { RUTA_EMPLEOS, RUTA_NOTAS } from "@/lib/listados/rutas";
 import type { TarjetaNota } from "@/lib/notas/vista";
 import { CarruselNotas } from "./CarruselNotas";
 import { TarjetaNotaVista } from "./TarjetaNota";
+import { CAJA_CON_LOGO, LogoEmpresa } from "../_componentes/LogoEmpresa";
 
 /**
  * Bloques con datos de la Home (Main.dc.html): «4. EMPLEOS DESTACADOS» y «9. NOTAS». Los avisos
@@ -84,9 +85,10 @@ function TarjetaEmpleoInicio({ t }: { t: TarjetaInicio }) {
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
+              ...(t.logo ? CAJA_CON_LOGO : {}),
             }}
           >
-            {t.iniciales}
+            {t.logo ? <LogoEmpresa src={t.logo} /> : t.iniciales}
           </span>
         )}{" "}
       </div>{" "}

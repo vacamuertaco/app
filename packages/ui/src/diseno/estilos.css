@@ -925,6 +925,77 @@ body:has(.vm.p-mis-avisos){margin:0;background:var(--vm-on-dark)}
 .vm:where(.p-mis-avisos) .tgl[aria-checked="true"] span{transform:translateX(22px)}
 @container (max-width:1100px){.vm:where(.p-mis-avisos) .g3c{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
 @container (max-width:700px){.vm:where(.p-mis-avisos) .g3c{grid-template-columns:minmax(0,1fr) !important}}
+/* mi-empresa: MiEmpresa (.vm.p-mi-empresa) */
+body:has(.vm.p-mi-empresa){margin:0;background:var(--vm-on-dark)}
+:where(.p-mi-empresa) a{color:var(--vm-teal)}
+:where(.p-mi-empresa) a:hover{color:var(--vm-deep-teal)}
+.vm:where(.p-mi-empresa) *{box-sizing:border-box}
+.vm:where(.p-mi-empresa) h1,.vm:where(.p-mi-empresa) h2,.vm:where(.p-mi-empresa) h3,.vm:where(.p-mi-empresa) p{margin:0}
+.vm:where(.p-mi-empresa) .num{font-variant-numeric:tabular-nums}
+.vm:where(.p-mi-empresa) .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vm:where(.p-mi-empresa) a:focus-visible,.vm:where(.p-mi-empresa) button:focus-visible,.vm:where(.p-mi-empresa) input:focus-visible,.vm:where(.p-mi-empresa) select:focus-visible{outline:2px solid var(--vm-yellow);outline-offset:2px}
+.vm:where(.p-mi-empresa) .navl{color:var(--vm-on-dark);text-decoration:none;opacity:.86}
+.vm:where(.p-mi-empresa) .navl:hover{opacity:1;color:var(--vm-on-dark);text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--vm-yellow)}
+.vm:where(.p-mi-empresa) .btn-y{transition:background .15s}
+.vm:where(.p-mi-empresa) .btn-y:hover{background:var(--vm-yellow-hover) !important}
+.vm:where(.p-mi-empresa) .btn-d:hover{background:var(--vm-teal) !important}
+.vm:where(.p-mi-empresa) .btn-g:hover{background:var(--vm-deep-teal) !important;color:var(--vm-on-dark) !important}
+.vm:where(.p-mi-empresa) .card{transition:box-shadow .18s, transform .18s}
+.vm:where(.p-mi-empresa) .card:hover{box-shadow:0 10px 32px rgba(4,47,52,.12) !important;transform:translateY(-1px)}
+.vm:where(.p-mi-empresa) .card{position:relative;cursor:pointer}
+.vm:where(.p-mi-empresa) .stretch::after{content:"";position:absolute;inset:0;border-radius:12px;z-index:1}
+.vm:where(.p-mi-empresa) .lift{position:relative;z-index:2}
+.vm:where(.p-mi-empresa) .ttl{color:var(--vm-deep-teal);text-decoration:none}
+.vm:where(.p-mi-empresa) .ttl:hover{text-decoration:underline;text-underline-offset:3px}
+.vm:where(.p-mi-empresa) .lnk{color:var(--vm-teal);font-weight:600}
+.vm:where(.p-mi-empresa) .lnk:hover{color:var(--vm-deep-teal)}
+.vm:where(.p-mi-empresa) .flink{color:var(--vm-slate);text-decoration:none}
+.vm:where(.p-mi-empresa) .flink:hover{color:var(--vm-deep-teal);text-decoration:underline}
+.vm:where(.p-mi-empresa) .hero-bg{background-color:var(--vm-deep-teal);background-image:url(/img/acceso-fondo.jpg);background-size:cover;background-position:center 64%}
+.vm:where(.p-mi-empresa) .hero-txt{text-shadow:0 2px 18px rgba(2,24,27,.45)}
+.vm:where(.p-mi-empresa) .opt{display:flex;align-items:center;gap:10px;min-height:32px;font-size:14px;color:var(--vm-ink);cursor:pointer}
+.vm:where(.p-mi-empresa) .opt input{width:18px;height:18px;margin:0;accent-color:var(--vm-deep-teal);flex:0 0 auto}
+.vm:where(.p-mi-empresa) .btn-l:hover{background:var(--vm-mist) !important}
+.vm:where(.p-mi-empresa) textarea:focus-visible{outline:2px solid var(--vm-yellow);outline-offset:2px}
+.vm:where(.p-mi-empresa) .save:hover{background:var(--vm-mist) !important}
+@container (max-width:1100px){.vm:where(.p-mi-empresa) .provrow{grid-template-columns:72px minmax(0,1fr) !important}.vm:where(.p-mi-empresa) .provside{grid-column:1 / -1;flex-direction:row !important;flex-wrap:wrap}.vm:where(.p-mi-empresa) .provside > *{flex:1 1 160px}.vm:where(.p-mi-empresa) .g3{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm:where(.p-mi-empresa) .ubi{grid-template-columns:minmax(0,1fr) !important}.vm:where(.p-mi-empresa) .proprow{grid-template-columns:200px minmax(0,1fr) !important}.vm:where(.p-mi-empresa) .propside{grid-column:1 / -1;flex-direction:row !important;align-items:center !important;justify-content:space-between}.vm:where(.p-mi-empresa) .g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm:where(.p-mi-empresa) .jobrow{grid-template-columns:56px minmax(0,1fr) !important}.vm:where(.p-mi-empresa) .jobside{grid-column:1 / -1;flex-direction:row !important;align-items:center !important;justify-content:space-between}}
+@container (max-width:700px){.vm:where(.p-mi-empresa) .g2{grid-template-columns:minmax(0,1fr) !important}.vm:where(.p-mi-empresa) .g3{grid-template-columns:minmax(0,1fr) !important}.vm:where(.p-mi-empresa) .gal{grid-template-columns:minmax(0,1fr) !important;grid-template-rows:240px !important}.vm:where(.p-mi-empresa) .gal > div:not(:first-child){display:none !important}.vm:where(.p-mi-empresa) .proprow{grid-template-columns:minmax(0,1fr) !important}.vm:where(.p-mi-empresa) .g4{grid-template-columns:minmax(0,1fr) !important}.vm:where(.p-mi-empresa) .nav-links{display:none !important}.vm:where(.p-mi-empresa) .srch{flex-direction:column !important;align-items:stretch !important}.vm:where(.p-mi-empresa) .h1{font-size:32px !important}}
+.vm:where(.p-mi-empresa){container-type:inline-size}
+.vm:where(.p-mi-empresa) .only-mob{display:none !important}
+.vm:where(.p-mi-empresa) .mnav{position:relative}
+.vm:where(.p-mi-empresa) .mnav summary{list-style:none;cursor:pointer}
+.vm:where(.p-mi-empresa) .mnav summary::-webkit-details-marker{display:none}
+.vm:where(.p-mi-empresa) .mnav-panel{position:absolute;right:0;top:54px;z-index:40;min-width:260px;background:var(--vm-deep-teal);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px;display:flex;flex-direction:column;box-shadow:0 18px 48px rgba(0,0,0,.35)}
+.vm:where(.p-mi-empresa) .mnav-panel a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:8px;color:var(--vm-on-dark);text-decoration:none;font-weight:600;font-size:15px}
+.vm:where(.p-mi-empresa) .mnav-panel a:hover{background:var(--vm-teal)}
+@container (max-width:860px){.vm:where(.p-mi-empresa) .nav-links,.vm:where(.p-mi-empresa) .hide-tab{display:none !important}.vm:where(.p-mi-empresa) .only-mob{display:block !important}.vm:where(.p-mi-empresa) .filters{display:none !important;max-width:none !important;flex-basis:100% !important}.vm:where(.p-mi-empresa) .filters.open{display:flex !important}.vm:where(.p-mi-empresa) aside.vm-sticky{position:static !important;max-width:none !important;flex-basis:100% !important}.vm:where(.p-mi-empresa) .hdr-r{gap:10px !important}}
+@container (max-width:700px){.vm:where(.p-mi-empresa) .hide-mob{display:none !important}.vm:where(.p-mi-empresa) .logo{font-size:20px !important}.vm:where(.p-mi-empresa) .srch{flex-direction:column !important;align-items:stretch !important}.vm:where(.p-mi-empresa) .srch > *{flex:0 0 auto !important;width:100% !important}.vm:where(.p-mi-empresa) .h1{font-size:30px !important}.vm:where(.p-mi-empresa) .vm-sb{flex-wrap:wrap}.vm:where(.p-mi-empresa) .vm-w1268{padding-left:16px !important;padding-right:16px !important}.vm:where(.p-mi-empresa) .pad-mob{padding:32px 22px !important}.vm:where(.p-mi-empresa) .tabs{overflow-x:auto;flex-wrap:nowrap}.vm:where(.p-mi-empresa) .tabs > *{flex:0 0 auto}.vm:where(.p-mi-empresa) #inicio{padding:48px 0 56px !important}.vm:where(.p-mi-empresa) dl.g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm:where(.p-mi-empresa) dl.g4 > div{border-right:0 !important;border-bottom:1px solid var(--vm-on-dark-muted)}.vm:where(.p-mi-empresa) .jobrow,.vm:where(.p-mi-empresa) .proprow,.vm:where(.p-mi-empresa) .provrow{padding:16px !important;gap:14px !important}.vm:where(.p-mi-empresa) .provrow > span:first-child{width:56px !important;height:56px !important;font-size:19px !important}.vm:where(.p-mi-empresa) .provrow{grid-template-columns:56px minmax(0,1fr) !important}}
+.vm:where(.p-mi-empresa) .umenu{position:relative}
+.vm:where(.p-mi-empresa) .umenu summary{list-style:none}
+.vm:where(.p-mi-empresa) .umenu summary::-webkit-details-marker{display:none}
+.vm:where(.p-mi-empresa) .umenu .mnav-panel{top:54px}
+@container (max-width:860px){.vm:where(.p-mi-empresa) .brand{flex-basis:100% !important}.vm:where(.p-mi-empresa) .brand-in{padding:32px 20px !important}.vm:where(.p-mi-empresa) .brand-list{display:none !important}.vm:where(.p-mi-empresa) .split{min-height:0 !important}}
+@container (max-width:700px){.vm:where(.p-mi-empresa) .brand .h1{font-size:26px !important}.vm:where(.p-mi-empresa) main{padding-top:28px !important}}
+.vm:where(.p-mi-empresa) .pnav:hover{background:rgba(255,255,255,.08)}
+.vm:where(.p-mi-empresa) .pnav.on:hover{background:var(--vm-mint)}
+@container (max-width:1100px){.vm:where(.p-mi-empresa) .pvw{position:static !important;max-width:none !important;flex-basis:100% !important}}
+@container (max-width:700px){.vm:where(.p-mi-empresa) .fsec{padding:20px 16px !important}.vm:where(.p-mi-empresa) .fsec .g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm:where(.p-mi-empresa) .docrow{grid-template-columns:minmax(0,1fr) auto !important}.vm:where(.p-mi-empresa) .docrow > input,.vm:where(.p-mi-empresa) .docrow > button{grid-column:1 / -1}.vm:where(.p-mi-empresa) .psteps{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm:where(.p-mi-empresa) .pbar{margin:0 -16px !important;padding:12px 16px !important}.vm:where(.p-mi-empresa) .pbar .btn-y,.vm:where(.p-mi-empresa) .pbar button{width:100%;justify-content:center}}
+@container (max-width:1100px){.vm:where(.p-mi-empresa) .pcols{grid-template-columns:minmax(0,1fr) !important}}
+@container (max-width:860px){.vm:where(.p-mi-empresa) .side{display:none !important}.vm:where(.p-mi-empresa) .pmain{padding:24px 16px 48px !important}.vm:where(.p-mi-empresa) .shell{min-height:0 !important}}
+@container (max-width:700px){.vm:where(.p-mi-empresa) .pmain .g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm:where(.p-mi-empresa) .pmain .num.vm-fs34{font-size:26px !important}}
+.vm:where(.p-mi-empresa) .g5{display:grid}
+@container (max-width:1100px){.vm:where(.p-mi-empresa) .g5{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+@container (max-width:700px){.vm:where(.p-mi-empresa) .g5{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vm:where(.p-mi-empresa) .g5 > :first-child{grid-column:1 / -1}}
+@container (max-width:860px){.vm:where(.p-mi-empresa) .filters.open{display:none !important}}
+.vm:where(.p-mi-empresa) .sk{background:linear-gradient(90deg,var(--vm-mist) 0%,var(--vm-skeleton-shine) 50%,var(--vm-mist) 100%);background-size:200% 100%;border-radius:6px;animation:vmsk 1.4s ease-in-out infinite}
+.vm:where(.p-mi-empresa) .sheet{animation:vmsheet .26s cubic-bezier(.32,.72,0,1)}
+.vm:where(.p-mi-empresa) .scrim{animation:vmfade .2s ease-out}
+@media (prefers-reduced-motion: reduce){.vm:where(.p-mi-empresa) .sk,.vm:where(.p-mi-empresa) .sheet,.vm:where(.p-mi-empresa) .scrim{animation:none}}
+.vm:where(.p-mi-empresa) .chipx{height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 6px 0 12px;border-radius:999px;border:1px solid var(--vm-line-strong);background:var(--vm-on-dark);color:var(--vm-deep-teal);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.vm:where(.p-mi-empresa) .chipx:hover{border-color:var(--vm-deep-teal);background:var(--vm-mist)}
+.vm:where(.p-mi-empresa) .chipx span{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.vm:where(.p-mi-empresa) .linkbtn{border:0;background:none;padding:0 4px;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:var(--vm-teal);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vm:where(.p-mi-empresa) .linkbtn:hover{color:var(--vm-deep-teal)}
 /* empleos: Empleos (.vm.p-empleos) */
 body:has(.vm.p-empleos){margin:0;background:var(--vm-on-dark)}
 :where(.p-empleos) a{color:var(--vm-teal)}

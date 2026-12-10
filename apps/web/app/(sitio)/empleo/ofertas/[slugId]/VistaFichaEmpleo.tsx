@@ -3,6 +3,7 @@ import Link from "next/link";
 import { RUTA_EMPLEOS } from "@/lib/listados/rutas";
 import type { FichaPublica, Relacionado } from "@/lib/listados/vista";
 import { BotonCompartir, RegistrarVista } from "./Interacciones";
+import { CAJA_CON_LOGO, LogoEmpresa } from "../../../_componentes/LogoEmpresa";
 
 /**
  * Ficha de un aviso de Empleos (docs/design/vacamuerta-diseno/pantallas/FichaEmpleo.dc.html, T51).
@@ -230,11 +231,16 @@ export function VistaFichaEmpleo({ ficha: f, relacionados, url, sinVista }: Prop
                   alignItems: "center",
                   justifyContent: "center",
                   boxShadow: "0 8px 24px rgba(0,0,0,.2)",
+                  ...(f.logo ? { overflow: "hidden", padding: "6px" } : {}),
                 }}
               >
-                <Svg tamano={34} ancho="1.6">
-                  {ESCUDO}
-                </Svg>
+                {f.logo ? (
+                  <LogoEmpresa src={f.logo} />
+                ) : (
+                  <Svg tamano={34} ancho="1.6">
+                    {ESCUDO}
+                  </Svg>
+                )}
               </span>{" "}
               <div>
                 {" "}
@@ -761,9 +767,10 @@ export function VistaFichaEmpleo({ ficha: f, relacionados, url, sinVista }: Prop
                   display: "inline-flex",
                   alignItems: "center",
                   justifyContent: "center",
+                  ...(f.logo ? CAJA_CON_LOGO : {}),
                 }}
               >
-                <Svg tamano={24}>{ESCUDO}</Svg>
+                {f.logo ? <LogoEmpresa src={f.logo} /> : <Svg tamano={24}>{ESCUDO}</Svg>}
               </span>{" "}
               <h2 style={{ fontFamily: "var(--vm-font-display)", fontWeight: "700", fontSize: "18px", lineHeight: "1.25" }}>{f.empresa}</h2>{" "}
             </div>{" "}

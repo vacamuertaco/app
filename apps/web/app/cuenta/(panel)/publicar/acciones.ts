@@ -12,7 +12,7 @@ import {
   erroresDelPasoDatos,
 } from "@/lib/avisos/formulario";
 import { controlarRafaga, interpretarErrorAviso, publicarAviso } from "@/lib/avisos/publicacion";
-import { idDeRuta, leerAvisoPropio, nombreDeLaCuenta } from "@/lib/avisos/propios";
+import { emailDeConsultas, idDeRuta, leerAvisoPropio, nombreDeLaCuenta } from "@/lib/avisos/propios";
 import type { EstadoPaso } from "./tipos";
 
 /*
@@ -67,7 +67,7 @@ export async function empezarEmpleo(fd: FormData): Promise<void> {
       seccion_id: catalogo.seccionId,
       categoria_id: rubro?.id ?? null,
       nombre_anunciante: await nombreDeLaCuenta(db, usuario.id),
-      contacto_email: usuario.email,
+      contacto_email: (await emailDeConsultas(db, usuario.id)) ?? usuario.email,
       recibir_email: true,
     })
     .select("id")

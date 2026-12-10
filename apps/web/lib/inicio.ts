@@ -2,7 +2,7 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import { crearClientePublico } from "@vm/db";
 import { conteoPorCategoria, type ConteoPorCategoria } from "@vm/db/catalogo";
-import { ETIQUETA_AVISOS, type FilaListado } from "./listados/datos";
+import { ETIQUETA_AVISOS, sumarLogos, type FilaListado } from "./listados/datos";
 
 /**
  * Datos de la Home (Main.dc.html): conteo de avisos públicos por sección y los últimos Empleos.
@@ -44,14 +44,15 @@ export async function leerConteoInicio(): Promise<ConteoPorCategoria | null> {
 
 const empleosCacheados = unstable_cache(
   async (): Promise<FilaListado[]> => {
-    const { data, error } = await cliente().rpc("listar_avisos", {
+    const db = cliente();
+    const { data, error } = await db.rpc("listar_avisos", {
       p_seccion: "empleos",
       p_filtros: {},
       p_orden: "recientes",
       p_limite: EMPLEOS_INICIO,
     });
     if (error) throw new ErrorLectura(`listar_avisos: ${error.code}`);
-    return (data ?? []) as unknown as FilaListado[];
+    return sumarLogos(db, (data ?? []) as unknown as FilaListado[]);
   },
   ["inicio-empleos"],
   { revalidate: SEGUNDOS_INICIO, tags: [ETIQUETA_AVISOS] },

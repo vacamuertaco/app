@@ -29,6 +29,7 @@ GRUPOS = {
     "publicar-revisar": ["PublicarRevisar"],
     "aviso-publicado": ["AvisoPublicado"],
     "mis-avisos": ["MisAvisos"],
+    "mi-empresa": ["MiEmpresa"],
     "empleos": ["Empleos"],
     "ficha-empleo": ["FichaEmpleo"],
     "notas": ["Notas"],

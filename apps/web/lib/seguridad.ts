@@ -10,7 +10,7 @@ export function politicaContenido(nonce: string, opciones: { desarrollo: boolean
     "default-src": ["'self'"],
     "script-src": ["'self'", `'nonce-${nonce}'`, "'strict-dynamic'", ...(opciones.desarrollo ? ["'unsafe-eval'"] : [])],
     "style-src": ["'self'", "'unsafe-inline'"],
-    // Supabase: fotos de las notas en el Storage público (lib/notas/vista.ts: imagenPermitida).
+    // Supabase: fotos de las notas y logos de «Mi empresa» en el Storage público (lib/imagenes.ts: imagenPermitida).
     "img-src": ["'self'", "data:", "blob:", supabase].filter(Boolean),
     "font-src": ["'self'"],
     "connect-src": ["'self'", supabase, supabaseWs, ...(opciones.desarrollo ? ["ws:"] : [])].filter(Boolean),

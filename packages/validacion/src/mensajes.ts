@@ -173,6 +173,53 @@ export const mensajes = {
     texto: "Lo pausó la moderación: solo la moderación lo puede reactivar. Escribinos desde Ayuda y consultas.",
     fuente: "Propio: F-02 sin texto en el diseño",
   },
+  empresaNombre: { texto: "Escribí el nombre comercial.", fuente: "PRD §7.9" },
+  empresaPresentacionLarga: {
+    texto: "La presentación puede tener hasta 600 caracteres.",
+    fuente: "Propio: el PRD §7.9 fija 600 sin texto de error",
+  },
+  empresaAnios: {
+    texto: "Escribí los años en la zona con números, de 0 a 150.",
+    fuente: "Propio: el diseño MiEmpresa trae el campo sin texto de error",
+  },
+  empresaWeb: {
+    texto: "Escribí la dirección completa del sitio o la red, por ejemplo logisticadelsur.com.ar.",
+    fuente: "Propio: el diseño MiEmpresa trae el campo sin texto de error",
+  },
+  empresaMail: { texto: "Escribí un email válido.", fuente: "PRD §7.9" },
+  empresaWhatsapp: { texto: "Escribí un WhatsApp válido, con código de área.", fuente: "PRD §7.9" },
+  empresaDireccionLarga: {
+    texto: "La dirección puede tener hasta 200 caracteres.",
+    fuente: "Propio: límite técnico",
+  },
+  empresaDomicilioLargo: {
+    texto: "El domicilio fiscal puede tener hasta 200 caracteres.",
+    fuente: "Propio: límite técnico",
+  },
+  empresaRevisar: {
+    texto: "Revisá los campos marcados: faltan datos obligatorios.",
+    fuente: "PRD §7.9",
+  },
+  empresaGuardada: { texto: "Cambios guardados.", fuente: "PRD §7.9" },
+  logoTipo: {
+    texto: "El logo tiene que ser una imagen PNG, JPG o WebP.",
+    fuente: "Propio: texto del PRD §7.9 sin SVG (no se puede sanear de forma segura)",
+  },
+  logoSvg: {
+    texto: "Por ahora no aceptamos logos en SVG. Subilo en PNG, JPG o WebP.",
+    fuente: "Propio: SVG rechazado por seguridad (decisión del PR de Mi empresa)",
+  },
+  logoPeso: { texto: "El logo pesa más de 2 MB. Probá con una imagen más liviana.", fuente: "PRD §7.9" },
+  logoGuardado: { texto: "Guardamos el logo.", fuente: "Propio: confirmación de la subida" },
+  logoQuitado: { texto: "Quitamos el logo.", fuente: "Propio: confirmación de «Quitar»" },
+  verificacionFaltanDatos: {
+    texto: "Completá el CUIT y la razón social para pedir la verificación.",
+    fuente: "PRD §7.9",
+  },
+  verificacionSinPerfil: {
+    texto: "Guardá los datos de tu empresa antes de pedir la verificación.",
+    fuente: "Propio: la solicitud necesita el perfil guardado",
+  },
   errorServidor: {
     texto: "No pudimos completar el pedido. Probá de nuevo en unos segundos.",
     fuente: "Propio: mismo patrón que los errores de servidor del diseño",
