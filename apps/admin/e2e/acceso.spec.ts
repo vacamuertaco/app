@@ -170,7 +170,7 @@ test.describe("con rol de SuperAdmin", () => {
     // robots.txt es público y bloquea todo; las respuestas sin sesión también llevan noindex.
     const robots = await request.get("/robots.txt");
     expect(robots.ok()).toBe(true);
-    expect(await robots.text()).toMatch(/User-agent: \*\s+Disallow: \//);
+    expect(await robots.text()).toMatch(/User-agent: \*\s+Disallow: \/\s*$/im);
     const sinSesion = await request.get("/ingresar");
     expect(sinSesion.headers()["x-robots-tag"]).toContain("noindex");
   });
