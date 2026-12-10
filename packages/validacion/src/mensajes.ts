@@ -211,7 +211,12 @@ export const mensajes = {
   },
   logoPeso: { texto: "El logo pesa más de 2 MB. Probá con una imagen más liviana.", fuente: "PRD §7.9" },
   logoGuardado: { texto: "Guardamos el logo.", fuente: "Propio: confirmación de la subida" },
+  logoCambiado: { texto: "Cambiamos el logo.", fuente: "Propio: confirmación de «Cambiar logo»" },
   logoQuitado: { texto: "Quitamos el logo.", fuente: "Propio: confirmación de «Quitar»" },
+  verificacionEnviada: {
+    texto: "Recibimos tu solicitud. Revisamos los datos y te avisamos por mail.",
+    fuente: "PRD §7.9",
+  },
   verificacionFaltanDatos: {
     texto: "Completá el CUIT y la razón social para pedir la verificación.",
     fuente: "PRD §7.9",

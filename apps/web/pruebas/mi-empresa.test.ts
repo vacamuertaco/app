@@ -181,13 +181,24 @@ describe("subirLogo", () => {
       "empresa.update": { data: [{ anunciante_id: UID }], error: null },
     };
     const r = await subirLogo(VACIO, conLogo(PNG, "foto.jpg", "image/jpeg"));
-    expect(r).toMatchObject({ ok: true, mensaje: msg("logoGuardado") });
+    // Ya había un logo: es un cambio.
+    expect(r).toMatchObject({ ok: true, mensaje: msg("logoCambiado") });
     expect(estado.subidas).toHaveLength(1);
     expect(estado.subidas[0]!.ruta).toMatch(new RegExp(`^${UID}/[0-9a-f]{24}\\.png$`));
     expect(estado.subidas[0]!.opciones).toMatchObject({ contentType: "image/png", upsert: false });
     const u = estado.ops.find((o) => o.tabla === "empresa" && o.accion === "update")!;
     expect(u.filtros).toEqual([["anunciante_id", UID]]);
     expect(estado.borrados).toEqual([[`${UID}/aaaaaaaaaaaaaaaa.webp`]]);
+  });
+
+  it("la primera vez avisa «Guardamos el logo.»", async () => {
+    estado.respuestas = {
+      ...PERFIL,
+      "empresa.select": { data: { nombre: "Logística del Sur", logo_url: null }, error: null },
+      "empresa.update": { data: [{ anunciante_id: UID }], error: null },
+    };
+    expect(await subirLogo(VACIO, conLogo(PNG))).toMatchObject({ ok: true, mensaje: msg("logoGuardado") });
+    expect(estado.borrados).toHaveLength(0);
   });
 
   it("si la base falla, borra el archivo recién subido", async () => {
@@ -205,7 +216,7 @@ describe("quitarLogo", () => {
       "empresa.select": { data: { nombre: "X", logo_url: URL_LOGO("b0000000-0000-0000-0000-00000000000b") }, error: null },
     };
     const r = await quitarLogo(VACIO);
-    expect(r.ok).toBe(true);
+    expect(r).toMatchObject({ ok: true, mensaje: msg("logoQuitado") });
     expect(estado.borrados).toHaveLength(0);
   });
 
@@ -217,6 +228,42 @@ describe("quitarLogo", () => {
   });
 });
 
+describe("todo resultado trae un mensaje para mostrar", () => {
+  it("errores de guardado, límite y servidor", async () => {
+    const invalido = await guardarEmpresa({ vez: 0 }, formulario({ nombre: "" }));
+    expect(invalido.ok).toBeFalsy();
+    expect(invalido.mensaje).toBe(msg("empresaRevisar"));
+    estado.limite = { permitido: false };
+    expect((await guardarEmpresa({ vez: 0 }, formulario())).mensaje).toBe(msg("demasiadosIntentos"));
+    estado.limite = { permitido: true };
+    estado.respuestas["anunciante.update"] = { data: null, error: { code: "XX000" } };
+    expect((await guardarEmpresa({ vez: 0 }, formulario())).mensaje).toBe(msg("errorServidor"));
+  });
+
+  it("guardado correcto: «Cambios guardados.»", async () => {
+    estado.respuestas["empresa.update"] = { data: [{ anunciante_id: UID }], error: null };
+    expect(await guardarEmpresa({ vez: 0 }, formulario())).toMatchObject({ ok: true, mensaje: msg("empresaGuardada") });
+  });
+
+  it("logo: archivo vacío y fallo de Storage", async () => {
+    const vacio = new FormData();
+    expect((await subirLogo(VACIO, vacio)).mensaje).toBe(msg("logoTipo"));
+    estado.respuestas = { ...PERFIL };
+    estado.errorSubida = { message: "x" };
+    expect((await subirLogo(VACIO, conLogo(PNG))).mensaje).toBe(msg("errorServidor"));
+  });
+
+  it("quitar logo: error de la base", async () => {
+    estado.respuestas = {
+      ...PERFIL,
+      "empresa.select": { data: { nombre: "X", logo_url: URL_LOGO(UID) }, error: null },
+      "empresa.update": { data: null, error: { code: "XX000" } },
+    };
+    expect((await quitarLogo(VACIO)).mensaje).toBe(msg("errorServidor"));
+    expect(estado.borrados).toHaveLength(0);
+  });
+});
+
 describe("solicitarVerificacion", () => {
   it("traduce los errores de la base y no decide el estado en el cliente", async () => {
     estado.rpc.mockResolvedValueOnce({ data: null, error: { code: "P0001", message: "verificacion_faltan_datos" } });
@@ -224,7 +271,7 @@ describe("solicitarVerificacion", () => {
     estado.rpc.mockResolvedValueOnce({ data: null, error: { code: "P0001", message: "verificacion_sin_perfil" } });
     expect((await solicitarVerificacion(VACIO)).mensaje).toBe(msg("verificacionSinPerfil"));
     estado.rpc.mockResolvedValueOnce({ data: "en_revision", error: null });
-    expect((await solicitarVerificacion(VACIO)).ok).toBe(true);
+    expect(await solicitarVerificacion(VACIO)).toMatchObject({ ok: true, mensaje: msg("verificacionEnviada") });
     expect(estado.rpc).toHaveBeenCalledWith("solicitar_verificacion_empresa");
   });
 });

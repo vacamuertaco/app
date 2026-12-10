@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import {
-  startTransition,
-  useActionState,
+  useCallback,
   useEffect,
   useRef,
   useState,
+  useTransition,
   type ChangeEvent,
   type CSSProperties,
   type FormEvent,
@@ -17,6 +17,7 @@ import { inicialesPerfil, LOGO_MAXIMO_BYTES, msg, OPCIONES_IVA, OPCIONES_PERSONA
 import type { ProvinciaConLocalidades } from "@/lib/avisos/catalogo";
 import { guardarEmpresa, quitarLogo, solicitarVerificacion, subirLogo } from "../(panel)/empresa/acciones";
 import type { EstadoAccion, EstadoEmpresa } from "../(panel)/empresa/tipos";
+import { RegionAvisos, type AvisoDatos, type OrigenAviso, type TipoAviso } from "./AvisoPanel";
 import { EstructuraPanel, type PropsEstructuraPanel } from "./EstructuraPanel";
 
 /**
@@ -24,7 +25,8 @@ import { EstructuraPanel, type PropsEstructuraPanel } from "./EstructuraPanel";
  * scripts/diseno/dc2jsx.py: mismo DOM, estilos y textos. Lo que suma a la maqueta (declarado en el PR):
  * - subir, cambiar y quitar el logo (PRD §7.9), con la imagen en el avatar y en la vista previa;
  * - la solicitud de verificación (PRD §7.9) en la columna «Así te ven», solo para empresas (DA-13);
- * - errores por campo, resumen en la barra de guardado y estados «Guardando…» / «Subiendo…».
+ * - errores por campo, avisos de éxito y de error sobre la barra de guardado (AvisoPanel; el diseño de esta
+ *   pantalla solo trae el botón «✓ Cambios guardados») y estados «Guardando…» / «Subiendo…».
  * «Ver mi perfil público» no se muestra hasta que exista el perfil público (T54).
  */
 
@@ -253,7 +255,16 @@ function Formulario({ datos }: { datos: DatosMiEmpresa }) {
     const { logo: _l, verificacion: _v, lugar: _g, provincias: _p, avisos: _a, ...resto } = datos;
     return resto;
   });
-  const [estado, guardar, guardando] = useActionState<EstadoEmpresa, FormData>(guardarEmpresa, {});
+  const [estado, setEstado] = useState<EstadoEmpresa>({});
+  const [guardando, iniciarGuardado] = useTransition();
+  const [aviso, setAviso] = useState<AvisoDatos | null>(null);
+  const contador = useRef(0);
+  const avisar = useCallback((tipo: TipoAviso, texto: string, origen: OrigenAviso) => {
+    contador.current += 1;
+    setAviso({ tipo, texto, origen, id: contador.current });
+  }, []);
+  // Editar el formulario saca el «Cambios guardados» (o el error) de la última vez que se guardó.
+  const limpiarAvisoDeDatos = () => setAviso((a) => (a?.origen === "datos" ? null : a));
   // Vez de la última respuesta que el usuario ya editó encima: el botón vuelve a «Guardar cambios».
   const [vezEditada, setVezEditada] = useState<number | undefined>(undefined);
   const form = useRef<HTMLFormElement>(null);
@@ -271,10 +282,12 @@ function Formulario({ datos }: { datos: DatosMiEmpresa }) {
   const cambiar = (campo: Campo) => (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setValores((v) => ({ ...v, [campo]: e.target.value }));
     setVezEditada(estado.vez);
+    limpiarAvisoDeDatos();
   };
   const elegirTipo = (t: TipoPerfil) => {
     setValores((v) => ({ ...v, tipo: t }));
     setVezEditada(estado.vez);
+    limpiarAvisoDeDatos();
   };
   const flechasTipo = (e: KeyboardEvent<HTMLButtonElement>) => {
     if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
@@ -287,7 +300,17 @@ function Formulario({ datos }: { datos: DatosMiEmpresa }) {
   const enviar = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
-    startTransition(() => guardar(fd));
+    iniciarGuardado(async () => {
+      let r: EstadoEmpresa;
+      try {
+        r = await guardarEmpresa(estado, fd);
+      } catch {
+        // Sin red o error inesperado del servidor: el usuario tiene que enterarse igual.
+        r = { mensaje: msg("errorServidor"), vez: Date.now() };
+      }
+      setEstado(r);
+      if (r.mensaje) avisar(r.ok ? "exito" : "error", r.mensaje, "datos");
+    });
   };
 
   const campo = (c: Campo, extra?: CSSProperties) => ({
@@ -371,7 +394,7 @@ function Formulario({ datos }: { datos: DatosMiEmpresa }) {
             </h2>{" "}
             <div style={{ display: "flex", flexWrap: "wrap", gap: "18px", alignItems: "flex-start" }}>
               {" "}
-              <Logo empresa={empresa} nombre={valores.nombre} iniciales={iniciales} logo={datos.logo} />{" "}
+              <Logo empresa={empresa} nombre={valores.nombre} iniciales={iniciales} logo={datos.logo} avisar={avisar} />{" "}
               <div style={{ flex: "1 1 280px", minWidth: "0", display: "flex", flexDirection: "column", gap: "14px" }}>
                 {" "}
                 <label style={ETIQUETA}>
@@ -645,7 +668,7 @@ function Formulario({ datos }: { datos: DatosMiEmpresa }) {
               ))}{" "}
             </ul>{" "}
           </div>{" "}
-          {empresa && datos.tipo === "empresa" && <Verificacion nombre={valores.nombre} estado={datos.verificacion} />}
+          {empresa && datos.tipo === "empresa" && <Verificacion nombre={valores.nombre} estado={datos.verificacion} avisar={avisar} />}
         </aside>{" "}
       </div>{" "}
       <div
@@ -667,16 +690,8 @@ function Formulario({ datos }: { datos: DatosMiEmpresa }) {
         }}
       >
         {" "}
-        {estado.mensaje && !estado.ok && estado.vez !== vezEditada ? (
-          <p role="alert" style={{ fontSize: "14px", color: "var(--vm-danger)", fontWeight: "600" }}>
-            {estado.mensaje}
-          </p>
-        ) : (
-          <p style={{ fontSize: "14px", color: "var(--vm-slate)" }}>Los cambios se aplican a todos tus avisos publicados.</p>
-        )}{" "}
-        <p className="sr" role="status">
-          {guardado ? msg("empresaGuardada") : ""}
-        </p>
+        <RegionAvisos aviso={aviso} onCerrar={() => setAviso(null)} />
+        <p style={{ fontSize: "14px", color: "var(--vm-slate)" }}>Los cambios se aplican a todos tus avisos publicados.</p>{" "}
         <button
           type="submit"
           form="form-empresa"
@@ -712,34 +727,56 @@ function ImagenLogo({ src }: { src: string }) {
 }
 
 // ------------------------------------------------------------------------- logo
-function Logo({ empresa, nombre, iniciales, logo }: { empresa: boolean; nombre: string; iniciales: string; logo: string | null }) {
-  const [estado, accion, subiendo] = useActionState<EstadoAccion, FormData>(subirLogo, {});
-  const [quitado, quitar, quitando] = useActionState<EstadoAccion>(quitarLogo, {});
-  const [local, setLocal] = useState<{ mensaje: string } | null>(null);
+type Avisar = (tipo: TipoAviso, texto: string, origen: OrigenAviso) => void;
+
+function Logo({
+  empresa,
+  nombre,
+  iniciales,
+  logo,
+  avisar,
+}: {
+  empresa: boolean;
+  nombre: string;
+  iniciales: string;
+  logo: string | null;
+  avisar: Avisar;
+}) {
+  const [subiendo, iniciarSubida] = useTransition();
+  const [quitando, iniciarQuitado] = useTransition();
   const archivo = useRef<HTMLInputElement>(null);
   const ocupado = subiendo || quitando;
+
+  const resultado = (r: EstadoAccion) => avisar(r.ok ? "exito" : "error", r.mensaje ?? msg("errorServidor"), "logo");
+  const sinRespuesta = () => avisar("error", msg("errorServidor"), "logo");
 
   const elegir = (e: ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
     e.target.value = "";
     if (!f) return;
     // Aviso inmediato; el servidor vuelve a validar el tipo real y el tamaño.
-    if (f.size > LOGO_MAXIMO_BYTES) return setLocal({ mensaje: msg("logoPeso") });
-    if (f.type === "image/svg+xml" || /\.svg$/i.test(f.name)) return setLocal({ mensaje: msg("logoSvg") });
-    if (!["image/png", "image/jpeg", "image/webp"].includes(f.type)) return setLocal({ mensaje: msg("logoTipo") });
-    setLocal(null);
+    if (f.size > LOGO_MAXIMO_BYTES) return avisar("error", msg("logoPeso"), "logo");
+    if (f.type === "image/svg+xml" || /\.svg$/i.test(f.name)) return avisar("error", msg("logoSvg"), "logo");
+    if (!["image/png", "image/jpeg", "image/webp"].includes(f.type)) return avisar("error", msg("logoTipo"), "logo");
     const fd = new FormData();
     fd.set("logo", f);
-    startTransition(() => accion(fd));
+    iniciarSubida(async () => {
+      try {
+        resultado(await subirLogo({}, fd));
+      } catch {
+        sinRespuesta();
+      }
+    });
   };
 
-  // La última respuesta (subir o quitar) decide el mensaje.
-  const ultima = (quitado.vez ?? 0) > (estado.vez ?? 0) ? quitado : estado;
-  const mensaje: { texto: string; error: boolean } | null = local
-    ? { texto: local.mensaje, error: true }
-    : ultima.mensaje
-      ? { texto: ultima.mensaje, error: !ultima.ok }
-      : null;
+  const quitar = () =>
+    iniciarQuitado(async () => {
+      try {
+        resultado(await quitarLogo({}));
+      } catch {
+        sinRespuesta();
+      }
+    });
 
   const etiqueta = subiendo
     ? "Subiendo…"
@@ -772,7 +809,7 @@ function Logo({ empresa, nombre, iniciales, logo }: { empresa: boolean; nombre: 
         onClick={() => archivo.current?.click()}
         disabled={ocupado}
         aria-busy={subiendo || undefined}
-        aria-describedby={mensaje ? "logo-mensaje" : "logo-ayuda"}
+        aria-describedby="logo-ayuda"
         aria-label={`${etiqueta}${nombre ? ` de ${nombre}` : ""}`}
         style={{ ...BOTON_CHICO, cursor: ocupado ? "progress" : "pointer" }}
       >
@@ -782,7 +819,7 @@ function Logo({ empresa, nombre, iniciales, logo }: { empresa: boolean; nombre: 
         <button
           type="button"
           className="linkbtn"
-          onClick={() => startTransition(() => quitar())}
+          onClick={quitar}
           disabled={ocupado}
           aria-busy={quitando || undefined}
         >
@@ -792,51 +829,42 @@ function Logo({ empresa, nombre, iniciales, logo }: { empresa: boolean; nombre: 
       <span id="logo-ayuda" className="sr">
         PNG, JPG o WebP de hasta 2 MB.
       </span>
-      {mensaje && (
-        <p
-          id="logo-mensaje"
-          role={mensaje.error ? "alert" : "status"}
-          style={{
-            fontSize: "13px",
-            lineHeight: "1.4",
-            textAlign: "center",
-            fontWeight: "600",
-            color: mensaje.error ? "var(--vm-danger)" : "var(--vm-teal)",
-          }}
-        >
-          {mensaje.texto}
-        </p>
-      )}
     </div>
   );
 }
 
 // ------------------------------------------------------------------------- verificación
-function Verificacion({ nombre, estado }: { nombre: string; estado: DatosMiEmpresa["verificacion"] }) {
-  const [r, pedir, pidiendo] = useActionState<EstadoAccion>(solicitarVerificacion, {});
-  const enRevision = estado === "en_revision" || Boolean(r.ok);
+function Verificacion({ nombre, estado, avisar }: { nombre: string; estado: DatosMiEmpresa["verificacion"]; avisar: Avisar }) {
+  const [enviada, setEnviada] = useState(false);
+  const [pidiendo, iniciarPedido] = useTransition();
+  const enRevision = estado === "en_revision" || enviada;
+  const pedir = () =>
+    iniciarPedido(async () => {
+      try {
+        const r = await solicitarVerificacion({});
+        if (r.ok) setEnviada(true);
+        avisar(r.ok ? "exito" : "error", r.mensaje ?? msg("errorServidor"), "verificacion");
+      } catch {
+        avisar("error", msg("errorServidor"), "verificacion");
+      }
+    });
   let cuerpo: ReactNode;
   if (estado === "verificada") {
     cuerpo = <p style={{ fontSize: "14px", color: "var(--vm-slate)", marginTop: "6px" }}>Tus avisos ya muestran el sello.</p>;
   } else {
     cuerpo = (
       <>
-        <p style={{ fontSize: "14px", color: "var(--vm-slate)", marginTop: "6px", lineHeight: "1.5" }} role={r.ok ? "status" : undefined}>
+        <p style={{ fontSize: "14px", color: "var(--vm-slate)", marginTop: "6px", lineHeight: "1.5" }}>
           {enRevision
             ? "Recibimos tu solicitud. Revisamos los datos y te avisamos por mail."
             : "Una empresa verificada muestra una insignia en sus avisos y genera más confianza. Completá CUIT y razón social para solicitarla."}
         </p>
-        {r.mensaje && !r.ok && (
-          <p role="alert" style={{ fontSize: "14px", color: "var(--vm-danger)", fontWeight: "600", marginTop: "8px" }}>
-            {r.mensaje}
-          </p>
-        )}
         <button
           type="button"
           className={enRevision ? undefined : "btn-g"}
           disabled={enRevision || pidiendo}
           aria-busy={pidiendo || undefined}
-          onClick={() => startTransition(() => pedir())}
+          onClick={pedir}
           style={{
             marginTop: "12px",
             height: "44px",

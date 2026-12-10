@@ -336,6 +336,28 @@ logo dentro de las cajas de iniciales de `Empleos`, `FichaEmpleo` y `Main`. Migr
     el mismo origen que deja la CSP).
   - **Sin logo:** iniciales, como antes; en la ficha, el ícono del diseño.
   - **Caché:** guardar el nombre o el logo llama a `updateTag("avisos-publicos")`.
+- **Avisos de resultado** (`app/cuenta/_vistas/AvisoPanel.tsx`): guardar, subir, cambiar y quitar el
+  logo y pedir la verificación muestran un aviso, con éxito o con error.
+  - **Diseño:** `MiEmpresa.dc.html` no define un aviso, solo el botón «✓ Cambios guardados». Se
+    reutiliza el de Mis avisos, Pagos y Notificaciones (barra `deep-teal`, ✓ en círculo `mint`,
+    «Cerrar aviso»). Para el error, que el diseño no define para acciones, se usa el patrón de error
+    de Mis avisos: fondo `danger-soft`, borde `danger-border`, ícono «!».
+  - **Ubicación:** flota sobre la barra de guardado (`position: absolute` dentro de la barra
+    sticky), así siempre está a la vista y no mueve nada de la pantalla.
+  - **Accesibilidad:**
+    - Dos regiones vivas siempre presentes: `role="status"` para el éxito y `role="alert"` para el
+      error.
+    - Cada aviso se monta con una `key` nueva, así un mismo texto repetido se vuelve a anunciar.
+    - No depende del color: ícono distinto (✓ o !) y texto.
+    - No se cierra solo (WCAG 2.2.1). Se cierra con el botón, o al editar el formulario si era el
+      aviso de «guardar».
+  - **Errores sin respuesta:** las acciones se llaman dentro de `useTransition` con `try/catch`. Si
+    la red cae o el servidor lanza una excepción, igual se muestra «No pudimos completar el pedido…»
+    en lugar de romper la pantalla.
+  - **Mensajes:** todo resultado trae su texto en `packages/validacion/src/mensajes.ts`. Los nuevos
+    son `logoCambiado` («Propio») y `verificacionEnviada` (PRD §7.9).
+  - **Barra de guardado:** vuelve a mostrar siempre «Los cambios se aplican a todos tus avisos
+    publicados.», como en el diseño. El resumen de error que mostraba antes pasó al aviso.
 - **Desvíos del diseño:**
   - Sin «Ver mi perfil público» (T54).
   - El bloque de verificación del lateral usa los textos del PRD §7.9: el diseño solo trae la
@@ -348,5 +370,7 @@ logo dentro de las cajas de iniciales de `Empleos`, `FichaEmpleo` y `Main`. Migr
     verificación, logo público), `pruebas/listados.test.ts` y `packages/validacion` (esquema,
     CUIT, tipo real y metadatos).
   - E2E: `e2e/mi-empresa.spec.ts` (guardar, logo con metadatos quitados, SVG rechazado, RLS por la
-    API REST, logo en listado y ficha y no en el confidencial, quitar logo).
+    API REST, logo en listado y ficha y no en el confidencial, quitar logo), con el aviso de éxito y de
+    error en cada acción (visible en pantalla, con ícono y texto, que se cierra), red caída y
+    verificación sin CUIT y completa. Unitarias de los avisos: `pruebas/avisos-panel.test.ts`.
   - El job E2E y el de pgTAP del CI ahora levantan `storage-api`.

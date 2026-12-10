@@ -1,5 +1,5 @@
 import { deflateSync } from "node:zlib";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { crearUsuario, ingresar, patchComo, sql, tokenDe, type Usuario } from "./apoyo";
 
 /*
@@ -16,6 +16,11 @@ const NOMBRE = `Logos del Sur ${PALABRA}`;
 
 let duena: Usuario;
 let otro: Usuario;
+let tercera: Usuario;
+
+/** Aviso de éxito (región «status») o de error (región «alert») con ese texto, a la vista. */
+const exito = (page: Page, texto: string) => page.getByRole("status").filter({ hasText: texto });
+const falla = (page: Page, texto: string) => page.getByRole("alert").filter({ hasText: texto });
 
 /** PNG real de 8×8 (un color), para que el navegador lo dibuje. */
 function png(): Buffer {
@@ -71,6 +76,7 @@ function publicar(titulo: string, oculta: boolean): number {
 test.beforeAll(async () => {
   duena = await crearUsuario("empresa");
   otro = await crearUsuario("empresa-otro");
+  tercera = await crearUsuario("empresa-verif");
 });
 
 test("Mi empresa: errores, guardado y logo (sin SVG)", async ({ page }) => {
@@ -84,22 +90,39 @@ test("Mi empresa: errores, guardado y logo (sin SVG)", async ({ page }) => {
   await page.locator('input[name="cuit"]').fill("30-71234567-2");
   const guardar = page.getByRole("button", { name: "Guardar cambios" }).filter({ visible: true }).first();
   await guardar.click();
-  await expect(page.getByText("Revisá los campos marcados: faltan datos obligatorios.").first()).toBeVisible();
+  // Error de validación: aviso visible y anunciado (alert), con «!» y texto; el campo queda marcado.
+  const errorAviso = falla(page, "Revisá los campos marcados: faltan datos obligatorios.");
+  await expect(errorAviso).toBeVisible();
+  await expect(errorAviso).toBeInViewport();
+  await expect(errorAviso).toContainText("!");
   await expect(page.locator('input[name="cuit"]')).toHaveAttribute("aria-invalid", "true");
+  // Se cierra con el botón.
+  await errorAviso.getByRole("button", { name: "Cerrar aviso" }).click();
+  await expect(errorAviso).toHaveCount(0);
 
   await page.locator('input[name="cuit"]').fill("30-71234567-1");
   await guardar.click();
-  await expect(page.getByText("✓ Cambios guardados").first()).toBeVisible();
+  const guardadoAviso = exito(page, "Cambios guardados.");
+  await expect(guardadoAviso).toBeVisible();
+  await expect(guardadoAviso).toBeInViewport();
+  await expect(guardadoAviso).toContainText("✓");
+  await expect(page.getByRole("button", { name: "✓ Cambios guardados" })).toBeVisible();
+  // Editar el formulario saca el aviso de la vez anterior (ya no es cierto: hay cambios sin guardar).
+  await page.locator('input[name="direccion"]').fill("Parque Industrial, lote 14");
+  await expect(guardadoAviso).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Guardar cambios" })).toBeVisible();
+  await guardar.click();
+  await expect(exito(page, "Cambios guardados.")).toBeVisible();
   expect(sql(`select nombre from public.empresa where anunciante_id = '${duena.id}'`)).toBe(NOMBRE);
   expect(sql(`select verificacion_estado from public.empresa where anunciante_id = '${duena.id}'`)).toBe("sin_verificar");
 
   // SVG: el servidor lo rechaza aunque el navegador lo deje elegir.
   const archivo = page.locator("#archivo-logo");
   await archivo.setInputFiles({ name: "logo.svg", mimeType: "image/svg+xml", buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"/>') });
-  await expect(page.getByText("Por ahora no aceptamos logos en SVG. Subilo en PNG, JPG o WebP.")).toBeVisible();
+  await expect(falla(page, "Por ahora no aceptamos logos en SVG. Subilo en PNG, JPG o WebP.")).toBeVisible();
 
   await archivo.setInputFiles({ name: "logo.png", mimeType: "image/png", buffer: png() });
-  await expect(page.getByText("Guardamos el logo.")).toBeVisible();
+  await expect(exito(page, "Guardamos el logo.")).toBeVisible();
   const url = sql(`select logo_url from public.empresa where anunciante_id = '${duena.id}'`);
   expect(url).toMatch(new RegExp(`/storage/v1/object/public/logos/${duena.id}/[0-9a-f]{24}\\.png$`));
   // Metadatos fuera: el archivo guardado no lleva el texto del PNG original.
@@ -107,6 +130,55 @@ test("Mi empresa: errores, guardado y logo (sin SVG)", async ({ page }) => {
   expect(guardado.subarray(0, 8)).toEqual(png().subarray(0, 8));
   expect(guardado.toString("latin1")).not.toContain("Mariela");
   await expect(page.getByRole("button", { name: "Cambiar logo" })).toBeVisible();
+
+  // Cambiar el logo: otro aviso (y el archivo anterior se borra).
+  await archivo.setInputFiles({ name: "logo2.png", mimeType: "image/png", buffer: png() });
+  await expect(exito(page, "Cambiamos el logo.")).toBeVisible();
+  expect(sql(`select count(*) from storage.objects where bucket_id = 'logos' and name like '${duena.id}/%'`)).toBe("1");
+});
+
+test("si no hay conexión, guardar y subir logo avisan con un error", async ({ page }) => {
+  await ingresar(page, duena);
+  await page.goto("/cuenta/empresa");
+  // Las server actions viajan como POST a la misma ruta: se cortan para simular la caída.
+  await page.route("**/cuenta/empresa", (ruta) => (ruta.request().method() === "POST" ? ruta.abort("failed") : ruta.continue()));
+  await page.getByRole("button", { name: "Guardar cambios" }).filter({ visible: true }).first().click();
+  const caida = falla(page, "No pudimos completar el pedido. Probá de nuevo en unos segundos.");
+  await expect(caida).toBeVisible();
+  await expect(caida).toBeInViewport();
+  // Tras el error el botón vuelve a estar disponible (no queda «Guardando…»).
+  await expect(page.getByRole("button", { name: "Guardar cambios" }).filter({ visible: true }).first()).toBeEnabled();
+  await caida.getByRole("button", { name: "Cerrar aviso" }).click();
+  await expect(caida).toHaveCount(0);
+
+  await page.locator("#archivo-logo").setInputFiles({ name: "logo3.png", mimeType: "image/png", buffer: png() });
+  await expect(falla(page, "No pudimos completar el pedido. Probá de nuevo en unos segundos.")).toBeVisible();
+  // Sin conexión no cambió nada: el botón vuelve a estar disponible.
+  await expect(page.getByRole("button", { name: /^Cambiar logo/ })).toBeEnabled();
+});
+
+test("verificación: error sin CUIT, y éxito cuando está completo", async ({ page }) => {
+  await ingresar(page, tercera);
+  await page.goto("/cuenta/empresa");
+  await page.getByRole("radio", { name: /^Empresa/ }).click();
+  await page.locator('input[name="nombre"]').fill(`Verificada ${PALABRA}`);
+  await page.locator('input[name="razonSocial"]').fill("Verificada SA");
+  await page.getByRole("button", { name: "Guardar cambios" }).filter({ visible: true }).first().click();
+  await expect(exito(page, "Cambios guardados.")).toBeVisible();
+
+  const pedir = page.getByRole("button", { name: "Solicitar verificación" });
+  await pedir.click();
+  await expect(falla(page, "Completá el CUIT y la razón social para pedir la verificación.")).toBeVisible();
+  expect(sql(`select verificacion_estado from public.empresa where anunciante_id = '${tercera.id}'`)).toBe("sin_verificar");
+  await expect(pedir).toBeEnabled();
+
+  await page.locator('input[name="cuit"]').fill("30-71234567-1");
+  await page.getByRole("button", { name: "Guardar cambios" }).filter({ visible: true }).first().click();
+  await expect(exito(page, "Cambios guardados.")).toBeVisible();
+  await pedir.click();
+  await expect(exito(page, "Recibimos tu solicitud. Revisamos los datos y te avisamos por mail.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Solicitud enviada" })).toBeDisabled();
+  expect(sql(`select verificacion_estado from public.empresa where anunciante_id = '${tercera.id}'`)).toBe("en_revision");
 });
 
 test("RLS: otro usuario no ve ni edita la empresa ajena; nadie se verifica solo", async () => {
@@ -147,7 +219,7 @@ test("quitar el logo borra el archivo y vuelven las iniciales", async ({ page })
   await ingresar(page, duena);
   await page.goto("/cuenta/empresa");
   await page.getByRole("button", { name: "Quitar", exact: true }).click();
-  await expect(page.getByText("Quitamos el logo.")).toBeVisible();
+  await expect(exito(page, "Quitamos el logo.")).toBeVisible();
   expect(sql(`select coalesce(logo_url, 'null') from public.empresa where anunciante_id = '${duena.id}'`)).toBe("null");
   expect(sql(`select count(*) from storage.objects where bucket_id = 'logos' and name like '${duena.id}/%'`)).toBe("0");
   await expect(page.getByRole("button", { name: "Subir logo" })).toBeVisible();

@@ -160,7 +160,7 @@ export async function subirLogo(_previo: EstadoAccion, fd: FormData): Promise<Es
   if (anterior) await almacen.remove([anterior]);
 
   refrescar();
-  return { ok: true, mensaje: msg("logoGuardado"), vez };
+  return { ok: true, mensaje: msg(perfil.empresa?.logo_url ? "logoCambiado" : "logoGuardado"), vez };
 }
 
 export async function quitarLogo(_previo: EstadoAccion): Promise<EstadoAccion> {
@@ -200,5 +200,5 @@ export async function solicitarVerificacion(_previo: EstadoAccion): Promise<Esta
     return { mensaje: msg("errorServidor"), vez };
   }
   revalidatePath(RUTA);
-  return { ok: true, vez };
+  return { ok: true, mensaje: msg("verificacionEnviada"), vez };
 }
