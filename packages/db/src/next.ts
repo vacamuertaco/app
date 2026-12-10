@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { NextResponse, type NextRequest } from "next/server";
-import { opcionesCookie } from "./cookies";
+import { opcionesCookie, type OpcionesSesion } from "./cookies";
 import { entornoPublico } from "./entorno";
 import type { ClienteDb } from "./index";
 import type { Database } from "./types.generated";
@@ -18,7 +18,7 @@ export interface UsuarioServidor {
 }
 
 /** Cliente de servidor ligado a las cookies de la request (Server Components, route handlers, actions). */
-export async function crearClienteServidor(): Promise<ClienteDb | null> {
+export async function crearClienteServidor(sesion?: OpcionesSesion): Promise<ClienteDb | null> {
   // Se lee SIEMPRE antes de mirar el entorno: eso marca la ruta como dinámica. Si dependiera de
   // que existan las variables, un build sin ellas prerenderizaría páginas con la sesión de nadie.
   const almacen = await cookies();
@@ -30,7 +30,7 @@ export async function crearClienteServidor(): Promise<ClienteDb | null> {
       setAll: (lista) => {
         try {
           for (const { name, value, options } of lista) {
-            almacen.set(name, value, opcionesCookie(options));
+            almacen.set(name, value, opcionesCookie(options, sesion));
           }
         } catch {
           // Desde un Server Component no se pueden escribir cookies; el proxy ya refrescó la sesión.
@@ -74,6 +74,8 @@ export interface ResultadoRefresco {
   respuesta: NextResponse;
   /** Usuario validado con getUser(); null si no hay sesión válida. */
   usuario: { id: string; activado: boolean } | null;
+  /** Cliente de la request (con la sesión ya refrescada), para consultas con los permisos del usuario. */
+  db: ClienteDb | null;
 }
 
 /**
@@ -84,6 +86,7 @@ export interface ResultadoRefresco {
 export async function refrescarSesionConUsuario(
   request: NextRequest,
   encabezados?: Headers,
+  sesion?: OpcionesSesion,
 ): Promise<ResultadoRefresco> {
   const siguiente = () => {
     if (!encabezados) return NextResponse.next({ request });
@@ -93,7 +96,7 @@ export async function refrescarSesionConUsuario(
   };
   let respuesta = siguiente();
   const env = entornoPublico();
-  if (!env) return { respuesta, usuario: null };
+  if (!env) return { respuesta, usuario: null, db: null };
 
   const supabase = createServerClient<Database>(env.url, env.clavePublicable, {
     cookies: {
@@ -102,7 +105,7 @@ export async function refrescarSesionConUsuario(
         for (const { name, value } of lista) request.cookies.set(name, value);
         respuesta = siguiente();
         for (const { name, value, options } of lista) {
-          respuesta.cookies.set(name, value, opcionesCookie(options));
+          respuesta.cookies.set(name, value, opcionesCookie(options, sesion));
         }
       },
     },
@@ -111,10 +114,29 @@ export async function refrescarSesionConUsuario(
   const { data, error } = await supabase.auth.getUser();
   const usuario =
     !error && data.user ? { id: data.user.id, activado: Boolean(data.user.email_confirmed_at) } : null;
-  return { respuesta, usuario };
+  return { respuesta, usuario, db: supabase as unknown as ClienteDb };
 }
 
 /** Compatibilidad (apps/admin): refresca la sesión y devuelve solo la respuesta. */
 export async function refrescarSesion(request: NextRequest, encabezados?: Headers): Promise<NextResponse> {
   return (await refrescarSesionConUsuario(request, encabezados)).respuesta;
 }
+
+export interface ResultadoRol {
+  /** Rol de BackOffice activo del usuario de la sesión; null si no tiene. */
+  rol: string | null;
+  /** La consulta falló (no se pudo saber): quien llama debe negar el acceso. */
+  error: boolean;
+}
+
+/**
+ * Rol de BackOffice de quien tiene la sesión de `db`, desde `privado.rol_bo` (única fuente de
+ * autorización administrativa; nunca user_metadata) vía `public.mi_rol_bo()`. El cliente nunca lo
+ * decide: la función lee `auth.uid()` del token que el servidor ya validó.
+ */
+export async function rolBackoffice(db: ClienteDb): Promise<ResultadoRol> {
+  const { data, error } = await db.rpc("mi_rol_bo");
+  if (error) return { rol: null, error: true };
+  return { rol: typeof data === "string" && data.length > 0 ? data : null, error: false };
+}
+export type { OpcionesSesion } from "./cookies";

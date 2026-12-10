@@ -1,0 +1,12 @@
+/* Ajustes del BackOffice sobre los estilos del diseño (@vm/ui/diseno/estilos-bo.css). */
+body {
+  margin: 0;
+}
+
+/*
+ * «Salir» y «Cambiar contraseña» son botones o enlaces de un formulario POST: el cierre de sesión
+ * nunca es un enlace GET.
+ */
+.vm:where(.p-bo) form.bo-salir {
+  margin: 0;
+}

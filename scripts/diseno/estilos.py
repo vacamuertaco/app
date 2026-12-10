@@ -35,8 +35,13 @@ GRUPOS = {
     "notas": ["Notas"],
     "ficha-nota": ["FichaNota"],
 }
+# Pantallas del BackOffice (apps/admin): archivo aparte, para no sumar CSS a apps/web.
+GRUPOS_BO = {
+    "bo": ["BOLogin"],
+}
 TOKENS = (RAIZ / "packages/ui/src/diseno/tokens.css").read_text()
 DESTINO = RAIZ / "packages/ui/src/diseno/estilos.css"
+DESTINO_BO = RAIZ / "packages/ui/src/diseno/estilos-bo.css"
 
 tok = {}
 for m in re.finditer(r"(--vm-[a-z0-9-]+):\s*(#[0-9a-fA-F]{6})", TOKENS):
@@ -104,29 +109,33 @@ def acotar(regla: str, clase: str) -> str:
     return ",".join(partes) + decl
 
 
-bloques, keyframes = [], {}
-for grupo, pantallas in GRUPOS.items():
-    vistas, todas = set(), []
-    for p in pantallas:
-        src = (PANTALLAS / f"{p}.dc.html").read_text()
-        for bloque in re.findall(r"<style>(.*?)</style>", src, re.S):
-            for r in reglas(bloque):
-                if r.startswith("@keyframes"):
-                    nombre = r.split()[1].split("{")[0]
-                    if keyframes.setdefault(nombre, r) != r:
-                        raise SystemExit(f"@keyframes {nombre} distinto entre pantallas")
-                    continue
-                if r not in vistas:
-                    vistas.add(r)
-                    todas.append(r)
-    clase = f"p-{grupo}"
-    bloques.append(f"/* {grupo}: {', '.join(pantallas)} (.vm.{clase}) */\n" + "\n".join(acotar(r, clase) for r in todas))
+def generar(grupos):
+    bloques, keyframes = [], {}
+    for grupo, pantallas in grupos.items():
+        vistas, todas = set(), []
+        for p in pantallas:
+            src = (PANTALLAS / f"{p}.dc.html").read_text()
+            for bloque in re.findall(r"<style>(.*?)</style>", src, re.S):
+                for r in reglas(bloque):
+                    if r.startswith("@keyframes"):
+                        nombre = r.split()[1].split("{")[0]
+                        if keyframes.setdefault(nombre, r) != r:
+                            raise SystemExit(f"@keyframes {nombre} distinto entre pantallas")
+                        continue
+                    if r not in vistas:
+                        vistas.add(r)
+                        todas.append(r)
+        clase = f"p-{grupo}"
+        bloques.append(f"/* {grupo}: {', '.join(pantallas)} (.vm.{clase}) */\n" + "\n".join(acotar(r, clase) for r in todas))
 
-texto = "\n".join(keyframes.values()) + "\n" + "\n".join(bloques)
-for patron, clase in CLASES:
-    texto = re.sub(patron, clase, texto)
-texto = color(texto).replace("url(/_blob/c1b67d2e0cdeb9f0f9115ce139cd7e0a)", "url(/img/acceso-fondo.jpg)")
-texto = texto.replace("#f1f6f7", "var(--vm-skeleton-shine)")
+    texto = "\n".join(keyframes.values()) + "\n" + "\n".join(bloques)
+    for patron, clase in CLASES:
+        texto = re.sub(patron, clase, texto)
+    texto = color(texto).replace("url(/_blob/c1b67d2e0cdeb9f0f9115ce139cd7e0a)", "url(/img/acceso-fondo.jpg)")
+    texto = texto.replace("#f1f6f7", "var(--vm-skeleton-shine)")
+    return texto, bloques
+
+
 CABECERA = """/*
  * Estilos de las pantallas del diseño. GENERADO con scripts/diseno/estilos.py: no editar a mano.
  * Fuente: los <style> de docs/design/vacamuerta-diseno/pantallas, acotados por grupo a la clase de la
@@ -135,5 +144,11 @@ CABECERA = """/*
  * vm-sticky, vm-fs34, vm-p2832, vm-p2032 (React serializa style distinto).
  */
 """
+texto, bloques = generar(GRUPOS)
 DESTINO.write_text(CABECERA + texto + "\n")
 print(sum(b.count("\n") + 1 for b in bloques), "reglas en", len(bloques), "grupos")
+
+texto_bo, bloques_bo = generar(GRUPOS_BO)
+CABECERA_BO = CABECERA.replace("Estilos de las pantallas del diseño.", "Estilos de las pantallas del BackOffice (apps/admin).")
+DESTINO_BO.write_text(CABECERA_BO + texto_bo + "\n")
+print(sum(b.count("\n") + 1 for b in bloques_bo), "reglas en", len(bloques_bo), "grupos (BackOffice)")

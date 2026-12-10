@@ -55,6 +55,18 @@ export const mensajes = {
     texto: "Hiciste muchos intentos. Esperá unos minutos y probá de nuevo.",
     fuente: "Propio: limitador de intentos (PRD §7.1, bloqueo tras intentos fallidos)",
   },
+  // BackOffice (apps/admin): ingreso con los textos de BOLogin y cambio de contraseña.
+  boEmailInvalido: { texto: "Escribí un email válido.", fuente: "Diseño BOLogin" },
+  boContrasenaObligatoria: { texto: "Escribí tu contraseña.", fuente: "Diseño BOLogin" },
+  boCredenciales: {
+    texto: "El email o la contraseña no coinciden.",
+    fuente: "Propio: Diseño BOLogin sin la cuenta de intentos restantes (el limitador no la informa y no se revela nada de la cuenta)",
+  },
+  boContrasenaActualObligatoria: { texto: "Ingresá tu contraseña actual.", fuente: "PRD §7.11" },
+  boContrasenaActualIncorrecta: {
+    texto: "La contraseña actual no es correcta.",
+    fuente: "Propio: el PRD §7.11 pide la actual sin el texto de error",
+  },
   contactoNombreObligatorio: {
     texto: "Ingresá tu nombre.",
     fuente: "Propio: el diseño Contacto no trae errores; mismo patrón que PRD §7.11",

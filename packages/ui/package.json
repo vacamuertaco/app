@@ -8,7 +8,8 @@
     "./diseno": "./src/diseno/index.ts",
     "./tokens.css": "./src/tokens.css",
     "./diseno/tokens.css": "./src/diseno/tokens.css",
-    "./diseno/estilos.css": "./src/diseno/estilos.css"
+    "./diseno/estilos.css": "./src/diseno/estilos.css",
+    "./diseno/estilos-bo.css": "./src/diseno/estilos-bo.css"
   },
   "scripts": {
     "lint": "eslint src",

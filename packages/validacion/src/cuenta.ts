@@ -69,6 +69,32 @@ export const esquemaIngreso = z.object({
   ),
 });
 
+/** Ingresar al BackOffice (diseño BOLogin): mismos textos de validación que el prototipo. */
+export const esquemaIngresoBo = z.object({
+  email: email(msg("boEmailInvalido"), msg("boEmailInvalido")),
+  contrasena: texto.pipe(
+    z.string().min(1, msg("boContrasenaObligatoria")).max(LARGO_MAXIMO_CONTRASENA, msg("boCredenciales")),
+  ),
+});
+
+/** Cambiar la contraseña con la sesión abierta (BackOffice): pide la actual y una nueva distinta. */
+export const esquemaCambiarContrasena = z
+  .object({
+    actual: texto.pipe(
+      z.string().min(1, msg("boContrasenaActualObligatoria")).max(LARGO_MAXIMO_CONTRASENA, msg("boContrasenaActualIncorrecta")),
+    ),
+    contrasena: contrasenaNueva,
+    repetir: texto,
+  })
+  .superRefine((d, ctx) => {
+    if (d.contrasena === d.actual) {
+      ctx.addIssue({ code: "custom", path: ["contrasena"], message: msg("contrasenaIgualAnterior") });
+    }
+    if (d.repetir !== d.contrasena) {
+      ctx.addIssue({ code: "custom", path: ["repetir"], message: msg("contrasenasNoCoinciden") });
+    }
+  });
+
 /** Crear cuenta (diseño Acceso, modo crear). */
 export const esquemaRegistro = z
   .object({
