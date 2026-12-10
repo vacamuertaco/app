@@ -5,6 +5,8 @@ import {
   enviarCodigo,
   enviarIngreso,
   ingresar,
+  intentar,
+  intentosContados,
   miRolPorApi,
   prepararFactor,
   reiniciarLimites,
@@ -111,14 +113,25 @@ test.describe("sin sesión", () => {
 
   test("después de 5 intentos fallidos bloquea el ingreso y avisa", async ({ page }) => {
     await page.goto("/bo/ingresar");
-    for (let i = 0; i < 5; i++) {
-      await enviarIngreso(page, superadmin.email, "Otra-contrasena-1");
-      await expect(page.getByRole("alert")).toBeVisible();
+    const mala = () => enviarIngreso(page, superadmin.email, "Otra-contrasena-1");
+    // Cada intento cuenta uno y el aviso dice cuántos quedan (con 1: «Te queda 1 intento…»).
+    for (let i = 1; i <= 4; i++) {
+      await intentar(page, mala, "Continuar");
+      const resto = 5 - i;
+      const aviso = resto === 1 ? "Te queda 1 intento antes de que bloqueemos" : `Te quedan ${resto} intentos antes de que bloqueemos`;
+      await expect(page.getByRole("alert").filter({ hasText: aviso })).toBeVisible();
+      expect(intentosContados("bo_ingreso_ip_email"), `intentos contados tras el ${i}`).toBe(i);
     }
-    // Con la contraseña correcta tampoco deja pasar mientras dura el bloqueo.
-    await enviarIngreso(page, superadmin.email, superadmin.contrasena);
+    // El quinto agota los intentos: ya no dice «Te quedan 0», avisa del límite.
+    await intentar(page, mala, "Continuar");
+    await expect(page.getByRole("alert").filter({ hasText: "Hiciste muchos intentos." })).toBeVisible();
+    expect(intentosContados("bo_ingreso_ip_email")).toBe(5);
+
+    // Con la contraseña correcta tampoco deja pasar mientras dura el bloqueo (ni pide el código).
+    await intentar(page, () => enviarIngreso(page, superadmin.email, superadmin.contrasena), "Continuar");
     await expect(page.getByRole("alert").filter({ hasText: "Hiciste muchos intentos." })).toBeVisible();
     await expect(page.getByText("Escribí el código de 6 dígitos")).toHaveCount(0);
+    expect(intentosContados("bo_ingreso_ip_email")).toBe(6);
   });
 
   test("validación: email y contraseña obligatorios", async ({ page }) => {
@@ -241,6 +254,7 @@ test.describe("con rol de SuperAdmin", () => {
   test("cambia su contraseña: pide la actual, cierra la sesión y entra con la nueva", async ({ page }) => {
     const u = await crearUsuario("bo-cambia");
     darRol(u, "superadmin");
+    await prepararFactor(u);
     await ingresar(page, u, /\/bo$/);
     await page.getByRole("link", { name: "Cambiar contraseña" }).click();
     await expect(page).toHaveURL(/\/bo\/contrasena/);
@@ -259,7 +273,10 @@ test.describe("con rol de SuperAdmin", () => {
     await expect(page).toHaveURL(/\/bo\/ingresar\?aviso=contrasena/);
     await expect(page.getByText("Cambiaste tu contraseña.")).toBeVisible();
 
+    // Entra con la contraseña nueva, y sigue pidiendo el código de la app de autenticación.
     await enviarIngreso(page, u.email, nueva);
+    await expect(page.getByText("Escribí el código de 6 dígitos de tu app de autenticación.")).toBeVisible();
+    await enviarCodigo(page, codigoSiguiente(u.secreto!), "Verificar e ingresar");
     await expect(page).toHaveURL(/\/bo$/);
   });
 });
@@ -346,11 +363,13 @@ test.describe("verificación en dos pasos (D-02)", () => {
   test("después de 5 códigos incorrectos bloquea el código (también el correcto)", async ({ page }) => {
     await page.goto("/bo/ingresar");
     await enviarIngreso(page, superadmin.email, superadmin.contrasena);
-    for (let i = 0; i < 5; i++) {
-      await enviarCodigo(page, "000000", "Verificar e ingresar");
+    await expect(page.getByText("Escribí el código de 6 dígitos de tu app de autenticación.")).toBeVisible();
+    for (let i = 1; i <= 5; i++) {
+      await intentar(page, () => enviarCodigo(page, "000000", "Verificar e ingresar"), "Verificar e ingresar");
       await expect(page.getByRole("alert").filter({ hasText: "El código no es correcto." })).toBeVisible();
+      expect(intentosContados("bo_codigo_usuario"), `códigos contados tras el ${i}`).toBe(i);
     }
-    await enviarCodigo(page, codigoSiguiente(superadmin.secreto!), "Verificar e ingresar");
+    await intentar(page, () => enviarCodigo(page, codigoSiguiente(superadmin.secreto!), "Verificar e ingresar"), "Verificar e ingresar");
     await expect(page.getByRole("alert").filter({ hasText: "Hiciste muchos intentos." })).toBeVisible();
     await expect(page).toHaveURL(/\/bo\/ingresar/);
   });

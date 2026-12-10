@@ -108,6 +108,24 @@ export async function enviarCodigo(page: Page, codigo: string, boton: "Verificar
   await page.getByRole("button", { name: boton, exact: true }).click();
 }
 
+/**
+ * Envía el formulario y espera a que la respuesta del servidor ya esté aplicada en pantalla: la
+ * respuesta de la action llegó y el botón volvió a estar habilitado. Para repetir intentos sin
+ * adelantarse (un mensaje igual al anterior no sirve para saber que llegó el nuevo).
+ */
+export async function intentar(page: Page, enviar: () => Promise<void>, boton: string): Promise<void> {
+  await Promise.all([
+    page.waitForResponse((r) => r.request().method() === "POST" && new URL(r.url()).pathname === "/bo/ingresar"),
+    enviar(),
+  ]);
+  await expect(page.getByRole("button", { name: boton, exact: true })).toBeEnabled();
+}
+
+/** Intentos que el limitador lleva contados para una acción (todas las claves; en las pruebas hay una persona por vez). */
+export function intentosContados(accion: string): number {
+  return Number(sql(`select coalesce(sum(intentos), 0) from privado.limite_intento where accion = '${accion}'`));
+}
+
 /** Ingresa con el formulario (con el código si la persona ya tiene su app) y espera llegar a `destino`. */
 export async function ingresar(page: Page, u: Usuario, destino: RegExp | string): Promise<void> {
   await page.goto("/bo/ingresar");
