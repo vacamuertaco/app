@@ -1,0 +1,217 @@
+import { expect, test } from "@playwright/test";
+import { crearUsuario, darRol, enviarIngreso, ingresar, type Usuario } from "./apoyo";
+
+/*
+ * Acceso al BackOffice contra Supabase local: sin sesión va al ingreso, con sesión y sin rol ve
+ * «acceso denegado», con rol de SuperAdmin entra a /bo, y no existe ninguna ruta de registro.
+ * Los usuarios se crean en cada corrida con datos generados; el rol se da por SQL, como en la
+ * operación real (la app no tiene alta de roles).
+ */
+
+test.describe.configure({ mode: "serial" });
+
+let superadmin: Usuario;
+let moderador: Usuario;
+let inactivo: Usuario;
+let sinRol: Usuario;
+
+test.beforeAll(async () => {
+  [superadmin, moderador, inactivo, sinRol] = await Promise.all([
+    crearUsuario("bo-super"),
+    crearUsuario("bo-mod"),
+    crearUsuario("bo-inactivo"),
+    crearUsuario("bo-anunciante"),
+  ]);
+  darRol(superadmin, "superadmin");
+  darRol(moderador, "moderador");
+  darRol(inactivo, "superadmin", false);
+});
+
+test.describe("sin sesión", () => {
+  test("/bo y cualquier otra ruta redirigen al ingreso", async ({ page }) => {
+    for (const ruta of ["/bo", "/bo/contrasena", "/", "/cualquier-cosa"]) {
+      await page.goto(ruta);
+      await expect(page).toHaveURL(/\/ingresar/);
+      await expect(page.getByRole("heading", { name: "Ingresar" })).toBeVisible();
+    }
+  });
+
+  test("conserva el destino del BackOffice en el ingreso y nada más", async ({ page }) => {
+    await page.goto("/bo/contrasena");
+    expect(new URL(page.url()).searchParams.get("next")).toBe("/bo/contrasena");
+    await page.goto("/ingresar?next=https://example.com/robo");
+    await expect(page.locator('input[name="next"]')).toHaveValue("/bo");
+  });
+
+  test("la API privada responde 401 y la sonda de salud es pública", async ({ request }) => {
+    expect((await request.get("/api/v1/otra", { maxRedirects: 0 })).status()).toBe(401);
+    expect((await request.get("/api/v1/salud")).ok()).toBe(true);
+  });
+
+  test("el ingreso no ofrece crear cuenta y las rutas de registro no existen", async ({ page, request }) => {
+    await page.goto("/ingresar");
+    await expect(page.getByText(/crear cuenta|registrate|registrarme|sumate/i)).toHaveCount(0);
+    await expect(page.getByRole("link", { name: /crear|registr/i })).toHaveCount(0);
+    for (const ruta of ["/registrar", "/registro", "/crear-cuenta", "/cuenta/registrar", "/signup", "/auth/registro"]) {
+      const r = await request.get(ruta, { maxRedirects: 0 });
+      // Sin sesión todo lleva al ingreso; nunca a una pantalla de alta.
+      expect([307, 404], ruta).toContain(r.status());
+      if (r.status() === 307) expect(r.headers().location, ruta).toContain("/ingresar");
+    }
+  });
+
+  test("credenciales incorrectas: mensaje genérico, igual para un email que existe y uno que no", async ({ page }) => {
+    await page.goto("/ingresar");
+    await enviarIngreso(page, superadmin.email, "Otra-contrasena-1");
+    const alerta = page.getByRole("alert").filter({ hasText: "El email o la contraseña no coinciden." });
+    await expect(alerta).toBeVisible();
+    await expect(page).toHaveURL(/\/ingresar/);
+
+    await page.goto("/ingresar");
+    await enviarIngreso(page, "no-existe-e2e@e2e.vacamuerta.test", "Otra-contrasena-1");
+    await expect(page.getByRole("alert").filter({ hasText: "El email o la contraseña no coinciden." })).toBeVisible();
+  });
+
+  test("validación: email y contraseña obligatorios", async ({ page }) => {
+    await page.goto("/ingresar");
+    await page.getByRole("button", { name: "Ingresar", exact: true }).click();
+    await expect(page.getByText("Escribí un email válido.")).toBeVisible();
+    await expect(page.getByText("Escribí tu contraseña.")).toBeVisible();
+  });
+
+  test("«Olvidé mi contraseña» responde igual para una cuenta sin rol y para un email que no existe", async ({ page }) => {
+    // Sin rol de BackOffice no se manda ningún email; la respuesta no distingue ninguno de los casos.
+    const respuestas: string[] = [];
+    for (const email of [sinRol.email, "nadie-e2e@e2e.vacamuerta.test"]) {
+      await page.goto("/recuperar");
+      await page.locator('input[name="email"]').fill(email);
+      await page.getByRole("button", { name: "Enviar link" }).click();
+      const aviso = page.getByRole("status");
+      await expect(aviso).toBeVisible();
+      respuestas.push((await aviso.innerText()).replace(sinRol.email, "").replace("nadie-e2e@e2e.vacamuerta.test", "").trim());
+    }
+    expect(respuestas[0]).toBe(respuestas[1]);
+  });
+});
+
+test.describe("con sesión y sin rol", () => {
+  for (const [nombre, quien] of [
+    ["una cuenta de anunciante", () => sinRol],
+    ["un rol sin acceso (moderador)", () => moderador],
+    ["un SuperAdmin dado de baja", () => inactivo],
+  ] as const) {
+    test(`${nombre}: ve «acceso denegado» y no entra a /bo`, async ({ page }) => {
+      await ingresar(page, quien(), /\/acceso-denegado/);
+      await expect(page.getByRole("heading", { name: "No tenés acceso" })).toBeVisible();
+      await expect(page.getByRole("button", { name: "Salir" })).toBeVisible();
+      // No revela nada del BackOffice: ni su nombre, ni enlaces a /bo, ni el menú.
+      await expect(page.getByText(/Backoffice|Cambiar contraseña|herramientas/i)).toHaveCount(0);
+      await expect(page.locator('a[href^="/bo"]')).toHaveCount(0);
+
+      for (const ruta of ["/bo", "/bo/contrasena"]) {
+        await page.goto(ruta);
+        await expect(page).toHaveURL(/\/acceso-denegado/);
+        await expect(page.getByRole("heading", { name: "No tenés acceso" })).toBeVisible();
+      }
+      const api = await page.request.get("/api/v1/otra", { maxRedirects: 0 });
+      expect(api.status()).toBe(403);
+
+      await page.getByRole("button", { name: "Salir" }).click();
+      await expect(page).toHaveURL(/\/ingresar/);
+      await page.goto("/acceso-denegado");
+      await expect(page).toHaveURL(/\/ingresar/);
+    });
+  }
+});
+
+test.describe("con rol de SuperAdmin", () => {
+  test("ingresa, ve /bo, y el rol sale de la base y no del cliente", async ({ page, context }) => {
+    await ingresar(page, superadmin, /\/bo$/);
+    await expect(page.getByRole("heading", { name: "Backoffice" })).toBeVisible();
+    await expect(page.getByText(superadmin.email)).toBeVisible();
+
+    // /ingresar con sesión y rol lleva directo al panel; /acceso-denegado ya no corresponde.
+    await page.goto("/ingresar");
+    await expect(page).toHaveURL(/\/bo$/);
+
+    // Cookies de sesión: HttpOnly y SameSite=Lax; ninguna legible desde el navegador.
+    const cookies = (await context.cookies()).filter((c) => c.name.startsWith("sb-"));
+    expect(cookies.length).toBeGreaterThan(0);
+    for (const c of cookies) {
+      expect(c.httpOnly, c.name).toBe(true);
+      expect(c.sameSite, c.name).toBe("Lax");
+    }
+    expect(await page.evaluate(() => document.cookie)).not.toMatch(/sb-/);
+  });
+
+  test("encabezados de seguridad, noindex y robots que bloquean todo", async ({ page, request }) => {
+    await ingresar(page, superadmin, /\/bo$/);
+    const r = await page.request.get("/bo");
+    const h = r.headers();
+    expect(h["x-robots-tag"]).toContain("noindex");
+    expect(h["cache-control"]).toContain("no-store");
+    expect(h["content-security-policy"]).toContain("default-src 'self'");
+    expect(h["content-security-policy"]).toContain("frame-ancestors 'none'");
+    expect(h["x-content-type-options"]).toBe("nosniff");
+    expect(h["x-frame-options"]).toBe("DENY");
+    expect(h["referrer-policy"]).toBeTruthy();
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+
+    // robots.txt es público y bloquea todo; las respuestas sin sesión también llevan noindex.
+    const robots = await request.get("/robots.txt");
+    expect(robots.ok()).toBe(true);
+    expect(await robots.text()).toMatch(/User-agent: \*\s+Disallow: \//);
+    const sinSesion = await request.get("/ingresar");
+    expect(sinSesion.headers()["x-robots-tag"]).toContain("noindex");
+  });
+
+  test("cerrar sesión la invalida en el servidor, no solo borra la cookie", async ({ page, context }) => {
+    await ingresar(page, superadmin, /\/bo$/);
+    const viejas = await context.cookies();
+
+    await page.getByRole("button", { name: "Salir" }).click();
+    await expect(page).toHaveURL(/\/ingresar/);
+    await page.goto("/bo");
+    await expect(page).toHaveURL(/\/ingresar/);
+
+    // Quien se hubiera copiado las cookies de antes no puede volver a entrar: el token fue revocado.
+    await context.addCookies(viejas);
+    await page.goto("/bo");
+    await expect(page).toHaveURL(/\/ingresar/);
+  });
+
+  test("salir solo se hace por POST desde el propio sitio", async ({ page, request }) => {
+    await ingresar(page, superadmin, /\/bo$/);
+    expect((await page.request.get("/auth/salir", { maxRedirects: 0 })).status()).toBe(405);
+    const ajeno = await page.request.post("/auth/salir", { maxRedirects: 0, headers: { origin: "https://ajeno.example" } });
+    expect(ajeno.status()).toBe(403);
+    await page.goto("/bo");
+    await expect(page.getByRole("heading", { name: "Backoffice" })).toBeVisible();
+    await request.dispose();
+  });
+
+  test("cambia su contraseña: pide la actual, cierra la sesión y entra con la nueva", async ({ page }) => {
+    const u = await crearUsuario("bo-cambia");
+    darRol(u, "superadmin");
+    await ingresar(page, u, /\/bo$/);
+    await page.getByRole("link", { name: "Cambiar contraseña" }).click();
+    await expect(page).toHaveURL(/\/bo\/contrasena/);
+
+    const nueva = `Bb2-${u.contrasena.slice(4)}`;
+    await page.locator('input[name="actual"]').fill("Equivocada-1234");
+    await page.locator('input[name="contrasena"]').fill(nueva);
+    await page.locator('input[name="repetir"]').fill(nueva);
+    await page.getByRole("button", { name: "Guardar contraseña" }).click();
+    await expect(page.getByText("La contraseña actual no es correcta.")).toBeVisible();
+
+    await page.locator('input[name="actual"]').fill(u.contrasena);
+    await page.locator('input[name="contrasena"]').fill(nueva);
+    await page.locator('input[name="repetir"]').fill(nueva);
+    await page.getByRole("button", { name: "Guardar contraseña" }).click();
+    await expect(page).toHaveURL(/\/ingresar\?aviso=contrasena/);
+    await expect(page.getByText("Cambiaste tu contraseña.")).toBeVisible();
+
+    await enviarIngreso(page, u.email, nueva);
+    await expect(page).toHaveURL(/\/bo$/);
+  });
+});

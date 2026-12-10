@@ -51,7 +51,7 @@ export function VistaIngreso(p: PropsVistaIngreso) {
         {/* Regiones vivas: el lector de pantalla anuncia el resultado apenas aparece. */}
         {exito && (
           <MensajeExito>
-            {p.nombre ? `Listo, ${p.nombre}.` : "Listo."} Te llevamos al panel…{" "}
+            {`${p.nombre ? `Listo, ${p.nombre}.` : "Listo."} Te llevamos al panel… `}
             <a href={p.destino} className="lnk">
               Ir ahora
             </a>

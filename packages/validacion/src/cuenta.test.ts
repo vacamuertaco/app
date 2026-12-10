@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   contrasenaCumpleReglas,
   cuitValido,
+  esquemaCambiarContrasena,
   esquemaIngreso,
+  esquemaIngresoBo,
   esquemaNuevaContrasena,
   esquemaRecuperar,
   esquemaRegistro,
@@ -175,5 +177,65 @@ describe("contraseña nueva", () => {
       ok: false,
       errores: { contrasena: msg("contrasenaReglas"), repetir: msg("contrasenasNoCoinciden") },
     });
+  });
+});
+
+describe("ingresar al BackOffice", () => {
+  it("normaliza el email y exige la contraseña", () => {
+    const r = validar(esquemaIngresoBo, { email: "  Admin@Example.COM ", contrasena: "cualquiera" });
+    expect(r).toEqual({ ok: true, datos: { email: "admin@example.com", contrasena: "cualquiera" } });
+  });
+
+  it("email vacío o inválido: mensaje del diseño", () => {
+    for (const email of ["", "   ", "sin-arroba", "a@b"]) {
+      const r = validar(esquemaIngresoBo, { email, contrasena: "x" });
+      expect(r).toEqual({ ok: false, errores: { email: msg("boEmailInvalido") } });
+    }
+  });
+
+  it("contraseña vacía: mensaje del diseño", () => {
+    expect(validar(esquemaIngresoBo, { email: "a@b.co", contrasena: "" })).toEqual({
+      ok: false,
+      errores: { contrasena: msg("boContrasenaObligatoria") },
+    });
+  });
+
+  it("no aplica las reglas de contraseña nueva: una contraseña vieja y corta pasa la validación", () => {
+    expect(validar(esquemaIngresoBo, { email: "a@b.co", contrasena: "abc" }).ok).toBe(true);
+  });
+
+  it("una contraseña absurdamente larga se rechaza con el mensaje genérico de credenciales", () => {
+    const r = validar(esquemaIngresoBo, { email: "a@b.co", contrasena: "a".repeat(5000) });
+    expect(r).toEqual({ ok: false, errores: { contrasena: msg("boCredenciales") } });
+  });
+});
+
+describe("cambiar la contraseña desde el BackOffice", () => {
+  const valido = { actual: "VieJa2026x", contrasena: "Nueva2026x", repetir: "Nueva2026x" };
+
+  it("acepta una nueva válida, distinta de la actual y repetida igual", () => {
+    expect(validar(esquemaCambiarContrasena, valido).ok).toBe(true);
+  });
+
+  it("exige la contraseña actual", () => {
+    expect(validar(esquemaCambiarContrasena, { ...valido, actual: "" })).toEqual({
+      ok: false,
+      errores: { actual: msg("boContrasenaActualObligatoria") },
+    });
+  });
+
+  it("la nueva tiene que cumplir las reglas", () => {
+    const r = validar(esquemaCambiarContrasena, { ...valido, contrasena: "corta1", repetir: "corta1" });
+    expect(r).toEqual({ ok: false, errores: { contrasena: msg("contrasenaReglas") } });
+  });
+
+  it("la nueva no puede ser igual a la actual", () => {
+    const r = validar(esquemaCambiarContrasena, { actual: "Misma2026x", contrasena: "Misma2026x", repetir: "Misma2026x" });
+    expect(r).toEqual({ ok: false, errores: { contrasena: msg("contrasenaIgualAnterior") } });
+  });
+
+  it("repetir tiene que coincidir", () => {
+    const r = validar(esquemaCambiarContrasena, { ...valido, repetir: "Otra2026xx" });
+    expect(r).toEqual({ ok: false, errores: { repetir: msg("contrasenasNoCoinciden") } });
   });
 });

@@ -32,7 +32,9 @@ python3 scripts/diseno/estilos.py > packages/ui/src/diseno/estilos.css
 ```
 
 - Junta los bloques `<style>` de las pantallas por **grupo**. El bloque Cuenta es un grupo (`.p-cuenta`)
-  y cada pantalla del sitio público tiene el suyo (`.p-main`, `.p-contacto`, …).
+  y cada pantalla del sitio público tiene el suyo (`.p-main`, `.p-contacto`, …). El BackOffice tiene el suyo
+  (`GRUPOS_BO`: `.p-bo`, salida `packages/ui/src/diseno/estilos-bo.css`, solo `BOLogin`):
+  el mismo comando lo escribe junto con `estilos.css`.
 - Acota cada regla a la raíz de su grupo con `:where()`: `.vm .h1` pasa a `.vm:where(.p-main) .h1`, con la
   misma especificidad. Hace falta porque el diseño repite selectores con valores distintos entre
   pantallas (por ejemplo `.h1` mide 36 px en celular en la home y 30 px en Cuenta). La raíz de cada
