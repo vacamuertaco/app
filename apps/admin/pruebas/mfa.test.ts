@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 const { factorVerificado, iniciarAlta, verificarCodigo } = await import("../lib/mfa");
 
-type Factor = { id: string; factor_type: string; status: string };
+type Factor = { id: string; factor_type: string; status: string; created_at?: string };
 const f = vi.hoisted(() => ({
   lista: { data: null as null | { totp: Factor[]; all: Factor[] }, error: null as unknown },
   enroll: vi.fn(),
@@ -22,7 +22,9 @@ const db = {
     },
   },
 } as never;
-const totp = (id: string, status: string): Factor => ({ id, factor_type: "totp", status });
+const AHORA = Date.UTC(2026, 11, 10, 15, 0, 0);
+const hace = (min: number) => new Date(AHORA - min * 60_000).toISOString();
+const totp = (id: string, status: string, creado = hace(60)): Factor => ({ id, factor_type: "totp", status, created_at: creado });
 
 beforeEach(() => {
   f.lista = { data: { totp: [], all: [] }, error: null };
@@ -47,9 +49,9 @@ describe("factorVerificado", () => {
 });
 
 describe("iniciarAlta", () => {
-  it("da de alta un TOTP y devuelve QR y clave; borra antes los que quedaron sin verificar", async () => {
-    f.lista = { data: { totp: [], all: [totp("viejo", "unverified"), totp("otro", "unverified")] }, error: null };
-    const r = await iniciarAlta(db, "ana@ejemplo.test");
+  it("da de alta un TOTP y devuelve QR y clave; borra antes los que quedaron sin verificar hace rato", async () => {
+    f.lista = { data: { totp: [], all: [totp("viejo", "unverified"), totp("otro", "unverified", hace(3))] }, error: null };
+    const r = await iniciarAlta(db, "ana@ejemplo.test", AHORA);
     expect(r).toEqual({ factorId: "nuevo", qr: "data:image/svg+xml;utf8,<svg/>", secret: "SECRETO" });
     expect(f.unenroll).toHaveBeenCalledTimes(2);
     expect(f.enroll).toHaveBeenCalledWith({
@@ -59,9 +61,15 @@ describe("iniciarAlta", () => {
     });
     // Dos altas seguidas no repiten el nombre (Auth no admite factores con el mismo nombre).
     f.lista = { data: { totp: [], all: [] }, error: null };
-    await iniciarAlta(db, "ana@ejemplo.test");
+    await iniciarAlta(db, "ana@ejemplo.test", AHORA);
     const nombres = f.enroll.mock.calls.map((c) => (c[0] as { friendlyName: string }).friendlyName);
     expect(new Set(nombres).size).toBe(2);
+  });
+
+  it("NO borra un factor recién creado: es el que la pantalla está mostrando", async () => {
+    f.lista = { data: { totp: [], all: [totp("mostrado", "unverified", hace(0.5)), totp("reciente", "unverified", hace(1.9))] }, error: null };
+    await iniciarAlta(db, "ana@ejemplo.test", AHORA);
+    expect(f.unenroll).not.toHaveBeenCalled();
   });
 
   it("nunca pisa un factor ya verificado", async () => {

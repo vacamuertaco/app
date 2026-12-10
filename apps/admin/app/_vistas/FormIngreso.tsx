@@ -52,9 +52,10 @@ export function FormIngreso(p: {
   }
 
   function alReintentar() {
-    // Sin envío previo (el alta no pudo empezar) se vuelve a pedir la página: arma el QR de nuevo.
+    // Sin envío previo (el alta no pudo empezar) se recarga la página: arma el QR de nuevo (un
+    // refresh del router no alcanza, porque el estado inicial del formulario no se vuelve a leer).
     const datos = ultimo.current;
-    if (!datos) return router.refresh();
+    if (!datos) return window.location.reload();
     startTransition(() => enviar(datos));
   }
 

@@ -23,19 +23,25 @@ export async function factorVerificado(db: ClienteDb): Promise<{ id: string | nu
   return { id: data.totp[0]?.id ?? null, error: false };
 }
 
+/** Un alta a medio hacer (factor sin verificar) se borra recién cuando tiene más de 2 minutos. */
+const EDAD_MINIMA_PARA_BORRAR_MS = 2 * 60 * 1000;
+
 /**
- * Empieza el alta del segundo factor: borra los que quedaron a medio hacer (sin verificar) y crea
- * uno nuevo. Devuelve null si Auth no pudo. Solo se llama con una sesión que ya tiene rol y NO
- * tiene un factor verificado.
+ * Empieza el alta del segundo factor: borra los que quedaron a medio hacer hace rato (sin verificar)
+ * y crea uno nuevo. Devuelve null si Auth no pudo. Solo se llama con una sesión que ya tiene rol y
+ * NO tiene un factor verificado. Los factores recién creados NO se borran: el QR que se está
+ * mostrando en pantalla es el de uno de ellos (la página se vuelve a renderizar cuando una action
+ * escribe cookies, y no tiene que invalidar el factor que esa action acaba de mostrar).
  */
-export async function iniciarAlta(db: ClienteDb, email: string | null): Promise<DatosAlta | null> {
+export async function iniciarAlta(db: ClienteDb, email: string | null, ahoraMs: number = Date.now()): Promise<DatosAlta | null> {
   const { data: lista, error: errorLista } = await db.auth.mfa.listFactors();
   if (errorLista || !lista) return null;
   if (lista.totp.length > 0) return null;
   for (const f of lista.all) {
-    if (f.factor_type === "totp" && f.status === "unverified") {
-      await db.auth.mfa.unenroll({ factorId: f.id });
-    }
+    if (f.factor_type !== "totp" || f.status !== "unverified") continue;
+    const creado = Date.parse(f.created_at);
+    if (Number.isFinite(creado) && ahoraMs - creado < EDAD_MINIMA_PARA_BORRAR_MS) continue;
+    await db.auth.mfa.unenroll({ factorId: f.id });
   }
   const { data, error } = await db.auth.mfa.enroll({
     factorType: "totp",

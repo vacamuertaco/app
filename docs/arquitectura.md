@@ -443,7 +443,9 @@ pasos»).
   pide el código (`challengeAndVerify`; recién entonces la sesión pasa a `aal2` y se confirma con
   `getAuthenticatorAssuranceLevel`); si no, la pantalla de alta muestra el QR (SVG en data URI, la CSP
   ya permite `img-src data:`) y la clave en texto y activa el factor con el primer código. El alta borra
-  antes los factores que quedaron sin verificar, le pone a cada factor un nombre distinto (Auth no
+  antes los factores sin verificar de hace más de 2 minutos (no los recién creados: cuando una
+  action escribe cookies, Next vuelve a renderizar la página en la misma request, y esa página no
+  crea otro factor —`next-action`— ni pisa el que se está mostrando), le pone a cada factor un nombre distinto (Auth no
   admite dos iguales) y el paso 3 solo corre mientras no haya un factor verificado (con uno ya
   verificado no se puede dar de alta otro); que el factor sea de esa persona lo comprueba Auth al
   verificarlo. En
