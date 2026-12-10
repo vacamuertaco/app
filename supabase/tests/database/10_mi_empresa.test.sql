@@ -1,5 +1,5 @@
 begin;
-select plan(46);
+select plan(49);
 
 -- Fase 2 · Mi empresa: tabla empresa, RLS, verificación, nombre en los avisos, logos públicos y
 -- bucket. Todo se revierte al final.
