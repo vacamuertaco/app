@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { crearUsuario, darRol, enviarIngreso, ingresar, type Usuario } from "./apoyo";
 
 /*
@@ -26,6 +26,16 @@ test.beforeAll(async () => {
   darRol(moderador, "moderador");
   darRol(inactivo, "superadmin", false);
 });
+
+/** Aprieta «Salir» y verifica que el servidor respondió con el redirect al ingreso (si no, dice qué respondió). */
+async function salir(page: Page) {
+  const [respuesta] = await Promise.all([
+    page.waitForResponse((r) => new URL(r.url()).pathname === "/auth/salir" && r.request().method() === "POST"),
+    page.getByRole("button", { name: "Salir" }).click(),
+  ]);
+  expect(respuesta.status(), `POST /auth/salir: ${respuesta.status()} ${await respuesta.text().catch(() => "")}`.slice(0, 300)).toBe(303);
+  await expect(page).toHaveURL(/\/ingresar/);
+}
 
 test.describe("sin sesión", () => {
   test("/bo y cualquier otra ruta redirigen al ingreso", async ({ page }) => {
@@ -117,8 +127,7 @@ test.describe("con sesión y sin rol", () => {
       const api = await page.request.get("/api/v1/otra", { maxRedirects: 0 });
       expect(api.status()).toBe(403);
 
-      await page.getByRole("button", { name: "Salir" }).click();
-      await expect(page).toHaveURL(/\/ingresar/);
+      await salir(page);
       await page.goto("/acceso-denegado");
       await expect(page).toHaveURL(/\/ingresar/);
     });
@@ -170,8 +179,7 @@ test.describe("con rol de SuperAdmin", () => {
     await ingresar(page, superadmin, /\/bo$/);
     const viejas = await context.cookies();
 
-    await page.getByRole("button", { name: "Salir" }).click();
-    await expect(page).toHaveURL(/\/ingresar/);
+    await salir(page);
     await page.goto("/bo");
     await expect(page).toHaveURL(/\/ingresar/);
 

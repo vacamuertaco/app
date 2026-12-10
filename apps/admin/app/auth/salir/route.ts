@@ -12,7 +12,21 @@ import { OPCIONES_SESION_BO } from "@/lib/roles";
 export async function POST(request: NextRequest) {
   if (!origenPropio(request)) return new NextResponse(null, { status: 403 });
   const db = await crearClienteServidor(OPCIONES_SESION_BO);
-  await db?.auth.signOut({ scope: "global" });
+  if (db) {
+    try {
+      const { error } = await db.auth.signOut({ scope: "global" });
+      if (error) throw error;
+    } catch {
+      // Si Auth no pudo revocar los tokens, igual se borran las cookies de este navegador: la
+      // persona no queda trabada en una pantalla de error. Sin mostrar el detalle ni la sesión.
+      console.error("[bo] No se pudo revocar la sesión en Auth al salir.");
+      try {
+        await db.auth.signOut({ scope: "local" });
+      } catch {
+        /* sin más recursos: el redirect de abajo igual vuelve al ingreso */
+      }
+    }
+  }
   await borrarRecuperacion();
   return NextResponse.redirect(new URL("/ingresar", request.nextUrl.origin), { status: 303 });
 }

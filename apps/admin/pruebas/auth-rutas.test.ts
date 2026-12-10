@@ -49,6 +49,16 @@ describe("/auth/salir", () => {
     expect(a.borrada).toBe(true);
   });
 
+  it("si Auth no puede revocar, borra igual las cookies locales y vuelve al ingreso", async () => {
+    a.signOut.mockRejectedValueOnce(new Error("sin red"));
+    const r = await salir.POST(post({ origin: BASE }));
+    expect(a.signOut).toHaveBeenNthCalledWith(1, { scope: "global" });
+    expect(a.signOut).toHaveBeenNthCalledWith(2, { scope: "local" });
+    expect(r.status).toBe(303);
+    expect(new URL(r.headers.get("location")!).pathname).toBe("/ingresar");
+    expect(a.borrada).toBe(true);
+  });
+
   it("rechaza un POST que viene de otro sitio", async () => {
     const r = await salir.POST(post({ origin: "https://malo.test" }));
     expect(r.status).toBe(403);
