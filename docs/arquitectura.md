@@ -359,6 +359,16 @@ logo dentro de las cajas de iniciales de `Empleos`, `FichaEmpleo` y `Main`. Migr
   - **Barra de guardado:** vuelve a mostrar siempre «Los cambios se aplican a todos tus avisos
     publicados.», como en el diseño. El resumen de error que mostraba antes pasó al aviso.
 - **Desvíos del diseño:**
+  - **Alineación de campos (aprobado):**
+    - En `MiEmpresa.dc.html` el «(opcional)» de «Sitio web o red», «WhatsApp» y «Dirección» es una
+      línea aparte dentro de la etiqueta y empuja esos campos 16 px más abajo que sus vecinos de fila
+      (medido en la referencia a 1440, 768 y 390).
+    - Ahora el «(opcional)» va en la misma línea que el nombre del campo, con el mismo texto, tamaño y
+      color. Las filas de «Perfil público» y «Contacto y zona» usan `subgrid` (`CampoDeFila`): el
+      texto queda arriba y el campo siempre abajo, así los bordes superiores coinciden aunque la
+      etiqueta ocupe dos líneas (pasa con la de «Dirección» a unos 880 px).
+    - La comparación de píxeles se hace contra la referencia con el mismo ajuste: 0 px a 1440 y 13
+      px (0,001 %) a 768 y 390. E2E: `los campos de cada fila quedan alineados…`.
   - Sin «Ver mi perfil público» (T54).
   - El bloque de verificación del lateral usa los textos del PRD §7.9: el diseño solo trae la
     insignia, sin el flujo para pedirla.

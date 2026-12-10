@@ -70,7 +70,21 @@ const SECCION: CSSProperties = {
 const H2: CSSProperties = { fontFamily: "var(--vm-font-display)", fontWeight: "700", fontSize: "21px" };
 const BAJADA: CSSProperties = { fontSize: "14px", color: "var(--vm-slate)", marginTop: "-8px" };
 const ETIQUETA: CSSProperties = { display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "600" };
-const OPCIONAL: CSSProperties = { fontWeight: "400", color: "var(--vm-slate)", fontSize: "12px", marginTop: "-4px" };
+/**
+ * Desvío declarado del diseño: en `MiEmpresa.dc.html` el «(opcional)» es una línea aparte dentro de la etiqueta
+ * y empuja el campo 16 px más abajo que el de su vecino de fila. Acá el texto y la ayuda van juntos en la fila
+ * de arriba y el campo en la de abajo (subgrid del `.g2`/`.g3`): el borde superior de los campos coincide en
+ * cada fila aunque la etiqueta ocupe dos líneas. Mismos textos, tamaños, colores y separación.
+ */
+const ETIQUETA_FILA: CSSProperties = {
+  display: "grid",
+  gridRow: "span 2",
+  gridTemplateRows: "subgrid",
+  rowGap: "6px",
+  fontSize: "14px",
+  fontWeight: "600",
+};
+const OPCIONAL_EN_LINEA: CSSProperties = { fontWeight: "400", color: "var(--vm-slate)", fontSize: "12px" };
 const INPUT: CSSProperties = {
   height: "48px",
   padding: "0 14px",
@@ -148,6 +162,24 @@ const TIPOS: { valor: TipoPerfil; texto: string; ayuda: string }[] = [
   { valor: "empresa", texto: "Empresa", ayuda: "Inmobiliaria, concesionaria, contratista, comercio" },
   { valor: "persona", texto: "Persona", ayuda: "Particular, profesional u oficio, monotributista" },
 ];
+
+/** Campo de una fila de 2 o 3 columnas: etiqueta (con su ayuda en la misma línea) arriba y control abajo. */
+function CampoDeFila({ texto, opcional, children }: { texto: string; opcional?: string; children: ReactNode }) {
+  return (
+    <label style={ETIQUETA_FILA}>
+      <span>
+        {texto}
+        {opcional && (
+          <>
+            {" "}
+            <span style={OPCIONAL_EN_LINEA}>{opcional}</span>
+          </>
+        )}
+      </span>
+      <span style={{ display: "flex", flexDirection: "column", gap: "6px", minWidth: "0" }}>{children}</span>
+    </label>
+  );
+}
 
 /** Mensaje de error en línea (mismo patrón que `.ferr` del diseño de Publicar). */
 function ErrorEnLinea({ id, mensaje }: { id: string; mensaje?: string }) {
@@ -432,14 +464,13 @@ function Formulario({ datos }: { datos: DatosMiEmpresa }) {
             </div>{" "}
             <div className="g3" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "16px" }}>
               {" "}
-              <label style={ETIQUETA}>
-                Años en la zona <input type="text" inputMode="numeric" maxLength={3} {...campo("anios")} />{" "}
+              <CampoDeFila texto="Años en la zona">
+                <input type="text" inputMode="numeric" maxLength={3} {...campo("anios")} />
                 <ErrorEnLinea id="err-anios" mensaje={err("anios")} />
-              </label>{" "}
+              </CampoDeFila>{" "}
               {empresa && (
                 <>
-                  <label style={ETIQUETA}>
-                    Personal{" "}
+                  <CampoDeFila texto="Personal">
                     <select {...selector("personal")}>
                       <option value="">Elegí una opción</option>
                       {OPCIONES_PERSONAL.map((o) => (
@@ -447,16 +478,15 @@ function Formulario({ datos }: { datos: DatosMiEmpresa }) {
                           {o.texto}
                         </option>
                       ))}
-                    </select>{" "}
+                    </select>
                     <ErrorEnLinea id="err-personal" mensaje={err("personal")} />
-                  </label>
+                  </CampoDeFila>
                 </>
               )}{" "}
-              <label style={ETIQUETA}>
-                Sitio web o red <span style={OPCIONAL}>(opcional)</span>{" "}
-                <input type="url" inputMode="url" autoComplete="url" maxLength={300} {...campo("sitioWeb")} />{" "}
+              <CampoDeFila texto="Sitio web o red" opcional="(opcional)">
+                <input type="url" inputMode="url" autoComplete="url" maxLength={300} {...campo("sitioWeb")} />
                 <ErrorEnLinea id="err-sitioWeb" mensaje={err("sitioWeb")} />
-              </label>{" "}
+              </CampoDeFila>{" "}
             </div>{" "}
           </section>{" "}
           {/* CONTACTO Y ZONA */}{" "}
@@ -468,12 +498,11 @@ function Formulario({ datos }: { datos: DatosMiEmpresa }) {
             <p style={BAJADA}>Se completa solo en cada aviso nuevo. Lo podés cambiar en un aviso puntual.</p>{" "}
             <div className="g2" style={G2}>
               {" "}
-              <label style={ETIQUETA}>
-                Email para consultas <input type="email" autoComplete="email" maxLength={254} {...campo("emailConsultas")} />{" "}
+              <CampoDeFila texto="Email para consultas">
+                <input type="email" autoComplete="email" maxLength={254} {...campo("emailConsultas")} />
                 <ErrorEnLinea id="err-emailConsultas" mensaje={err("emailConsultas")} />
-              </label>{" "}
-              <label style={ETIQUETA}>
-                WhatsApp <span style={OPCIONAL}>(opcional)</span>{" "}
+              </CampoDeFila>{" "}
+              <CampoDeFila texto="WhatsApp" opcional="(opcional)">
                 <span style={{ display: "flex", gap: "8px" }}>
                   <span
                     style={{
@@ -491,11 +520,10 @@ function Formulario({ datos }: { datos: DatosMiEmpresa }) {
                     +54
                   </span>
                   <input type="tel" inputMode="tel" autoComplete="tel-national" maxLength={24} {...campo("whatsapp", { flex: "1" })} />
-                </span>{" "}
+                </span>
                 <ErrorEnLinea id="err-whatsapp" mensaje={err("whatsapp")} />
-              </label>{" "}
-              <label style={ETIQUETA}>
-                Localidad base{" "}
+              </CampoDeFila>{" "}
+              <CampoDeFila texto="Localidad base">
                 <select {...selector("localidad")}>
                   <option value="">Elegí la localidad</option>
                   {datos.provincias.map((p) => (
@@ -507,14 +535,13 @@ function Formulario({ datos }: { datos: DatosMiEmpresa }) {
                       ))}
                     </optgroup>
                   ))}
-                </select>{" "}
+                </select>
                 <ErrorEnLinea id="err-localidad" mensaje={err("localidad")} />
-              </label>{" "}
-              <label style={ETIQUETA}>
-                Dirección <span style={OPCIONAL}>(opcional, se muestra en el perfil)</span>{" "}
-                <input type="text" autoComplete="street-address" maxLength={200} {...campo("direccion")} />{" "}
+              </CampoDeFila>{" "}
+              <CampoDeFila texto="Dirección" opcional="(opcional, se muestra en el perfil)">
+                <input type="text" autoComplete="street-address" maxLength={200} {...campo("direccion")} />
                 <ErrorEnLinea id="err-direccion" mensaje={err("direccion")} />
-              </label>{" "}
+              </CampoDeFila>{" "}
             </div>{" "}
           </section>{" "}
           {/* FACTURACIÓN */}{" "}

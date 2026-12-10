@@ -137,6 +137,34 @@ test("Mi empresa: errores, guardado y logo (sin SVG)", async ({ page }) => {
   expect(sql(`select count(*) from storage.objects where bucket_id = 'logos' and name like '${duena.id}/%'`)).toBe("1");
 });
 
+test("los campos de cada fila quedan alineados (mismo borde superior) a 1440, 768 y 390", async ({ page }) => {
+  await ingresar(page, duena);
+  for (const ancho of [1440, 768, 390]) {
+    await page.setViewportSize({ width: ancho, height: 900 });
+    await page.goto("/cuenta/empresa");
+    await expect(page.getByRole("heading", { name: "Contacto y zona" })).toBeVisible();
+    // Filas = etiquetas con el mismo borde superior dentro de una grilla de 2 o 3 columnas.
+    const filas = await page.evaluate(() => {
+      const salida: { fila: string; tops: number[] }[] = [];
+      for (const g of document.querySelectorAll(".g2, .g3")) {
+        const porFila = new Map<number, number[]>();
+        for (const l of g.children) {
+          const c = l.querySelector("input:not([type=hidden]), select");
+          if (!c) continue;
+          const y = Math.round(l.getBoundingClientRect().top + scrollY);
+          porFila.set(y, [...(porFila.get(y) ?? []), c.getBoundingClientRect().top + scrollY]);
+        }
+        for (const [y, tops] of porFila) salida.push({ fila: `${y}`, tops });
+      }
+      return salida;
+    });
+    expect(filas.some((f) => f.tops.length > 1), `hay filas con varios campos a ${ancho}`).toBe(ancho !== 390);
+    for (const f of filas) {
+      expect(new Set(f.tops.map((t) => Math.round(t * 10))).size, `fila ${f.fila} a ${ancho}: ${f.tops.join(", ")}`).toBe(1);
+    }
+  }
+});
+
 test("si no hay conexión, guardar y subir logo avisan con un error", async ({ page }) => {
   await ingresar(page, duena);
   await page.goto("/cuenta/empresa");
