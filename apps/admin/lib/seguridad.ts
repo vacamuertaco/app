@@ -34,7 +34,8 @@ export const ENCABEZADO_SIN_CACHE = { key: "Cache-Control", value: "no-store, ma
 export const ENCABEZADOS_SEGURIDAD = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
   { key: "X-Content-Type-Options", value: "nosniff" },
-  { key: "Referrer-Policy", value: "no-referrer" },
+  // same-origin (no no-referrer): con no-referrer el navegador manda «Origin: null» en los formularios POST.
+  { key: "Referrer-Policy", value: "same-origin" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   { key: "Cross-Origin-Resource-Policy", value: "same-origin" },

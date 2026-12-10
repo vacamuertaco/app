@@ -34,10 +34,10 @@ describe("encabezados fijos", () => {
     expect(por("X-Robots-Tag")).toBe("noindex, nofollow, noarchive, nosnippet");
   });
 
-  it("HSTS, nosniff, sin referrer, sin iframes", () => {
+  it("HSTS, nosniff, referrer solo al propio sitio, sin iframes", () => {
     expect(por("Strict-Transport-Security")).toContain("max-age=63072000");
     expect(por("X-Content-Type-Options")).toBe("nosniff");
-    expect(por("Referrer-Policy")).toBe("no-referrer");
+    expect(por("Referrer-Policy")).toBe("same-origin");
     expect(por("X-Frame-Options")).toBe("DENY");
     expect(por("Cross-Origin-Opener-Policy")).toBe("same-origin");
   });

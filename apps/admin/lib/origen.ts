@@ -21,11 +21,14 @@ export function urlRetorno(siguiente: string): string {
 }
 
 /**
- * Defensa extra contra pedidos POST de otro sitio (CSRF): si el navegador manda `Origin`, tiene
- * que ser el del propio BackOffice. Sin `Origin` (curl, pruebas) se deja pasar: no hay cookie
- * ajena que abusar sin un navegador.
+ * Defensa contra pedidos POST de otro sitio (CSRF). El navegador manda `Sec-Fetch-Site` y la página
+ * no puede falsificarlo: solo `same-origin` pasa. Sin ese encabezado (navegadores viejos, curl,
+ * pruebas) se usa `Origin`: si viene, tiene que ser el del propio BackOffice (un «null» se rechaza);
+ * sin ninguno de los dos no hay navegador ni cookie ajena que abusar.
  */
 export function origenPropio(request: NextRequest): boolean {
+  const sitio = request.headers.get("sec-fetch-site");
+  if (sitio) return sitio === "same-origin";
   const origen = request.headers.get("origin");
   if (!origen) return true;
   try {

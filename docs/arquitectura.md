@@ -427,9 +427,12 @@ una crea su cuenta.
 - **Sesión:** cookies de Supabase HttpOnly, `SameSite=Lax` (Strict rompería el link del email),
   `Secure` en producción y vencimiento a las 12 h (`OPCIONES_SESION_BO`, opción nueva `OpcionesSesion`
   en `packages/db`). Salir es solo `POST /auth/salir` desde el propio sitio (se verifica el `Origin`)
-  y hace `signOut({ scope: "global" })`: revoca los refresh tokens, no solo borra la cookie.
+  y hace `signOut({ scope: "global" })`: revoca los refresh tokens, no solo borra la cookie (si Auth no
+  responde, igual borra las cookies locales). La defensa CSRF usa `Sec-Fetch-Site: same-origin`, con `Origin`
+  de respaldo; el `Referrer-Policy` es `same-origin` porque con `no-referrer` el navegador manda
+  `Origin: null` en los formularios y el cierre de sesión daba 403 (lo detectó el E2E).
 - **Encabezados:** CSP con nonce por request (sin orígenes externos, `connect-src 'self'`,
-  `frame-ancestors 'none'`), HSTS, `X-Frame-Options`, `nosniff`, `Referrer-Policy`,
+  `frame-ancestors 'none'`), HSTS, `X-Frame-Options`, `nosniff`, `Referrer-Policy: same-origin`,
   `Permissions-Policy`, `Cache-Control: no-store` y `X-Robots-Tag: noindex, nofollow, noarchive,
   nosnippet` en todos los entornos y en toda respuesta (también las redirecciones y los errores).
   `robots.txt` bloquea todo y `metadata.robots` también (`lib/seguridad.ts`, `app/robots.ts`).

@@ -59,6 +59,20 @@ describe("/auth/salir", () => {
     expect(a.borrada).toBe(true);
   });
 
+  it("un formulario del propio sitio pasa aunque el navegador mande «Origin: null» (Sec-Fetch-Site manda)", async () => {
+    const r = await salir.POST(post({ origin: "null", "sec-fetch-site": "same-origin" }));
+    expect(r.status).toBe(303);
+    expect(a.signOut).toHaveBeenCalledWith({ scope: "global" });
+  });
+
+  it("rechaza un POST de otro sitio aunque el Origin parezca propio, y un «Origin: null» sin Sec-Fetch-Site", async () => {
+    for (const h of [{ origin: BASE, "sec-fetch-site": "cross-site" } as Record<string, string>, { origin: BASE, "sec-fetch-site": "same-site" }, { origin: "null" }] as Record<string, string>[]) {
+      const r = await salir.POST(post(h));
+      expect(r.status, JSON.stringify(h)).toBe(403);
+    }
+    expect(a.signOut).not.toHaveBeenCalled();
+  });
+
   it("rechaza un POST que viene de otro sitio", async () => {
     const r = await salir.POST(post({ origin: "https://malo.test" }));
     expect(r.status).toBe(403);
