@@ -17,23 +17,17 @@ export type Database = {
       anunciante: {
         Row: {
           actualizado_en: string
-          anios_en_la_zona: number | null
           condicion_iva: string | null
           creado_en: string
           cuit: string | null
-          direccion: string | null
           domicilio_fiscal: string | null
           email_consultas: string | null
           email_facturas: string | null
           facturacion_cuit: string | null
           facturacion_nombre: string | null
           id: string
-          localidad_base_id: number | null
           nombre_visible: string
-          personal_rango: string | null
-          presentacion: string | null
           razon_social: string | null
-          sitio_web: string | null
           terminos_aceptados_en: string | null
           tipo: string
           whatsapp: string | null
@@ -41,59 +35,39 @@ export type Database = {
         ComputedFields: never
         Insert: {
           actualizado_en?: string
-          anios_en_la_zona?: number | null
           condicion_iva?: string | null
           creado_en?: string
           cuit?: string | null
-          direccion?: string | null
           domicilio_fiscal?: string | null
           email_consultas?: string | null
           email_facturas?: string | null
           facturacion_cuit?: string | null
           facturacion_nombre?: string | null
           id: string
-          localidad_base_id?: number | null
           nombre_visible: string
-          personal_rango?: string | null
-          presentacion?: string | null
           razon_social?: string | null
-          sitio_web?: string | null
           terminos_aceptados_en?: string | null
           tipo: string
           whatsapp?: string | null
         }
         Update: {
           actualizado_en?: string
-          anios_en_la_zona?: number | null
           condicion_iva?: string | null
           creado_en?: string
           cuit?: string | null
-          direccion?: string | null
           domicilio_fiscal?: string | null
           email_consultas?: string | null
           email_facturas?: string | null
           facturacion_cuit?: string | null
           facturacion_nombre?: string | null
           id?: string
-          localidad_base_id?: number | null
           nombre_visible?: string
-          personal_rango?: string | null
-          presentacion?: string | null
           razon_social?: string | null
-          sitio_web?: string | null
           terminos_aceptados_en?: string | null
           tipo?: string
           whatsapp?: string | null
         }
-        Relationships: [
-          {
-            foreignKeyName: "anunciante_localidad_base_id_fkey"
-            columns: ["localidad_base_id"]
-            isOneToOne: false
-            referencedRelation: "localidad"
-            referencedColumns: ["id"]
-          },
-        ]
+        Relationships: []
       }
       auditoria: {
         Row: {
@@ -464,6 +438,70 @@ export type Database = {
           simple_duracion_dias?: number | null
         }
         Relationships: []
+      }
+      empresa: {
+        Row: {
+          actualizado_en: string
+          anios_en_la_zona: number | null
+          anunciante_id: string
+          creado_en: string
+          descripcion: string | null
+          direccion: string | null
+          localidad_id: number | null
+          logo_url: string | null
+          nombre: string
+          personal: string | null
+          sitio_web: string | null
+          verificacion_estado: string
+          verificacion_solicitada_en: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          actualizado_en?: string
+          anios_en_la_zona?: number | null
+          anunciante_id: string
+          creado_en?: string
+          descripcion?: string | null
+          direccion?: string | null
+          localidad_id?: number | null
+          logo_url?: string | null
+          nombre: string
+          personal?: string | null
+          sitio_web?: string | null
+          verificacion_estado?: string
+          verificacion_solicitada_en?: string | null
+        }
+        Update: {
+          actualizado_en?: string
+          anios_en_la_zona?: number | null
+          anunciante_id?: string
+          creado_en?: string
+          descripcion?: string | null
+          direccion?: string | null
+          localidad_id?: number | null
+          logo_url?: string | null
+          nombre?: string
+          personal?: string | null
+          sitio_web?: string | null
+          verificacion_estado?: string
+          verificacion_solicitada_en?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "empresa_anunciante_id_fkey"
+            columns: ["anunciante_id"]
+            isOneToOne: true
+            referencedRelation: "anunciante"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "empresa_localidad_id_fkey"
+            columns: ["localidad_id"]
+            isOneToOne: false
+            referencedRelation: "localidad"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       lista_item: {
         Row: {
@@ -1120,10 +1158,21 @@ export type Database = {
           cursor: string
         }[]
       }
+      logos_de_avisos: {
+        Args: { p_ids: number[] }
+        Returns: {
+          aviso_id: number
+          logo_url: string
+        }[]
+      }
       registrar_vista_aviso: { Args: { p_aviso_id: number }; Returns: boolean }
       reiniciar_limite: {
         Args: { p_accion: string; p_clave: string }
         Returns: undefined
+      }
+      solicitar_verificacion_empresa: {
+        Args: Record<PropertyKey, never>
+        Returns: string
       }
     }
     Enums: {

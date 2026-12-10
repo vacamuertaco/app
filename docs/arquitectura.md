@@ -288,3 +288,99 @@ base local y la de CI no lo cargan, y no va nunca a producción. Lo aplica a man
     «Actualizada» de las notas.
   - El bucket de imágenes de notas no existía en ningún entorno. En producción lo tendrá que crear
     una migración cuando llegue el BackOffice de notas (Fase 7).
+
+## Mi empresa y logos (Fase 2, punto 5)
+
+Diseño: `MiEmpresa.dc.html` (0 px de diferencia a 1440, 768 y 390 con los desvíos de abajo), y el
+logo dentro de las cajas de iniciales de `Empleos`, `FichaEmpleo` y `Main`. Migración
+`20261212120000_mi_empresa.sql`, pruebas en `supabase/tests/database/10_mi_empresa.test.sql`.
+
+- **Datos.** El perfil público vive en la tabla nueva `empresa` (1 a 1 con `anunciante`):
+  - Campos: nombre comercial, presentación, años en la zona, personal, sitio web, localidad base,
+    dirección, `logo_url` y verificación.
+  - Lo privado sigue en `anunciante`, que anon no lee: razón social, CUIT (con su CHECK de dígito
+    verificador), email de consultas, WhatsApp y datos de facturación.
+  - Las columnas de perfil que `anunciante` tenía sin uso (`presentacion`, `anios_en_la_zona`,
+    `personal_rango`, `sitio_web`, `localidad_base_id`, `direccion`) se copian a `empresa` y se
+    borran de `anunciante`.
+- **RLS.**
+  - `authenticated` lee, crea y actualiza solo su fila (`auth.uid() = anunciante_id`).
+  - Por grants de columna no puede cambiar `anunciante_id` ni la verificación.
+  - anon no lee `empresa`. Lo público sale solo por `logos_de_avisos(ids)` (SECURITY DEFINER,
+    máximo 60 ids): devuelve el logo de avisos activos y vigentes, y nunca el de un aviso
+    confidencial. El perfil público completo es T54.
+- **Verificación.**
+  - `empresa.verificacion_estado` nace `sin_verificar`.
+  - `solicitar_verificacion_empresa()` la pasa a `en_revision`. Exige tipo empresa, razón social
+    y CUIT.
+  - Resolverla (`verificada`) es de la Fase 7 y solo puede hacerlo la moderación.
+- **Nombre en los avisos.** Un trigger copia el nombre comercial a `aviso.nombre_anunciante` de los
+  avisos no eliminados del anunciante. El aviso nuevo toma el email de consultas de la cuenta
+  (`emailDeConsultas`).
+- **Logo.**
+  - **Bucket:** `logos`, público, 2 MB, PNG/JPG/WebP. Sin políticas de escritura: solo sube el
+    servidor, con la clave de servicio.
+  - **Validación:** `prepararLogo` (`@vm/validacion`) detecta el tipo por los bytes (no por la
+    extensión ni el `Content-Type`) y quita metadatos: EXIF, XMP y textos de PNG/JPEG/WebP.
+  - **SVG:** se rechaza. Un SVG puede llevar scripts y no hay forma simple y segura de sanearlo
+    sin una dependencia nueva.
+  - **Ruta y límites:** cada archivo va a `<anunciante_id>/<24 hex>.<ext>`, nombre nuevo en cada
+    subida, y el anterior se borra solo si está en la carpeta propia. La base además valida
+    `logo_url` con un CHECK que exige esa carpeta. Límites: 20 logos por hora y 60 guardados por
+    hora por usuario. Las server actions aceptan cuerpos de hasta 3 MB (`next.config.ts`).
+  - **Dónde se muestra:** tarjeta del listado, ficha (cabecera y lateral), Home y
+    `hiringOrganization.logo` del JobPosting.
+  - **Filtro:** `sumarLogos` (`lib/listados/datos.ts`) completa los logos y `logoPublico`
+    (`lib/listados/vista.ts`) los filtra. Así nunca se muestra el logo de un aviso confidencial, y
+    solo se aceptan URLs del bucket `logos` de este Supabase (`imagenPermitida`, `lib/imagenes.ts`,
+    el mismo origen que deja la CSP).
+  - **Sin logo:** iniciales, como antes; en la ficha, el ícono del diseño.
+  - **Caché:** guardar el nombre o el logo llama a `updateTag("avisos-publicos")`.
+- **Avisos de resultado** (`app/cuenta/_vistas/AvisoPanel.tsx`): guardar, subir, cambiar y quitar el
+  logo y pedir la verificación muestran un aviso, con éxito o con error.
+  - **Diseño:** `MiEmpresa.dc.html` no define un aviso, solo el botón «✓ Cambios guardados». Se
+    reutiliza el de Mis avisos, Pagos y Notificaciones (barra `deep-teal`, ✓ en círculo `mint`,
+    «Cerrar aviso»). Para el error, que el diseño no define para acciones, se usa el patrón de error
+    de Mis avisos: fondo `danger-soft`, borde `danger-border`, ícono «!».
+  - **Ubicación:** flota sobre la barra de guardado (`position: absolute` dentro de la barra
+    sticky), así siempre está a la vista y no mueve nada de la pantalla.
+  - **Accesibilidad:**
+    - Dos regiones vivas siempre presentes: `role="status"` para el éxito y `role="alert"` para el
+      error.
+    - Cada aviso se monta con una `key` nueva, así un mismo texto repetido se vuelve a anunciar.
+    - No depende del color: ícono distinto (✓ o !) y texto.
+    - No se cierra solo (WCAG 2.2.1). Se cierra con el botón, o al editar el formulario si era el
+      aviso de «guardar».
+  - **Errores sin respuesta:** las acciones se llaman dentro de `useTransition` con `try/catch`. Si
+    la red cae o el servidor lanza una excepción, igual se muestra «No pudimos completar el pedido…»
+    en lugar de romper la pantalla.
+  - **Mensajes:** todo resultado trae su texto en `packages/validacion/src/mensajes.ts`. Los nuevos
+    son `logoCambiado` («Propio») y `verificacionEnviada` (PRD §7.9).
+  - **Barra de guardado:** vuelve a mostrar siempre «Los cambios se aplican a todos tus avisos
+    publicados.», como en el diseño. El resumen de error que mostraba antes pasó al aviso.
+- **Desvíos del diseño:**
+  - **Alineación de campos (aprobado):**
+    - En `MiEmpresa.dc.html` el «(opcional)» de «Sitio web o red», «WhatsApp» y «Dirección» es una
+      línea aparte dentro de la etiqueta y empuja esos campos 16 px más abajo que sus vecinos de fila
+      (medido en la referencia a 1440, 768 y 390).
+    - Ahora el «(opcional)» va en la misma línea que el nombre del campo, con el mismo texto, tamaño y
+      color. Las filas de «Perfil público» y «Contacto y zona» usan `subgrid` (`CampoDeFila`): el
+      texto queda arriba y el campo siempre abajo, así los bordes superiores coinciden aunque la
+      etiqueta ocupe dos líneas (pasa con la de «Dirección» a unos 880 px).
+    - La comparación de píxeles se hace contra la referencia con el mismo ajuste: 0 px a 1440 y 13
+      px (0,001 %) a 768 y 390. E2E: `los campos de cada fila quedan alineados…`.
+  - Sin «Ver mi perfil público» (T54).
+  - El bloque de verificación del lateral usa los textos del PRD §7.9: el diseño solo trae la
+    insignia, sin el flujo para pedirla.
+  - Menú del panel sin Interesados, Pagos, Ajustes ni Ayuda (fases futuras).
+- **Pruebas:**
+  - pgTAP `10_mi_empresa`: estructura, CHECK, RLS entre dos anunciantes, verificación,
+    propagación del nombre y logos públicos (con confidencial, pausado y más de 60 ids).
+  - Unitarias: `pruebas/mi-empresa.test.ts` (acciones con mocks: IDOR, SVG, peso, Storage,
+    verificación, logo público), `pruebas/listados.test.ts` y `packages/validacion` (esquema,
+    CUIT, tipo real y metadatos).
+  - E2E: `e2e/mi-empresa.spec.ts` (guardar, logo con metadatos quitados, SVG rechazado, RLS por la
+    API REST, logo en listado y ficha y no en el confidencial, quitar logo), con el aviso de éxito y de
+    error en cada acción (visible en pantalla, con ícono y texto, que se cierra), red caída y
+    verificación sin CUIT y completa. Unitarias de los avisos: `pruebas/avisos-panel.test.ts`.
+  - El job E2E y el de pgTAP del CI ahora levantan `storage-api`.

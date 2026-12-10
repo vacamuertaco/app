@@ -80,7 +80,7 @@ select throws_ok($$update public.anunciante set razon_social = null where id = '
   '23514', null, 'CHECK: una empresa no puede quedar sin razón social');
 select lives_ok($$update public.anunciante
   set condicion_iva = 'monotributo', whatsapp = '2994123456', email_consultas = 'ventas@example.com',
-      facturacion_cuit = '20123456786', localidad_base_id = (select id from public.localidad where slug = 'anelo')
+      facturacion_cuit = '20123456786'
   where id = 'bbbbbbbb-0000-0000-0000-000000000002'$$, 'datos válidos de Mi empresa se aceptan');
 
 -- ---------------------------------------------------------------- RLS como A (authenticated)

@@ -8,6 +8,7 @@ import { css } from "@vm/ui/diseno";
 import { ETIQUETAS_ORDEN, ORDENES, escribirFiltros, type FiltrosEmpleo, type Orden } from "@/lib/listados/filtros";
 import { RUTA_EMPLEOS } from "@/lib/listados/rutas";
 import type { Chip, GrupoFiltro, TarjetaEmpleo } from "@/lib/listados/vista";
+import { CAJA_CON_LOGO, LogoEmpresa } from "../../_componentes/LogoEmpresa";
 
 /**
  * Listado de Empleos (docs/design/vacamuerta-diseno/pantallas/Empleos.dc.html): banda de búsqueda,
@@ -217,8 +218,8 @@ function Tarjeta({ j }: { j: TarjetaEmpleo }) {
       )}{" "}
       {!j.confidencial && (
         <>
-          <span aria-hidden="true" style={css(j.logoStyle)}>
-            {j.iniciales}
+          <span aria-hidden="true" style={j.logo ? { ...css(j.logoStyle), ...CAJA_CON_LOGO } : css(j.logoStyle)}>
+            {j.logo ? <LogoEmpresa src={j.logo} /> : j.iniciales}
           </span>
         </>
       )}{" "}

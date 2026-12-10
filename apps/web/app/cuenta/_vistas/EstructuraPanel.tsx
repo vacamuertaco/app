@@ -4,8 +4,8 @@ import { Fragment, type CSSProperties, type ReactNode } from "react";
 /**
  * Estructura del panel del anunciante: barra lateral (264 px) y barra superior en celular.
  * Portado de docs/design/vacamuerta-diseno/pantallas/Panel.dc.html con scripts/diseno/dc2jsx.py
- * (mismo DOM y estilos). El menú tiene «Panel de control» y «Mis avisos»: el resto de las
- * secciones (Interesados, Mi empresa, Pagos, Ajustes, Ayuda) llega con sus fases.
+ * (mismo DOM y estilos). El menú tiene «Panel de control», «Mis avisos» y «Mi empresa»: el resto
+ * de las secciones (Interesados, Pagos, Ajustes, Ayuda) llega con sus fases.
  */
 export interface PropsEstructuraPanel {
   nombreCompleto: string;
@@ -15,7 +15,7 @@ export interface PropsEstructuraPanel {
   /** Clase de la pantalla (CSS acotado por grupo en estilos.css). Por defecto, `p-cuenta`. */
   pantalla?: string;
   /** Ítem del menú marcado como actual (las pantallas de Publicar no marcan ninguno). */
-  actual?: "panel" | "avisos" | null;
+  actual?: "panel" | "avisos" | "empresa" | null;
   /** Avisos no eliminados del anunciante (número junto a «Mis avisos»). */
   avisos?: number;
   /** Título de la página (Panel, Mis avisos). Sin título, la página arma su propio encabezado. */
@@ -46,7 +46,7 @@ const ICONO = (d: ReactNode) => (
   </svg>
 );
 
-/** Secciones del menú implementadas. El resto (Interesados, Mi empresa, Pagos…) llega con sus fases. */
+/** Secciones del menú implementadas. El resto (Interesados, Pagos…) llega con sus fases. */
 const ITEMS = [
   { clave: "panel", href: "/cuenta", texto: "Panel de control", icono: ICONO(<path d="M4 20V14M10 20V9M16 20V4M2 20h20"></path>) },
   {
@@ -57,6 +57,17 @@ const ITEMS = [
       <>
         <rect x="4" y="4" width="16" height="16" rx="2"></rect>
         <path d="M8 9h8M8 13h8M8 17h5"></path>
+      </>,
+    ),
+  },
+  {
+    clave: "empresa",
+    href: "/cuenta/empresa",
+    texto: "Mi empresa",
+    icono: ICONO(
+      <>
+        <rect x="3" y="7" width="18" height="13" rx="2"></rect>
+        <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
       </>,
     ),
   },

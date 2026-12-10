@@ -1,6 +1,6 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
-import { crearClientePublico, type Json } from "@vm/db";
+import { crearClientePublico, type ClienteDb, type Json } from "@vm/db";
 import { siglaProvincia } from "@vm/db/catalogo";
 import { filtrosBase, POR_PAGINA, type FiltrosEmpleo } from "./filtros";
 
@@ -127,6 +127,30 @@ export interface FilaListado {
   publicado_en: string;
   actualizado_en: string;
   cursor: string;
+  /** Logo de «Mi empresa» (URL pública del Storage). Nunca en avisos confidenciales. */
+  logo_url?: string | null;
+}
+
+/**
+ * Suma el logo de «Mi empresa» a los avisos. La base (logos_de_avisos) solo devuelve logos de avisos
+ * activos, vigentes y no confidenciales; acá tampoco se pide ni se asigna a un confidencial. Si la
+ * consulta falla, los avisos salen igual, con iniciales.
+ */
+export async function sumarLogos<T extends { id: number; ocultar_anunciante: boolean }>(
+  db: ClienteDb,
+  filas: T[],
+): Promise<(T & { logo_url: string | null })[]> {
+  const ids = filas.filter((f) => !f.ocultar_anunciante).map((f) => f.id);
+  const logos = new Map<number, string>();
+  for (let i = 0; i < ids.length; i += 60) {
+    const { data, error } = await db.rpc("logos_de_avisos", { p_ids: ids.slice(i, i + 60) });
+    if (error) {
+      console.error("listados: logos no disponibles", error.code);
+      break;
+    }
+    for (const l of data ?? []) logos.set(l.aviso_id, l.logo_url);
+  }
+  return filas.map((f) => ({ ...f, logo_url: f.ocultar_anunciante ? null : (logos.get(f.id) ?? null) }));
 }
 
 export interface Faceta {
@@ -177,7 +201,7 @@ async function listadoSinCache(clave: string): Promise<ResultadoListado> {
   if (error) throw new ErrorLectura(`facetas_avisos: ${error.code}`);
   const lista = (conteos ?? []).map((c) => ({ faceta: c.faceta, valor: c.valor, cantidad: Number(c.cantidad) }));
   return {
-    filas,
+    filas: await sumarLogos(db, filas),
     facetas: lista,
     total: lista.find((c) => c.faceta === "total")?.cantidad ?? filas.length,
     hayMas,
@@ -226,6 +250,8 @@ export interface AvisoPublico {
   vence_en: string | null;
   actualizado_en: string;
   preguntas: string[];
+  /** Logo de «Mi empresa». Nunca en avisos confidenciales. */
+  logo_url: string | null;
 }
 
 async function fichaSinCache(id: number): Promise<AvisoPublico | null> {
@@ -240,7 +266,9 @@ async function fichaSinCache(id: number): Promise<AvisoPublico | null> {
     .eq("aviso_id", id)
     .order("orden");
   if (errorPreguntas) throw new ErrorLectura(`aviso_pregunta: ${errorPreguntas.code}`);
-  return { ...(data as unknown as Omit<AvisoPublico, "preguntas">), preguntas: (preguntas ?? []).map((p) => p.texto) };
+  const aviso = data as unknown as Omit<AvisoPublico, "preguntas" | "logo_url">;
+  const [conLogo] = await sumarLogos(db, [aviso]);
+  return { ...conLogo!, preguntas: (preguntas ?? []).map((p) => p.texto) };
 }
 
 const fichaCacheada = unstable_cache(fichaSinCache, ["ficha-aviso"], {

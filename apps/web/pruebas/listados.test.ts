@@ -33,6 +33,7 @@ const AVISO: AvisoPublico = {
   precio_oculto: false,
   nombre_publico: "Petro Servicios SA",
   ocultar_anunciante: false,
+  logo_url: null,
   redireccion_url: null,
   atributos: { experiencia: "senior", jornada: "completa", regimen: "rotativo_14x14", presencialidad: "presencial", requisitos: ["Matrícula"] },
   tipo_aviso_id: 1,
@@ -133,5 +134,27 @@ describe("ficha pública", () => {
   it("fechas de la tarjeta: «Actualizado» compara fechas, no texto dd/mm/aaaa", () => {
     const fila = { ...AVISO, cursor: "x", publicado_en: "2026-11-30T15:00:00Z", actualizado_en: "2026-12-01T15:00:00Z" } as FilaListado;
     expect(tarjetaEmpleo(fila, CATALOGO).fechas).toBe("Publicado el 30/11/2026 · Actualizado el 01/12/2026");
+  });
+
+  it("logo de «Mi empresa»: en tarjeta, ficha y JobPosting; nunca si es confidencial", () => {
+    const original = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    process.env.NEXT_PUBLIC_SUPABASE_URL = "https://proyecto.supabase.co";
+    try {
+      const logo = "https://proyecto.supabase.co/storage/v1/object/public/logos/u/0123456789abcdef.png";
+      const fila = { ...AVISO, cursor: "x", logo_url: logo } as FilaListado;
+      expect(tarjetaEmpleo(fila, CATALOGO).logo).toBe(logo);
+      const f = fichaPublica({ ...AVISO, logo_url: logo }, CATALOGO);
+      expect(f.logo).toBe(logo);
+      expect(jobPosting(f, AVISO, "https://vacamuerta.co/x/").hiringOrganization).toMatchObject({ logo });
+
+      const conf = { ...AVISO, ocultar_anunciante: true, logo_url: logo };
+      expect(tarjetaEmpleo({ ...conf, cursor: "x" } as FilaListado, CATALOGO)).toMatchObject({ logo: null, confidencial: true, empresa: "Empresa confidencial" });
+      const fc = fichaPublica(conf, CATALOGO);
+      expect(fc.logo).toBeNull();
+      expect(JSON.stringify(jobPosting(fc, conf, "https://vacamuerta.co/x/"))).not.toContain("logos/");
+    } finally {
+      if (original === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL;
+      else process.env.NEXT_PUBLIC_SUPABASE_URL = original;
+    }
   });
 });

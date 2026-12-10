@@ -77,14 +77,7 @@ export async function leerCatalogoEmpleos(db: ClienteDb): Promise<CatalogoEmpleo
     seccionId: seccion.id,
     rubros: rubros.data,
     listas,
-    provincias: provincias.data
-      .map((p) => ({
-        id: p.id,
-        nombre: p.nombre,
-        sigla: SIGLAS[p.slug] ?? p.nombre.slice(0, 2).toUpperCase(),
-        localidades: localidades.data.filter((l) => l.provincia_id === p.id).map((l) => ({ id: l.id, nombre: l.nombre })),
-      }))
-      .filter((p) => p.localidades.length > 0),
+    provincias: agruparLocalidades(provincias.data, localidades.data),
     tipos: tipos.data.map((t) => ({
       id: t.id,
       codigo: t.codigo,
@@ -93,6 +86,30 @@ export async function leerCatalogoEmpleos(db: ClienteDb): Promise<CatalogoEmpleo
       duracionDias: duracion(t.duracion_config),
     })),
   };
+}
+
+/** Provincias con sus localidades activas (selector «Localidad» con grupos y sigla). */
+export async function leerProvincias(db: ClienteDb): Promise<ProvinciaConLocalidades[] | null> {
+  const [provincias, localidades] = await Promise.all([
+    db.from("provincia").select("id, slug, nombre").order("id"),
+    db.from("localidad").select("id, nombre, provincia_id").eq("activo", true).order("orden").order("nombre"),
+  ]);
+  if (provincias.error || localidades.error) return null;
+  return agruparLocalidades(provincias.data, localidades.data);
+}
+
+function agruparLocalidades(
+  provincias: { id: number; slug: string; nombre: string }[],
+  localidades: { id: number; nombre: string; provincia_id: number }[],
+): ProvinciaConLocalidades[] {
+  return provincias
+    .map((p) => ({
+      id: p.id,
+      nombre: p.nombre,
+      sigla: SIGLAS[p.slug] ?? p.nombre.slice(0, 2).toUpperCase(),
+      localidades: localidades.filter((l) => l.provincia_id === p.id).map((l) => ({ id: l.id, nombre: l.nombre })),
+    }))
+    .filter((p) => p.localidades.length > 0);
 }
 
 /** Claves vigentes por lista, para `validarAviso`. */
