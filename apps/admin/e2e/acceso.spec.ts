@@ -86,7 +86,8 @@ test.describe("sin sesión", () => {
       await page.goto("/recuperar");
       await page.locator('input[name="email"]').fill(email);
       await page.getByRole("button", { name: "Enviar link" }).click();
-      const aviso = page.getByRole("status");
+      // La tarjeta trae otra región «status» (el aviso de reenvío): se toma la del mensaje principal.
+      const aviso = page.getByRole("status").filter({ hasText: "tiene acceso al BackOffice" });
       await expect(aviso).toBeVisible();
       respuestas.push((await aviso.innerText()).replace(sinRol.email, "").replace("nadie-e2e@e2e.vacamuerta.test", "").trim());
     }
