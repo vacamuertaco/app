@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start --port 3001",
     "lint": "eslint .",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
     "@vm/db": "workspace:*",
@@ -16,7 +17,8 @@
     "@vm/validacion": "workspace:*",
     "next": "^16.4.6",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "server-only": "0.0.1"
   },
   "devDependencies": {
     "@types/node": "^22.20.0",
@@ -24,6 +26,7 @@
     "@types/react-dom": "^19.2.0",
     "@vm/config": "workspace:*",
     "eslint": "^9.39.0",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "3.2.7"
   }
 }

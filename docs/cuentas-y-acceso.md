@@ -17,7 +17,7 @@ protegido. Base: PRD §7.1, §7.2, §7.11 y §12, F-01 a F-15 y los diseños de 
 - **RLS:** cada usuario lee y edita solo su fila (UPDATE con USING y WITH CHECK, y GRANT por
   columna: no puede tocar `id`, `tipo`, `creado_en` ni `terminos_aceptados_en`). Sin INSERT ni
   DELETE desde el cliente. `anon` no tiene acceso.
-- **Roles de BackOffice:** `privado.rol_bo`, en un esquema que la API no expone. Nunca en
+- **Roles de BackOffice** (el acceso a admin.vacamuerta.co está en [arquitectura.md](arquitectura.md#acceso-al-backoffice-appsadmin)): `privado.rol_bo`, en un esquema que la API no expone. Nunca en
   `user_metadata`.
 - **Limitador:** `privado.limite_intento` (ventana fija) y `public.consumir_limite` /
   `public.reiniciar_limite`, ejecutables solo por `service_role`. La clave es un HMAC de IP + email:

@@ -1101,6 +1101,16 @@ export type Database = {
       }
       f_slug: { Args: { texto: string }; Returns: string }
       f_unaccent: { Args: { texto: string }; Returns: string }
+      email_con_rol_bo: { Args: { p_email: string }; Returns: boolean }
+      intentos_restantes: {
+        Args: {
+          p_accion: string
+          p_clave: string
+          p_maximo: number
+          p_ventana_segundos: number
+        }
+        Returns: number
+      }
       facetas_avisos: {
         Args: { p_filtros?: Json; p_q?: string; p_seccion: string }
         Returns: {
@@ -1165,6 +1175,8 @@ export type Database = {
           logo_url: string
         }[]
       }
+      mi_rol_bo: { Args: Record<PropertyKey, never>; Returns: string }
+      mi_rol_bo_sin_mfa: { Args: Record<PropertyKey, never>; Returns: string }
       registrar_vista_aviso: { Args: { p_aviso_id: number }; Returns: boolean }
       reiniciar_limite: {
         Args: { p_accion: string; p_clave: string }

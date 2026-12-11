@@ -2,7 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
   contrasenaCumpleReglas,
   cuitValido,
+  esquemaCambiarContrasena,
+  esquemaCodigoBo,
   esquemaIngreso,
+  esquemaIngresoBo,
   esquemaNuevaContrasena,
   esquemaRecuperar,
   esquemaRegistro,
@@ -10,7 +13,7 @@ import {
   reglasContrasena,
   validar,
 } from "./cuenta";
-import { msg } from "./mensajes";
+import { msg, msgCredencialesBo } from "./mensajes";
 
 const registroValido = {
   tipo: "particular",
@@ -175,5 +178,98 @@ describe("contraseña nueva", () => {
       ok: false,
       errores: { contrasena: msg("contrasenaReglas"), repetir: msg("contrasenasNoCoinciden") },
     });
+  });
+});
+
+describe("ingresar al BackOffice", () => {
+  it("normaliza el email y exige la contraseña", () => {
+    const r = validar(esquemaIngresoBo, { email: "  Admin@Example.COM ", contrasena: "cualquiera" });
+    expect(r).toEqual({ ok: true, datos: { email: "admin@example.com", contrasena: "cualquiera" } });
+  });
+
+  it("email vacío o inválido: mensaje del diseño", () => {
+    for (const email of ["", "   ", "sin-arroba", "a@b"]) {
+      const r = validar(esquemaIngresoBo, { email, contrasena: "x" });
+      expect(r).toEqual({ ok: false, errores: { email: msg("boEmailInvalido") } });
+    }
+  });
+
+  it("contraseña vacía: mensaje del diseño", () => {
+    expect(validar(esquemaIngresoBo, { email: "a@b.co", contrasena: "" })).toEqual({
+      ok: false,
+      errores: { contrasena: msg("boContrasenaObligatoria") },
+    });
+  });
+
+  it("no aplica las reglas de contraseña nueva: una contraseña vieja y corta pasa la validación", () => {
+    expect(validar(esquemaIngresoBo, { email: "a@b.co", contrasena: "abc" }).ok).toBe(true);
+  });
+
+  it("una contraseña absurdamente larga se rechaza con el mensaje genérico de credenciales", () => {
+    const r = validar(esquemaIngresoBo, { email: "a@b.co", contrasena: "a".repeat(5000) });
+    expect(r).toEqual({ ok: false, errores: { contrasena: msg("boCredenciales") } });
+  });
+});
+
+describe("cambiar la contraseña desde el BackOffice", () => {
+  const valido = { actual: "VieJa2026x", contrasena: "Nueva2026x", repetir: "Nueva2026x" };
+
+  it("acepta una nueva válida, distinta de la actual y repetida igual", () => {
+    expect(validar(esquemaCambiarContrasena, valido).ok).toBe(true);
+  });
+
+  it("exige la contraseña actual", () => {
+    expect(validar(esquemaCambiarContrasena, { ...valido, actual: "" })).toEqual({
+      ok: false,
+      errores: { actual: msg("boContrasenaActualObligatoria") },
+    });
+  });
+
+  it("la nueva tiene que cumplir las reglas", () => {
+    const r = validar(esquemaCambiarContrasena, { ...valido, contrasena: "corta1", repetir: "corta1" });
+    expect(r).toEqual({ ok: false, errores: { contrasena: msg("contrasenaReglas") } });
+  });
+
+  it("la nueva no puede ser igual a la actual", () => {
+    const r = validar(esquemaCambiarContrasena, { actual: "Misma2026x", contrasena: "Misma2026x", repetir: "Misma2026x" });
+    expect(r).toEqual({ ok: false, errores: { contrasena: msg("contrasenaIgualAnterior") } });
+  });
+
+  it("repetir tiene que coincidir", () => {
+    const r = validar(esquemaCambiarContrasena, { ...valido, repetir: "Otra2026xx" });
+    expect(r).toEqual({ ok: false, errores: { repetir: msg("contrasenasNoCoinciden") } });
+  });
+});
+
+describe("código de verificación en dos pasos (BackOffice)", () => {
+  it("acepta exactamente 6 números (el campo del diseño no deja escribir más)", () => {
+    expect(validar(esquemaCodigoBo, { codigo: "123456" })).toEqual({ ok: true, datos: { codigo: "123456" } });
+    expect(validar(esquemaCodigoBo, { codigo: "000000" })).toEqual({ ok: true, datos: { codigo: "000000" } });
+  });
+
+  it("todo lo demás: «El código tiene 6 números.» (texto del diseño)", () => {
+    for (const codigo of ["", "12345", "1234567", "12345a", "12 3456", " 123456", "١٢٣٤٥٦", "12345\n6"]) {
+      expect(validar(esquemaCodigoBo, { codigo }), JSON.stringify(codigo)).toEqual({
+        ok: false,
+        errores: { codigo: "El código tiene 6 números." },
+      });
+    }
+  });
+});
+
+describe("mensaje de credenciales con intentos que quedan (BOLogin)", () => {
+  it("texto del diseño con 4 intentos", () => {
+    expect(msgCredencialesBo(4)).toBe(
+      "El email o la contraseña no coinciden. Te quedan 4 intentos antes de que bloqueemos el acceso por 15 minutos.",
+    );
+  });
+
+  it("singular con 1; sin cuenta (o 0, o algo que no es un entero positivo) solo la primera frase", () => {
+    expect(msgCredencialesBo(1)).toBe(
+      "El email o la contraseña no coinciden. Te queda 1 intento antes de que bloqueemos el acceso por 15 minutos.",
+    );
+    for (const n of [undefined, 0, -1, 2.5, Number.NaN]) {
+      expect(msgCredencialesBo(n), String(n)).toBe("El email o la contraseña no coinciden.");
+    }
   });
 });

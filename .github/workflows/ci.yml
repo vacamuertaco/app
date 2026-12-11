@@ -43,7 +43,7 @@ jobs:
         run: supabase test db
 
   e2e:
-    name: E2E publicación de Empleos (Playwright + Supabase local)
+    name: E2E web y BackOffice (Playwright + Supabase local)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -75,6 +75,11 @@ jobs:
           rm -f "$RUNNER_TEMP/sb.env"
       - name: Build de la app contra la base local
         run: pnpm turbo run build --filter=@vm/web
+      # El BackOffice es otra app (puerto 3001): su propio origen para los links de retorno.
+      - name: Build del BackOffice contra la base local
+        run: pnpm turbo run build --filter=@vm/admin
+        env:
+          NEXT_PUBLIC_SITE_URL: http://localhost:3001
       - name: Instalar Chromium para Playwright
         run: pnpm exec playwright install --with-deps chromium
       - name: Arrancar la app y correr las pruebas
@@ -85,9 +90,19 @@ jobs:
           # carguen sus datos dejaría la Home cacheada vacía (caché de datos de 120 s y 300 s).
           for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3000/api/v1/salud && break; sleep 1; done
           pnpm --dir ../.. exec playwright test -c apps/web/playwright.config.ts
+      - name: Arrancar el BackOffice y correr sus pruebas
+        working-directory: apps/admin
+        env:
+          NEXT_PUBLIC_SITE_URL: http://localhost:3001
+        run: |
+          pnpm start > "$RUNNER_TEMP/admin.log" 2>&1 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3001/api/v1/salud && break; sleep 1; done
+          pnpm --dir ../.. exec playwright test -c apps/admin/playwright.config.ts
       - name: Log del servidor (si falló)
         if: failure()
-        run: tail -n 200 "$RUNNER_TEMP/next.log" || true
+        run: |
+          tail -n 200 "$RUNNER_TEMP/next.log" || true
+          tail -n 200 "$RUNNER_TEMP/admin.log" || true
       - name: Reporte de Playwright (si falló)
         if: failure()
         uses: actions/upload-artifact@v4
@@ -96,4 +111,6 @@ jobs:
           path: |
             apps/web/playwright-report
             apps/web/test-results
+            apps/admin/playwright-report
+            apps/admin/test-results
           retention-days: 7
