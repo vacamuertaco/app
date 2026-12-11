@@ -1,16 +1,19 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
 import { crearClientePublico } from "@vm/db";
+import { ETIQUETA_NOTAS } from "./etiqueta";
 import { NOTAS_POR_PAGINA, type FiltrosNotas } from "./filtros";
 
 /**
  * Lecturas públicas de notas (Notas.dc.html, FichaNota.dc.html y el bloque de la Home). Cliente
  * anónimo: la RLS de `nota` deja ver solo las publicadas con fecha cumplida y solo las columnas
  * públicas (nunca `estado`, `autor` ni `creado_en`). Caché de datos con etiqueta: el BackOffice
- * (Fase 7) la invalida al publicar; hasta entonces, una carga por SQL aparece en ≤ 5 minutos.
+ * (apps/admin, otro proyecto de Vercel) la invalida con `POST /api/v1/revalidar` después de cada
+ * cambio; si esa llamada falla, la nota se ve igual en ≤ 5 minutos (`SEGUNDOS_NOTAS`), y lo mismo
+ * pasa con un cambio por SQL.
  */
 
-export const ETIQUETA_NOTAS = "notas-publicas";
+export { ETIQUETA_NOTAS };
 const SEGUNDOS_NOTAS = 300;
 
 const COLUMNAS_RESUMEN =

@@ -516,3 +516,113 @@ pasos»).
   en el puerto 3001; los usuarios, sus contraseñas y las claves TOTP se generan en cada corrida, el
   rol se da por SQL y `supabase/config.toml` sube el tope local de ingresos por IP (solo la instancia
   de pruebas). No hay E2E de «Olvidé mi contraseña» completo: el CI no levanta el servidor de correo.
+
+## Notas en el BackOffice (VM1-T58, apps/admin)
+
+**APP.** La landing no se toca. Una migración, **se aplica a mano, primero staging y después
+producción** (nunca se aplicó a ningún entorno desde esta rama): `20261215120000_notas_backoffice.sql`.
+Es idempotente (`add column if not exists`, `create or replace`, `on conflict` en los buckets): `notas`
+puede existir ya en staging y no se borra ninguna imagen de ejemplo. pgTAP: `13_notas_backoffice`
+(83 aserciones: permisos, orden de la Home, slug, auditoría, buckets).
+
+- **Pantallas** (`apps/admin/app/bo/(panel)/notas`): listado (`/bo/notas`), nueva (`/bo/notas/nueva`) y
+  editar (`/bo/notas/[id]`), con `loading.tsx` y `error.tsx`. Replican BONotas, BONotaEditor y sus
+  versiones móviles (que solo envuelven el escritorio a 390 px); las vistas de cliente son
+  `app/_vistas/notas/VistaNotas.tsx` y `FormNota.tsx`, y las conectan `ListadoNotas` y `EditorNota`
+  (reciben las server actions por props: así la verificación de píxeles las usa con acciones
+  falsas). El shell (`ShellBo`, `NavBo`) muestra **solo lo que existe**: Contenido › Notas,
+  «Cambiar contraseña» y «Cerrar sesión» (sin enlaces rotos ni contadores). Sin modales: detalle en
+  panel lateral y confirmaciones en línea. El CSS sale de `scripts/diseno/estilos.py` (grupo
+  `bo-notas`, raíz `vm p-bo-notas`); se agregó el token `--vm-danger-row` (`#fdf6f5`, el fondo de la fila
+  con confirmación).
+- **Autorización:** `exigirBackoffice()` (sesión + rol superadmin + `aal2`) al inicio de **cada página
+  y cada server action** de `app/_acciones/notas.ts`: un action se invoca por su cuenta y no lo protege
+  el layout. La escritura es solo del servidor con la clave de servicio, a través de funciones SQL
+  `security definer` que ejecuta únicamente `service_role` y que además verifican el rol del actor
+  (`privado.exigir_actor_bo`). **No se abrió ninguna política de escritura de `nota` a `anon` ni a
+  `authenticated`.** El listado y la lectura para el editor también van por el servidor.
+- **Funciones SQL** (todas transaccionales): `bo_listar_notas` (filtros por estado, tema y título;
+  paginación por cursor `actualizado_en|id`, 20 por página, índices existentes), `bo_guardar_nota`,
+  `bo_publicar_nota`, `bo_despublicar_nota`, `bo_eliminar_nota`.
+- **Orden en la Home (1 a 5):** `privado.nota_colocar_en_home` toma un `pg_advisory_xact_lock`, y
+  corre las demás hacia abajo en la misma transacción (si los cinco lugares están ocupados, la última
+  deja de ser destacada). Hay restricciones en la tabla (orden entre 1 y 5, único entre destacadas,
+  solo si es destacada): no pueden quedar órdenes duplicados ni con dos personas guardando a la vez. La
+  ayuda del editor (`ayudaOrdenHome`) muestra qué se corre, con el mismo algoritmo
+  (`movimientosHome`) que usa la base. Un borrador **no ocupa** lugar en la Home: se guarda sin
+  destacar (el editor lo avisa).
+- **Slug:** sale del título en la primera vez y **queda fijo desde la primera publicación**
+  (`primera_publicacion_en`; un trigger lo impide aunque se escriba por otro camino). La dirección
+  pública sigue siendo `/notas/{slug}-{id}/`.
+- **Fecha y zona horaria:** la fecha de publicación es un día en `America/Argentina/Buenos_Aires`;
+  una fecha futura deja la nota «publicada» pero con `publicada_en` en el futuro, y el sitio la muestra
+  recién ese día (la política de lectura pública de `nota` ya exige `publicada_en <= now()`, y el sitio
+  renueva su caché cada 5 minutos): se publica sola, sin tarea programada.
+- **Cuerpo:** textarea con párrafos separados por línea en blanco. `## ` al inicio de línea es h2,
+  `### ` h3 y `- ` / `1. ` listas (`packages/validacion/src/notas-cuerpo.ts`: `cuerpoAHtml` /
+  `htmlACuerpo`, de ida y vuelta sin pérdida para h2, h3 y listas, con pruebas). Todo pasa por
+  `sanearHtmlNota`. Si una nota existente tiene formato que el texto no conserva (negrita, enlaces,
+  imágenes…), **no se borra en silencio**: el editor avisa qué se perdería, si el texto no se toca se
+  conserva el HTML original tal cual, y si se modifica pide confirmación («Sí, guardar sin formato»;
+  el servidor exige `aceptaPerdida`).
+- **Validación:** `validarNota` / `faltantesParaPublicar` (`packages/validacion/src/notas.ts`) son las
+  mismas reglas en el cliente y en el servidor: el borrador exige el título; publicar exige todo
+  (bajada, tema, cuerpo, fuente, enlace, orden si es destacada, texto alternativo si hay imagen…). El
+  servidor además revalida al publicar desde el listado.
+- **Imagen (JPG o PNG, mínimo 1200 px de ancho, hasta 5 MB):** Vercel limita el cuerpo de una request
+  a 4,5 MB, así que **el archivo no pasa por una server action**. Flujo: (1) `pedirSubidaImagen`
+  devuelve una URL de subida firmada a `notas-originales` (bucket **privado** temporal, solo
+  JPG/PNG, 5 MiB, en la carpeta del propio usuario); (2) el navegador sube directo a Storage;
+  (3) `procesarImagenSubida` descarga el original, verifica el **tipo real por los bytes** y las
+  medidas con sharp (aplicando la orientación EXIF), lo recodifica a **WebP sin metadatos** (máximo
+  2400 px), lo guarda en el bucket público `notas` con un nombre al azar y **borra el original**
+  (siempre, también si falla). Un contador (`bo_imagen_usuario`, 40 por hora) limita los pedidos.
+  Antes de guardar, la URL tiene que pasar `imagenPermitida` (la misma función que usa apps/web, ahora
+  en `packages/validacion/src/imagen-url.ts`; `apps/web/lib/imagenes.ts` la reexporta) y ser un archivo
+  generado por el BackOffice o la imagen que la nota ya tenía (las de `ejemplos/` no se pueden elegir
+  ni se borran nunca). Al cambiar o eliminar una nota se borra la imagen anterior solo si ninguna otra
+  nota la usa. Limitación conocida: una imagen subida y abandonada cerrando la pestaña queda huérfana
+  en `notas` (el original sí se limpia: se borran los de más de 1 hora en cada pedido).
+- **CSP del admin:** `lib/seguridad.ts` agrega **solo el origen de Supabase** a `img-src` (miniatura) y
+  `connect-src` (subida firmada), a partir de `NEXT_PUBLIC_SUPABASE_URL`; nada más cambia.
+- **Caché entre proyectos:** `admin` y `web` son proyectos separados de Vercel, y `updateTag` en admin
+  no invalida la web. `apps/web/app/api/v1/revalidar/route.ts` (POST) invalida **solo** la etiqueta
+  `notas-publicas` (`expire: 0`), autenticado con `Authorization: Bearer <REVALIDAR_SECRETO>` con
+  comparación en tiempo constante (se comparan hashes SHA-256); sin secreto (o de menos de 16
+  caracteres) rechaza todo con 401, no hay modo abierto, y no lee ningún dato del pedido. `admin`
+  lo llama (`lib/notas/revalidar.ts`, timeout de 5 s, solo `https` o `localhost`, nunca lanza) después
+  de cada cambio; **si el aviso falla, la nota se guarda igual**, el editor lo informa y el sitio la
+  toma solo al vencer su caché (5 minutos).
+- **Auditoría:** `nota_crear`, `nota_editar` (con la lista de campos cambiados), `nota_publicar`,
+  `nota_despublicar` y `nota_eliminar` en la tabla `auditoria` existente: actor, rol, antes y después
+  (resumen sin el cuerpo). **Sin IP ni user agent.**
+- **Variables nuevas (sin valores):** `REVALIDAR_SECRETO` en **ambos** proyectos de Vercel (`web` y
+  `admin`, el mismo valor, mínimo 16 caracteres, recomendado 32 o más al azar, como "sensitive");
+  `WEB_URL` solo en `admin` (origen público del sitio: `https://vacamuerta.co` en producción, el de
+  staging en Preview). `NEXT_PUBLIC_SUPABASE_URL` ya existe y ahora además fija el origen permitido en
+  la CSP. Los buckets los crea la migración.
+- **Pasos manuales:** aplicar la migración (staging y luego producción), cargar las dos variables en
+  Vercel y volver a desplegar `web` y `admin`. En el CI el job «e2e» genera `REVALIDAR_SECRETO` y
+  `WEB_URL=http://localhost:3000` para cada corrida.
+- **Textos «Propio» (el diseño no los trae; marcados así en `packages/validacion/src/mensajes.ts`,
+  para revisar):** «No pudimos completar la acción», su texto, «Guardamos la nota como programada para
+  el {fecha}…», el aviso de que el sitio tarda hasta 5 minutos en mostrar el cambio, el aviso de que un
+  borrador no ocupa lugar en la Home, «Se publica sola», el límite de subidas de imagen, los errores
+  de imagen (tipo, peso, ancho, error, «Subiendo la imagen…»), la advertencia y confirmación de formato
+  perdido, las frases de la ayuda de orden cuando se corren varias notas o se quita una, «La nota ya
+  no existe», «Elegí una sección en el menú.» (la portada `/bo`) y «SuperAdmin» como rótulo del rol.
+- **Desvíos del diseño (declarados):** el menú tiene solo los ítems que existen; el bloque de usuario
+  muestra el email real, el rol y **«Cambiar contraseña»** (que ya existía y se mantuvo); el Tema se
+  rotula «Vivienda» (como el diseño) aunque la sección del sitio se llame «Inmuebles»; «Anterior» /
+  «Siguiente» se ven al 50 % cuando no hay más; el `accept` del selector de archivos es JPG/PNG; la
+  miniatura de la imagen es la imagen real (el diseño usa un degradé de ejemplo).
+- **Pruebas:** unitarias en `packages/validacion` (cuerpo, notas, imagen-url), `apps/web`
+  (`revalidar.test.ts`: sin secreto, secreto corto, incorrecto, correcto, solo POST) y `apps/admin`
+  (`notas-acciones` —cada action corta sin acceso antes de usar la base, validación en el servidor,
+  borrador que no destaca, imagen ajena, formato—, `notas-lib` —tipo real, ancho, EXIF, WebP sin
+  metadatos, cursor, aviso al sitio que nunca lanza—, `notas-vistas`, CSP). E2E en
+  `apps/admin/e2e/notas.spec.ts` (acceso, borrador, publicar con validación del servidor, slug fijo,
+  despublicar, orden en la Home, fecha futura, imagen por URL firmada, imagen chica, eliminar, auditoría
+  y el aviso al sitio con y sin secreto). La comparación de píxeles (1440 y 390 px) de las once
+  pantallas dio de 11 a 658 px distintos de más de un millón (0,003 a 0,046 %): solo bordes de
+  glifos; las alturas coinciden.

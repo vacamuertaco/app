@@ -15,6 +15,15 @@ describe("CSP del BackOffice", () => {
     expect(csp).toContain("upgrade-insecure-requests");
   });
 
+  it("con Supabase suma solo su origen, en imágenes y conexiones (subida firmada)", () => {
+    const conStorage = politicaContenido("n", { desarrollo: false, https: true, supabaseUrl: "https://abc.supabase.co/rest/v1/" });
+    expect(conStorage).toContain("img-src 'self' data: https://abc.supabase.co;");
+    expect(conStorage).toContain("connect-src 'self' https://abc.supabase.co;");
+    expect(conStorage).toContain("script-src 'self' 'nonce-n' 'strict-dynamic';");
+    expect(conStorage.match(/https:\/\/abc\.supabase\.co/g)).toHaveLength(2);
+    expect(politicaContenido("n", { desarrollo: false, supabaseUrl: "no es una url" })).not.toMatch(/https?:\/\//);
+  });
+
   it("los scripts llevan nonce y strict-dynamic, sin unsafe-inline ni unsafe-eval", () => {
     expect(csp).toContain("script-src 'self' 'nonce-abc123' 'strict-dynamic'");
     expect(csp).not.toMatch(/script-src[^;]*unsafe/);

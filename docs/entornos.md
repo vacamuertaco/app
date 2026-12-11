@@ -48,6 +48,8 @@ Los proyectos de us-east-1 (`xdpr…`, `lozd…`) están en desuso y **no se bor
 | `SUPABASE_SERVICE_ROLE_KEY`            | solo servidor    | **sí**  |
 | `NEXT_PUBLIC_SITE_URL` (opcional)      | servidor (links de los emails) | no |
 | `AUTH_GOOGLE` (opcional, `true` para activar; T36) | servidor | no |
+| `REVALIDAR_SECRETO` (T58; **el mismo valor en `web` y en `admin`**, mínimo 16 caracteres, recomendado 32 o más al azar) | solo servidor | **sí** |
+| `WEB_URL` (T58; solo en `admin`, p. ej. `https://vacamuerta.co`) | solo servidor | no |
 
 Por entorno en Vercel: *Production* → proyecto de producción; *Preview* y *Development* → staging.
 La service role se carga como variable "sensitive", nunca con prefijo `NEXT_PUBLIC_` (el lint y
@@ -55,6 +57,11 @@ La service role se carga como variable "sensitive", nunca con prefijo `NEXT_PUBL
 flujos de cuenta y las claves del limitador (se deriva una clave con HMAC; ver
 [cuentas-y-acceso.md](cuentas-y-acceso.md)): sin ella, en producción el registro y el ingreso no
 se atienden (fallan cerrados).
+
+`REVALIDAR_SECRETO` autentica el aviso del BackOffice al sitio (ver «Notas en el BackOffice» en
+[arquitectura.md](arquitectura.md)): se carga como variable "sensitive" en **los dos** proyectos de
+Vercel (`web` y `admin`) y nunca se commitea. Sin ella (o con menos de 16 caracteres) el sitio rechaza
+todo aviso y las notas se actualizan solas a los 5 minutos.
 
 `NEXT_PUBLIC_SITE_URL` fija el origen de los links de los emails (por ejemplo
 `https://vacamuerta.co`). Si falta, se usa `VERCEL_PROJECT_PRODUCTION_URL` en producción y

@@ -43,8 +43,8 @@ python3 scripts/diseno/estilos.py > packages/ui/src/diseno/estilos.css
   del grupo.
 - Mapea colores a tokens y los selectores `[style*=…]` a las clases de arriba.
 - El archivo generado no se edita a mano.
-- `tokens.css` es copia literal de los tokens del diseño. Agrega solo `--vm-skeleton-shine`, porque el
-  color `#f1f6f7` no tenía token.
+- `tokens.css` es copia literal de los tokens del diseño. Agrega solo `--vm-skeleton-shine` y `--vm-danger-row`, porque los
+  colores `#f1f6f7` y `#fdf6f5` (fila en confirmación de BONotas) no tenían token.
 
 ## Verificación pixel a pixel
 
