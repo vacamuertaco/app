@@ -1,5 +1,5 @@
 begin;
-select plan(83);
+select plan(86);
 
 -- Notas del BackOffice (T58): permisos, slug, fecha, orden en la Home, auditoría, listado y buckets.
 -- Todo se revierte al final.
@@ -320,6 +320,14 @@ select is((select meta -> 'campos' from public.auditoria where entidad = 'nota' 
   '["slug", "titulo"]'::jsonb, 'editar registra los nombres de los campos que cambiaron');
 select is((select count(*)::int from public.auditoria where entidad = 'nota' and accion = 'nota_eliminar' and entidad_id = (select id::text from ids where k = 'borr')
              and antes ->> 'titulo' = 'Guía para proveedores nuevos'), 1, 'eliminar guarda cómo era la nota');
+
+-- Imagen: https siempre; http solo con el Supabase local (127.0.0.1 o localhost).
+select lives_ok($$update public.nota set imagen_url = 'http://127.0.0.1:54321/storage/v1/object/public/notas/abc.webp' where id = (select id from ids where k = 'cuanto2')$$,
+  'la URL pública del Storage local (http en 127.0.0.1) es válida');
+select throws_ok($$update public.nota set imagen_url = 'http://ejemplo.com/a.webp' where id = (select id from ids where k = 'cuanto2')$$,
+  '23514', null, 'http en un host remoto se rechaza');
+select throws_ok($$update public.nota set imagen_url = 'ftp://x/a.webp' where id = (select id from ids where k = 'cuanto2')$$,
+  '23514', null, 'otro esquema se rechaza');
 
 select * from finish();
 rollback;

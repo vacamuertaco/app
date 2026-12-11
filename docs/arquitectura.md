@@ -523,7 +523,10 @@ pasos»).
 producción** (nunca se aplicó a ningún entorno desde esta rama): `20261215120000_notas_backoffice.sql`.
 Es idempotente (`add column if not exists`, `create or replace`, `on conflict` en los buckets): `notas`
 puede existir ya en staging y no se borra ninguna imagen de ejemplo. pgTAP: `13_notas_backoffice`
-(83 aserciones: permisos, orden de la Home, slug, auditoría, buckets).
+(86 aserciones: permisos, orden de la Home, slug, auditoría, buckets, URL de imagen). La migración también
+reemplaza la restricción `imagen_url` de `nota` (solo https) por una que además admite `http://127.0.0.1` y
+`http://localhost`: es la URL pública del Storage del Supabase local de desarrollo y del CI; en staging y
+producción sigue siendo solo https.
 
 - **Pantallas** (`apps/admin/app/bo/(panel)/notas`): listado (`/bo/notas`), nueva (`/bo/notas/nueva`) y
   editar (`/bo/notas/[id]`), con `loading.tsx` y `error.tsx`. Replican BONotas, BONotaEditor y sus

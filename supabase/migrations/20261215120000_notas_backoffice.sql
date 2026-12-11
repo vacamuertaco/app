@@ -60,6 +60,8 @@ where r.id = n.id and r.n > 1;
 alter table public.nota enable trigger nota_actualizado_en;
 
 do $$
+declare
+  c record;
 begin
   if not exists (select 1 from pg_constraint where conname = 'nota_imagen_meta_ok' and conrelid = 'public.nota'::regclass) then
     alter table public.nota
@@ -69,6 +71,21 @@ begin
   if not exists (select 1 from pg_constraint where conname = 'nota_orden_solo_destacada' and conrelid = 'public.nota'::regclass) then
     alter table public.nota
       add constraint nota_orden_solo_destacada check (destacada or orden_home is null);
+  end if;
+  -- La imagen es https, salvo con el Supabase local de desarrollo y de las pruebas (http en 127.0.0.1 o
+  -- localhost), que es lo que arma el Storage público allá. Reemplaza la restricción anterior (solo https).
+  if not exists (select 1 from pg_constraint where conname = 'nota_imagen_url_ok' and conrelid = 'public.nota'::regclass) then
+    for c in
+      select conname from pg_constraint
+      where conrelid = 'public.nota'::regclass and contype = 'c'
+        and pg_get_constraintdef(oid) like '%imagen_url%' and pg_get_constraintdef(oid) like '%https%'
+    loop
+      execute format('alter table public.nota drop constraint %I', c.conname);
+    end loop;
+    alter table public.nota
+      add constraint nota_imagen_url_ok check (
+        imagen_url is null or (char_length(imagen_url) <= 500
+          and imagen_url ~* '^(https://|http://(127\.0\.0\.1|localhost)(:[0-9]+)?/)\S+$'));
   end if;
   -- Diferida: al correr las demás notas dentro de una transacción, el chequeo es al confirmar.
   if not exists (select 1 from pg_constraint where conname = 'nota_orden_home_uk' and conrelid = 'public.nota'::regclass) then
