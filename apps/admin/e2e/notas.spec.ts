@@ -106,7 +106,7 @@ test.describe("SuperAdmin con verificación en dos pasos", () => {
     // Servidor: publicar desde el listado sin la fuente ni el cuerpo no se deja.
     await page.goto(`/bo/notas?q=${encodeURIComponent(SUFIJO)}`);
     await page.getByRole("row", { name: new RegExp(t) }).getByRole("button", { name: "Publicar" }).click();
-    await expect(page.getByRole("alert").filter({ hasText: `Para publicar «${t}» falta` })).toBeVisible();
+    await expect(page.getByRole("status").filter({ hasText: `Para publicar «${t}» falta` })).toBeVisible();
     expect(campo(t, "estado")).toBe("borrador");
   });
 
