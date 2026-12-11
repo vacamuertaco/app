@@ -18,6 +18,8 @@ export const LIMITES = {
   bo_contrasena_usuario: { maximo: 10, ventana: 15 * 60 },
   // Código de la verificación en dos pasos: 6 números, así que se limita por persona.
   bo_codigo_usuario: { maximo: 5, ventana: 15 * 60 },
+  // Imágenes de notas: pedidos de subida y procesamientos (cuestan CPU) por persona.
+  bo_imagen_usuario: { maximo: 40, ventana: 60 * 60 },
 } as const;
 
 export type AccionLimitada = keyof typeof LIMITES;

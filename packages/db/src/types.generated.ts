@@ -602,9 +602,11 @@ export type Database = {
           id: number
           imagen_alt: string | null
           imagen_credito: string | null
+          imagen_meta: Json | null
           imagen_url: string | null
           localidad_id: number | null
           orden_home: number | null
+          primera_publicacion_en: string | null
           publicada_en: string | null
           seccion_id: number | null
           slug: string
@@ -624,9 +626,11 @@ export type Database = {
           id?: never
           imagen_alt?: string | null
           imagen_credito?: string | null
+          imagen_meta?: Json | null
           imagen_url?: string | null
           localidad_id?: number | null
           orden_home?: number | null
+          primera_publicacion_en?: string | null
           publicada_en?: string | null
           seccion_id?: number | null
           slug: string
@@ -645,9 +649,11 @@ export type Database = {
           id?: never
           imagen_alt?: string | null
           imagen_credito?: string | null
+          imagen_meta?: Json | null
           imagen_url?: string | null
           localidad_id?: number | null
           orden_home?: number | null
+          primera_publicacion_en?: string | null
           publicada_en?: string | null
           seccion_id?: number | null
           slug?: string
@@ -1101,6 +1107,43 @@ export type Database = {
       }
       f_slug: { Args: { texto: string }; Returns: string }
       f_unaccent: { Args: { texto: string }; Returns: string }
+      bo_despublicar_nota: {
+        Args: { p_actor: string; p_id: number }
+        Returns: Json
+      }
+      bo_eliminar_nota: { Args: { p_actor: string; p_id: number }; Returns: Json }
+      bo_guardar_nota: {
+        Args: { p_actor: string; p_datos: Json; p_id: number }
+        Returns: Json
+      }
+      bo_listar_notas: {
+        Args: {
+          p_actor: string
+          p_cursor_actualizado: string
+          p_cursor_id: number
+          p_estado: string
+          p_limite: number
+          p_q: string
+          p_seccion_id: number
+          p_sentido: string
+        }
+        Returns: {
+          actualizado_en: string
+          antes: number
+          creado_en: string
+          destacada: boolean
+          estado: string
+          fuente_nombre: string
+          id: number
+          orden_home: number
+          publicada_en: string
+          seccion_id: number
+          slug: string
+          titulo: string
+          total: number
+        }[]
+      }
+      bo_publicar_nota: { Args: { p_actor: string; p_id: number }; Returns: Json }
       email_con_rol_bo: { Args: { p_email: string }; Returns: boolean }
       intentos_restantes: {
         Args: {

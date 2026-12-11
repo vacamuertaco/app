@@ -71,6 +71,9 @@ jobs:
             echo "SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY"
             echo "E2E_DB_URL=$DB_URL"
             echo "NEXT_PUBLIC_SITE_URL=http://localhost:3000"
+            # Aviso del BackOffice al sitio (caché de notas): secreto generado en cada corrida, solo de este runner.
+            echo "WEB_URL=http://localhost:3000"
+            echo "REVALIDAR_SECRETO=$(openssl rand -hex 24)"
           } >> "$GITHUB_ENV"
           rm -f "$RUNNER_TEMP/sb.env"
       - name: Build de la app contra la base local
