@@ -214,7 +214,7 @@ test.describe("SuperAdmin con verificación en dos pasos", () => {
   test("filtros: sin resultados", async ({ page }) => {
     await page.goto(`/bo/notas?q=${encodeURIComponent("no-existe-" + SUFIJO)}`);
     await expect(page.getByText("No hay resultados con estos filtros")).toBeVisible();
-    await page.getByRole("button", { name: "Borrar filtros" }).click();
+    await page.getByRole("status").getByRole("button", { name: "Borrar filtros" }).click();
     await expect(page).toHaveURL(/\/bo\/notas$/);
   });
 });
