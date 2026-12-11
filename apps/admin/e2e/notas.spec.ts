@@ -75,7 +75,7 @@ test.describe("acceso", () => {
 
 test.describe("SuperAdmin con verificación en dos pasos", () => {
   test.beforeEach(async ({ page }) => {
-    await ingresar(page, superadmin, /\/bo/);
+    await ingresar(page, superadmin, /\/bo\/?$/);
   });
 
   test("el menú muestra solo lo que existe", async ({ page }) => {
