@@ -523,16 +523,16 @@ Es un monorepo (pnpm + Turborepo): `apps/web`, `apps/admin`, `packages/*`, `supa
 mantiene así porque las dos apps comparten validaciones, tipos de base y diseño, y un cambio suele
 cruzar varias partes (migración + tipos + pantallas). Cada app es un proyecto de Vercel aparte.
 
-- **`.github/CODEOWNERS`:** pide revisión del dueño en `supabase/`, `packages/db/`, `.github/`,
-  `apps/admin/`, `CLAUDE.md` y las decisiones. Es obligatorio solo si en la protección de `main`
-  se activa «Require review from Code Owners» (ajuste de GitHub, no del código).
 - **`.github/pull_request_template.md`:** recuerda LANDING/APP, migraciones (nunca aplicadas por el PR),
   variables nuevas sin valores, seguridad, diseño, textos «Propio» y `pnpm verificar`.
 - **CI (`ci.yml`):** el job `cambios` mira qué archivos cambiaron contra `main`. «Lint, tipos, pruebas y
   build» corre siempre. «Migraciones y pruebas pgTAP» corre si cambió `supabase/`, `packages/db/` o la CI;
   el E2E, si cambió algo de `apps/`, `packages/`, `supabase/`, las dependencias o la CI. En `main` corre
   todo. Un job salteado cuenta como aprobado, así que puede usarse como verificación obligatoria.
+- **Una sola persona y todo el código lo escribe Claude Code:** no hay `CODEOWNERS` ni revisiones
+  obligatorias (GitHub no deja aprobar el propio PR, así que bloquearían todo). La barrera es la CI
+  obligatoria en `main`, no una persona.
 - **Pendiente de GitHub (no versionable):** proteger `main` (PR obligatorio, verificaciones requeridas,
-  sin force-push) y, en cada proyecto de Vercel, un *Ignored Build Step* para no redesplegar una app
+  sin force-push, sin exigir aprobaciones) y, en cada proyecto de Vercel, un *Ignored Build Step* para no redesplegar una app
   cuando solo cambió la otra.
 
