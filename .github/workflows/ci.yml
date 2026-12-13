@@ -14,6 +14,39 @@ permissions:
   contents: read
 
 jobs:
+  # Qué partes del repositorio cambiaron en este PR o push: la base de datos y el E2E (los jobs lentos)
+  # corren solo si cambió algo que los afecta. En `main` y en cualquier duda corre todo.
+  # Un job salteado cuenta como aprobado para las protecciones de rama.
+  cambios:
+    name: Qué cambió
+    runs-on: ubuntu-latest
+    outputs:
+      base: ${{ steps.c.outputs.base }}
+      apps: ${{ steps.c.outputs.apps }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: c
+        env:
+          EVENTO: ${{ github.event_name }}
+          RAMA: ${{ github.ref_name }}
+          BASE_PR: ${{ github.event.pull_request.base.sha }}
+          ANTES: ${{ github.event.before }}
+        run: |
+          set -u
+          todo() { echo "base=true" >> "$GITHUB_OUTPUT"; echo "apps=true" >> "$GITHUB_OUTPUT"; exit 0; }
+          [ "$RAMA" = "main" ] && todo
+          if [ "$EVENTO" = "pull_request" ]; then desde="$BASE_PR"; else desde=$(git merge-base origin/main HEAD 2>/dev/null || true); fi
+          [ -z "${desde:-}" ] && todo
+          git cat-file -e "$desde^{commit}" 2>/dev/null || todo
+          archivos=$(git diff --name-only "$desde" HEAD)
+          echo "$archivos"
+          # Base de datos: migraciones, pruebas, configuración de Supabase, tipos y la propia CI.
+          if echo "$archivos" | grep -qE '^(supabase/|packages/db/|\.github/workflows/)'; then echo "base=true" >> "$GITHUB_OUTPUT"; else echo "base=false" >> "$GITHUB_OUTPUT"; fi
+          # E2E: cualquier app, paquete, dependencia, migración o la propia CI.
+          if echo "$archivos" | grep -qE '^(apps/|packages/|supabase/|pnpm-lock\.yaml|package\.json|pnpm-workspace\.yaml|turbo\.json|\.nvmrc|\.github/workflows/)'; then echo "apps=true" >> "$GITHUB_OUTPUT"; else echo "apps=false" >> "$GITHUB_OUTPUT"; fi
+
   verificar:
     name: Lint, tipos, pruebas y build
     runs-on: ubuntu-latest
@@ -31,6 +64,8 @@ jobs:
 
   base-de-datos:
     name: Migraciones y pruebas pgTAP (Supabase local)
+    needs: cambios
+    if: needs.cambios.outputs.base == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -44,6 +79,8 @@ jobs:
 
   e2e:
     name: E2E web y BackOffice (Playwright + Supabase local)
+    needs: cambios
+    if: needs.cambios.outputs.apps == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

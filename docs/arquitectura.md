@@ -629,3 +629,22 @@ producción sigue siendo solo https.
   y el aviso al sitio con y sin secreto). La comparación de píxeles (1440 y 390 px) de las once
   pantallas dio de 11 a 658 px distintos de más de un millón (0,003 a 0,046 %): solo bordes de
   glifos; las alturas coinciden.
+
+## Repositorio, revisión y CI
+
+Es un monorepo (pnpm + Turborepo): `apps/web`, `apps/admin`, `packages/*`, `supabase/` y `docs/`. Se
+mantiene así porque las dos apps comparten validaciones, tipos de base y diseño, y un cambio suele
+cruzar varias partes (migración + tipos + pantallas). Cada app es un proyecto de Vercel aparte.
+
+- **`.github/pull_request_template.md`:** recuerda LANDING/APP, migraciones (nunca aplicadas por el PR),
+  variables nuevas sin valores, seguridad, diseño, textos «Propio» y `pnpm verificar`.
+- **CI (`ci.yml`):** el job `cambios` mira qué archivos cambiaron contra `main`. «Lint, tipos, pruebas y
+  build» corre siempre. «Migraciones y pruebas pgTAP» corre si cambió `supabase/`, `packages/db/` o la CI;
+  el E2E, si cambió algo de `apps/`, `packages/`, `supabase/`, las dependencias o la CI. En `main` corre
+  todo. Un job salteado cuenta como aprobado, así que puede usarse como verificación obligatoria.
+- **Una sola persona y todo el código lo escribe Claude Code:** no hay `CODEOWNERS` ni revisiones
+  obligatorias (GitHub no deja aprobar el propio PR, así que bloquearían todo). La barrera es la CI
+  obligatoria en `main`, no una persona.
+- **Pendiente de GitHub (no versionable):** proteger `main` (PR obligatorio, verificaciones requeridas,
+  sin force-push, sin exigir aprobaciones) y, en cada proyecto de Vercel, un *Ignored Build Step* para no redesplegar una app
+  cuando solo cambió la otra.
