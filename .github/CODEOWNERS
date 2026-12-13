@@ -1,0 +1,17 @@
+# Quién tiene que revisar cada parte (GitHub lo pide solo en cada PR).
+# Hoy hay una sola persona dueña del repositorio: cuando sume gente, se agregan sus usuarios acá.
+# Para que sea obligatorio hay que activar «Require review from Code Owners» en la protección de `main`.
+
+*                         @vacamuertaco
+
+# Cambios que se aplican a mano en staging y producción, y la propia CI.
+/supabase/                @vacamuertaco
+/packages/db/             @vacamuertaco
+/.github/                 @vacamuertaco
+
+# BackOffice (acceso, roles y escritura con la clave de servicio).
+/apps/admin/              @vacamuertaco
+
+# Decisiones y reglas del proyecto.
+/CLAUDE.md                @vacamuertaco
+/docs/decisiones-*.md     @vacamuertaco
