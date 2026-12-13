@@ -29,6 +29,7 @@ export async function proxy(request: NextRequest) {
   const csp = politicaContenido(nonce, {
     desarrollo: process.env.NODE_ENV === "development",
     https: Boolean(process.env.VERCEL),
+    supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL,
   });
   const encabezados = new Headers(request.headers);
   encabezados.set("x-nonce", nonce);

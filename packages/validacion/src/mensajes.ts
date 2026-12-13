@@ -298,6 +298,112 @@ export const mensajes = {
     texto: "Guardá los datos de tu empresa antes de pedir la verificación.",
     fuente: "Propio: la solicitud necesita el perfil guardado",
   },
+  // BackOffice › Notas (BONotaEditor.dc.html). Los «Propio» son los que el diseño no trae.
+  notaTituloRango: { texto: "El título tiene que tener entre 10 y 120 caracteres.", fuente: "Diseño BONotaEditor" },
+  notaTituloMaximo: { texto: "Máximo 120 caracteres.", fuente: "Diseño BONotaEditor" },
+  notaBajadaRango: { texto: "La bajada tiene que tener entre 20 y 220 caracteres.", fuente: "Diseño BONotaEditor" },
+  notaTema: { texto: "Elegí un tema.", fuente: "Diseño BONotaEditor" },
+  notaCuerpoMinimo: { texto: "El cuerpo tiene que tener al menos 300 caracteres.", fuente: "Diseño BONotaEditor" },
+  notaAltMinimo: {
+    texto: "Describí la imagen en al menos 10 caracteres. Es obligatorio cuando hay imagen.",
+    fuente: "Diseño BONotaEditor",
+  },
+  notaFuente: { texto: "Indicá la fuente de la nota.", fuente: "Diseño BONotaEditor" },
+  notaEnlace: { texto: "El enlace tiene que empezar con https://", fuente: "Diseño BONotaEditor" },
+  notaOrden: { texto: "Elegí en qué lugar aparece en la Home.", fuente: "Diseño BONotaEditor" },
+  notaMaximo: {
+    texto: "Máximo {n} caracteres.",
+    fuente: "Propio: mismo patrón que «Máximo 120 caracteres.» del título (BONotaEditor), para los topes de la base",
+  },
+  notaCuerpoMaximo: {
+    texto: "El cuerpo es demasiado largo. Acortalo o dividilo en dos notas.",
+    fuente: "Propio: el tope del cuerpo (60.000 caracteres de HTML) no figura en el diseño",
+  },
+  notaFecha: {
+    texto: "Elegí una fecha válida.",
+    fuente: "Propio: el diseño trae el campo de fecha pero no su error",
+  },
+  notaImagenTipo: {
+    texto: "La imagen tiene que ser JPG o PNG.",
+    fuente: "Propio: el diseño solo trae la ayuda «JPG o PNG · mínimo 1200 px de ancho · hasta 5 MB»",
+  },
+  notaImagenPeso: {
+    texto: "La imagen pesa más de 5 MB.",
+    fuente: "Propio: el diseño solo trae la ayuda «JPG o PNG · mínimo 1200 px de ancho · hasta 5 MB»",
+  },
+  notaImagenAncho: {
+    texto: "La imagen tiene que tener al menos 1200 px de ancho.",
+    fuente: "Propio: el diseño solo trae la ayuda «JPG o PNG · mínimo 1200 px de ancho · hasta 5 MB»",
+  },
+  notaImagenError: {
+    texto: "No pudimos subir la imagen. Probá de nuevo en unos segundos.",
+    fuente: "Propio: mismo patrón que los errores de servidor del diseño",
+  },
+  notaImagenSubiendo: {
+    texto: "Subiendo la imagen…",
+    fuente: "Propio: estado de la subida, que el diseño no muestra",
+  },
+  notaFormatoPerdido: {
+    texto: "Esta nota tiene formato que el editor no conserva ({formato}). Si cambiás el cuerpo, se pierde.",
+    fuente: "Propio: el diseño no trae notas con formato; evita borrar el formato en silencio",
+  },
+  notaFormatoConfirmar: {
+    texto: "Vas a guardar el cuerpo sin el formato que tenía ({formato}). ¿Guardar igual?",
+    fuente: "Propio: confirmación en línea, con el patrón de BONotas",
+  },
+  notaFormatoConfirmarBoton: {
+    texto: "Sí, guardar sin formato",
+    fuente: "Propio: confirmación en línea, con el patrón de BONotas",
+  },
+  notaOrdenAyuda: { texto: "La Home muestra hasta 5 notas destacadas, de 1 a 5.", fuente: "Diseño BONotaEditor" },
+  notaOrdenOcupado: {
+    texto: "«{titulo}» está en el orden {n}: la corremos al {m}.",
+    fuente: "Diseño BONotaEditor",
+  },
+  notaOrdenCadena: {
+    texto: "Las que siguen también se corren un lugar.",
+    fuente: "Propio: cuando varias notas se corren, el diseño solo muestra el caso de una",
+  },
+  notaOrdenQuita: {
+    texto: "«{titulo}» deja de ser destacada: la Home muestra hasta 5.",
+    fuente: "Propio: cuando los cinco lugares están ocupados, el diseño no dice qué pasa",
+  },
+  notaPublicarFalta: {
+    texto: "Para publicar «{titulo}» falta {falta}. Completala en el editor.",
+    fuente: "Diseño BONotas",
+  },
+  notaNoExiste: {
+    texto: "Esa nota ya no existe. Actualizá la lista.",
+    fuente: "Propio: la nota se eliminó mientras la miraban",
+  },
+  notaAccionErrorTitulo: {
+    texto: "No pudimos completar la acción",
+    fuente: "Propio: error de servidor al publicar, despublicar o eliminar desde la lista; el diseño solo trae el de carga",
+  },
+  notaAccionErrorTexto: {
+    texto: "La nota no cambió. Probá de nuevo en unos segundos.",
+    fuente: "Propio: mismo patrón que los errores de servidor del diseño",
+  },
+  notaGuardadaProgramada: {
+    texto: "Guardamos la nota. Se publica sola el {fecha}.",
+    fuente: "Propio: el diseño solo trae «Guardamos y publicamos la nota.» y «Guardamos la nota como borrador.»",
+  },
+  notaSitioDemora: {
+    texto: "El sitio puede tardar hasta 5 minutos en mostrar el cambio.",
+    fuente: "Propio: avisa cuando no pudimos actualizar el sitio al instante (la nota se guardó igual)",
+  },
+  notaDestacadaBorrador: {
+    texto: "Las notas en borrador no se destacan en la Home. Elegí «Publicada» para destacarla.",
+    fuente: "Propio: el diseño deja destacar un borrador, pero un borrador no se ve en la Home",
+  },
+  notaProgramada: {
+    texto: "Se publica sola",
+    fuente: "Propio: marca en la lista las notas publicadas con fecha futura, que todavía no se ven en el sitio",
+  },
+  notaImagenLimite: {
+    texto: "Subiste muchas imágenes en poco tiempo. Probá de nuevo en un rato.",
+    fuente: "Propio: límite de pedidos de subida por persona",
+  },
   errorServidor: {
     texto: "No pudimos completar el pedido. Probá de nuevo en unos segundos.",
     fuente: "Propio: mismo patrón que los errores de servidor del diseño",

@@ -1,17 +1,30 @@
 /**
  * Content-Security-Policy con nonce por request (la arma proxy.ts) y encabezados fijos
- * (next.config.ts). El navegador del BackOffice no habla con Supabase: toda la autenticación pasa
- * por server actions y route handlers, así que no hay ningún origen externo permitido.
+ * (next.config.ts). La autenticación pasa por server actions y route handlers: el navegador del
+ * BackOffice no habla con Supabase para eso. El único origen externo es el Storage de este Supabase
+ * (`supabaseUrl`), y solo para dos cosas de las notas: mostrar la imagen del bucket público (`img-src`)
+ * y subir el original con la URL firmada (`connect-src`, un PUT). Sin ese origen no se permite nada externo.
  */
-export function politicaContenido(nonce: string, opciones: { desarrollo: boolean; https?: boolean }): string {
+export function politicaContenido(
+  nonce: string,
+  opciones: { desarrollo: boolean; https?: boolean; supabaseUrl?: string },
+): string {
+  let origenStorage: string[] = [];
+  if (opciones.supabaseUrl) {
+    try {
+      origenStorage = [new URL(opciones.supabaseUrl).origin];
+    } catch {
+      origenStorage = [];
+    }
+  }
   const directivas: Record<string, string[]> = {
     "default-src": ["'self'"],
     "script-src": ["'self'", `'nonce-${nonce}'`, "'strict-dynamic'", ...(opciones.desarrollo ? ["'unsafe-eval'"] : [])],
     // Los componentes del diseño usan atributos style.
     "style-src": ["'self'", "'unsafe-inline'"],
-    "img-src": ["'self'", "data:"],
+    "img-src": ["'self'", "data:", ...origenStorage],
     "font-src": ["'self'"],
-    "connect-src": ["'self'", ...(opciones.desarrollo ? ["ws:"] : [])],
+    "connect-src": ["'self'", ...origenStorage, ...(opciones.desarrollo ? ["ws:"] : [])],
     "frame-ancestors": ["'none'"],
     "frame-src": ["'none'"],
     "object-src": ["'none'"],

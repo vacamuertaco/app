@@ -38,6 +38,7 @@ GRUPOS = {
 # Pantallas del BackOffice (apps/admin): archivo aparte, para no sumar CSS a apps/web.
 GRUPOS_BO = {
     "bo": ["BOLogin"],
+    "bo-notas": ["BONotas", "BONotaEditor"],
 }
 TOKENS = (RAIZ / "packages/ui/src/diseno/tokens.css").read_text()
 DESTINO = RAIZ / "packages/ui/src/diseno/estilos.css"

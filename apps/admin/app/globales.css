@@ -4,9 +4,32 @@ body {
 }
 
 /*
- * «Salir» y «Cambiar contraseña» son botones o enlaces de un formulario POST: el cierre de sesión
- * nunca es un enlace GET.
+ * «Cerrar sesión» del menú del celular es un botón de un formulario POST (nunca un enlace GET): lleva
+ * las mismas reglas que `.bonav a` de BONotas.dc.html (estilos-bo.css).
  */
-.vm:where(.p-bo) form.bo-salir {
-  margin: 0;
+.vm:where(.p-bo-notas) .bonav button {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--vm-on-dark-muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.vm:where(.p-bo-notas) .bonav button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--vm-on-dark);
+}
+.vm:where(.p-bo-notas) .bonav button:focus-visible {
+  outline: 2px solid var(--vm-yellow);
+  outline-offset: 1px;
 }

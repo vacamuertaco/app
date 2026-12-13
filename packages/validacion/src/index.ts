@@ -8,3 +8,6 @@ export * from "./aviso";
 export * from "./empleos";
 export * from "./empresa";
 export * from "./imagen";
+export * from "./imagen-url";
+export * from "./notas-cuerpo";
+export * from "./notas";

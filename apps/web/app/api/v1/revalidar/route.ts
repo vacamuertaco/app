@@ -1,0 +1,45 @@
+import { createHash, timingSafeEqual } from "node:crypto";
+import { NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
+import { ETIQUETA_NOTAS } from "@/lib/notas/etiqueta";
+
+export const dynamic = "force-dynamic";
+
+const SIN_CACHE = { "Cache-Control": "no-store" } as const;
+
+/** Largo mínimo del secreto: uno más corto se trata como «sin secreto» (rechaza todo). */
+const LARGO_MINIMO = 16;
+
+/**
+ * Comparación en tiempo constante: se comparan los hashes (siempre de 32 bytes), así que ni el
+ * largo ni el contenido del secreto se filtran por el tiempo de respuesta.
+ */
+function iguales(a: string, b: string): boolean {
+  const ha = createHash("sha256").update(a).digest();
+  const hb = createHash("sha256").update(b).digest();
+  return timingSafeEqual(ha, hb);
+}
+
+/**
+ * Invalida la caché de las notas públicas. La llama el BackOffice (admin.vacamuerta.co, otro
+ * proyecto de Vercel: `updateTag` de allá no alcanza a este sitio) después de crear, editar,
+ * publicar, despublicar o eliminar una nota.
+ *
+ * - Autenticada con `Authorization: Bearer <REVALIDAR_SECRETO>`. Sin el secreto configurado (o con
+ *   uno demasiado corto) rechaza todo: no existe un modo «abierto».
+ * - Invalida SOLO la etiqueta `notas-publicas`: no recibe ni lee ningún dato del pedido.
+ * - Expira ya (`expire: 0`), no «a medias»: la próxima visita lee la base.
+ */
+export async function POST(request: Request) {
+  const secreto = process.env.REVALIDAR_SECRETO ?? "";
+  if (secreto.length < LARGO_MINIMO) {
+    console.error("revalidar: REVALIDAR_SECRETO no está configurado (o es muy corto); se rechaza el pedido");
+    return NextResponse.json({ error: "no_autorizado" }, { status: 401, headers: SIN_CACHE });
+  }
+  const m = /^Bearer (\S+)$/.exec(request.headers.get("authorization") ?? "");
+  if (!m || !iguales(m[1]!, secreto)) {
+    return NextResponse.json({ error: "no_autorizado" }, { status: 401, headers: SIN_CACHE });
+  }
+  revalidateTag(ETIQUETA_NOTAS, { expire: 0 });
+  return NextResponse.json({ ok: true, etiqueta: ETIQUETA_NOTAS }, { headers: SIN_CACHE });
+}

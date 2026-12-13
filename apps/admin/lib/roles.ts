@@ -17,3 +17,10 @@ export function puedeEntrar(rol: string | null | undefined): boolean {
  */
 export const INACTIVIDAD_SEGUNDOS = 8 * 60 * 60;
 export const OPCIONES_SESION_BO: OpcionesSesion = { maxAge: INACTIVIDAD_SEGUNDOS };
+
+/** Cómo se nombra cada rol en el menú del BackOffice (BONotas: «SuperAdmin»). */
+const ETIQUETA_ROL: Record<string, string> = { superadmin: "SuperAdmin" };
+
+export function etiquetaRol(rol: string): string {
+  return ETIQUETA_ROL[rol] ?? rol;
+}

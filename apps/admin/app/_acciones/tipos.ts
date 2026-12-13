@@ -51,3 +51,45 @@ export interface EstadoContrasena {
   errores?: ErroresPorCampo;
   error?: string;
 }
+
+// ---------------------------------------------------------------------------------------------
+// Notas del BackOffice (BONotas, BONotaEditor)
+// ---------------------------------------------------------------------------------------------
+
+/** Resultado de crear / editar una nota. */
+export type ResultadoGuardarNota =
+  | {
+      tipo: "ok";
+      id: number;
+      slug: string;
+      estado: "borrador" | "publicada";
+      /** Publicada con fecha futura: se ve en el sitio recién ese día. */
+      programada: boolean;
+      /** «Ver en el sitio»; null si la nota no es pública todavía o falta `WEB_URL`. */
+      urlSitio: string | null;
+      /** El sitio ya se enteró; si no, se actualiza solo en 5 minutos. */
+      sitioAvisado: boolean;
+    }
+  | { tipo: "validacion"; errores: ErroresPorCampo }
+  /** El cuerpo tenía formato que el texto no conserva y cambió: pedir confirmación en línea. */
+  | { tipo: "confirmar_formato" }
+  | { tipo: "no_existe" }
+  | { tipo: "servidor" };
+
+/** Resultado de publicar, despublicar o eliminar desde el listado. */
+export type ResultadoAccionNota =
+  | { tipo: "ok"; id: number; titulo: string; sitioAvisado: boolean }
+  /** Publicar: falta algo (por ejemplo la fuente). `mensaje` es el texto del aviso del diseño. */
+  | { tipo: "faltan"; mensaje: string }
+  | { tipo: "no_existe" }
+  | { tipo: "servidor" };
+
+export type ErrorImagenNota = "tipo" | "peso" | "ancho" | "error" | "limite";
+
+export type ResultadoPedirSubida =
+  | { tipo: "ok"; urlSubida: string; ruta: string }
+  | { tipo: "error"; error: ErrorImagenNota };
+
+export type ResultadoProcesarImagen =
+  | { tipo: "ok"; url: string; meta: { nombre: string; ancho: number; alto: number; bytes: number } }
+  | { tipo: "error"; error: ErrorImagenNota };

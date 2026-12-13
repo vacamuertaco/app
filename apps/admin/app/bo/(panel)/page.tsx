@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import { exigirBackoffice } from "@/lib/acceso";
 
-export const metadata: Metadata = { title: "Panel" };
+export const metadata: Metadata = { title: "Backoffice" };
 
-// Esqueleto: las herramientas (notas, moderación, pagos) llegan en tareas aparte.
+// Portada mínima: las herramientas del menú son las que existen (hoy, Notas). El resto del
+// BackOffice (panel, publicaciones, pagos…) llega en tareas aparte.
 export default async function Backoffice() {
   await exigirBackoffice();
   return (
-    <section style={{ maxWidth: "1268px", margin: "0 auto", padding: "40px 24px" }}>
-      <h1 style={{ fontFamily: "var(--vm-font-display)", fontWeight: "800", fontSize: "32px", margin: "0 0 8px" }}>
+    <div style={{ minWidth: "0" }}>
+      <h1 style={{ fontFamily: "var(--vm-font-display)", fontWeight: "800", fontSize: "28px", letterSpacing: "-0.01em", margin: "0" }}>
         Backoffice
       </h1>
-      <p style={{ margin: "0", color: "var(--vm-slate)" }}>Todavía no hay herramientas disponibles.</p>
-    </section>
+      <p style={{ fontSize: "14px", color: "var(--vm-slate)", margin: "2px 0 0" }}>Elegí una sección en el menú.</p>
+    </div>
   );
 }

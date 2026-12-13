@@ -48,11 +48,11 @@ test.beforeAll(async () => {
 // Los límites de intentos (por IP, por email y por código) arrancan en cero en cada prueba.
 test.beforeEach(() => reiniciarLimites());
 
-/** Aprieta «Salir» y verifica que el servidor respondió con el redirect al ingreso (si no, dice qué respondió). */
+/** Aprieta «Salir» (acceso denegado) o «Cerrar sesión» (menú del BackOffice) y verifica que el servidor respondió con el redirect al ingreso (si no, dice qué respondió). */
 async function salir(page: Page) {
   const [respuesta] = await Promise.all([
     page.waitForResponse((r) => new URL(r.url()).pathname === "/auth/salir" && r.request().method() === "POST"),
-    page.getByRole("button", { name: "Salir" }).click(),
+    page.getByRole("button", { name: /^(Salir|Cerrar sesión)$/ }).click(),
   ]);
   expect(respuesta.status(), `POST /auth/salir: ${respuesta.status()} ${await respuesta.text().catch(() => "")}`.slice(0, 300)).toBe(303);
   await expect(page).toHaveURL(/\/bo\/ingresar/);
