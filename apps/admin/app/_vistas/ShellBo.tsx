@@ -6,12 +6,15 @@ import { NavBo, type GrupoNav } from "./NavBo";
  * BONotaEditor.dc.html, con los mismos estilos (tokens en vez de colores sueltos). Sin imports con
  * alias «@/»: la verificación de píxeles las usa desde otra app.
  *
- * Solo muestra lo que existe: «Contenido › Notas» y «Cerrar sesión». El diseño trae además
- * Operación, Ingresos, Soporte, Rubros, Configuración y Usuarios BO (con contadores): no se
- * construyen en esta tarea, así que no hay enlaces rotos ni números inventados.
+ * Solo muestra lo que existe: «Contenido › Notas», «Sistema › Configuración» y «Cerrar sesión». El
+ * diseño trae además Operación, Ingresos, Soporte, Rubros y Usuarios BO (con contadores): no se
+ * construyen todavía, así que no hay enlaces rotos ni números inventados.
  */
 
-const GRUPOS_MENU: GrupoNav[] = [{ titulo: "Contenido", items: [{ href: "/bo/notas", etiqueta: "Notas" }] }];
+const GRUPOS_MENU: GrupoNav[] = [
+  { titulo: "Contenido", items: [{ href: "/bo/notas", etiqueta: "Notas" }] },
+  { titulo: "Sistema", items: [{ href: "/bo/configuracion", etiqueta: "Configuración" }] },
+];
 
 const estiloMarca = {
   fontFamily: "var(--vm-font-display)",
@@ -119,7 +122,6 @@ export function ShellBo({ email, rolEtiqueta, children }: { email: string | null
               }}
             >
               <NavBo grupos={GRUPOS_MENU}>
-                <p className="bogrp">Sistema</p>
                 <a href="/bo/contrasena">
                   <span>Cambiar contraseña</span>
                 </a>

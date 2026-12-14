@@ -16,7 +16,9 @@ export function estadoAlPublicar(ctx: Pick<ContextoAviso, "requierePago" | "pago
 
 /**
  * Fecha de vencimiento = inicio + duración (UTC, días corridos).
- * Duración nula = no vence (F-05: `simple_duracion_dias` vacío).
+ * Duración nula = no vence (la base ya no la permite para el aviso sin pago desde T109, pero la
+ * regla sigue siendo genérica: la duración es un dato de `configuracion`).
+ * Es también la regla del recálculo al cambiar la duración: siempre sobre la fecha de publicación.
  */
 export function fechaVencimiento(inicio: Date, duracionDias: number | null): Date | null {
   if (duracionDias === null) return null;

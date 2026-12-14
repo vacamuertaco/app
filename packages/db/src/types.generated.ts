@@ -152,6 +152,7 @@ export type Database = {
           tipo_snapshot: Json | null
           titulo: string | null
           vence_en: string | null
+          vencimiento_avisado_en: string | null
         }
         ComputedFields: never
         Insert: {
@@ -196,6 +197,7 @@ export type Database = {
           tipo_snapshot?: Json | null
           titulo?: string | null
           vence_en?: string | null
+          vencimiento_avisado_en?: string | null
         }
         Update: {
           actualizado_en?: string
@@ -239,6 +241,7 @@ export type Database = {
           tipo_snapshot?: Json | null
           titulo?: string | null
           vence_en?: string | null
+          vencimiento_avisado_en?: string | null
         }
         Relationships: [
           {
@@ -418,7 +421,7 @@ export type Database = {
           id: boolean
           limite_avisos_diarios: number | null
           premium_duracion_dias: number
-          simple_duracion_dias: number | null
+          simple_duracion_dias: number
         }
         ComputedFields: never
         Insert: {
@@ -427,7 +430,7 @@ export type Database = {
           id?: boolean
           limite_avisos_diarios?: number | null
           premium_duracion_dias?: number
-          simple_duracion_dias?: number | null
+          simple_duracion_dias?: number
         }
         Update: {
           actualizado_en?: string
@@ -435,7 +438,7 @@ export type Database = {
           id?: boolean
           limite_avisos_diarios?: number | null
           premium_duracion_dias?: number
-          simple_duracion_dias?: number | null
+          simple_duracion_dias?: number
         }
         Relationships: []
       }
@@ -1085,28 +1088,10 @@ export type Database = {
           titulo: string
         }[]
       }
-      consulta_busqueda: { Args: { p_q: string }; Returns: unknown }
-      consumir_limite: {
-        Args: {
-          p_accion: string
-          p_clave: string
-          p_maximo: number
-          p_ventana_segundos: number
-        }
-        Returns: {
-          permitido: boolean
-          reintentar_en: number
-        }[]
+      bo_cambiar_vigencia_simple: {
+        Args: { p_actor: string; p_dias: number }
+        Returns: Json
       }
-      contar_avisos_publicos: {
-        Args: Record<PropertyKey, never>
-        Returns: {
-          cantidad: number
-          seccion: string
-        }[]
-      }
-      f_slug: { Args: { texto: string }; Returns: string }
-      f_unaccent: { Args: { texto: string }; Returns: string }
       bo_despublicar_nota: {
         Args: { p_actor: string; p_id: number }
         Returns: Json
@@ -1144,16 +1129,34 @@ export type Database = {
         }[]
       }
       bo_publicar_nota: { Args: { p_actor: string; p_id: number }; Returns: Json }
-      email_con_rol_bo: { Args: { p_email: string }; Returns: boolean }
-      intentos_restantes: {
+      bo_vigencia_simple: { Args: { p_actor: string }; Returns: Json }
+      bo_vista_previa_vigencia_simple: {
+        Args: { p_actor: string; p_dias: number }
+        Returns: Json
+      }
+      consulta_busqueda: { Args: { p_q: string }; Returns: unknown }
+      consumir_limite: {
         Args: {
           p_accion: string
           p_clave: string
           p_maximo: number
           p_ventana_segundos: number
         }
-        Returns: number
+        Returns: {
+          permitido: boolean
+          reintentar_en: number
+        }[]
       }
+      contar_avisos_publicos: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          cantidad: number
+          seccion: string
+        }[]
+      }
+      email_con_rol_bo: { Args: { p_email: string }; Returns: boolean }
+      f_slug: { Args: { texto: string }; Returns: string }
+      f_unaccent: { Args: { texto: string }; Returns: string }
       facetas_avisos: {
         Args: { p_filtros?: Json; p_q?: string; p_seccion: string }
         Returns: {
@@ -1180,6 +1183,15 @@ export type Database = {
           sin_localidad: boolean
           tipo_ids: number[]
         }[]
+      }
+      intentos_restantes: {
+        Args: {
+          p_accion: string
+          p_clave: string
+          p_maximo: number
+          p_ventana_segundos: number
+        }
+        Returns: number
       }
       listar_avisos: {
         Args: {
@@ -1225,10 +1237,23 @@ export type Database = {
         Args: { p_accion: string; p_clave: string }
         Returns: undefined
       }
+      simple_marcar_avisados: { Args: { p_aviso_ids: number[] }; Returns: number }
+      simple_por_vencer: {
+        Args: { p_dias_antes?: number; p_limite?: number }
+        Returns: {
+          aviso_id: number
+          codigo: string
+          email: string
+          slug: string
+          titulo: string
+          vence_en: string
+        }[]
+      }
       solicitar_verificacion_empresa: {
         Args: Record<PropertyKey, never>
         Returns: string
       }
+    
     }
     Enums: {
       aviso_estado: "borrador" | "activa" | "pausada" | "vencida" | "eliminada"

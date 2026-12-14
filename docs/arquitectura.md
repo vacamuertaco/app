@@ -630,6 +630,70 @@ producción sigue siendo solo https.
   pantallas dio de 11 a 658 px distintos de más de un millón (0,003 a 0,046 %): solo bordes de
   glifos; las alturas coinciden.
 
+## Vencimiento del aviso Simple editable (VM1-T109, apps/admin › Configuración)
+
+Decisión del fundador (13/12/2026): reemplaza «el Simple no vence por ahora» (F-05, 04/12). El aviso
+Simple vence a los **180 días** desde su publicación (valor por defecto) y el SuperAdmin cambia esa cantidad
+desde **BackOffice › Configuración**, sin tocar código ni hacer deploy. Destacado y Premium siguen en 30 días y
+quedan fuera de esta variable (precios aprobados: $18.000 y $45.000; no cambiaron).
+
+- **Variable reutilizada, no creada.** Es `public.configuracion.simple_duracion_dias` (la tarea la nombraba
+  `simple_dias_vigencia`; es la misma). La migración `20261216120000_simple_vigencia_configuracion.sql` le pone
+  valor inicial **180**, la hace obligatoria (`not null`) y la limita a **1–365** con la restricción
+  `configuracion_simple_duracion_dias_rango`. `tipo_aviso.duracion_config` sigue diciendo qué columna usa cada
+  tipo; el trigger de `aviso` ya calculaba `vence_en = publicado_en + días` al publicar o republicar, así que los
+  avisos nuevos toman el valor vigente sin cambios de código. La foto del tipo (`tipo_snapshot.duracion_dias`)
+  guarda los días con que se publicó.
+- **Escritura solo por funciones SQL** (`security definer`, `search_path` vacío, solo `service_role`; anon y
+  authenticated no escriben `configuracion`: RLS con política solo de lectura):
+  `bo_vigencia_simple(actor)` (valor, rango, último cambio auditado y cuántos Simple siguen la duración),
+  `bo_vista_previa_vigencia_simple(actor, días)` (solo lectura) y `bo_cambiar_vigencia_simple(actor, días)`
+  (valida, cambia, recalcula y audita en una transacción; mismo valor = no hace nada ni audita). Las tres exigen un
+  **SuperAdmin activo** (`privado.exigir_superadmin`, error `config_sin_permiso`/42501) y validan el rango otra
+  vez (`config_fuera_de_rango`/22023): el cliente nunca decide.
+- **Auditoría** en `public.auditoria` (`accion = 'config_simple_dias'`, `entidad = 'configuracion'`,
+  `entidad_id = 'simple_duracion_dias'`): `actor_id`, `actor_rol`, `ocurrido_en`, `antes` y `despues`
+  (`{"simple_duracion_dias": n}`) y en `meta` cuántos avisos se recalcularon y cuántos pasaron a vencer. Sin IP ni
+  user agent (la tabla no tiene esas columnas).
+- **Recálculo de los Simple ya publicados** (propuesta pendiente de confirmación del fundador): al cambiar el
+  valor, los avisos `activa` o `pausada` cuyo tipo usa `simple_duracion_dias` pasan a vencer `días` después de **su**
+  fecha de publicación. Vive en UNA sola función, `privado.recalcular_vencimiento_simple(días, aplicar)`, con la fórmula
+  en `privado.simple_vence_en(publicado_en, días)`; para cambiar la regla se toca solo ahí. Si la nueva fecha ya pasó,
+  el aviso queda `activa` con `vence_en` vencido hasta la próxima corrida de `privado.vencer_avisos()` (pg_cron,
+  minuto 7 de cada hora), que lo pasa a `vencida`. Para que `vence_en` se pueda mover, el trigger
+  `privado.aviso_antes_de_escribir` acepta el cambio **solo** del sistema dentro de esa función (variable de
+  transacción `vm.recalculo_vencimiento`); ni el anunciante ni la moderación pueden tocarlo a mano.
+  La migración corre este recálculo una vez con 180 (hasta hoy el Simple no tenía fecha de vencimiento).
+  Los Destacado/Premium, los vencidos y los eliminados no se tocan. Con `p_aplicar = false` solo cuenta: es la
+  **vista previa** que la pantalla muestra antes de confirmar («N avisos cambian de fecha, M pasarían a vencido»).
+- **Email antes del vencimiento.** La base ya decide a quién: `aviso.vencimiento_avisado_en` (se limpia al
+  republicar y cuando cambia `vence_en`), `public.simple_por_vencer(días_antes = 3, límite)` (Simple activos que vencen
+  dentro de ese plazo y todavía no fueron avisados, con el email de la cuenta) y `public.simple_marcar_avisados(ids)`
+  (para no repetirlo). Mismo criterio que el destaque por vencer (F-14: 3 días antes, con la opción de renovar =
+  republicar desde Mis avisos). **Falta el envío y la plantilla**: no hay todavía proveedor de email transaccional
+  en el repo (solo los correos de Supabase Auth) ni un diseño de «aviso Simple por vencer»
+  (`EmailDestaquePorVencer.dc.html` es del destaque). Queda para la tarea que defina el proveedor; ver el PR.
+- **Pantalla** `/bo/configuracion` (`app/bo/(panel)/configuracion`, `app/_vistas/configuracion`). La página y las dos
+  server actions (`app/_acciones/configuracion.ts`: `vistaPreviaVigencia`, `guardarVigencia`) empiezan con
+  `exigirBackoffice()` y vuelven a validar con `validarVigenciaSimple` (`packages/validacion`, mismo rango que la
+  base). «Guardar cambios» abre un **panel lateral** (480 px, sin modales; Escape y el scrim lo cierran y devuelven el
+  foco al botón) que pide la vista previa al servidor y recién ahí deja «Confirmar cambio». Estados: cargando
+  (`loading.tsx`), error de carga (`error.tsx`), validación por campo con `aria-invalid`/`aria-describedby`,
+  error de servidor con «Reintentar» y éxito con `role="status"`. Menú: «Sistema › Configuración».
+  Del diseño de BOConfiguracion se construye solo la tarjeta **«Duración de los avisos»** con el Simple (obligatorio, ya
+  no «opcional»); Destacado, Premium, Moderación, Publicidad y Precios no tienen datos en la base todavía y quedan
+  fuera (no se construyen fases futuras). Los textos que el diseño no trae están marcados «Propio» en
+  `packages/validacion/src/mensajes.ts` (claves `config*`).
+- **Pruebas.** pgTAP `supabase/tests/database/14_simple_vigencia.test.sql` (RLS y permisos, mínimo y máximo, quién puede,
+  recálculo, vista previa, auditoría, trigger y cola del email); `08_avisos.test.sql` se adaptó al 180 inicial. Unitarias:
+  `packages/reglas` (cálculo del vencimiento), `packages/validacion` (rango), `apps/admin/pruebas/configuracion-*`
+  (acciones con mocks y vista). E2E `apps/admin/e2e/configuracion.spec.ts` (SuperAdmin cambia el valor y queda
+  auditado; sin sesión, sin rol y moderador no acceden).
+- **Tipos.** `packages/db/src/types.generated.ts`: se reordenaron las funciones `bo_*` como las genera Supabase (el
+  pendiente del PR #24) y se agregó **a mano** el delta de esta migración (columna `vencimiento_avisado_en`,
+  `simple_duracion_dias` no nulo y las cinco funciones nuevas) porque la migración todavía no está aplicada en
+  staging. Al aplicarla, regenerar con `pnpm db:types`: tiene que dar el mismo archivo.
+
 ## Repositorio, revisión y CI
 
 Es un monorepo (pnpm + Turborepo): `apps/web`, `apps/admin`, `packages/*`, `supabase/` y `docs/`. Se

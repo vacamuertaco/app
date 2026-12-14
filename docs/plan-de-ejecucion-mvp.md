@@ -337,7 +337,7 @@ El plan construye un **motor genérico** (cuenta, aviso, listado, ficha, contact
 
 **6A · Cobro operativo sin Mercado Pago**
 1. **Interfaz de proveedor de pago**; la implementación inicial es **transferencia manual** (D-09).
-2. **Tipos de aviso** configurables (Simple $ 0 y 15 días; Destacado $ 18.000 y 30 días; Premium $ 45.000 y 30 días), con snapshot en el aviso y el pago. Los cambios de precio no afectan avisos ya contratados.
+2. **Tipos de aviso** configurables (Simple $ 0 y 180 días por defecto, editable en BackOffice › Configuración; Destacado $ 18.000 y 30 días; Premium $ 45.000 y 30 días), con snapshot en el aviso y el pago. Los cambios de precio no afectan avisos ya contratados.
 3. Al publicar un aviso pago: se crea el pago `pendiente` (importe tomado del servidor) y se muestran alias o CBU y la referencia; el anunciante puede subir el comprobante.
 4. **Acreditación manual** en BackOffice (módulo Pagos): `pendiente → acreditado`; el aviso pasa a la cola de revisión (D-08).
 5. **Pagos del anunciante:** Pagado, Pendiente, Rechazado; comprobante interno en PDF.
