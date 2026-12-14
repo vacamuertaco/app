@@ -64,9 +64,27 @@ declare
   v_publicados   integer;
   v_inicio_dia   timestamptz;
   v_transicion   boolean := tg_op = 'UPDATE' and new.estado is distinct from old.estado;
+  v_vence        timestamptz;
+  v_avisado      timestamptz;
 begin
   if v_actor is null then
     raise exception 'aviso_sin_permiso' using errcode = '42501';
+  end if;
+
+  -- Mantenimiento del sistema sobre la fecha de vencimiento (recálculo del Simple al cambiar su
+  -- vigencia, o marca de «ya avisamos»): cambia solo esas dos fechas y nada más. No vuelve a
+  -- validar el contenido del aviso: un dato viejo incompleto no puede frenar el cambio de vigencia.
+  if tg_op = 'UPDATE' and v_actor = 'sistema' and not v_transicion
+     and (current_setting('vm.recalculo_vencimiento', true) = 'si'
+          or current_setting('vm.aviso_vencimiento', true) = 'si') then
+    v_vence := new.vence_en;
+    v_avisado := new.vencimiento_avisado_en;
+    new := old;
+    if current_setting('vm.recalculo_vencimiento', true) = 'si' then
+      new.vence_en := v_vence;
+    end if;
+    new.vencimiento_avisado_en := v_avisado;
+    return new;
   end if;
 
   if tg_op = 'INSERT' then

@@ -1,5 +1,5 @@
 begin;
-select plan(70);
+select plan(74);
 
 -- T109: vencimiento del aviso Simple editable desde BackOffice › Configuración.
 -- RLS y permisos, límites (mínimo y máximo), valor inicial, auditoría, recálculo de los Simple ya
@@ -256,6 +256,22 @@ set local request.jwt.claims = '{"sub":"a9000000-0000-0000-0000-0000000000a1","r
 select is((select count(*)::int from public.aviso where id = (select id from ids where k = 's5')), 1,
   'el anunciante sigue viendo su aviso (RLS intacta)');
 reset role;
+
+-- ---------------------------------------------------------------- dato viejo incompleto
+-- Un Simple activo con el contenido incompleto (de antes de las reglas de hoy) no puede frenar el
+-- cambio de vigencia ni la marca del email: el sistema solo mueve las fechas.
+set local session_replication_role = replica;
+update public.aviso set titulo = 'x', descripcion_html = '<p>corto</p>', descripcion_texto = 'corto'
+  where id = (select id from ids where k = 's1');
+set local session_replication_role = origin;
+select lives_ok($$select public.bo_cambiar_vigencia_simple('59000000-0000-0000-0000-0000000000a1', 140)$$,
+  'cambiar la vigencia funciona aunque haya un Simple activo con contenido incompleto');
+select ok((select vence_en = publicado_en + interval '140 days' from public.aviso where id = (select id from ids where k = 's1')),
+  'y ese aviso también quedó recalculado');
+select is((select titulo from public.aviso where id = (select id from ids where k = 's1')), 'x',
+  'el recálculo no tocó el contenido del aviso');
+select lives_ok($$select public.simple_marcar_avisados(array[(select id from ids where k = 's1')])$$,
+  'marcar avisados tampoco se frena por contenido incompleto');
 
 select * from finish();
 rollback;

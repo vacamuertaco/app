@@ -664,6 +664,7 @@ quedan fuera de esta variable (precios aprobados: $18.000 y $45.000; no cambiaro
   `privado.aviso_antes_de_escribir` acepta el cambio **solo** del sistema dentro de esa función (variable de
   transacción `vm.recalculo_vencimiento`); ni el anunciante ni la moderación pueden tocarlo a mano.
   La migración corre este recálculo una vez con 180 (hasta hoy el Simple no tenía fecha de vencimiento).
+  El recálculo y la marca «ya avisamos» los hace el sistema y el trigger del aviso, en ese caso, deja pasar solo esas dos fechas (no vuelve a validar el contenido: un aviso viejo incompleto no frena el cambio de vigencia).
   Los Destacado/Premium, los vencidos y los eliminados no se tocan. Con `p_aplicar = false` solo cuenta: es la
   **vista previa** que la pantalla muestra antes de confirmar («N avisos cambian de fecha, M pasarían a vencido»).
 - **Email antes del vencimiento.** La base ya decide a quién: `aviso.vencimiento_avisado_en` (se limpia al
