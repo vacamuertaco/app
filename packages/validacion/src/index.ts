@@ -11,3 +11,4 @@ export * from "./imagen";
 export * from "./imagen-url";
 export * from "./notas-cuerpo";
 export * from "./notas";
+export * from "./configuracion";

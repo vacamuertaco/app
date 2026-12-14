@@ -6,8 +6,9 @@ import type { EstadoPago } from "./pago";
  *
  * - F-01: se publica al instante, sin revisión previa. No existen `pendiente` ni `rechazada`.
  * - F-02: moderación posterior mínima: el SuperAdmin pausa o elimina.
- * - F-05: el aviso sin pago no vence mientras `simple_duracion_dias` sea nulo; `vencida` solo
- *   aparece si hay una duración configurada.
+ * - F-05 (reemplazada el 13/12/2026, T109): el aviso sin pago vence a los `simple_duracion_dias`
+ *   (180 por defecto, entre 1 y 365; lo cambia el SuperAdmin en BackOffice › Configuración). El
+ *   resto de las duraciones sigue siendo un dato de `configuracion`; una duración nula = no vence.
  * - Diseño (MisAvisos.dc.html): `eliminada` es un estado visible para el anunciante (borrado
  *   lógico) y es final.
  * - Pago pendiente (Fase 6): el aviso queda en `borrador` hasta que el pago se acredite.

@@ -404,6 +404,97 @@ export const mensajes = {
     texto: "Subiste muchas imágenes en poco tiempo. Probá de nuevo en un rato.",
     fuente: "Propio: límite de pedidos de subida por persona",
   },
+  // BackOffice › Configuración (T109): vigencia del aviso Simple.
+  configCampoObligatorio: { texto: "Completá este campo.", fuente: "Diseño BOConfiguracion" },
+  configSoloEnteros: { texto: "Escribí solo números enteros.", fuente: "Diseño BOConfiguracion" },
+  configVigenciaRango: {
+    texto: "Tiene que ser entre 1 y 365 días.",
+    fuente: "Propio: el diseño trae «…, o dejalo vacío para que no venza», pero el Simple ahora siempre vence",
+  },
+  configRevisarCampos: { texto: "Revisá los campos marcados para guardar.", fuente: "Diseño BOConfiguracion" },
+  configVigenciaAyuda: {
+    texto:
+      "Se cuenta desde que se publica el aviso. Al vencer, pasa a vencido y le avisamos al anunciante unos días antes, con la opción de renovarlo.",
+    fuente: "Propio: el texto del diseño («Vacío = sin vencimiento») es de la regla anterior",
+  },
+  configVigenciaDefecto: {
+    texto: "Valor por defecto: 180 días.",
+    fuente: "Propio: el diseño no trae el valor por defecto",
+  },
+  configVigenciaVigentes: {
+    texto: "Hoy hay {n} avisos Simple publicados que siguen esta duración.",
+    fuente: "Propio: contexto para que se vea el alcance del cambio",
+  },
+  configVigenciaVigentesUno: {
+    texto: "Hoy hay 1 aviso Simple publicado que sigue esta duración.",
+    fuente: "Propio: contexto para que se vea el alcance del cambio",
+  },
+  configUltimoCambio: {
+    texto: "Último cambio: {fecha}, de {antes} a {despues} días, por {quien}.",
+    fuente: "Propio: el diseño no muestra la auditoría",
+  },
+  configSinCambios: {
+    texto: "Todavía no se cambió: se usa el valor por defecto.",
+    fuente: "Propio: estado sin auditoría previa",
+  },
+  configConfirmarTitulo: { texto: "Confirmá el cambio", fuente: "Propio: el diseño guarda sin confirmación" },
+  configConfirmarCambio: {
+    texto: "El aviso Simple va a durar {nuevo} días desde su publicación (hoy dura {actual}).",
+    fuente: "Propio: confirmación en panel lateral que pide la tarea",
+  },
+  configConfirmarRecalculo: {
+    texto: "Esto cambia la fecha de vencimiento de {n} avisos Simple ya publicados: se recalcula desde el día en que se publicó cada uno.",
+    fuente: "Propio: efecto del cambio sobre los avisos ya publicados",
+  },
+  configConfirmarRecalculoUno: {
+    texto: "Esto cambia la fecha de vencimiento de 1 aviso Simple ya publicado: se recalcula desde el día en que se publicó.",
+    fuente: "Propio: efecto del cambio sobre los avisos ya publicados",
+  },
+  configConfirmarSinRecalculo: {
+    texto: "Ningún aviso Simple publicado cambia de fecha.",
+    fuente: "Propio: efecto del cambio sobre los avisos ya publicados",
+  },
+  configConfirmarVencen: {
+    texto: "{n} pasarían a vencido enseguida.",
+    fuente: "Propio: efecto del cambio sobre los avisos ya publicados",
+  },
+  configConfirmarVencenUno: {
+    texto: "1 pasaría a vencido enseguida.",
+    fuente: "Propio: efecto del cambio sobre los avisos ya publicados",
+  },
+  configConfirmarNadaVence: {
+    texto: "Ninguno pasa a vencido por este cambio.",
+    fuente: "Propio: efecto del cambio sobre los avisos ya publicados",
+  },
+  configConfirmarAuditoria: {
+    texto: "Queda registrado quién lo cambió, cuándo y qué valor tenía antes.",
+    fuente: "Propio: la auditoría que pide la tarea",
+  },
+  configConfirmarBoton: { texto: "Confirmar cambio", fuente: "Propio: botón de la confirmación en panel lateral" },
+  configVistaPreviaCargando: {
+    texto: "Calculando cuántos avisos cambian…",
+    fuente: "Propio: espera mientras se calcula el efecto del cambio",
+  },
+  configVistaPreviaError: {
+    texto: "No pudimos calcular el efecto del cambio. Probá de nuevo en unos segundos.",
+    fuente: "Propio: mismo patrón que los errores de servidor del diseño",
+  },
+  configGuardado: {
+    texto: "Guardamos el cambio. Los avisos Simple ya publicados se recalcularon desde su fecha de publicación.",
+    fuente: "Propio: el texto del diseño dice que los que ya corren mantienen su fecha, que ya no es cierto para el Simple",
+  },
+  configGuardadoSinRecalculo: {
+    texto: "Guardamos el cambio. Los avisos Simple nuevos van a durar {n} días.",
+    fuente: "Propio: confirmación cuando no hay avisos publicados para recalcular",
+  },
+  configSinCambiosAviso: {
+    texto: "No hubo cambios: el aviso Simple ya dura {n} días.",
+    fuente: "Propio: se guardó el mismo valor que ya estaba",
+  },
+  configSinPermiso: {
+    texto: "No tenés permiso para cambiar esta configuración.",
+    fuente: "Propio: solo el SuperAdmin puede cambiarla",
+  },
   errorServidor: {
     texto: "No pudimos completar el pedido. Probá de nuevo en unos segundos.",
     fuente: "Propio: mismo patrón que los errores de servidor del diseño",
