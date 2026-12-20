@@ -6,7 +6,16 @@ import { msg, type ClaveMensaje } from "./mensajes";
  * que cambia el valor: esta validación sirve para marcar el campo en el navegador y para volver a
  * validar en la server action, porque lo que llega del navegador no se confía.
  */
-export const VIGENCIA_SIMPLE = { minimo: 1, maximo: 365, porDefecto: 180 } as const;
+export const VIGENCIA_SIMPLE = {
+  minimo: 1,
+  maximo: 365,
+  porDefecto: 180,
+  /**
+   * Días antes del vencimiento en que sale el email «tu aviso vence pronto» y aparece «Renovar»
+   * (decisión del 20/12/2026). Quien decide es la base: privado.simple_dias_aviso_previo().
+   */
+  avisoPrevioDias: 7,
+} as const;
 
 export type ResultadoVigencia = { ok: true; dias: number } | { ok: false; clave: ClaveMensaje; mensaje: string };
 

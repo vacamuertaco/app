@@ -655,10 +655,11 @@ quedan fuera de esta variable (precios aprobados: $18.000 y $45.000; no cambiaro
   `entidad_id = 'simple_duracion_dias'`): `actor_id`, `actor_rol`, `ocurrido_en`, `antes` y `despues`
   (`{"simple_duracion_dias": n}`) y en `meta` cuántos avisos se recalcularon y cuántos pasaron a vencer. Sin IP ni
   user agent (la tabla no tiene esas columnas).
-- **Recálculo de los Simple ya publicados** (propuesta pendiente de confirmación del fundador): al cambiar el
+- **Recálculo de los Simple ya publicados** (lo pide la tarea, 13/12/2026): al cambiar el
   valor, los avisos `activa` o `pausada` cuyo tipo usa `simple_duracion_dias` pasan a vencer `días` después de **su**
-  fecha de publicación. Vive en UNA sola función, `privado.recalcular_vencimiento_simple(días, aplicar)`, con la fórmula
-  en `privado.simple_vence_en(publicado_en, días)`; para cambiar la regla se toca solo ahí. Si la nueva fecha ya pasó,
+  fecha de publicación o, si se renovó, de **su última renovación** (`coalesce(renovado_en, publicado_en)`). Vive en
+  UNA sola función, `privado.recalcular_vencimiento_simple(días, aplicar)`, con la fórmula en
+  `privado.simple_vence_en(desde, días)`; para cambiar la regla se toca solo ahí. Si la nueva fecha ya pasó,
   el aviso queda `activa` con `vence_en` vencido hasta la próxima corrida de `privado.vencer_avisos()` (pg_cron,
   minuto 7 de cada hora), que lo pasa a `vencida`. Para que `vence_en` se pueda mover, el trigger
   `privado.aviso_antes_de_escribir` acepta el cambio **solo** del sistema dentro de esa función (variable de
@@ -667,13 +668,40 @@ quedan fuera de esta variable (precios aprobados: $18.000 y $45.000; no cambiaro
   El recálculo y la marca «ya avisamos» los hace el sistema y el trigger del aviso, en ese caso, deja pasar solo esas dos fechas (no vuelve a validar el contenido: un aviso viejo incompleto no frena el cambio de vigencia).
   Los Destacado/Premium, los vencidos y los eliminados no se tocan. Con `p_aplicar = false` solo cuenta: es la
   **vista previa** que la pantalla muestra antes de confirmar («N avisos cambian de fecha, M pasarían a vencido»).
-- **Email antes del vencimiento.** La base ya decide a quién: `aviso.vencimiento_avisado_en` (se limpia al
-  republicar y cuando cambia `vence_en`), `public.simple_por_vencer(días_antes = 3, límite)` (Simple activos que vencen
-  dentro de ese plazo y todavía no fueron avisados, con el email de la cuenta) y `public.simple_marcar_avisados(ids)`
-  (para no repetirlo). Mismo criterio que el destaque por vencer (F-14: 3 días antes, con la opción de renovar =
-  republicar desde Mis avisos). **Falta el envío y la plantilla**: no hay todavía proveedor de email transaccional
-  en el repo (solo los correos de Supabase Auth) ni un diseño de «aviso Simple por vencer»
-  (`EmailDestaquePorVencer.dc.html` es del destaque). Queda para la tarea que defina el proveedor; ver el PR.
+- **Renovar el Simple (gratis).** Decisión del 20/12/2026: en los **7 días previos** al vencimiento, el anunciante
+  ve «Renovar» en Mis avisos (texto propio, con el estilo de «Renovar destaque» del diseño) y los días vuelven a
+  contar **desde hoy**. El cliente solo «pide» la renovación escribiendo `aviso.renovado_en` (única columna nueva
+  con `grant update` a `authenticated`); el trigger decide: si no es el anunciante (RLS: solo el dueño) o
+  `privado.simple_renovable(old)` es falso (activo, Simple, vence dentro de `privado.simple_dias_aviso_previo()` = 7
+  días y todavía no venció) rechaza con `aviso_renovacion_no_disponible`; si se puede, ignora el valor del cliente
+  y pone `renovado_en = now()`, `vence_en = now() + días vigentes` y limpia `vencimiento_avisado_en`. Republicar
+  borra `renovado_en` (cuenta la publicación nueva). La server action `renovar` (`app/cuenta/(panel)/avisos/acciones.ts`)
+  revisa lo mismo con `renovacionDisponible` (`packages/reglas`, genérica: solo «sin pago»), aplica la ráfaga y
+  filtra por id, dueño y estado. El 7 está también en `VIGENCIA_SIMPLE.avisoPrevioDias` (`packages/validacion`)
+  solo para mostrar el botón: manda la base.
+- **Email antes del vencimiento (D-11: pgmq → Brevo).** La base decide a quién y nunca dos veces; la app solo envía.
+  `privado.encolar_simple_por_vencer()` (pg_cron `encolar-emails-por-vencer`, minuto 37 de cada hora, actor
+  sistema) toma los Simple activos que vencen dentro de 7 días y sin `vencimiento_avisado_en`, los marca y deja
+  en la cola pgmq **`emails`** un mensaje mínimo `{tipo: "simple_por_vencer", aviso_id, vence_en}` (nada
+  personal en la cola; sus tablas `pgmq.q_emails`/`a_emails` con RLS y sin acceso desde la API). La ruta
+  **`GET /api/v1/emails/enviar`** de `apps/web` (cron de Vercel en `apps/web/vercel.json`, todos los días 11:41
+  UTC = 08:41 en Argentina; `Authorization: Bearer CRON_SECRET`, comparado en tiempo constante) lee de a 50 con
+  `public.email_cola_leer()` (hasta 250 por corrida: el plan gratis de Brevo da 300 por día), que devuelve el
+  email de la cuenta y los datos del aviso **solo si el mensaje sigue correspondiendo** (activo, mismo
+  `vence_en`, sin vencer); si se renovó, pausó o venció, `datos` llega nulo y se descarta. Envía con la API de
+  Brevo (`lib/emails/brevo.ts`, `BREVO_API_KEY`) la plantilla `lib/emails/simplePorVencer.ts` (estructura de
+  `EmailDestaquePorVencer.dc.html`, textos «Propio» `emailSimple*`, todo escapado, enlace
+  `/cuenta/avisos?aviso=<id>` con el origen de `NEXT_PUBLIC_SITE_URL`). Enviado → `email_cola_borrar`; error
+  definitivo (4xx) o 5 intentos → `email_cola_archivar` (queda en `pgmq.a_emails`); transitorio (429, 5xx, red,
+  401/403) → queda en la cola y la corrida se corta. Los logs solo llevan cantidades. Sin `BREVO_API_KEY` la
+  ruta no lee la cola (503). **Staging**: es un Preview de Vercel y ahí los cron de Vercel no corren; el envío
+  se prueba llamando la ruta a mano con el secreto (`docs/entornos.md`). Las tres funciones `email_cola_*` son
+  `security definer` y solo las ejecuta `service_role`.
+- **Textos del Simple en el sitio.** Ninguna pantalla dice «no vence»: Publicar, Tipo, Revisar, Publicado y Mis
+  avisos muestran los días con `diasDelSimple(catálogo)` (`lib/avisos/catalogo.ts`, lee `configuracion` con el
+  catálogo); Preguntas frecuentes y Cómo funciona con `leerDiasSimple()` (`lib/avisos/vigencia.ts`,
+  `unstable_cache` 1 h con la etiqueta `configuracion-publica`). Al guardar un cambio, el BackOffice llama a
+  `/api/v1/revalidar` (`REVALIDAR_SECRETO`), que ahora también invalida esa etiqueta.
 - **Pantalla** `/bo/configuracion` (`app/bo/(panel)/configuracion`, `app/_vistas/configuracion`). La página y las dos
   server actions (`app/_acciones/configuracion.ts`: `vistaPreviaVigencia`, `guardarVigencia`) empiezan con
   `exigirBackoffice()` y vuelven a validar con `validarVigenciaSimple` (`packages/validacion`, mismo rango que la
@@ -686,14 +714,19 @@ quedan fuera de esta variable (precios aprobados: $18.000 y $45.000; no cambiaro
   fuera (no se construyen fases futuras). Los textos que el diseño no trae están marcados «Propio» en
   `packages/validacion/src/mensajes.ts` (claves `config*`).
 - **Pruebas.** pgTAP `supabase/tests/database/14_simple_vigencia.test.sql` (RLS y permisos, mínimo y máximo, quién puede,
-  recálculo, vista previa, auditoría, trigger y cola del email); `08_avisos.test.sql` se adaptó al 180 inicial. Unitarias:
-  `packages/reglas` (cálculo del vencimiento), `packages/validacion` (rango), `apps/admin/pruebas/configuracion-*`
-  (acciones con mocks y vista). E2E `apps/admin/e2e/configuracion.spec.ts` (SuperAdmin cambia el valor y queda
-  auditado; sin sesión, sin rol y moderador no acceden).
+  recálculo desde publicación o renovación, vista previa, auditoría, trigger, renovación y sus rechazos, y la cola
+  pgmq del email: qué se encola, sin datos personales, oculto mientras se envía, descarte si se renovó, archivo);
+  `08_avisos.test.sql` se adaptó al 180 inicial. Unitarias: `packages/reglas` (vencimiento y `renovacionDisponible`),
+  `packages/validacion` (rango, `msgCon`, ningún texto del Simple dice «no vence»), `apps/admin/pruebas/configuracion-*`
+  (acciones con mocks, vista y aviso al sitio), `apps/web/pruebas/emails.test.ts` (plantilla, cliente de Brevo y
+  ruta de envío), `vigencia-simple.test.ts` (pantallas con los días configurados y «Renovar») y
+  `publicar-empleos.test.ts` (acción `renovar`). E2E `apps/admin/e2e/configuracion.spec.ts` (SuperAdmin cambia el
+  valor y queda auditado; sin sesión, sin rol y moderador no acceden) y `apps/web/e2e/publicar-empleos.spec.ts`
+  (los días en Revisar y Publicado, «Renovar» a 3 días de vencer y la base rechazando una segunda renovación).
 - **Tipos.** `packages/db/src/types.generated.ts`: se reordenaron las funciones `bo_*` como las genera Supabase (el
-  pendiente del PR #24) y se agregó **a mano** el delta de esta migración (columna `vencimiento_avisado_en`,
-  `simple_duracion_dias` no nulo y las cinco funciones nuevas) porque la migración todavía no está aplicada en
-  staging. Al aplicarla, regenerar con `pnpm db:types`: tiene que dar el mismo archivo.
+  pendiente del PR #24) y se agregó **a mano** el delta de esta migración (columnas `vencimiento_avisado_en` y
+  `renovado_en`, `simple_duracion_dias` no nulo y las funciones `bo_*` y `email_cola_*`) porque la migración
+  todavía no está aplicada en staging. Al aplicarla, regenerar con `pnpm db:types`: tiene que dar el mismo archivo.
 
 ## Repositorio, revisión y CI
 

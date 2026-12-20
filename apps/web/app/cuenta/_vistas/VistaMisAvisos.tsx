@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Fragment, startTransition, useActionState, useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import { css } from "@vm/ui/diseno";
+import { msg, msgCon } from "@vm/validacion";
 import type { AccionAviso } from "@vm/reglas";
 import { cambiarEstadoAviso, type EstadoAccion } from "../(panel)/avisos/acciones";
 import { EstructuraPanel, type PropsEstructuraPanel } from "./EstructuraPanel";
@@ -10,6 +11,8 @@ import { EstructuraPanel, type PropsEstructuraPanel } from "./EstructuraPanel";
 /**
  * Mis avisos (MisAvisos.dc.html): filtros, vista Lista/Tarjetas, detalle en panel lateral
  * (slide-over, F-12: sin modales), acciones con confirmación en línea y toast con «Deshacer».
+ * T109: el Simple vence (días de `configuracion`) y se renueva gratis en los 7 días previos con
+ * «Renovar», en el lugar y con el estilo del «Renovar destaque» del diseño (texto propio).
  * Mismo DOM y estilos que el diseño. Fuera de esta fase (declarado en el PR): «Ver» (la ficha es
  * Fase 4), «Destacar» y «Renovar destaque» (sin pago, Fase 6), estadísticas (vistas, interesados,
  * guardados), «Importar avisos» y la campana de notificaciones.
@@ -32,11 +35,17 @@ export interface AvisoLista {
   eliminado: string;
   editar: string;
   acciones: AccionAviso[];
+  /** Fecha de vencimiento («27/06/2027») o vacío si no tiene (borrador). */
+  venceEl: string;
+  /** T109: se puede renovar gratis ahora (Simple activo en los 7 días previos al vencimiento). */
+  renovable: boolean;
 }
 
 export interface PropsMisAvisos {
   barra: Omit<PropsEstructuraPanel, "children" | "actual" | "pantalla">;
   avisos: AvisoLista[] | null;
+  /** Días que dura el Simple (BackOffice › Configuración). */
+  diasSimple: number;
   inicial?: { categoria?: string; abrir?: number; toast?: string };
 }
 
@@ -100,11 +109,13 @@ interface Deco extends AvisoLista {
   canPause: boolean;
   canResume: boolean;
   canRepublish: boolean;
+  canRenew: boolean;
   canDelete: boolean;
   confirming: boolean;
   pause: () => void;
   resume: () => void;
   republish: () => void;
+  renew: () => void;
   askDel: () => void;
   cancelDel: () => void;
   doDel: () => void;
@@ -117,7 +128,7 @@ interface Grupo {
   items: Deco[];
 }
 
-export function VistaMisAvisos({ barra, avisos, inicial }: PropsMisAvisos) {
+export function VistaMisAvisos({ barra, avisos, diasSimple, inicial }: PropsMisAvisos) {
   const [fCat, setCat] = useState(
     CATEGORIAS.find((c) => c.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "") === inicial?.categoria) ?? "Todas",
   );
@@ -144,7 +155,7 @@ export function VistaMisAvisos({ barra, avisos, inicial }: PropsMisAvisos) {
     }
   }
 
-  function hacer(id: number, accion: AccionAviso) {
+  function hacer(id: number, accion: AccionAviso | "renovar") {
     if (enCurso) return;
     const fd = new FormData();
     fd.set("aviso", String(id));
@@ -189,7 +200,7 @@ export function VistaMisAvisos({ barra, avisos, inicial }: PropsMisAvisos) {
     const alive = a.estado !== "eliminada";
     const plan = a.tipo === "premium" ? "Premium" : a.tipo === "destacado" ? "Destacado" : "Simple";
     const pl = !paid
-      ? chip("neutral", "Simple · no vence")
+      ? chip("neutral", a.venceEl ? msgCon("simpleChipVence", { fecha: a.venceEl }) : msg("simpleChipGratis"))
       : chip(a.tipo === "premium" ? "premium" : "dest", `${plan} · vence en ${a.diasDestaque} días`);
     const titulo = a.titulo || "Aviso sin título";
     const hist =
@@ -225,17 +236,23 @@ export function VistaMisAvisos({ barra, avisos, inicial }: PropsMisAvisos) {
             ? `Eliminada el ${a.eliminado}`
             : `Publicado el ${a.publicado}`,
       statsTxt: a.estado === "borrador" ? "Completá el aviso y publicalo: es gratis." : "",
-      planTxt: paid ? `${plan} · vence en ${a.diasDestaque} días; después sigue como Simple` : "Simple · gratis y no vence",
+      planTxt: paid
+        ? `${plan} · vence en ${a.diasDestaque} días; después sigue como Simple`
+        : a.venceEl
+          ? msgCon("simplePlanVence", { fecha: a.venceEl })
+          : msgCon("simplePlanDura", { n: diasSimple }),
       form: a.editar,
       canEdit: alive,
       canPause: a.acciones.includes("pausar"),
       canResume: a.acciones.includes("reactivar"),
       canRepublish: a.acciones.includes("republicar"),
+      canRenew: a.renovable,
       canDelete: a.acciones.includes("eliminar"),
       confirming: confirm === a.id,
       pause: () => hacer(a.id, "pausar"),
       resume: () => hacer(a.id, "reactivar"),
       republish: () => hacer(a.id, "republicar"),
+      renew: () => hacer(a.id, "renovar"),
       askDel: () => setConfirm(a.id),
       cancelDel: () => setConfirm(null),
       doDel: () => hacer(a.id, "eliminar"),
@@ -623,6 +640,33 @@ export function VistaMisAvisos({ barra, avisos, inicial }: PropsMisAvisos) {
                               </>
                             )}
 
+                            {a.canRenew && (
+                              <>
+                                <button
+                                  type="button"
+                                  onClick={a.renew}
+                                  style={{
+                                    display: "inline-flex",
+                                    alignItems: "center",
+                                    justifyContent: "center",
+                                    gap: "8px",
+                                    border: "0",
+                                    borderRadius: "8px",
+                                    background: "var(--vm-yellow)",
+                                    color: "var(--vm-ink)",
+                                    font: "inherit",
+                                    fontWeight: "700",
+                                    textDecoration: "none",
+                                    cursor: "pointer",
+                                    minHeight: "40px",
+                                    padding: "0 14px",
+                                    fontSize: "14px",
+                                  }}
+                                >
+                                  {msg("avisoRenovar")}
+                                </button>
+                              </>
+                            )}
                             {a.canDelete && (
                               <>
                                 <button
@@ -1153,7 +1197,7 @@ export function VistaMisAvisos({ barra, avisos, inicial }: PropsMisAvisos) {
               Todavía no publicaste avisos
             </h2>{" "}
             <p style={{ fontSize: "15px", lineHeight: "1.55", color: "var(--vm-slate)", maxWidth: "480px", margin: "0" }}>
-              Publicar es gratis y el aviso no vence. Empezá por el primero: tarda unos minutos.
+              {msgCon("simpleMisAvisosVacio", { n: diasSimple })}
             </p>{" "}
             <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "10px", marginTop: "4px" }}>
               <Link
@@ -1474,6 +1518,33 @@ export function VistaMisAvisos({ barra, avisos, inicial }: PropsMisAvisos) {
                                     </>
                                   )}
 
+                                  {a.canRenew && (
+                                    <>
+                                      <button
+                                        type="button"
+                                        onClick={a.renew}
+                                        style={{
+                                          display: "inline-flex",
+                                          alignItems: "center",
+                                          justifyContent: "center",
+                                          gap: "8px",
+                                          border: "0",
+                                          borderRadius: "8px",
+                                          background: "var(--vm-yellow)",
+                                          color: "var(--vm-ink)",
+                                          font: "inherit",
+                                          fontWeight: "700",
+                                          textDecoration: "none",
+                                          cursor: "pointer",
+                                          minHeight: "40px",
+                                          padding: "0 14px",
+                                          fontSize: "14px",
+                                        }}
+                                      >
+                                        {msg("avisoRenovar")}
+                                      </button>
+                                    </>
+                                  )}
                                   {a.canDelete && (
                                     <>
                                       <button
@@ -1793,6 +1864,33 @@ export function VistaMisAvisos({ barra, avisos, inicial }: PropsMisAvisos) {
                                       </>
                                     )}
 
+                                    {a.canRenew && (
+                                      <>
+                                        <button
+                                          type="button"
+                                          onClick={a.renew}
+                                          style={{
+                                            display: "inline-flex",
+                                            alignItems: "center",
+                                            justifyContent: "center",
+                                            gap: "8px",
+                                            border: "0",
+                                            borderRadius: "8px",
+                                            background: "var(--vm-yellow)",
+                                            color: "var(--vm-ink)",
+                                            font: "inherit",
+                                            fontWeight: "700",
+                                            textDecoration: "none",
+                                            cursor: "pointer",
+                                            minHeight: "40px",
+                                            padding: "0 14px",
+                                            fontSize: "14px",
+                                          }}
+                                        >
+                                          {msg("avisoRenovar")}
+                                        </button>
+                                      </>
+                                    )}
                                     {a.canDelete && (
                                       <>
                                         <button

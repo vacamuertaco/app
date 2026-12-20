@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { msgCon } from "@vm/validacion";
 import { EstructuraPanel, type PropsEstructuraPanel } from "./EstructuraPanel";
 
 /**
@@ -15,6 +16,8 @@ export interface PropsAvisoPublicado {
   /** Tipo elegido si no es Simple (queda pendiente de pago). */
   elegido: string | null;
   precios: { destacado: string; premium: string; dias: number };
+  /** Días que dura el Simple (BackOffice › Configuración). */
+  diasSimple: number;
 }
 
 const BY =
@@ -35,8 +38,8 @@ function estilo(s: string): React.CSSProperties {
 
 export function VistaAvisoPublicado(p: PropsAvisoPublicado) {
   const texto = p.elegido
-    ? `Lo publicamos al instante como Simple: es gratis y no vence. Guardamos que elegiste ${p.elegido}: el destaque se activa cuando habilitemos los pagos.`
-    : "Lo publicamos al instante como Simple: es gratis y no vence. Te avisamos por email cada vez que alguien se interese.";
+    ? msgCon("simplePublicadoPago", { n: p.diasSimple, tipo: p.elegido })
+    : msgCon("simplePublicado", { n: p.diasSimple });
   return (
     <EstructuraPanel
       {...p.barra}
@@ -138,7 +141,7 @@ export function VistaAvisoPublicado(p: PropsAvisoPublicado) {
                   alignSelf: "flex-start",
                 }}
               >
-                Simple · no vence
+                {msgCon("simpleChipDias", { n: p.diasSimple })}
               </span>
               <p style={{ margin: "0", fontFamily: "var(--vm-font-display)", fontWeight: "700", fontSize: "18px" }}>
                 {p.aviso.titulo}

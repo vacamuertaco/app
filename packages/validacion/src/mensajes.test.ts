@@ -15,3 +15,21 @@ describe("catálogo de mensajes", () => {
     }
   });
 });
+
+describe("msgCon (T109)", () => {
+  it("reemplaza las marcas con los valores y deja las que no tienen valor", async () => {
+    const { msgCon } = await import("./mensajes");
+    expect(msgCon("avisoRenovado", { titulo: "Chofer", fecha: "08/12/2026" })).toBe(
+      "Renovaste «Chofer». Ahora vence el 08/12/2026.",
+    );
+    expect(msgCon("simpleDura", { n: 90 })).toBe("Dura 90 días");
+    expect(msgCon("avisoRenovado", { titulo: "Chofer" })).toContain("{fecha}");
+  });
+
+  it("ningún texto del Simple dice que no vence (regla anterior a T109)", () => {
+    for (const [clave, m] of Object.entries<Mensaje>(mensajes)) {
+      if (clave.startsWith("simple") || clave.startsWith("emailSimple"))
+        expect(m.texto, clave).not.toMatch(/no vence|sin vencimiento/i);
+    }
+  });
+});

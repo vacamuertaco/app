@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { publicar } from "../(panel)/publicar/acciones";
 import type { EstadoPaso } from "../(panel)/publicar/tipos";
+import { msgCon } from "@vm/validacion";
 import { EstructuraPanel, type PropsEstructuraPanel } from "./EstructuraPanel";
 
 /**
@@ -37,6 +38,8 @@ export interface PropsPublicarRevisar {
   };
   /** Tipo elegido en el paso 3 (código y nombre). */
   tipo: { codigo: string; nombre: string };
+  /** Días que dura el Simple (BackOffice › Configuración). */
+  diasSimple: number;
 }
 
 export function VistaPublicarRevisar(props: PropsPublicarRevisar) {
@@ -62,11 +65,11 @@ export function VistaPublicarRevisar(props: PropsPublicarRevisar) {
     isPaid: paid,
     planName: "Aviso " + props.tipo.nombre,
     planCorto: props.tipo.nombre,
-    duration: paid ? "Se publica como Simple hasta que habilitemos los pagos" : "Gratis · no vence",
+    duration: paid ? "Se publica como Simple hasta que habilitemos los pagos" : msgCon("simpleGratisDias", { n: props.diasSimple }),
     total: "$ 0",
     whenText: paid
-      ? `Se publica al instante como Simple, gratis y sin vencimiento. El destaque ${props.tipo.nombre} se activa cuando habilitemos los pagos.`
-      : "Se publica al instante, es gratis y no vence.",
+      ? msgCon("simpleRevisarCuandoPago", { n: props.diasSimple, tipo: props.tipo.nombre })
+      : msgCon("simpleRevisarCuando", { n: props.diasSimple }),
     ctaLabel: enviando ? "Publicando…" : "Publicar aviso",
     notaPago: "No te vamos a cobrar nada ahora.",
     enviando,

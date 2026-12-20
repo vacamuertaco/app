@@ -1,9 +1,10 @@
 begin;
-select plan(74);
+select plan(96);
 
 -- T109: vencimiento del aviso Simple editable desde BackOffice › Configuración.
 -- RLS y permisos, límites (mínimo y máximo), valor inicial, auditoría, recálculo de los Simple ya
--- publicados, vista previa, trigger de aviso y cola del email «por vencer». Todo se revierte al final.
+-- publicados, vista previa, trigger de aviso, renovación del Simple y cola del email «por vencer»
+-- (pgmq). Todo se revierte al final.
 --   A = anunciante · S = superadmin · M = moderador · D = superadmin inactivo · U = usuario sin rol
 
 insert into auth.users (id, email, raw_app_meta_data, raw_user_meta_data, email_confirmed_at) values
@@ -56,28 +57,36 @@ select ok(not has_function_privilege('anon', 'public.bo_cambiar_vigencia_simple(
           and not has_function_privilege('authenticated', 'public.bo_vigencia_simple(uuid)', 'execute')
           and not has_function_privilege('anon', 'public.bo_vista_previa_vigencia_simple(uuid,integer)', 'execute')
           and not has_function_privilege('authenticated', 'public.bo_vista_previa_vigencia_simple(uuid,integer)', 'execute')
-          and not has_function_privilege('anon', 'public.simple_por_vencer(integer,integer)', 'execute')
-          and not has_function_privilege('authenticated', 'public.simple_por_vencer(integer,integer)', 'execute')
-          and not has_function_privilege('anon', 'public.simple_marcar_avisados(bigint[])', 'execute')
-          and not has_function_privilege('authenticated', 'public.simple_marcar_avisados(bigint[])', 'execute'),
-  'ni anon ni authenticated ejecutan las funciones de vigencia');
+          and not has_function_privilege('anon', 'public.email_cola_leer(integer,integer)', 'execute')
+          and not has_function_privilege('authenticated', 'public.email_cola_leer(integer,integer)', 'execute')
+          and not has_function_privilege('anon', 'public.email_cola_borrar(bigint)', 'execute')
+          and not has_function_privilege('authenticated', 'public.email_cola_borrar(bigint)', 'execute')
+          and not has_function_privilege('anon', 'public.email_cola_archivar(bigint)', 'execute')
+          and not has_function_privilege('authenticated', 'public.email_cola_archivar(bigint)', 'execute'),
+  'ni anon ni authenticated ejecutan las funciones de vigencia ni las de la cola de emails');
 select ok(has_function_privilege('service_role', 'public.bo_cambiar_vigencia_simple(uuid,integer)', 'execute')
           and has_function_privilege('service_role', 'public.bo_vigencia_simple(uuid)', 'execute')
           and has_function_privilege('service_role', 'public.bo_vista_previa_vigencia_simple(uuid,integer)', 'execute')
-          and has_function_privilege('service_role', 'public.simple_por_vencer(integer,integer)', 'execute')
-          and has_function_privilege('service_role', 'public.simple_marcar_avisados(bigint[])', 'execute'),
-  'service_role ejecuta las cinco');
+          and has_function_privilege('service_role', 'public.email_cola_leer(integer,integer)', 'execute')
+          and has_function_privilege('service_role', 'public.email_cola_borrar(bigint)', 'execute')
+          and has_function_privilege('service_role', 'public.email_cola_archivar(bigint)', 'execute'),
+  'service_role ejecuta las seis');
 select ok(not has_function_privilege('authenticated', 'privado.recalcular_vencimiento_simple(integer,boolean)', 'execute')
           and not has_function_privilege('anon', 'privado.recalcular_vencimiento_simple(integer,boolean)', 'execute'),
   'el recálculo es interno');
 select is((select count(*)::int from pg_proc p join pg_namespace n on n.oid = p.pronamespace
            where n.nspname = 'public' and p.proname in ('bo_cambiar_vigencia_simple', 'bo_vigencia_simple',
-                 'bo_vista_previa_vigencia_simple', 'simple_por_vencer', 'simple_marcar_avisados')
+                 'bo_vista_previa_vigencia_simple', 'email_cola_leer', 'email_cola_borrar', 'email_cola_archivar')
              and p.prosecdef and 'search_path=""' = any(p.proconfig)),
-  5, 'las cinco son SECURITY DEFINER con search_path vacío');
+  6, 'las seis son SECURITY DEFINER con search_path vacío');
 select ok(not has_column_privilege('authenticated', 'public.aviso', 'vencimiento_avisado_en', 'update')
           and not has_column_privilege('authenticated', 'public.aviso', 'vence_en', 'update'),
   'el anunciante no escribe vence_en ni la marca del email');
+select ok(has_column_privilege('authenticated', 'public.aviso', 'renovado_en', 'update'),
+  'el anunciante sí puede pedir la renovación (la fecha la pone la base)');
+select ok(not has_function_privilege('authenticated', 'privado.encolar_simple_por_vencer(integer)', 'execute')
+          and not has_function_privilege('anon', 'privado.encolar_simple_por_vencer(integer)', 'execute'),
+  'encolar los emails es interno (lo corre pg_cron)');
 select is((select count(*)::int from information_schema.columns
            where table_schema = 'public' and table_name = 'auditoria' and column_name ~* '(^|_)(ip|user_?agent|ua)(_|$)'),
   0, 'la auditoría no tiene columnas de IP ni de user agent');
@@ -236,42 +245,128 @@ reset role;
 select ok((select vence_en = publicado_en + interval '150 days' from public.aviso where id = (select id from ids where k = 'nuevo')),
   'la fecha no se movió');
 
--- ---------------------------------------------------------------- email «por vencer»
-select is((select array_agg(aviso_id order by aviso_id) from public.simple_por_vencer(3, 100)),
-  array[(select id from ids where k = 's5')],
-  'solo el Simple que vence en 2 días entra a la cola de 3 días (ni el vencido, ni el Destacado, ni los lejanos)');
-select is((select email from public.simple_por_vencer(3, 100) limit 1), 'anunciante-vigencia@example.com',
-  'el email es el de la cuenta del anunciante');
-select is((select count(*)::int from public.simple_por_vencer(1, 100)), 0, 'con 1 día de anticipación todavía no');
-select is(public.simple_marcar_avisados(array[(select id from ids where k = 's5'), (select id from ids where k = 's2')]), 1,
-  'marcar avisados registra solo al activo que faltaba avisar (el vencido no)');
-select is((select count(*)::int from public.simple_por_vencer(3, 100)), 0, 'ya no se repite');
-select is(public.simple_marcar_avisados(array[(select id from ids where k = 's5')]), 0, 'marcar de nuevo no hace nada');
-select is((select public.bo_cambiar_vigencia_simple('59000000-0000-0000-0000-0000000000a1', 149) ->> 'recalculados'), '4',
-  'un nuevo cambio recalcula los cuatro Simple vigentes (el vencido ya no cuenta)');
-select is((select count(*)::int from public.simple_por_vencer(3, 100)), 1,
-  'y al cambiar la fecha el aviso previo vuelve a corresponder');
+-- ---------------------------------------------------------------- email «por vencer» (cola pgmq)
+-- Estado: vigencia 150. s5 vence en 2 días; s1 y «nuevo» en 150; s3 pausado; s2 y s4 vencidos.
+select ok(to_regclass('pgmq.q_emails') is not null, 'existe la cola «emails»');
+select ok((select relrowsecurity from pg_class where oid = 'pgmq.q_emails'::regclass)
+          and (select relrowsecurity from pg_class where oid = 'pgmq.a_emails'::regclass),
+  'la cola y su archivo tienen RLS activa');
+select ok(not has_table_privilege('anon', 'pgmq.q_emails', 'select')
+          and not has_table_privilege('authenticated', 'pgmq.q_emails', 'select')
+          and not has_table_privilege('authenticated', 'pgmq.a_emails', 'select'),
+  'la API pública no lee la cola');
+select is(privado.encolar_simple_por_vencer(), 1,
+  'se encola solo el Simple activo que vence dentro de 7 días (ni el pausado, ni los vencidos, ni el Destacado, ni los lejanos)');
+select is((select message - 'vence_en' from pgmq.q_emails),
+  jsonb_build_object('tipo', 'simple_por_vencer', 'aviso_id', (select id from ids where k = 's5')),
+  'el mensaje lleva solo el tipo, el aviso y la fecha: nada personal');
+select ok((select vencimiento_avisado_en is not null from public.aviso where id = (select id from ids where k = 's5')),
+  'y el aviso queda marcado en la misma transacción');
+select is(privado.encolar_simple_por_vencer(), 0, 'una segunda corrida no lo repite');
+set local role service_role;
+select is((select datos ->> 'email' || '|' || (datos ->> 'nombre') || '|' || (datos ->> 'codigo') from public.email_cola_leer(10, 60)),
+  'anunciante-vigencia@example.com|Ana Anunciante|' || (select codigo from public.aviso where id = (select id from ids where k = 's5')),
+  'la app lee el destinatario y los datos del aviso al momento de enviar');
+select is((select count(*)::int from public.email_cola_leer(10, 60)), 0,
+  'mientras se envía, el mensaje queda oculto: otro envío no lo toma');
+select ok(public.email_cola_borrar((select msg_id from pgmq.q_emails limit 1)), 'enviado: se borra');
+reset role;
+select is((select count(*)::int from pgmq.q_emails), 0, 'la cola queda vacía');
+
+-- ---------------------------------------------------------------- renovar el Simple
+set local role authenticated;
+set local request.jwt.claims = '{"sub":"a9000000-0000-0000-0000-0000000000a1","role":"authenticated"}';
+select lives_ok($$update public.aviso set renovado_en = '2000-01-01' where id = (select id from ids where k = 's5')$$,
+  'el anunciante renueva su Simple que vence en 2 días');
+reset role;
+select ok((select renovado_en > now() - interval '1 minute' and vence_en = renovado_en + interval '150 days'
+                  and vencimiento_avisado_en is null and estado = 'activa'
+           from public.aviso where id = (select id from ids where k = 's5')),
+  'la base pone la fecha real (no la del cliente): los 150 días vuelven a contar desde hoy y el aviso previo se reinicia');
+set local role authenticated;
+set local request.jwt.claims = '{"sub":"a9000000-0000-0000-0000-0000000000a1","role":"authenticated"}';
+select throws_ok($$update public.aviso set renovado_en = now() where id = (select id from ids where k = 's5')$$,
+  'P0001', 'aviso_renovacion_no_disponible', 'recién renovado, no se puede renovar de nuevo');
+select throws_ok($$update public.aviso set renovado_en = now() where id = (select id from ids where k = 's1')$$,
+  'P0001', 'aviso_renovacion_no_disponible', 'lejos del vencimiento no se renueva');
+select throws_ok($$update public.aviso set renovado_en = now() where id = (select id from ids where k = 's3')$$,
+  'P0001', 'aviso_renovacion_no_disponible', 'un aviso pausado no se renueva');
+select throws_ok($$update public.aviso set renovado_en = now() where id = (select id from ids where k = 's4')$$,
+  'P0001', 'aviso_renovacion_no_disponible', 'uno vencido tampoco (se republica)');
+reset role;
+set local session_replication_role = replica;
+update public.aviso set vence_en = now() + interval '3 days' where id = (select id from ids where k = 'dd');
+set local session_replication_role = origin;
+set local role authenticated;
+set local request.jwt.claims = '{"sub":"a9000000-0000-0000-0000-0000000000a1","role":"authenticated"}';
+select throws_ok($$update public.aviso set renovado_en = now() where id = (select id from ids where k = 'dd')$$,
+  'P0001', 'aviso_renovacion_no_disponible', 'un Destacado no se renueva gratis (su renovación es un pago)');
+set local request.jwt.claims = '{"sub":"e9000000-0000-0000-0000-0000000000e1","role":"authenticated"}';
+update public.aviso set renovado_en = now() where id = (select id from ids where k = 's1');
+reset role;
+select ok((select renovado_en is null from public.aviso where id = (select id from ids where k = 's1')),
+  'otra cuenta no puede renovar un aviso ajeno (RLS)');
+set local role service_role;
+select throws_ok($$update public.aviso set renovado_en = now() where id = (select id from ids where k = 's5')$$,
+  'P0001', 'aviso_renovacion_no_disponible', 'la moderación no renueva en nombre del anunciante');
+reset role;
+
+-- Un email ya encolado deja de corresponder si el aviso se renueva antes de enviarlo.
+set local session_replication_role = replica;
+update public.aviso set vence_en = now() + interval '3 days' where id = (select id from ids where k = 's1');
+set local session_replication_role = origin;
+select is(privado.encolar_simple_por_vencer(), 1, 'el que ahora vence en 3 días entra a la cola');
+set local role authenticated;
+set local request.jwt.claims = '{"sub":"a9000000-0000-0000-0000-0000000000a1","role":"authenticated"}';
+update public.aviso set renovado_en = now() where id = (select id from ids where k = 's1');
+reset role;
+select ok((select datos is null from public.email_cola_leer(10, 60)),
+  'si se renovó antes del envío, el mensaje llega sin datos: la app lo descarta sin mandar nada');
+select ok(public.email_cola_archivar((select msg_id from pgmq.q_emails limit 1)), 'un mensaje se puede archivar');
+select is((select count(*)::int from pgmq.a_emails), 1, 'y queda en el archivo de la cola para revisarlo');
+
+-- El recálculo respeta la renovación: cuenta desde la última renovación, no desde la publicación.
+select is((select public.bo_cambiar_vigencia_simple('59000000-0000-0000-0000-0000000000a1', 160) ->> 'cambio'), 'true',
+  'el superadmin pasa a 160 días');
+select ok((select vence_en = renovado_en + interval '160 days' from public.aviso where id = (select id from ids where k = 's5')),
+  'el Simple renovado vence 160 días después de su renovación');
+select ok((select vence_en = publicado_en + interval '160 days' from public.aviso where id = (select id from ids where k = 'nuevo')),
+  'el que no se renovó, 160 días después de su publicación');
+
+-- Republicar empieza de cero: la renovación anterior no cuenta.
+set local session_replication_role = replica;
+update public.aviso set estado = 'vencida', vence_en = now() - interval '1 day' where id = (select id from ids where k = 's5');
+set local session_replication_role = origin;
+set local role authenticated;
+set local request.jwt.claims = '{"sub":"a9000000-0000-0000-0000-0000000000a1","role":"authenticated"}';
+update public.aviso set estado = 'activa' where id = (select id from ids where k = 's5');
+reset role;
+select ok((select renovado_en is null and vence_en = publicado_en + interval '160 days' and publicado_en > now() - interval '1 minute'
+           from public.aviso where id = (select id from ids where k = 's5')),
+  'al republicar se borra la renovación y los días cuentan desde la nueva publicación');
+
+-- ---------------------------------------------------------------- dato viejo incompleto
+-- Un Simple activo con el contenido incompleto (de antes de las reglas de hoy) no puede frenar el
+-- cambio de vigencia ni el encolado del email: el sistema solo mueve las fechas.
+set local session_replication_role = replica;
+update public.aviso set titulo = 'x', descripcion_html = '<p>corto</p>', descripcion_texto = 'corto',
+                        vence_en = now() + interval '2 days', vencimiento_avisado_en = null
+  where id = (select id from ids where k = 'nuevo');
+set local session_replication_role = origin;
+select is(privado.encolar_simple_por_vencer(), 1,
+  'encolar el email funciona aunque el Simple tenga contenido incompleto');
+select lives_ok($$select public.bo_cambiar_vigencia_simple('59000000-0000-0000-0000-0000000000a1', 140)$$,
+  'cambiar la vigencia funciona aunque haya un Simple activo con contenido incompleto');
+select ok((select vence_en = publicado_en + interval '140 days' from public.aviso where id = (select id from ids where k = 'nuevo')),
+  'y ese aviso también quedó recalculado');
+select is((select titulo from public.aviso where id = (select id from ids where k = 'nuevo')), 'x',
+  'el recálculo no tocó el contenido del aviso');
+
 set local role authenticated;
 set local request.jwt.claims = '{"sub":"a9000000-0000-0000-0000-0000000000a1","role":"authenticated"}';
 select is((select count(*)::int from public.aviso where id = (select id from ids where k = 's5')), 1,
   'el anunciante sigue viendo su aviso (RLS intacta)');
 reset role;
-
--- ---------------------------------------------------------------- dato viejo incompleto
--- Un Simple activo con el contenido incompleto (de antes de las reglas de hoy) no puede frenar el
--- cambio de vigencia ni la marca del email: el sistema solo mueve las fechas.
-set local session_replication_role = replica;
-update public.aviso set titulo = 'x', descripcion_html = '<p>corto</p>', descripcion_texto = 'corto'
-  where id = (select id from ids where k = 's1');
-set local session_replication_role = origin;
-select lives_ok($$select public.bo_cambiar_vigencia_simple('59000000-0000-0000-0000-0000000000a1', 140)$$,
-  'cambiar la vigencia funciona aunque haya un Simple activo con contenido incompleto');
-select ok((select vence_en = publicado_en + interval '140 days' from public.aviso where id = (select id from ids where k = 's1')),
-  'y ese aviso también quedó recalculado');
-select is((select titulo from public.aviso where id = (select id from ids where k = 's1')), 'x',
-  'el recálculo no tocó el contenido del aviso');
-select lives_ok($$select public.simple_marcar_avisados(array[(select id from ids where k = 's1')])$$,
-  'marcar avisados tampoco se frena por contenido incompleto');
 
 select * from finish();
 rollback;

@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { crearClienteServicio } from "@vm/db/admin";
 import { msg, validarVigenciaSimple } from "@vm/validacion";
 import { exigirBackoffice } from "@/lib/acceso";
+import { revalidarSitio } from "@/lib/notas/revalidar";
 import type { ResultadoGuardarVigencia, ResultadoVistaPreviaVigencia } from "./tipos";
 
 /*
@@ -78,6 +79,9 @@ export async function guardarVigencia(dias: unknown): Promise<ResultadoGuardarVi
       return { tipo: "servidor" };
     }
     revalidatePath(URL_CONFIGURACION);
+    // El sitio público muestra los días del Simple (Mis avisos, Publicar, Cómo funciona): se le
+    // avisa que los vuelva a leer. Si el aviso no llega, los toma solo en menos de una hora.
+    if (cambio) await revalidarSitio();
     return { tipo: "ok", antes, cambio, ...e };
   } catch (err) {
     console.error("guardarVigencia falló", err instanceof Error ? err.name : "error");

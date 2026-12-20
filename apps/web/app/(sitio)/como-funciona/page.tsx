@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { EncabezadoPagina } from "@vm/ui/diseno";
+import { msgCon } from "@vm/validacion";
+import { leerDiasSimple } from "@/lib/avisos/vigencia";
 import { EstructuraSitio } from "../_componentes/EstructuraSitio";
 
 export const metadata: Metadata = {
@@ -9,7 +11,9 @@ export const metadata: Metadata = {
 };
 
 /** Cómo funciona (docs/design/vacamuerta-diseno/pantallas/ComoFunciona.dc.html). */
-export default function ComoFunciona() {
+export default async function ComoFunciona() {
+  // T109: el Simple dura lo que diga BackOffice › Configuración (se refresca al cambiarlo).
+  const diasSimple = await leerDiasSimple();
   return (
     <EstructuraSitio pantalla="como-funciona">
       <EncabezadoPagina Enlace={Link} migas="Cómo funciona" titulo="Cómo funciona vacamuerta.co">
@@ -314,7 +318,7 @@ export default function ComoFunciona() {
                 <div>
                   <p style={{ fontSize: "16px", fontWeight: "700", color: "var(--vm-ink)" }}>Elegí el tipo de aviso</p>
                   <p style={{ lineHeight: "1.65", color: "var(--vm-slate)", fontSize: "15px", marginTop: "2px" }}>
-                    Simple es gratis y no vence. Destacado y Premium se pagan con Mercado Pago.
+                    {msgCon("simpleComoFuncionaPaso", { n: diasSimple })} Destacado y Premium se pagan con Mercado Pago.
                   </p>
                 </div>
               </li>{" "}
@@ -458,7 +462,7 @@ export default function ComoFunciona() {
                 $ 0
               </p>
               <p className="num" style={{ fontSize: "14px", color: "var(--vm-slate)" }}>
-                No vence
+                {msgCon("simpleDiasDesdePublicacion", { n: diasSimple })}
               </p>
               <ul
                 style={{

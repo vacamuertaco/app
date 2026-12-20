@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { msg } from "@vm/validacion";
+import { msg, msgCon } from "@vm/validacion";
 import {
   completar,
   continuarARevisar,
@@ -316,6 +316,69 @@ test("IDOR: otra cuenta no ve, no edita ni cambia el estado de un aviso ajeno", 
   expect(
     sql(`select titulo || '|' || estado from public.aviso where id = ${id}`),
   ).toBe("Ayudante de perforación|borrador");
+});
+
+test("T109: el Simple vence a los días configurados y se renueva gratis 7 días antes", async ({
+  page,
+}) => {
+  const u = await crearUsuario("renovar");
+  await ingresar(page, u);
+  const titulo = "Operador de grúa con carnet";
+  const id = await hastaRevisar(page, { titulo });
+  // Ninguna pantalla dice «no vence»: el Simple dura lo de BackOffice › Configuración.
+  const dias = Number(
+    sql(`select simple_duracion_dias from public.configuracion`),
+  );
+  await expect(
+    page.getByText(msgCon("simpleRevisarCuando", { n: dias })).first(),
+  ).toBeVisible();
+  await publicarDesdeRevisar(page);
+  await page.waitForURL(`**/cuenta/publicar/${id}/publicado`);
+  await expect(
+    page.getByText(msgCon("simplePublicado", { n: dias })).first(),
+  ).toBeVisible();
+  // La base fijó el vencimiento desde la publicación.
+  expect(
+    sql(
+      `select (vence_en = publicado_en + make_interval(days => ${dias}))::text from public.aviso where id = ${id}`,
+    ),
+  ).toBe("true");
+
+  // Lejos del vencimiento no hay «Renovar».
+  await page.goto("/cuenta/avisos");
+  await expect(boton(page, "Pausar").first()).toBeVisible();
+  await expect(boton(page, msg("avisoRenovar"))).toHaveCount(0);
+
+  // A 3 días de vencer (preparación sin disparadores) aparece «Renovar».
+  sql(`
+    set session_replication_role = replica;
+    update public.aviso set vence_en = now() + interval '3 days' where id = ${id};`);
+  await page.reload();
+  await boton(page, msg("avisoRenovar")).first().click();
+  await expect(
+    page.getByText(new RegExp(`Renovaste «${titulo}»\\. Ahora vence el`)).first(),
+  ).toBeVisible();
+  // Los días vuelven a contar desde hoy y el botón desaparece.
+  await expect
+    .poll(() =>
+      sql(
+        `select (renovado_en is not null and vence_en = renovado_en + make_interval(days => ${dias}))::text from public.aviso where id = ${id}`,
+      ),
+    )
+    .toBe("true");
+  await expect(boton(page, msg("avisoRenovar"))).toHaveCount(0);
+
+  // Pedirlo de nuevo directo a la API (sin pasar por la app) lo rechaza la base.
+  const token = await tokenDe(u);
+  const antes = sql(`select vence_en from public.aviso where id = ${id}`);
+  expect(
+    await patchComo(token, `aviso?id=eq.${id}`, {
+      renovado_en: "2030-01-01T00:00:00Z",
+    }),
+  ).toEqual([]);
+  expect(sql(`select vence_en from public.aviso where id = ${id}`)).toBe(
+    antes,
+  );
 });
 
 test("celular: el formulario se completa y se publica @celular", async ({

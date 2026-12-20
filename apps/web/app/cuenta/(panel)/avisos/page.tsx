@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import { accionesDisponibles, type OrigenPausa } from "@vm/reglas";
+import { accionesDisponibles, renovacionDisponible, type OrigenPausa } from "@vm/reglas";
+import { VIGENCIA_SIMPLE } from "@vm/validacion";
 import { fechaCorta } from "@/lib/avisos/formulario";
 import { idDeRuta } from "@/lib/avisos/propios";
+import { leerDiasSimple } from "@/lib/avisos/vigencia";
 import { contextoPanel } from "../../_lib/panel";
 import { VistaMisAvisos, type AvisoLista } from "../../_vistas/VistaMisAvisos";
 
@@ -17,19 +19,21 @@ export default async function MisAvisos({
   const c = await contextoPanel("/cuenta/avisos");
   const avisos = c.avisos;
 
+  const diasSimple = await leerDiasSimple();
   let lista: AvisoLista[] | null = null;
   if (avisos) {
     const ids = [...new Set(avisos.map((a) => a.localidad_id).filter((x): x is number => x !== null))];
     const [loc, prov, tipos] = await Promise.all([
       ids.length ? c.db.from("localidad").select("id, nombre, provincia_id").in("id", ids) : Promise.resolve({ data: [] }),
       c.db.from("provincia").select("id, slug"),
-      c.db.from("tipo_aviso").select("id, codigo"),
+      c.db.from("tipo_aviso").select("id, codigo, precio_ars"),
     ]);
     const siglas: Record<string, string> = { neuquen: "NQ", "rio-negro": "RN", mendoza: "MZ", "la-pampa": "LP" };
     const SIGLAS: Record<number, string> = {};
     for (const p of prov.data ?? []) SIGLAS[p.id] = siglas[p.slug] ?? "";
     const lugar = new Map((loc.data ?? []).map((l) => [l.id, `${l.nombre} (${SIGLAS[l.provincia_id] ?? ""})`]));
     const tipo = new Map((tipos.data ?? []).map((t) => [t.id, t.codigo]));
+    const conPago = new Set((tipos.data ?? []).filter((t) => t.precio_ars > 0).map((t) => t.id));
     const seccion = new Map(c.secciones.map((s) => [s.id, s.nombre]));
     const ahora = instante();
 
@@ -52,6 +56,15 @@ export default async function MisAvisos({
         guardado: fechaCorta(a.actualizado_en),
         eliminado: fechaCorta(a.eliminado_en),
         editar: `/cuenta/publicar/${a.id}`,
+        venceEl: fechaCorta(a.vence_en),
+        // La base vuelve a decidirlo al renovar (trigger del aviso); esto solo muestra el botón.
+        renovable: renovacionDisponible({
+          estado: a.estado,
+          requierePago: conPago.has(a.tipo_aviso_id),
+          venceEn: a.vence_en ? new Date(a.vence_en) : null,
+          ahora: new Date(ahora),
+          ventanaDias: VIGENCIA_SIMPLE.avisoPrevioDias,
+        }),
         acciones: accionesDisponibles(a.estado, {
           actor: "anunciante",
           requierePago: false,
@@ -70,6 +83,7 @@ export default async function MisAvisos({
     <VistaMisAvisos
       barra={c.barra}
       avisos={lista}
+      diasSimple={diasSimple}
       inicial={{
         categoria: uno(sp.categoria),
         abrir: editado ? undefined : abrir,

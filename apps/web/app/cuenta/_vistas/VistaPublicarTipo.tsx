@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Fragment, useRef, useState, type KeyboardEvent } from "react";
 import { css } from "@vm/ui/diseno";
+import { msgCon } from "@vm/validacion";
 import { guardarTipo } from "../(panel)/publicar/acciones";
 import { EstructuraPanel, type PropsEstructuraPanel } from "./EstructuraPanel";
 
@@ -20,7 +21,7 @@ export interface TipoParaElegir {
   nombre: string;
   /** «Gratis» o «$ 18.000». */
   precio: string;
-  /** Días del destaque; null = no vence. */
+  /** Días del destaque; null = sin pago (el Simple: dura `diasSimple`). */
   dias: number | null;
 }
 
@@ -29,6 +30,8 @@ export interface PropsPublicarTipo {
   avisoId: number;
   inicial: string;
   tipos: TipoParaElegir[];
+  /** Días que dura el Simple (BackOffice › Configuración). */
+  diasSimple: number;
   aviso: { titulo: string; donde: string; linea: string; salario: string; confidencial: boolean; iniciales: string };
 }
 
@@ -44,7 +47,8 @@ const FEATURES: Record<string, [boolean, string][]> = {
   simple: [
     [true, "Aparece en los resultados"],
     [true, "Recibís postulaciones"],
-    [true, "Se publica al instante y no vence"],
+    // T109: el texto con los días configurados lo pone el componente (simpleCaracteristica).
+    [true, ""],
     [false, "Ubicación por encima de los Simple"],
     [false, "Lugar en la Home"],
   ],
@@ -80,7 +84,7 @@ export function VistaPublicarTipo(props: PropsPublicarTipo) {
       id: d.codigo,
       name: d.nombre,
       price: d.precio,
-      duration: d.dias ? `${d.dias} días desde la publicación del destaque · pago único` : "Gratis y sin vencimiento",
+      duration: d.dias ? `${d.dias} días desde la publicación del destaque · pago único` : msgCon("simpleGratisPorDias", { n: props.diasSimple }),
       badge: BADGE[d.codigo] ?? BADGE.simple!,
       sel,
       pick: () => setPlan(d.codigo),
@@ -97,7 +101,7 @@ export function VistaPublicarTipo(props: PropsPublicarTipo) {
         (sel ? "7px solid var(--vm-deep-teal)" : "2px solid var(--vm-line-strong)") +
         ";",
       features: (FEATURES[d.codigo] ?? []).map(([ok, label]) => ({
-        label,
+        label: label || msgCon("simpleCaracteristica", { n: props.diasSimple }),
         mark: ok ? "✓" : "–",
         style:
           "display: flex; align-items: flex-start; gap: 8px; margin-top: 8px; font-size: 14px; line-height: 1.4; color: " +
@@ -145,7 +149,7 @@ export function VistaPublicarTipo(props: PropsPublicarTipo) {
     iniciales: props.aviso.iniciales,
     planName: "Aviso " + cur.nombre,
     planCorto: cur.nombre,
-    until: cur.dias ? `${cur.dias} días` : "No vence",
+    until: cur.dias ? `${cur.dias} días` : msgCon("simpleDias", { n: props.diasSimple }),
     // Sin pagos habilitados no se cobra nada: el total es $ 0 (el precio real se ve en la tarjeta).
     total: "$ 0",
     isPaid: paid,
@@ -659,7 +663,7 @@ export function VistaPublicarTipo(props: PropsPublicarTipo) {
                   {" "}
                   <p style={{ fontWeight: "700" }}>El destaque se activa cuando habilitemos los pagos</p>{" "}
                   <p style={{ color: "var(--vm-slate)", marginTop: "4px" }}>
-                    Por ahora tu aviso se publica como Simple: gratis, al instante y sin vencimiento. Guardamos que elegiste{" "}
+                    {msgCon("simpleTipoPago", { n: props.diasSimple })}{" "}
                     {v.planCorto}.
                   </p>{" "}
                 </div>
@@ -681,7 +685,7 @@ export function VistaPublicarTipo(props: PropsPublicarTipo) {
                   {" "}
                   <p style={{ fontWeight: "700" }}>Se publica al instante</p>{" "}
                   <p style={{ marginTop: "4px" }}>
-                    El aviso Simple es gratis y no vence. Lo podés destacar después, desde Mis avisos.
+                    {msgCon("simpleTipoGratis", { n: props.diasSimple })}
                   </p>{" "}
                 </div>
               </>

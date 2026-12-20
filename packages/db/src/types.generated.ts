@@ -145,6 +145,7 @@ export type Database = {
           recibir_email: boolean
           recibir_whatsapp: boolean
           redireccion_url: string | null
+          renovado_en: string | null
           seccion_id: number
           slug: string | null
           tipo_aviso_id: number
@@ -190,6 +191,7 @@ export type Database = {
           recibir_email?: boolean
           recibir_whatsapp?: boolean
           redireccion_url?: string | null
+          renovado_en?: string | null
           seccion_id: number
           slug?: string | null
           tipo_aviso_id?: number
@@ -234,6 +236,7 @@ export type Database = {
           recibir_email?: boolean
           recibir_whatsapp?: boolean
           redireccion_url?: string | null
+          renovado_en?: string | null
           seccion_id?: number
           slug?: string | null
           tipo_aviso_id?: number
@@ -1155,6 +1158,17 @@ export type Database = {
         }[]
       }
       email_con_rol_bo: { Args: { p_email: string }; Returns: boolean }
+      email_cola_archivar: { Args: { p_msg_id: number }; Returns: boolean }
+      email_cola_borrar: { Args: { p_msg_id: number }; Returns: boolean }
+      email_cola_leer: {
+        Args: { p_cantidad?: number; p_segundos?: number }
+        Returns: {
+          datos: Json
+          intentos: number
+          msg_id: number
+          tipo: string
+        }[]
+      }
       f_slug: { Args: { texto: string }; Returns: string }
       f_unaccent: { Args: { texto: string }; Returns: string }
       facetas_avisos: {
@@ -1236,18 +1250,6 @@ export type Database = {
       reiniciar_limite: {
         Args: { p_accion: string; p_clave: string }
         Returns: undefined
-      }
-      simple_marcar_avisados: { Args: { p_aviso_ids: number[] }; Returns: number }
-      simple_por_vencer: {
-        Args: { p_dias_antes?: number; p_limite?: number }
-        Returns: {
-          aviso_id: number
-          codigo: string
-          email: string
-          slug: string
-          titulo: string
-          vence_en: string
-        }[]
       }
       solicitar_verificacion_empresa: {
         Args: Record<PropertyKey, never>

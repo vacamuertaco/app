@@ -3,7 +3,7 @@ import { VIGENCIA_SIMPLE, validarVigenciaSimple } from "./configuracion";
 
 describe("validarVigenciaSimple (T109)", () => {
   it("el rango y el valor por defecto son los de la decisión del fundador", () => {
-    expect(VIGENCIA_SIMPLE).toEqual({ minimo: 1, maximo: 365, porDefecto: 180 });
+    expect(VIGENCIA_SIMPLE).toEqual({ minimo: 1, maximo: 365, porDefecto: 180, avisoPrevioDias: 7 });
   });
 
   it("acepta el mínimo, el máximo y el valor por defecto", () => {

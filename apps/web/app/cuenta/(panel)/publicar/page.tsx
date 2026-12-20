@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { leerCatalogoEmpleos } from "@/lib/avisos/catalogo";
+import { diasDelSimple, leerCatalogoEmpleos } from "@/lib/avisos/catalogo";
 import { idDeRuta } from "@/lib/avisos/propios";
 import { precioTexto, duracionTexto } from "@/lib/avisos/textos";
 import { contextoPanel } from "../../_lib/panel";
@@ -32,6 +32,7 @@ export default async function Publicar({
         destacado: duracionTexto(tipo("destacado")?.duracionDias ?? null),
         premium: duracionTexto(tipo("premium")?.duracionDias ?? null),
       }}
+      diasSimple={diasDelSimple(catalogo)}
       avisoId={actual?.id}
       error={typeof sp.error === "string" ? sp.error : null}
       rubroInicial={catalogo?.rubros.find((r) => r.id === actual?.categoria_id)?.slug ?? null}

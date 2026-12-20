@@ -14,8 +14,8 @@ import { CAJA_CON_LOGO, LogoEmpresa } from "../../../_componentes/LogoEmpresa";
  * - Postularse es la Fase 5: «Postularme» queda en su lugar, deshabilitado y con una línea que lo
  *   explica. Si el aviso tiene postulación en la web de la empresa, el botón lleva ahí.
  * - «Guardar» deshabilitado (no hay guardados todavía). «Compartir» funciona.
- * - Sin publicidad (F-13), sin «Denunciar» ni «Los avisos vencen solos» (otra fase; F-05: los avisos
- *   Simple no vencen).
+ * - Sin publicidad (F-13), sin «Denunciar» ni «Los avisos vencen solos» (otra fase; desde T109 el
+ *   Simple vence a los días de BackOffice › Configuración, pero la ficha no lo muestra).
  * - Sin el nivel «Categoría» (la taxonomía de Empleos tiene un solo nivel, el rubro: DA-06).
  * - Empresa con nombre: sin enlace al perfil ni descripción (el perfil público es de otra fase).
  */

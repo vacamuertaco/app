@@ -10,12 +10,16 @@
 --
 --   1. configuracion.simple_duracion_dias: valor inicial 180, obligatorio, entre 1 y 365 (el servidor
 --      lo exige con una restricción CHECK y otra vez dentro de la función que lo cambia).
---   2. aviso.vencimiento_avisado_en: cuándo se avisó por email que el aviso está por vencer.
---   3. Trigger de aviso: deja que SOLO el sistema, dentro de la función de recálculo, mueva vence_en.
+--   2. aviso.vencimiento_avisado_en (cuándo se encoló el email «por vencer») y aviso.renovado_en
+--      (última renovación del Simple: desde ahí se cuentan los días; si no hubo, desde la publicación).
+--   3. Trigger de aviso: SOLO el sistema mueve vence_en (recálculo y email) y SOLO el anunciante
+--      renueva su Simple, en los 7 días previos al vencimiento.
 --   4. privado.recalcular_vencimiento_simple(): UNA sola función con la regla de recálculo.
 --   5. public.bo_vigencia_simple(), bo_vista_previa_vigencia_simple(), bo_cambiar_vigencia_simple():
 --      leer, estimar el efecto y cambiar el valor (SuperAdmin; auditado; sin IP ni user agent).
---   6. public.simple_por_vencer() y simple_marcar_avisados(): cola del email previo.
+--   6. Email «tu aviso vence pronto» (D-11): pg_cron encola en pgmq (cola `emails`) los Simple que
+--      vencen dentro de 7 días; la app los lee con public.email_cola_leer() y los manda por la API de
+--      Brevo (apps/web › /api/v1/emails/enviar), y los borra con email_cola_borrar()/archivar().
 --
 -- No se aplica a ningún entorno desde acá: la aplica quien revisa el PR (staging, luego producción).
 
@@ -42,6 +46,41 @@ comment on column public.aviso.vencimiento_avisado_en is
 create index if not exists aviso_por_vencer_idx on public.aviso (vence_en)
   where estado = 'activa' and vencimiento_avisado_en is null;
 
+alter table public.aviso add column if not exists renovado_en timestamptz;
+comment on column public.aviso.renovado_en is
+  'Última renovación del Simple por el anunciante (null = nunca). El vencimiento se cuenta desde acá o, si no hubo, desde publicado_en. Lo fija la base (now()): el valor que mande el cliente se ignora.';
+-- El anunciante «pide» la renovación escribiendo esta columna; el trigger decide si se puede y
+-- pone la fecha real (now()). Es la única columna nueva que puede escribir.
+grant update (renovado_en) on public.aviso to authenticated;
+
+-- Días antes del vencimiento en que sale el email y se habilita «Renovar» (decisión 20/12/2026).
+-- El mismo número está en packages/validacion (VIGENCIA_SIMPLE.avisoPrevioDias) para la pantalla;
+-- quien decide es esta función.
+create or replace function privado.simple_dias_aviso_previo()
+returns integer
+language sql
+immutable
+set search_path = ''
+as $$ select 7 $$;
+revoke execute on function privado.simple_dias_aviso_previo() from public, anon, authenticated;
+
+-- ¿Se puede renovar este aviso ahora? Solo un Simple activo (su duración sale de
+-- simple_duracion_dias) que vence dentro de los próximos 7 días y todavía no venció.
+create or replace function privado.simple_renovable(p_aviso public.aviso)
+returns boolean
+language sql
+stable
+set search_path = ''
+as $$
+  select p_aviso.estado = 'activa'
+     and p_aviso.vence_en is not null
+     and p_aviso.vence_en > now()
+     and p_aviso.vence_en <= now() + make_interval(days => privado.simple_dias_aviso_previo())
+     and exists (select 1 from public.tipo_aviso t
+                 where t.id = p_aviso.tipo_aviso_id and t.duracion_config = 'simple_duracion_dias')
+$$;
+revoke execute on function privado.simple_renovable(public.aviso) from public, anon, authenticated;
+
 -- ---------------------------------------------------------------------------------------------
 -- 3. Trigger de aviso
 -- ---------------------------------------------------------------------------------------------
@@ -66,6 +105,7 @@ declare
   v_transicion   boolean := tg_op = 'UPDATE' and new.estado is distinct from old.estado;
   v_vence        timestamptz;
   v_avisado      timestamptz;
+  v_renueva      boolean := false;
 begin
   if v_actor is null then
     raise exception 'aviso_sin_permiso' using errcode = '42501';
@@ -87,6 +127,15 @@ begin
     return new;
   end if;
 
+  -- Renovación del Simple: el anunciante la pide escribiendo renovado_en (Mis avisos o el link del
+  -- email «por vencer»). Solo él, sin cambiar de estado y dentro de la ventana previa al vencimiento.
+  if tg_op = 'UPDATE' and not v_transicion and new.renovado_en is distinct from old.renovado_en then
+    if v_actor <> 'anunciante' or not privado.simple_renovable(old) then
+      raise exception 'aviso_renovacion_no_disponible' using errcode = 'P0001';
+    end if;
+    v_renueva := true;
+  end if;
+
   if tg_op = 'INSERT' then
     -- Todo aviso nace borrador y en el tipo gratuito (F-04).
     if new.estado <> 'borrador' then
@@ -99,6 +148,7 @@ begin
     new.publicado_en := null;
     new.vence_en := null;
     new.vencimiento_avisado_en := null;
+    new.renovado_en := null;
     new.pausado_en := null;
     new.pausada_por := null;
     new.eliminado_en := null;
@@ -140,6 +190,7 @@ begin
 
   -- Transiciones: solo las de la tabla, por el actor que corresponde, con sus guardas.
   if v_transicion then
+    new.renovado_en := old.renovado_en;
     if not public.aviso_transicion_permitida(old.estado, new.estado, v_actor) then
       raise exception 'aviso_transicion_no_permitida' using errcode = 'P0001',
         detail = format('%s -> %s (%s)', old.estado, new.estado, v_actor);
@@ -185,6 +236,7 @@ begin
 
       new.publicado_en := now();
       new.vencimiento_avisado_en := null;
+      new.renovado_en := null;
       new.vence_en := case when v_dias is null then null else new.publicado_en + make_interval(days => v_dias) end;
       new.tipo_snapshot := jsonb_build_object(
         'codigo', v_tipo.codigo, 'nombre', v_tipo.nombre, 'precio_ars', v_tipo.precio_ars, 'duracion_dias', v_dias);
@@ -209,13 +261,22 @@ begin
     new.publicado_en := old.publicado_en;
     -- Únicas excepciones, solo del sistema y dentro de su transacción: el recálculo del Simple al
     -- cambiar su vigencia (privado.recalcular_vencimiento_simple) y el registro del email de aviso.
-    new.vence_en := case
-      when v_actor = 'sistema' and current_setting('vm.recalculo_vencimiento', true) = 'si' then new.vence_en
-      else old.vence_en end;
-    new.vencimiento_avisado_en := case
-      when v_actor = 'sistema' and current_setting('vm.recalculo_vencimiento', true) = 'si' then new.vencimiento_avisado_en
-      when v_actor = 'sistema' and current_setting('vm.aviso_vencimiento', true) = 'si' then new.vencimiento_avisado_en
-      else old.vencimiento_avisado_en end;
+    if v_renueva then
+      -- Renovar: los días vuelven a contar desde ahora, con la vigencia configurada hoy.
+      select * into v_conf from public.configuracion where id;
+      new.renovado_en := now();
+      new.vence_en := privado.simple_vence_en(new.renovado_en, v_conf.simple_duracion_dias);
+      new.vencimiento_avisado_en := null;
+    else
+      new.renovado_en := old.renovado_en;
+      new.vence_en := case
+        when v_actor = 'sistema' and current_setting('vm.recalculo_vencimiento', true) = 'si' then new.vence_en
+        else old.vence_en end;
+      new.vencimiento_avisado_en := case
+        when v_actor = 'sistema' and current_setting('vm.recalculo_vencimiento', true) = 'si' then new.vencimiento_avisado_en
+        when v_actor = 'sistema' and current_setting('vm.aviso_vencimiento', true) = 'si' then new.vencimiento_avisado_en
+        else old.vencimiento_avisado_en end;
+    end if;
     new.pausado_en := old.pausado_en;
     new.pausada_por := old.pausada_por;
     new.eliminado_en := old.eliminado_en;
@@ -266,15 +327,15 @@ revoke execute on function privado.aviso_antes_de_escribir() from public, anon, 
 -- ---------------------------------------------------------------------------------------------
 -- Regla vigente (propuesta pendiente de confirmación del fundador): al cambiar la cantidad de días,
 -- los Simple ya publicados (activa o pausada) vencen `p_dias` días después de SU fecha de
--- publicación. Si esa fecha ya pasó, el proceso automático (privado.vencer_avisos) los pasa a
+-- publicación (o de su última renovación, si la hubo). Si esa fecha ya pasó, el proceso automático (privado.vencer_avisos) los pasa a
 -- «vencida» en su próxima corrida. Para cambiar la regla (p. ej. «solo los nuevos toman el valor
 -- nuevo») se toca únicamente esta función y la siguiente.
-create or replace function privado.simple_vence_en(p_publicado_en timestamptz, p_dias integer)
+create or replace function privado.simple_vence_en(p_desde timestamptz, p_dias integer)
 returns timestamptz
 language sql
 immutable
 set search_path = ''
-as $$ select p_publicado_en + make_interval(days => p_dias) $$;
+as $$ select p_desde + make_interval(days => p_dias) $$;
 revoke execute on function privado.simple_vence_en(timestamptz, integer) from public, anon, authenticated;
 
 -- Con p_aplicar = false no escribe nada: solo cuenta (vista previa para el SuperAdmin).
@@ -296,12 +357,12 @@ begin
     perform set_config('vm.recalculo_vencimiento', 'si', true);
     with cambiados as (
       update public.aviso a
-      set vence_en = privado.simple_vence_en(a.publicado_en, p_dias),
+      set vence_en = privado.simple_vence_en(coalesce(a.renovado_en, a.publicado_en), p_dias),
           vencimiento_avisado_en = null          -- una fecha nueva vuelve a merecer su aviso previo
       from public.tipo_aviso t
       where t.id = a.tipo_aviso_id and t.duracion_config = 'simple_duracion_dias'
         and a.estado in ('activa', 'pausada') and a.publicado_en is not null
-        and a.vence_en is distinct from privado.simple_vence_en(a.publicado_en, p_dias)
+        and a.vence_en is distinct from privado.simple_vence_en(coalesce(a.renovado_en, a.publicado_en), p_dias)
       returning a.vence_en as nuevo, (select o.vence_en from public.aviso o where o.id = a.id) as anterior
     )
     select count(*)::integer,
@@ -311,13 +372,13 @@ begin
     perform set_config('vm.recalculo_vencimiento', 'no', true);
   else
     select count(*)::integer,
-           (count(*) filter (where privado.simple_vence_en(a.publicado_en, p_dias) <= now()
+           (count(*) filter (where privado.simple_vence_en(coalesce(a.renovado_en, a.publicado_en), p_dias) <= now()
                                and (a.vence_en is null or a.vence_en > now())))::integer
     into recalculados, pasan_a_vencer
     from public.aviso a
     join public.tipo_aviso t on t.id = a.tipo_aviso_id and t.duracion_config = 'simple_duracion_dias'
     where a.estado in ('activa', 'pausada') and a.publicado_en is not null
-      and a.vence_en is distinct from privado.simple_vence_en(a.publicado_en, p_dias);
+      and a.vence_en is distinct from privado.simple_vence_en(coalesce(a.renovado_en, a.publicado_en), p_dias);
   end if;
   return next;
 end;
@@ -437,51 +498,132 @@ end;
 $$;
 
 -- ---------------------------------------------------------------------------------------------
--- 6. Email previo al vencimiento (la base decide a quién; el envío lo hace el servidor)
+-- 6. Email «tu aviso vence pronto» (D-11: cola pgmq → API de Brevo)
 -- ---------------------------------------------------------------------------------------------
--- Mismo criterio que el destaque por vencer (F-14): 3 días antes, con la opción de renovar
--- (renovar = republicar desde Mis avisos). Devuelve los Simple activos que vencen dentro de
--- `p_dias_antes` días y todavía no fueron avisados. El email es el de la cuenta del anunciante.
-create or replace function public.simple_por_vencer(p_dias_antes integer default 3, p_limite integer default 200)
-returns table (aviso_id bigint, codigo text, titulo text, slug text, vence_en timestamptz, email text)
-language sql
-stable
-security definer
-set search_path = ''
-as $$
-  select a.id, a.codigo, a.titulo, a.slug, a.vence_en, u.email::text
-  from public.aviso a
-  join public.tipo_aviso t on t.id = a.tipo_aviso_id and t.duracion_config = 'simple_duracion_dias'
-  join auth.users u on u.id = a.anunciante_id
-  where a.estado = 'activa'
-    and a.vencimiento_avisado_en is null
-    and a.vence_en is not null
-    and a.vence_en > now()
-    and a.vence_en <= now() + make_interval(days => greatest(1, least(coalesce(p_dias_antes, 3), 30)))
-    and u.email is not null
-  order by a.vence_en, a.id
-  limit greatest(1, least(coalesce(p_limite, 200), 1000));
+-- La base decide a quién (y nunca dos veces); la app solo envía. Mismo criterio que el destaque
+-- por vencer: un email antes de vencer con el link para renovar (Mis avisos). Para el Simple sale
+-- 7 días antes (decisión 20/12/2026): privado.simple_dias_aviso_previo().
+--
+-- Cola `emails`: un mensaje por email, con lo mínimo ({tipo, aviso_id, vence_en}); el destinatario
+-- y los textos se leen al momento de enviar, así nada personal queda guardado en la cola.
+do $$
+begin
+  if exists (select 1 from pg_extension where extname = 'pgmq') then
+    if to_regclass('pgmq.q_emails') is null then
+      perform pgmq.create('emails');
+    end if;
+    -- Las tablas de la cola son internas: RLS activa sin políticas y sin acceso desde la API.
+    execute 'alter table pgmq.q_emails enable row level security';
+    execute 'alter table pgmq.a_emails enable row level security';
+    execute 'revoke all on pgmq.q_emails, pgmq.a_emails from public, anon, authenticated';
+  end if;
+end;
 $$;
 
--- Registra que el email ya salió (para no repetirlo). Devuelve cuántos avisos marcó.
-create or replace function public.simple_marcar_avisados(p_aviso_ids bigint[])
+-- Encola los Simple activos que vencen dentro de 7 días y todavía no se avisaron, y los marca en
+-- la misma transacción (si el envío falla, el mensaje vuelve a la cola: no se pierde ni se repite).
+-- Corre como el dueño del job (postgres) => actor `sistema`. Sin SECURITY DEFINER.
+create or replace function privado.encolar_simple_por_vencer(p_limite integer default 1000)
 returns integer
 language plpgsql
-security definer
 set search_path = ''
 as $$
 declare
   v_n integer;
 begin
+  if not exists (select 1 from pg_extension where extname = 'pgmq') then
+    return 0;
+  end if;
   perform set_config('vm.aviso_vencimiento', 'si', true);
-  update public.aviso
-  set vencimiento_avisado_en = now()
-  where id = any (coalesce(p_aviso_ids, '{}')) and estado = 'activa' and vencimiento_avisado_en is null;
-  get diagnostics v_n = row_count;
+  with candidatos as (
+    select a.id
+    from public.aviso a
+    join public.tipo_aviso t on t.id = a.tipo_aviso_id and t.duracion_config = 'simple_duracion_dias'
+    where a.estado = 'activa'
+      and a.vencimiento_avisado_en is null
+      and a.vence_en > now()
+      and a.vence_en <= now() + make_interval(days => privado.simple_dias_aviso_previo())
+    order by a.vence_en, a.id
+    limit greatest(1, least(coalesce(p_limite, 1000), 5000))
+    for update of a skip locked
+  ), marcados as (
+    update public.aviso a
+    set vencimiento_avisado_en = now()
+    from candidatos c
+    where a.id = c.id
+    returning a.id, a.vence_en
+  )
+  select count(*)::integer into v_n
+  from marcados m
+  cross join lateral pgmq.send(
+    'emails', jsonb_build_object('tipo', 'simple_por_vencer', 'aviso_id', m.id, 'vence_en', m.vence_en),
+    0) as enviado;  -- demora 0 explícita: evita la ambigüedad entre versiones de pgmq
   perform set_config('vm.aviso_vencimiento', 'no', true);
   return v_n;
 end;
 $$;
+revoke execute on function privado.encolar_simple_por_vencer(integer) from public, anon, authenticated;
+
+do $$
+begin
+  if exists (select 1 from pg_extension where extname = 'pg_cron') then
+    perform cron.schedule('encolar-emails-por-vencer', '37 * * * *', 'select privado.encolar_simple_por_vencer()');
+  end if;
+end;
+$$;
+
+-- Lectura para el envío (solo service_role): toma hasta `p_cantidad` mensajes y los oculta
+-- `p_segundos` (si la app no los borra, vuelven a la cola y se reintentan). `datos` trae lo que el
+-- email necesita, leído ahora; es null si el email ya no corresponde (el aviso se renovó, se pausó,
+-- venció o se eliminó, o la cuenta no tiene email): la app borra ese mensaje sin enviar nada.
+create or replace function public.email_cola_leer(p_cantidad integer default 50, p_segundos integer default 300)
+returns table (msg_id bigint, intentos integer, tipo text, datos jsonb)
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  return query
+  select m.msg_id,
+         m.read_ct,
+         m.message ->> 'tipo',
+         case when m.message ->> 'tipo' = 'simple_por_vencer' then (
+           select jsonb_build_object(
+             'aviso_id', a.id,
+             'codigo', a.codigo,
+             'titulo', a.titulo,
+             'vence_en', a.vence_en,
+             'email', u.email,
+             'nombre', an.nombre_visible)
+           from public.aviso a
+           join public.anunciante an on an.id = a.anunciante_id
+           join auth.users u on u.id = a.anunciante_id
+           where a.id = (m.message ->> 'aviso_id')::bigint
+             and a.estado = 'activa'
+             and a.vence_en = (m.message ->> 'vence_en')::timestamptz
+             and a.vence_en > now()
+             and u.email is not null
+         ) end
+  from pgmq.read('emails', greatest(30, least(coalesce(p_segundos, 300), 3600)),
+                 greatest(1, least(coalesce(p_cantidad, 50), 100))) m;
+end;
+$$;
+
+-- Enviado (o ya no corresponde): se borra. Error definitivo (dirección inválida, demasiados
+-- intentos): se archiva en pgmq.a_emails para revisarlo, sin reintentar.
+create or replace function public.email_cola_borrar(p_msg_id bigint)
+returns boolean
+language sql
+security definer
+set search_path = ''
+as $$ select pgmq.delete('emails', p_msg_id) $$;
+
+create or replace function public.email_cola_archivar(p_msg_id bigint)
+returns boolean
+language sql
+security definer
+set search_path = ''
+as $$ select pgmq.archive('emails', p_msg_id) $$;
 
 do $$
 declare
@@ -491,8 +633,9 @@ begin
     'public.bo_vigencia_simple(uuid)',
     'public.bo_vista_previa_vigencia_simple(uuid, integer)',
     'public.bo_cambiar_vigencia_simple(uuid, integer)',
-    'public.simple_por_vencer(integer, integer)',
-    'public.simple_marcar_avisados(bigint[])'
+    'public.email_cola_leer(integer, integer)',
+    'public.email_cola_borrar(bigint)',
+    'public.email_cola_archivar(bigint)'
   ] loop
     execute format('revoke execute on function %s from public, anon, authenticated', f);
     execute format('grant execute on function %s to service_role', f);

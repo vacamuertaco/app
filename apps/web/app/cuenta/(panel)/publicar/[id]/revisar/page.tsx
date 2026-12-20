@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { sanearHtml } from "@vm/validacion";
+import { diasDelSimple } from "@/lib/avisos/catalogo";
 import { fichaEmpleo } from "@/lib/avisos/ficha";
 import { atributosEmpleo } from "@/lib/avisos/formulario";
 import { VistaPublicarRevisar } from "../../../../_vistas/VistaPublicarRevisar";
@@ -40,6 +41,7 @@ export default async function PublicarRevisar({ params }: { params: Promise<{ id
       barra={c.barra}
       avisoId={a.id}
       tipo={{ codigo: tipo?.codigo ?? "simple", nombre: tipo?.nombre ?? "Simple" }}
+      diasSimple={diasDelSimple(catalogo)}
       aviso={{
         titulo: f.titulo,
         cabecera: [f.empresa, f.lugar].filter(Boolean).join(" · "),

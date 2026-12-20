@@ -25,6 +25,8 @@ vi.mock("@/lib/acceso", () => ({
     return { usuario: { id: "u1", email: "ana@ejemplo.test", activado: true }, rol: "superadmin" };
   },
 }));
+const avisoSitio = vi.hoisted(() => vi.fn(async () => true));
+vi.mock("@/lib/notas/revalidar", () => ({ revalidarSitio: avisoSitio }));
 vi.mock("@vm/db/admin", () => ({
   crearClienteServicio: () => {
     m.tocoBase += 1;
@@ -47,6 +49,7 @@ beforeEach(() => {
   m.lanzar = false;
   m.respuesta = { data: null, error: null };
   revalidar.mockClear();
+  avisoSitio.mockClear();
   vi.spyOn(console, "error").mockImplementation(() => undefined);
 });
 
@@ -103,6 +106,8 @@ describe("guardarVigencia", () => {
     expect(await guardarVigencia("150")).toEqual({ tipo: "ok", dias: 150, antes: 180, cambio: true, recalculados: 4, pasanAVencer: 1 });
     expect(m.rpcs).toEqual([{ fn: "bo_cambiar_vigencia_simple", args: { p_actor: "u1", p_dias: 150 } }]);
     expect(revalidar).toHaveBeenCalledWith("/bo/configuracion");
+    // El sitio público vuelve a leer los días (Mis avisos, Publicar, Cómo funciona).
+    expect(avisoSitio).toHaveBeenCalledTimes(1);
   });
 
   it("nada de IP ni user agent en lo que se manda a la base", async () => {
@@ -114,6 +119,7 @@ describe("guardarVigencia", () => {
   it("mismo valor: la base responde cambio:false y se informa", async () => {
     m.respuesta = { data: { dias: 180, antes: 180, cambio: false, recalculados: 0, pasan_a_vencer: 0 }, error: null };
     expect(await guardarVigencia("180")).toMatchObject({ tipo: "ok", cambio: false, recalculados: 0 });
+    expect(avisoSitio).not.toHaveBeenCalled();
   });
 
   it("la base también rechaza el rango y el permiso, y se traduce sin mostrar detalles internos", async () => {
