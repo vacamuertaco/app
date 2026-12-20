@@ -1,5 +1,5 @@
 begin;
-select plan(72);
+select plan(73);
 
 -- T61 + T62: consultas y postulaciones. RLS (IDOR entre anunciantes), alta solo por contacto_crear(),
 -- unicidad de la postulación, repetidos, aviso no activo, CV y respuestas, cola de emails sin datos
@@ -303,7 +303,9 @@ set local request.jwt.claims = '{"sub":"b5000000-0000-0000-0000-0000000000b1","r
 select is((select count(*)::int from public.contacto), 1, 'B ve solo el contacto de su aviso');
 select is((select count(*)::int from public.contacto where aviso_id = (select id from ids where k = 'e2')), 0,
   'B no ve los contactos de los avisos de A, ni sabiendo el id del aviso');
-select is((select count(*)::int from public.contacto_respuesta), 0, 'B no ve las respuestas de A');
+select is((select count(*)::int from public.contacto_respuesta), 1, 'B ve solo la respuesta de su propio contacto');
+select is((select count(*)::int from public.contacto_respuesta where contacto_id in (select id from public.contacto where aviso_id = (select id from ids where k = 'e2'))), 0,
+  'B no ve las respuestas de A');
 select is((select public.contacto_cv_ruta((select id from res where k = 'c6'))), null, 'B no obtiene la ruta del CV de A (IDOR)');
 reset role;
 set local role anon;
