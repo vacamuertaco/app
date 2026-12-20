@@ -1251,6 +1251,7 @@ export type Database = {
         Args: { p_accion: string; p_clave: string }
         Returns: undefined
       }
+      simple_dias_aviso_previo: { Args: Record<PropertyKey, never>; Returns: number }
       solicitar_verificacion_empresa: {
         Args: Record<PropertyKey, never>
         Returns: string

@@ -12,7 +12,7 @@ export const VIGENCIA_SIMPLE = {
   porDefecto: 180,
   /**
    * Días antes del vencimiento en que sale el email «tu aviso vence pronto» y aparece «Renovar»
-   * (decisión del 20/12/2026). Quien decide es la base: privado.simple_dias_aviso_previo().
+   * (decisión del 20/12/2026). Quien decide es la base: public.simple_dias_aviso_previo().
    */
   avisoPrevioDias: 7,
 } as const;

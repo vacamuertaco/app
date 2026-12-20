@@ -55,31 +55,16 @@ grant update (renovado_en) on public.aviso to authenticated;
 
 -- Días antes del vencimiento en que sale el email y se habilita «Renovar» (decisión 20/12/2026).
 -- El mismo número está en packages/validacion (VIGENCIA_SIMPLE.avisoPrevioDias) para la pantalla;
--- quien decide es esta función.
-create or replace function privado.simple_dias_aviso_previo()
+-- quien decide es esta función. Está en `public` (y no en `privado`) porque la usa el trigger del
+-- aviso, que corre con los permisos del anunciante (sin SECURITY DEFINER); solo devuelve un número.
+create or replace function public.simple_dias_aviso_previo()
 returns integer
 language sql
 immutable
 set search_path = ''
 as $$ select 7 $$;
-revoke execute on function privado.simple_dias_aviso_previo() from public, anon, authenticated;
-
--- ¿Se puede renovar este aviso ahora? Solo un Simple activo (su duración sale de
--- simple_duracion_dias) que vence dentro de los próximos 7 días y todavía no venció.
-create or replace function privado.simple_renovable(p_aviso public.aviso)
-returns boolean
-language sql
-stable
-set search_path = ''
-as $$
-  select p_aviso.estado = 'activa'
-     and p_aviso.vence_en is not null
-     and p_aviso.vence_en > now()
-     and p_aviso.vence_en <= now() + make_interval(days => privado.simple_dias_aviso_previo())
-     and exists (select 1 from public.tipo_aviso t
-                 where t.id = p_aviso.tipo_aviso_id and t.duracion_config = 'simple_duracion_dias')
-$$;
-revoke execute on function privado.simple_renovable(public.aviso) from public, anon, authenticated;
+revoke execute on function public.simple_dias_aviso_previo() from public, anon;
+grant execute on function public.simple_dias_aviso_previo() to authenticated, service_role;
 
 -- ---------------------------------------------------------------------------------------------
 -- 3. Trigger de aviso
@@ -130,7 +115,16 @@ begin
   -- Renovación del Simple: el anunciante la pide escribiendo renovado_en (Mis avisos o el link del
   -- email «por vencer»). Solo él, sin cambiar de estado y dentro de la ventana previa al vencimiento.
   if tg_op = 'UPDATE' and not v_transicion and new.renovado_en is distinct from old.renovado_en then
-    if v_actor <> 'anunciante' or not privado.simple_renovable(old) then
+    -- Se puede solo si es un Simple activo (su duración sale de simple_duracion_dias) que vence
+    -- dentro de los próximos 7 días y todavía no venció. Va acá adentro (y no en una función de
+    -- `privado`) porque el trigger corre con los permisos del anunciante.
+    if v_actor <> 'anunciante'
+       or not (old.estado = 'activa'
+               and old.vence_en is not null
+               and old.vence_en > now()
+               and old.vence_en <= now() + make_interval(days => public.simple_dias_aviso_previo())
+               and exists (select 1 from public.tipo_aviso t
+                           where t.id = old.tipo_aviso_id and t.duracion_config = 'simple_duracion_dias')) then
       raise exception 'aviso_renovacion_no_disponible' using errcode = 'P0001';
     end if;
     v_renueva := true;
@@ -265,7 +259,8 @@ begin
       -- Renovar: los días vuelven a contar desde ahora, con la vigencia configurada hoy.
       select * into v_conf from public.configuracion where id;
       new.renovado_en := now();
-      new.vence_en := privado.simple_vence_en(new.renovado_en, v_conf.simple_duracion_dias);
+      -- Misma fórmula que privado.simple_vence_en (inline: el trigger no llega al esquema privado).
+      new.vence_en := new.renovado_en + make_interval(days => v_conf.simple_duracion_dias);
       new.vencimiento_avisado_en := null;
     else
       new.renovado_en := old.renovado_en;
@@ -502,7 +497,7 @@ $$;
 -- ---------------------------------------------------------------------------------------------
 -- La base decide a quién (y nunca dos veces); la app solo envía. Mismo criterio que el destaque
 -- por vencer: un email antes de vencer con el link para renovar (Mis avisos). Para el Simple sale
--- 7 días antes (decisión 20/12/2026): privado.simple_dias_aviso_previo().
+-- 7 días antes (decisión 20/12/2026): public.simple_dias_aviso_previo().
 --
 -- Cola `emails`: un mensaje por email, con lo mínimo ({tipo, aviso_id, vence_en}); el destinatario
 -- y los textos se leen al momento de enviar, así nada personal queda guardado en la cola.
@@ -542,7 +537,7 @@ begin
     where a.estado = 'activa'
       and a.vencimiento_avisado_en is null
       and a.vence_en > now()
-      and a.vence_en <= now() + make_interval(days => privado.simple_dias_aviso_previo())
+      and a.vence_en <= now() + make_interval(days => public.simple_dias_aviso_previo())
     order by a.vence_en, a.id
     limit greatest(1, least(coalesce(p_limite, 1000), 5000))
     for update of a skip locked

@@ -672,8 +672,9 @@ quedan fuera de esta variable (precios aprobados: $18.000 y $45.000; no cambiaro
   ve «Renovar» en Mis avisos (texto propio, con el estilo de «Renovar destaque» del diseño) y los días vuelven a
   contar **desde hoy**. El cliente solo «pide» la renovación escribiendo `aviso.renovado_en` (única columna nueva
   con `grant update` a `authenticated`); el trigger decide: si no es el anunciante (RLS: solo el dueño) o
-  `privado.simple_renovable(old)` es falso (activo, Simple, vence dentro de `privado.simple_dias_aviso_previo()` = 7
-  días y todavía no venció) rechaza con `aviso_renovacion_no_disponible`; si se puede, ignora el valor del cliente
+  el aviso no es renovable (activo, Simple, vence dentro de `public.simple_dias_aviso_previo()` = 7 días y todavía
+  no venció; la regla va dentro del trigger porque corre con los permisos del anunciante, que no llega al esquema
+  `privado`) rechaza con `aviso_renovacion_no_disponible`; si se puede, ignora el valor del cliente
   y pone `renovado_en = now()`, `vence_en = now() + días vigentes` y limpia `vencimiento_avisado_en`. Republicar
   borra `renovado_en` (cuenta la publicación nueva). La server action `renovar` (`app/cuenta/(panel)/avisos/acciones.ts`)
   revisa lo mismo con `renovacionDisponible` (`packages/reglas`, genérica: solo «sin pago»), aplica la ráfaga y

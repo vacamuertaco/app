@@ -1,5 +1,5 @@
 begin;
-select plan(96);
+select plan(97);
 
 -- T109: vencimiento del aviso Simple editable desde BackOffice › Configuración.
 -- RLS y permisos, límites (mínimo y máximo), valor inicial, auditoría, recálculo de los Simple ya
@@ -84,6 +84,9 @@ select ok(not has_column_privilege('authenticated', 'public.aviso', 'vencimiento
   'el anunciante no escribe vence_en ni la marca del email');
 select ok(has_column_privilege('authenticated', 'public.aviso', 'renovado_en', 'update'),
   'el anunciante sí puede pedir la renovación (la fecha la pone la base)');
+select ok(public.simple_dias_aviso_previo() = 7 and not has_function_privilege('anon', 'public.simple_dias_aviso_previo()', 'execute')
+          and has_function_privilege('authenticated', 'public.simple_dias_aviso_previo()', 'execute'),
+  'la ventana de aviso previo es de 7 días; la usa el trigger con los permisos del anunciante (anon no)');
 select ok(not has_function_privilege('authenticated', 'privado.encolar_simple_por_vencer(integer)', 'execute')
           and not has_function_privilege('anon', 'privado.encolar_simple_por_vencer(integer)', 'execute'),
   'encolar los emails es interno (lo corre pg_cron)');
@@ -263,13 +266,15 @@ select is((select message - 'vence_en' from pgmq.q_emails),
 select ok((select vencimiento_avisado_en is not null from public.aviso where id = (select id from ids where k = 's5')),
   'y el aviso queda marcado en la misma transacción');
 select is(privado.encolar_simple_por_vencer(), 0, 'una segunda corrida no lo repite');
+-- service_role no ve el esquema pgmq: el id del mensaje se toma antes, como postgres.
+insert into ids select 'msg', msg_id from pgmq.q_emails limit 1;
 set local role service_role;
 select is((select datos ->> 'email' || '|' || (datos ->> 'nombre') || '|' || (datos ->> 'codigo') from public.email_cola_leer(10, 60)),
   'anunciante-vigencia@example.com|Ana Anunciante|' || (select codigo from public.aviso where id = (select id from ids where k = 's5')),
   'la app lee el destinatario y los datos del aviso al momento de enviar');
 select is((select count(*)::int from public.email_cola_leer(10, 60)), 0,
   'mientras se envía, el mensaje queda oculto: otro envío no lo toma');
-select ok(public.email_cola_borrar((select msg_id from pgmq.q_emails limit 1)), 'enviado: se borra');
+select ok(public.email_cola_borrar((select id from ids where k = 'msg')), 'enviado: se borra');
 reset role;
 select is((select count(*)::int from pgmq.q_emails), 0, 'la cola queda vacía');
 
