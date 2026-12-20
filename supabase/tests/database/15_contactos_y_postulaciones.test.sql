@@ -159,7 +159,10 @@ insert into res select 'p1d', resultado, contacto_id from public.contacto_crear(
   (select id from ids where k = 'e1'), 'postulacion', 'Mara Gómez', 'cv@example.com', '2995550102', null, 'm4', '[]'::jsonb,
   (select id::text from ids where k = 'e1') || '/' || repeat('a', 32) || '.pdf', 'cv.pdf', 1000);
 insert into res select 'p2', resultado, contacto_id from public.contacto_crear(
-  (select id from ids where k = 'eb'), 'postulacion', 'Mara Gómez', 'mara@example.com', '2995550102', null, 'm5', '[]'::jsonb, null, null, null);
+  (select id from ids where k = 'eb'), 'postulacion', 'Mara Gómez', 'mara@example.com', '2995550102', null, 'm5',
+  jsonb_build_array(jsonb_build_object(
+    'pregunta_id', (select id from public.aviso_pregunta where aviso_id = (select id from ids where k = 'eb') limit 1), 'respuesta', true)),
+  null, null, null);
 -- Postulación con CV y preguntas (e2)
 insert into res select 'c0', resultado, contacto_id from public.contacto_crear(
   (select id from ids where k = 'e2'), 'postulacion', 'Lucas Ferreyra', 'lucas@example.com', '2995550103', 'Mensaje.', 'l0', '[]'::jsonb,

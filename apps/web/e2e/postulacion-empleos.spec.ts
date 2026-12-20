@@ -36,7 +36,7 @@ function crearAviso(titulo: string, opciones: { pedirCv: boolean; preguntas: str
                '${titulo}', '<p>Sumate al equipo de ${titulo} en la cuenca.</p>',
                (select l.id from public.localidad l where l.slug = 'anelo' limit 1),
                'Petro Servicios E2E', '${EMAIL_ANUNCIANTE}', '${TELEFONO_ANUNCIANTE}', ${opciones.pedirCv},
-               'USD', 2800, 3400, '{"experiencia":"senior","jornada":"completa","presencialidad":"presencial"}'::jsonb
+               'USD', 2800, 3400, '{"experiencia":"senior","jornada":"completa","presencialidad":"presencial","requisitos":["Experiencia en yacimiento"],"tareas":["Operar la grúa en locación"]}'::jsonb
         from public.seccion s where s.slug = 'empleos'
         returning id
       )
