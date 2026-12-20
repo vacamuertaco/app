@@ -30,6 +30,13 @@ export const LIMITES = {
   // Mi empresa: guardar datos y subir logos (cada logo es una escritura en Storage).
   empresa_guardar_usuario: { maximo: 60, ventana: 60 * 60 },
   empresa_logo_usuario: { maximo: 20, ventana: 60 * 60 },
+  // Consultas y postulaciones (T61, T62): por IP y por correo. La subida del CV se pide antes del envío;
+  // `cv_token_uso` hace de un solo uso a cada permiso de subida (clave = ruta pendiente).
+  contacto_enviar_ip: { maximo: 10, ventana: 60 * 60 },
+  contacto_enviar_email: { maximo: 5, ventana: 60 * 60 },
+  cv_subida_ip: { maximo: 10, ventana: 60 * 60 },
+  cv_subida_email: { maximo: 5, ventana: 60 * 60 },
+  cv_token_uso: { maximo: 1, ventana: 24 * 60 * 60 },
   // Vistas de la ficha: una persona navegando no pasa de esto; un script, sí.
   vista_ip: { maximo: 120, ventana: 60 * 60 },
 } as const;

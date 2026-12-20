@@ -729,6 +729,125 @@ quedan fuera de esta variable (precios aprobados: $18.000 y $45.000; no cambiaro
   `renovado_en`, `simple_duracion_dias` no nulo y las funciones `bo_*` y `email_cola_*`) porque la migración
   todavía no está aplicada en staging. Al aplicarla, regenerar con `pnpm db:types`: tiene que dar el mismo archivo.
 
+## Consultas y postulaciones (VM1-T61 y VM1-T62, apps/web)
+
+Que cada consulta y cada postulación llegue al anunciante **sin exponer su correo ni su teléfono**, y que quien
+contacta reciba confirmación. Una postulación cuenta como contacto (DA-24). **Fuera de este PR**: la bandeja
+Interesados, las notificaciones en el sitio y el recordatorio de 48 h (T63); el botón de WhatsApp, el límite de
+contactos por tipo de aviso y la medición (T64); el borrado y la exportación (T65).
+
+**Base** (`supabase/migrations/20261217120000_contactos_y_postulaciones.sql`, pruebas
+`supabase/tests/database/15_contactos_y_postulaciones.test.sql`):
+
+- `public.contacto`: `id`, `aviso_id`, `anunciante_id` (dueño del aviso al momento del contacto: lo copia la
+  función; sirve para la RLS y para la bandeja sin unir con `aviso`), `medio` (`formulario` | `postulacion`),
+  `nombre`, `email` (siempre en minúsculas), `telefono`, `mensaje`, `huella_mensaje`, `estado`
+  (`nuevo`/`respondido`/`archivado`; lo cambia T63), `cv_ruta`/`cv_nombre`/`cv_bytes` y **`creado_en`**, el campo
+  de retención de DA-14 (24 meses; el borrado es T65, no está implementado). Índices: único
+  `(aviso_id, email)` para las postulaciones («una persona = un correo por aviso»), único
+  `(aviso_id, email, huella_mensaje)` para las consultas (no se guarda dos veces el mismo envío, D-12),
+  `(anunciante_id, creado_en desc, id desc)` para la bandeja con paginación por cursor, `(aviso_id)` y `(creado_en)`.
+  Pensada para particionar por `creado_en` cuando haga falta: ninguna otra tabla la referencia con clave foránea
+  salvo `contacto_respuesta`, que se mueve con ella.
+- `public.contacto_respuesta`: una fila por pregunta del anunciante (`contacto_id`, `orden`, `pregunta_id`,
+  `pregunta` —el texto, por si después cambia— y `respuesta` **booleana**).
+- **RLS en las dos.** `anon` no lee nada. `authenticated` solo `select` de los contactos de **sus** avisos
+  (`anunciante_id = auth.uid()`), con permiso por columna que **excluye `cv_ruta` y `huella_mensaje`**. Nadie
+  escribe por la API: el alta es `public.contacto_crear(...)`, `SECURITY DEFINER`, `search_path` vacío, solo
+  `service_role`. El cliente no decide estados: la función exige que el aviso esté `activa` y vigente, que el medio
+  corresponda a la sección (Empleos = `postulacion`, el resto = `formulario`), que el aviso no redirija a la web de la
+  empresa, que haya CV si y solo si el aviso lo pide, que la ruta del CV sea de ese aviso y que las respuestas sean
+  **exactamente** las preguntas del aviso (ninguna de más, repetida o de otro aviso). Resultados: `ok`, `duplicado`,
+  `aviso_no_activo`, `medio_invalido`, `redireccion`, `cv_requerido`, `cv_no_pedido`, `respuestas`, `datos`.
+- `public.contacto_cv_ruta(contacto)`: devuelve la ruta del CV **solo si el contacto es de un aviso de quien tiene la
+  sesión** (la usa 5B para la descarga). Anon no puede ejecutarla.
+- **Bucket `cv`** (Storage): **privado**, 5 MiB, solo PDF/DOC/DOCX, **sin ninguna política** en `storage.objects`: ni
+  anon ni authenticated leen, listan ni escriben; solo el servidor (service role).
+- Los dos emails se encolan en la misma transacción en la cola pgmq `emails` con el mensaje mínimo
+  `{tipo, contacto_id}`: **sin datos personales**. `email_cola_leer` arma el destinatario y los datos al leer.
+
+**Flujo de una consulta o postulación** (`apps/web/app/(sitio)/_contactos/acciones.ts`, `"use server"`):
+
+1. `enviarAlAnunciante(estado, formData)` es **una sola acción**: lee el aviso con el cliente anónimo
+   (`aviso_publico`, sin contacto; sin caché) y **la sección del aviso, un dato, decide el medio**
+   (`medioDeSeccion`, `packages/validacion/src/contactos.ts`; no hay `if (seccion === …)` repartidos).
+2. Valida con los **mismos esquemas que el cliente** (`esquemaConsulta` / `esquemaPostulacion`, `validarRespuestas`).
+3. **reCAPTCHA v3** verificado en el servidor (`lib/contactos/recaptcha.ts`): éxito, acción esperada y puntaje ≥ 0,5; no
+   se manda la IP a Google. Falla cerrado.
+4. **Límites** con el limitador existente (clave HMAC, falla cerrado; ver `lib/cuenta/limitador.ts`):
+   `contacto_enviar_ip` (10/h), `contacto_enviar_email` (5/h), `cv_subida_ip` (10/h), `cv_subida_email` (5/h) y
+   `cv_token_uso` (1 por permiso de subida). **No se registra IP ni user agent** en ningún lado (ni logs ni tablas).
+5. CV (si el aviso lo pide) → `contacto_crear` → si algo falla después de mover el CV, se borra el CV.
+6. Con el contacto guardado, `after()` vacía la cola con `procesarCola` (`lib/emails/cola.ts`) **sin esperar al cron
+   diario** de Hobby: si Brevo falla, el mensaje queda en la cola y lo manda el cron. Lo mismo hace
+   `GET /api/v1/emails/enviar`, que ahora solo autentica (`lib/cron.ts`) y llama a `procesarCola`.
+
+**Emails** (`lib/emails/contactos.ts`): al anunciante, «Nuevo interesado» con la estructura de
+`EmailNuevoInteresado` (Aviso, Publicación, Medio, CV «Adjunto en tu panel», «Preguntas de filtro», «Mensaje de
+{nombre}»); **Reply-To = correo de quien contactó** (`replyTo` de Brevo, sin saltos de línea). Todo lo que viene de
+una persona va escapado. A quien contactó, «Tu mensaje fue enviado» con el título y, en Empleos, un enlace a la ficha.
+- **Botón «Responder» provisorio hasta T63.** El diseño dice «Ver interesado» y lleva a Interesados, que todavía no
+  existe. Hasta T63 el botón dice **«Responder»** y abre un `mailto:` al interesado con asunto «Re: {título}»
+  (codificado, sin caracteres de control ni parámetros extra). Es **un solo punto de cambio**:
+  `ACCION_PRINCIPAL_INTERESADO` en `lib/emails/contactos.ts` (texto y enlace). En T63 vuelve a «Ver interesado» →
+  Interesados. El texto está marcado «Propio» en `mensajes.ts` (`emailInteresadoBoton`).
+- Se agregaron al email las filas **Email y Teléfono** del interesado porque PRD §13.2 (prioridad sobre el diseño) dice
+  que el aviso al anunciante lleva nombre, correo, teléfono, mensaje, respuestas y CV.
+- El «CV: Adjunto en tu panel» todavía no se puede abrir: la descarga es del PR 5B.
+
+**CV** (`lib/contactos/cv.ts`). Vercel limita el cuerpo de una request a 4,5 MB y el CV puede pesar 5 MB, así que el
+archivo **no pasa por una server action**: lo sube el navegador, directo al Storage, con un permiso del servidor.
+1. `pedirSubidaCv` (server action) entrega la URL de subida **solo después de reCAPTCHA y límites**, y solo si el nombre
+   y el peso declarados son admisibles (PDF/DOC/DOCX, ≤ 5 MB). La URL apunta a `pendientes/<uuid>.<ext>` del bucket
+   privado y va con un **token firmado** (HMAC, 15 minutos) con aviso, ruta, tipo y peso declarados.
+2. El navegador hace `PUT` del archivo a esa URL. (La URL firmada de Supabase dura 2 horas y no se puede acortar: el
+   vencimiento real lo pone el token de 15 minutos.)
+3. Al enviar, `reclamarCv`: el token es **de un solo uso** (limitador `cv_token_uso`); baja el objeto, controla el
+   **peso real** (igual al declarado y ≤ 5 MB) y el **tipo real por la firma del archivo** (PDF `%PDF-`; DOCX = ZIP con
+   `[Content_Types].xml` y `word/document.xml`; DOC = OLE2 con `WordDocument`; no alcanza la extensión ni el MIME), lo
+   guarda en `<aviso>/<32 hex al azar>.<tipo real>` y **borra siempre el pendiente**. Nunca se ejecuta ni se renderiza
+   el contenido; el nombre visible se sanea. Si no pasa, se muestra el error y **no hay contacto**.
+4. **Limpieza**: `GET /api/v1/cv/limpiar` (cron de Vercel diario, `17 6 * * *`, `CRON_SECRET`) borra lo de
+   `pendientes/` con más de 24 horas que nadie reclamó (pestaña cerrada, abandono).
+5. **Descarga** (la usa 5B): `contacto_cv_ruta` + `urlDescargaCv`, **URL firmada de 60 segundos**, solo del dueño del aviso.
+
+**Formulario** (`app/(sitio)/_contactos/`): `FormularioAviso` es **un único componente** para la consulta (chips y
+textos por sección en `CONSULTA_POR_SECCION`) y la postulación (preguntas y CV según los datos del aviso). Está cableado
+en la **ficha de Empleos**; Inmuebles, Vehículos y Servicios no tienen ficha todavía: cuando existan, solo montan
+`FormularioAviso` con su sección. Sin modales: en Empleos «Postularme» (cabecera, tarjeta lateral y barra del celular)
+es un enlace a `#postular` y el formulario se abre en una sección de la columna principal (también al cargar la página
+con `#postular`). La tarjeta lateral dice «Completá el formulario de postulación.» y, cuando la base respondió
+`duplicado` o la postulación se envió, «Ya te postulaste a este empleo.» (el navegador recuerda solo que ese aviso ya se
+postuló, sin ningún dato personal). Si el aviso redirige a la web de la empresa, queda como antes. «Guardar» sigue
+deshabilitado. Estados: inicial, cargando («Subiendo tu CV…»/«Enviando…», `aria-busy`), error de validación por campo
+(`aria-invalid`, `aria-describedby`, foco al primer error, resumen en región `aria-live`), error del servidor, éxito
+(`role="status"`, foco al título) y aviso no activo.
+- `ficha-aviso` ahora se cachea como `ficha-aviso-v2` (suma `pedir_cv` y el id de cada pregunta).
+- **CSP**: `politicaContenido` acepta `recaptcha` (script, marco, imágenes y conexión de `google.com`/`gstatic.com`); el
+  script sigue exigiendo nonce. Los tokens de reCAPTCHA se piden por acción (`enviar_contacto`, `cv_subida`).
+- **reCAPTCHA y claves de prueba.** `RECAPTCHA_SITE_KEY` / `RECAPTCHA_SECRET_KEY`. En local y Preview, sin variables, se
+  usan las claves de prueba públicas de Google; como esas claves son de v2 y aprueban todo, el navegador no carga el
+  script y manda un token fijo que el servidor acepta **solo fuera de producción**. En producción (`VERCEL_ENV=production`)
+  sin claves reales —o con las de prueba— no se atiende ningún envío (falla cerrado).
+
+**Preguntas del anunciante: Sí/No (decisión del fundador).** PRD §5.4.1 dice «texto por pregunta»; el diseño de
+Publicar empleo ya publica preguntas que se contestan **Sí o No**. Se sigue el diseño: cada pregunta (`aviso_pregunta`,
+hasta 5) es obligatoria con dos opciones, se guarda como **booleano** atado a la pregunta (`contacto_respuesta`) y el
+texto libre queda solo en «Mensaje». El servidor valida que estén todas las preguntas del aviso, sin extras ni
+repetidas. El PRD no se editó: ésta es la diferencia a tener en cuenta hasta que el fundador lo ajuste.
+
+**Tipos.** `packages/db/src/types.generated.ts`: se agregaron **a mano** `contacto`, `contacto_respuesta` y las funciones
+`contacto_crear` y `contacto_cv_ruta`, porque la migración todavía no está aplicada en staging. Al aplicarla, regenerar
+con `pnpm db:types`: tiene que dar el mismo archivo (salvo el orden que fije el generador).
+
+**Pruebas.** pgTAP `15_contactos_y_postulaciones.test.sql` (RLS e IDOR entre anunciantes, unicidad de la postulación,
+bucket privado y CV invisible sin URL firmada, aviso no activo, cola sin datos personales). Unitarias:
+`packages/validacion` (`cv.test.ts`, `contactos.test.ts`, textos) y `apps/web/pruebas/contactos-*.test.ts` (acción,
+reCAPTCHA, flujo del CV con extensión falsa, más de 5 MB, token reutilizado o vencido, limpieza, emails y cola, CSP).
+E2E `apps/web/e2e/postulacion-empleos.spec.ts` (escritorio y celular: postulación con CV y respuestas, duplicado,
+errores, CV falso o pesado, aviso pausado, y que ni el HTML ni la API pública traigan el correo o el teléfono del
+anunciante).
+
 ## Repositorio, revisión y CI
 
 Es un monorepo (pnpm + Turborepo): `apps/web`, `apps/admin`, `packages/*`, `supabase/` y `docs/`. Se

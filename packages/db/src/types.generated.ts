@@ -445,6 +445,123 @@ export type Database = {
         }
         Relationships: []
       }
+      contacto: {
+        Row: {
+          anunciante_id: string
+          aviso_id: number
+          creado_en: string
+          cv_bytes: number | null
+          cv_nombre: string | null
+          cv_ruta: string | null
+          email: string
+          estado: string
+          huella_mensaje: string | null
+          id: number
+          medio: string
+          mensaje: string | null
+          nombre: string
+          telefono: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          anunciante_id: string
+          aviso_id: number
+          creado_en?: string
+          cv_bytes?: number | null
+          cv_nombre?: string | null
+          cv_ruta?: string | null
+          email: string
+          estado?: string
+          huella_mensaje?: string | null
+          id?: never
+          medio: string
+          mensaje?: string | null
+          nombre: string
+          telefono?: string | null
+        }
+        Update: {
+          anunciante_id?: string
+          aviso_id?: number
+          creado_en?: string
+          cv_bytes?: number | null
+          cv_nombre?: string | null
+          cv_ruta?: string | null
+          email?: string
+          estado?: string
+          huella_mensaje?: string | null
+          id?: never
+          medio?: string
+          mensaje?: string | null
+          nombre?: string
+          telefono?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contacto_anunciante_id_fkey"
+            columns: ["anunciante_id"]
+            isOneToOne: false
+            referencedRelation: "anunciante"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "contacto_aviso_id_fkey"
+            columns: ["aviso_id"]
+            isOneToOne: false
+            referencedRelation: "aviso"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "contacto_aviso_id_fkey"
+            columns: ["aviso_id"]
+            isOneToOne: false
+            referencedRelation: "aviso_publico"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      contacto_respuesta: {
+        Row: {
+          contacto_id: number
+          creado_en: string
+          orden: number
+          pregunta: string
+          pregunta_id: number | null
+          respuesta: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          contacto_id: number
+          creado_en?: string
+          orden: number
+          pregunta: string
+          pregunta_id?: number | null
+          respuesta: boolean
+        }
+        Update: {
+          contacto_id?: number
+          creado_en?: string
+          orden?: number
+          pregunta?: string
+          pregunta_id?: number | null
+          respuesta?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contacto_respuesta_contacto_id_fkey"
+            columns: ["contacto_id"]
+            isOneToOne: false
+            referencedRelation: "contacto"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "contacto_respuesta_pregunta_id_fkey"
+            columns: ["pregunta_id"]
+            isOneToOne: false
+            referencedRelation: "aviso_pregunta"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       empresa: {
         Row: {
           actualizado_en: string
@@ -1150,6 +1267,26 @@ export type Database = {
           reintentar_en: number
         }[]
       }
+      contacto_crear: {
+        Args: {
+          p_aviso_id: number
+          p_cv_bytes?: number | null
+          p_cv_nombre?: string | null
+          p_cv_ruta?: string | null
+          p_email: string
+          p_huella_mensaje?: string | null
+          p_medio: string
+          p_mensaje?: string | null
+          p_nombre: string
+          p_respuestas?: Json
+          p_telefono?: string | null
+        }
+        Returns: {
+          contacto_id: number
+          resultado: string
+        }[]
+      }
+      contacto_cv_ruta: { Args: { p_contacto_id: number }; Returns: string }
       contar_avisos_publicos: {
         Args: Record<PropertyKey, never>
         Returns: {

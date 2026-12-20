@@ -40,7 +40,8 @@ const AVISO: AvisoPublico = {
   publicado_en: "2026-11-20T12:00:00Z",
   vence_en: null,
   actualizado_en: "2026-11-20T12:00:00Z",
-  preguntas: ["¿Tenés carnet?"],
+  pedir_cv: true,
+  preguntas: [{ id: 7, texto: "¿Tenés carnet?" }],
 };
 
 describe("filtros en la URL", () => {
@@ -93,7 +94,8 @@ describe("ficha pública", () => {
     expect(f.descripcionHtml).toContain("Hola");
     expect(JSON.stringify(f)).not.toMatch(/@|contacto/);
     expect(f.salario).toBe("U$S 2.800 a 3.400");
-    expect(f.preguntas).toEqual(["¿Tenés carnet?"]);
+    expect(f.preguntas).toEqual([{ id: 7, texto: "¿Tenés carnet?" }]);
+    expect(f.pedirCv).toBe(true);
     expect(f.resumen.find((r) => r.clave === "carga")?.dd).toBe("Completa · Rotativo 14x14");
   });
 
