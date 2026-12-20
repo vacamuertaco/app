@@ -28,12 +28,15 @@ const html = (p: Partial<typeof lista> = {}) => renderToStaticMarkup(createEleme
 
 describe("ShellBo", () => {
   const h = renderToStaticMarkup(createElement(ShellBo as unknown as (p: Record<string, unknown>) => React.ReactElement, { email: "ana@ejemplo.test", rolEtiqueta: "SuperAdmin" }, createElement("p", null, "contenido")));
-  it("muestra solo lo que existe: Notas y Cerrar sesión, sin contadores ni enlaces rotos", () => {
+  it("muestra solo lo que existe: Notas, Configuración y Cerrar sesión, sin contadores ni enlaces rotos", () => {
     const enlaces = [...h.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
     expect(enlaces).toContain("/bo/notas");
-    for (const e of enlaces) expect(["/bo", "/bo/notas", "/bo/contrasena"]).toContain(e);
+    for (const e of enlaces) expect(["/bo", "/bo/notas", "/bo/configuracion", "/bo/contrasena"]).toContain(e);
     expect(h).toContain("Contenido");
     expect(h).toContain(">Notas<");
+    expect(enlaces).toContain("/bo/configuracion");
+    expect(h).toContain("Sistema");
+    expect(h).toContain(">Configuración<");
     expect(h).toContain("Cerrar sesión");
     expect(h).toContain('action="/auth/salir"');
     expect(h).not.toMatch(/Avisos|Usuarios|Pagos|Reportes|Moderación|<span[^>]*class="[^"]*count/i);

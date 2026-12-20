@@ -477,6 +477,82 @@ describe("server actions: solo avisos propios (IDOR) y orden de guardado", () =>
     );
   });
 
+  // T109: renovación gratuita del Simple (los días vuelven a contar desde hoy).
+  const DIA = 86_400_000;
+  const renovarFd = () => {
+    const fd = new FormData();
+    fd.set("aviso", "7");
+    fd.set("accion", "renovar");
+    return fd;
+  };
+  const activoQueVence = (dias: number) => ({
+    ...AVISO,
+    estado: "activa",
+    tipo_aviso_id: 1,
+    vence_en: new Date(Date.now() + dias * DIA).toISOString(),
+  });
+
+  it("Mis avisos: renovar un Simple a 3 días de vencer pide solo la renovación (la fecha la pone la base)", async () => {
+    const nuevo = new Date(Date.now() + 180 * DIA).toISOString();
+    const { db, llamadas } = clienteDb({
+      "tipo_aviso.select": { data: { precio_ars: 0 }, error: null },
+      "aviso.update": { data: { vence_en: nuevo }, error: null },
+    });
+    sesion.db = db;
+    propios.leerAvisoPropio.mockResolvedValueOnce({ aviso: activoQueVence(3), preguntas: [] });
+    const r = await cambiarEstadoAviso(null, renovarFd());
+    expect(r.ok).toBe(true);
+    expect(r.mensaje).toContain("Renovaste «Supervisor de seguridad e higiene». Ahora vence el ");
+    expect(r.deshacer).toBeNull();
+    const update = llamadas.find((l) => l.startsWith("aviso.update"))!;
+    // Solo `renovado_en`: ni estado, ni vence_en, ni dueño.
+    expect(Object.keys(JSON.parse(update.slice("aviso.update:".length)))).toEqual(["renovado_en"]);
+    expect(llamadas).toEqual(
+      expect.arrayContaining(["aviso.eq:id=7", `aviso.eq:anunciante_id=${USUARIO.id}`, "aviso.eq:estado=activa"]),
+    );
+    expect(cache.revalidatePath).toHaveBeenCalledWith("/cuenta", "layout");
+  });
+
+  it("Mis avisos: lejos del vencimiento, pago, vencido o pausado no se renueva (sin update)", async () => {
+    const casos = [
+      { aviso: activoQueVence(30), precio: 0 },
+      { aviso: activoQueVence(3), precio: 18000 },
+      { aviso: activoQueVence(-1), precio: 0 },
+      { aviso: { ...activoQueVence(3), estado: "pausada" }, precio: 0 },
+    ];
+    for (const c of casos) {
+      const { db, llamadas } = clienteDb({ "tipo_aviso.select": { data: { precio_ars: c.precio }, error: null } });
+      sesion.db = db;
+      propios.leerAvisoPropio.mockResolvedValueOnce({ aviso: c.aviso, preguntas: [] });
+      expect(await cambiarEstadoAviso(null, renovarFd())).toMatchObject({
+        ok: false,
+        mensaje: msg("avisoRenovacionNoDisponible"),
+      });
+      expect(llamadas.some((l) => l.startsWith("aviso.update"))).toBe(false);
+    }
+  });
+
+  it("Mis avisos: si la base rechaza la renovación, se muestra el mensaje propio (nunca el crudo)", async () => {
+    const { db } = clienteDb({
+      "tipo_aviso.select": { data: { precio_ars: 0 }, error: null },
+      "aviso.update": { data: null, error: { message: "aviso_renovacion_no_disponible" } },
+    });
+    sesion.db = db;
+    propios.leerAvisoPropio.mockResolvedValueOnce({ aviso: activoQueVence(3), preguntas: [] });
+    expect(await cambiarEstadoAviso(null, renovarFd())).toMatchObject({
+      ok: false,
+      mensaje: msg("avisoRenovacionNoDisponible"),
+    });
+  });
+
+  it("Mis avisos: renovar un aviso ajeno → mensaje genérico, sin tocar la base", async () => {
+    const { db, llamadas } = clienteDb();
+    sesion.db = db;
+    propios.leerAvisoPropio.mockResolvedValueOnce(null);
+    expect(await cambiarEstadoAviso(null, renovarFd())).toMatchObject({ ok: false, mensaje: msg("avisoNoDisponible") });
+    expect(llamadas).toEqual([]);
+  });
+
   it("sin sesión, las acciones mandan a ingresar", async () => {
     sesion.usuario = null;
     await expect(guardarDatos({}, formulario())).rejects.toMatchObject({ url: expect.stringContaining("/cuenta/ingresar") });

@@ -50,6 +50,9 @@ Los proyectos de us-east-1 (`xdpr…`, `lozd…`) están en desuso y **no se bor
 | `AUTH_GOOGLE` (opcional, `true` para activar; T36) | servidor | no |
 | `REVALIDAR_SECRETO` (T58; **el mismo valor en `web` y en `admin`**, mínimo 16 caracteres, recomendado 32 o más al azar) | solo servidor | **sí** |
 | `WEB_URL` (T58; solo en `admin`, p. ej. `https://vacamuerta.co`) | solo servidor | no |
+| `BREVO_API_KEY` (T109; solo en `web`, clave de la API de Brevo para emails transaccionales) | solo servidor | **sí** |
+| `CRON_SECRET` (T109; solo en `web`, mínimo 16 caracteres, recomendado 32 o más al azar) | solo servidor | **sí** |
+| `EMAIL_REMITENTE` (T109; opcional, solo en `web`; por defecto `no-responder@vacamuerta.co`, tiene que ser un remitente verificado en Brevo) | solo servidor | no |
 
 Por entorno en Vercel: *Production* → proyecto de producción; *Preview* y *Development* → staging.
 La service role se carga como variable "sensitive", nunca con prefijo `NEXT_PUBLIC_` (el lint y
@@ -62,6 +65,17 @@ se atienden (fallan cerrados).
 [arquitectura.md](arquitectura.md)): se carga como variable "sensitive" en **los dos** proyectos de
 Vercel (`web` y `admin`) y nunca se commitea. Sin ella (o con menos de 16 caracteres) el sitio rechaza
 todo aviso y las notas se actualizan solas a los 5 minutos.
+
+**Emails transaccionales (T109).** La base deja los emails pendientes en la cola pgmq `emails` y la
+ruta `GET /api/v1/emails/enviar` de `web` los manda por la API de Brevo (ver «Vencimiento del aviso
+Simple» en [arquitectura.md](arquitectura.md)). En **producción** la llama el cron de Vercel una vez por
+día (`apps/web/vercel.json`); Vercel le manda `Authorization: Bearer <CRON_SECRET>` solo si la variable
+`CRON_SECRET` está cargada en el proyecto. `BREVO_API_KEY` y `CRON_SECRET` se cargan como "sensitive" y
+nunca se commitean. Sin `CRON_SECRET` la ruta rechaza todo (401); sin `BREVO_API_KEY` no lee la cola
+(503) y los emails esperan. En **staging** (Preview) los cron de Vercel no corren: para probar el envío
+se llama la ruta a mano con el secreto de Preview:
+`curl -H "Authorization: Bearer $CRON_SECRET" https://staging.vacamuerta.co/api/v1/emails/enviar`.
+La respuesta solo trae cantidades (enviados, descartados, archivados, pendientes).
 
 `NEXT_PUBLIC_SITE_URL` fija el origen de los links de los emails (por ejemplo
 `https://vacamuerta.co`). Si falta, se usa `VERCEL_PROJECT_PRODUCTION_URL` en producción y

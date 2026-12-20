@@ -1,6 +1,6 @@
 import "server-only";
 import type { ClienteDb } from "@vm/db";
-import { DEFINICION_EMPLEOS } from "@vm/validacion";
+import { DEFINICION_EMPLEOS, VIGENCIA_SIMPLE } from "@vm/validacion";
 
 /**
  * Catálogo que necesitan las pantallas de publicación de Empleos, leído de la base con el cliente
@@ -32,7 +32,7 @@ export interface TipoAviso {
   codigo: string;
   nombre: string;
   precio: number;
-  /** Días de vigencia del destaque; null = no vence (Simple, F-05). */
+  /** Días de vigencia: del destaque, o del Simple (T109, `configuracion.simple_duracion_dias`). */
   duracionDias: number | null;
 }
 
@@ -86,6 +86,15 @@ export async function leerCatalogoEmpleos(db: ClienteDb): Promise<CatalogoEmpleo
       duracionDias: duracion(t.duracion_config),
     })),
   };
+}
+
+/**
+ * Días que dura el aviso sin pago (Simple), leídos de `configuracion` con el catálogo: lo cambia
+ * el SuperAdmin en BackOffice › Configuración. Sin catálogo, el valor por defecto (solo texto: la
+ * fecha real la calcula la base).
+ */
+export function diasDelSimple(c: Pick<CatalogoEmpleos, "tipos"> | null): number {
+  return c?.tipos.find((t) => t.precio === 0)?.duracionDias ?? VIGENCIA_SIMPLE.porDefecto;
 }
 
 /** Provincias con sus localidades activas (selector «Localidad» con grupos y sigla). */

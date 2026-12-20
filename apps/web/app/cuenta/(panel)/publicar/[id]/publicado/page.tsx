@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { diasDelSimple } from "@/lib/avisos/catalogo";
 import { fichaEmpleo } from "@/lib/avisos/ficha";
 import { iniciales } from "@/lib/avisos/formulario";
 import { precioTexto } from "@/lib/avisos/textos";
@@ -29,6 +30,7 @@ export default async function AvisoPublicado({ params }: { params: Promise<{ id:
         iniciales: iniciales(f.titulo),
       }}
       elegido={elegido?.nombre ?? null}
+      diasSimple={diasDelSimple(catalogo)}
       precios={{
         destacado: precioTexto(destacado?.precio ?? 0),
         premium: precioTexto(premium?.precio ?? 0),

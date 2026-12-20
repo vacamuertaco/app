@@ -105,7 +105,7 @@ body:has(.vm.p-bo){margin:0;background:var(--vm-on-dark)}
 .vm:where(.p-bo) details.bomenu>summary{list-style:none}
 .vm:where(.p-bo) details.bomenu>summary::-webkit-details-marker{display:none}
 @container (max-width: 900px){.vm:where(.p-bo) .bowrap{grid-template-columns:minmax(0,1fr) !important}.vm:where(.p-bo) .boside{display:none !important}.vm:where(.p-bo) .botop{display:block}.vm:where(.p-bo) .bomain{padding:16px !important}.vm:where(.p-bo) .g2b,.vm:where(.p-bo) .g3b{grid-template-columns:minmax(0,1fr) !important}.vm:where(.p-bo) .g6b{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
-/* bo-notas: BONotas, BONotaEditor (.vm.p-bo-notas) */
+/* bo-notas: BONotas, BONotaEditor, BOConfiguracion (.vm.p-bo-notas) */
 body:has(.vm.p-bo-notas){margin:0;background:var(--vm-on-dark)}
 :where(.p-bo-notas) a{color:var(--vm-teal)}
 :where(.p-bo-notas) a:hover{color:var(--vm-deep-teal)}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { diasDelSimple } from "@/lib/avisos/catalogo";
 import { fichaEmpleo } from "@/lib/avisos/ficha";
 import { precioTexto } from "@/lib/avisos/textos";
 import { VistaPublicarTipo } from "../../../../_vistas/VistaPublicarTipo";
@@ -20,6 +21,7 @@ export default async function PublicarTipo({ params }: { params: Promise<{ id: s
       barra={c.barra}
       avisoId={a.id}
       inicial={elegido}
+      diasSimple={diasDelSimple(catalogo)}
       tipos={catalogo.tipos.map((t) => ({
         codigo: t.codigo,
         nombre: t.nombre,

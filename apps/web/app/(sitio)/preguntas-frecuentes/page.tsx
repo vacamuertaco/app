@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { EncabezadoPagina } from "@vm/ui/diseno";
+import { msgCon } from "@vm/validacion";
+import { leerDiasSimple } from "@/lib/avisos/vigencia";
 import { EstructuraSitio } from "../_componentes/EstructuraSitio";
 
 export const metadata: Metadata = {
@@ -10,7 +12,9 @@ export const metadata: Metadata = {
 };
 
 /** Preguntas frecuentes (docs/design/vacamuerta-diseno/pantallas/PreguntasFrecuentes.dc.html). */
-export default function PreguntasFrecuentes() {
+export default async function PreguntasFrecuentes() {
+  // T109: el Simple dura lo que diga BackOffice › Configuración (se refresca al cambiarlo).
+  const diasSimple = await leerDiasSimple();
   return (
     <EstructuraSitio pantalla="preguntas-frecuentes">
       <EncabezadoPagina Enlace={Link} migas="Preguntas frecuentes" titulo="Preguntas frecuentes sobre vacamuerta.co">
@@ -361,7 +365,7 @@ export default function PreguntasFrecuentes() {
                   itemProp="text"
                   style={{ fontSize: "16px", lineHeight: "1.65", color: "var(--vm-slate)", marginTop: "8px" }}
                 >
-                  Publicar un aviso Simple es gratis y no vence. Para más visibilidad, lo pasás a Destacado ($ 18.000) o
+                  {msgCon("simpleFaqCosto", { n: diasSimple })} Para más visibilidad, lo pasás a Destacado ($ 18.000) o
                   Premium ($ 45.000), al publicar o después desde Mis avisos. El destaque dura 30 días desde que se
                   publica y se paga una sola vez. Mirá el detalle en&#32;
                   <Link className="lnk" href="/como-funciona">
@@ -395,7 +399,7 @@ export default function PreguntasFrecuentes() {
                   itemProp="text"
                   style={{ fontSize: "16px", lineHeight: "1.65", color: "var(--vm-slate)", marginTop: "8px" }}
                 >
-                  La diferencia es la visibilidad. El Simple aparece en los resultados por fecha y no vence. El
+                  La diferencia es la visibilidad. {msgCon("simpleFaqDiferencia", { n: diasSimple })} El
                   Destacado aparece arriba de los Simple, con etiqueta. El Premium aparece primero, con borde y
                   etiqueta, y además tiene lugar en la Home. Destacado y Premium duran 30 días.
                 </p>

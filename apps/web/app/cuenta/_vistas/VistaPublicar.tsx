@@ -2,7 +2,7 @@
 
 import { Fragment, useState, type KeyboardEvent } from "react";
 import { AlertaError, css } from "@vm/ui/diseno";
-import { msg } from "@vm/validacion";
+import { msg, msgCon } from "@vm/validacion";
 import { empezarEmpleo } from "../(panel)/publicar/acciones";
 import { EstructuraPanel, type PropsEstructuraPanel } from "./EstructuraPanel";
 
@@ -20,6 +20,8 @@ export interface PropsPublicar {
   mios: Record<string, number>;
   precios: { destacado: string; premium: string };
   duraciones: { destacado: string; premium: string };
+  /** Días que dura el Simple (BackOffice › Configuración). */
+  diasSimple: number;
   avisoId?: number;
   rubroInicial?: string | null;
   error?: string | null;
@@ -212,7 +214,7 @@ export function VistaPublicar(p: PropsPublicar) {
           Publicar un aviso
         </h1>{" "}
         <p style={{ fontSize: "16px", color: "var(--vm-slate)", marginTop: "4px" }}>
-          Publicar es gratis y el aviso no vence. Si querés más visibilidad, lo destacás al final o después, desde Mis avisos.
+          {msgCon("simplePublicarIntro", { n: p.diasSimple })}
         </p>{" "}
       </div>{" "}
       {/* PASOS */}{" "}
@@ -532,7 +534,7 @@ export function VistaPublicar(p: PropsPublicar) {
             >
               Gratis
             </p>{" "}
-            <p style={{ fontSize: "13px", color: "var(--vm-slate)", marginTop: "2px" }}>No vence</p>{" "}
+            <p style={{ fontSize: "13px", color: "var(--vm-slate)", marginTop: "2px" }}>{msgCon("simpleDura", { n: p.diasSimple })}</p>{" "}
           </div>{" "}
           <div style={{ padding: "16px 18px", border: "1px solid var(--vm-line-strong)", borderRadius: "12px" }}>
             {" "}

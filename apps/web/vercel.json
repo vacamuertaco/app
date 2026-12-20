@@ -2,5 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "regions": ["gru1"],
-  "ignoreCommand": "npx turbo-ignore@2.11.13 @vm/web"
+  "ignoreCommand": "npx turbo-ignore@2.11.13 @vm/web",
+  "crons": [{ "path": "/api/v1/emails/enviar", "schedule": "41 11 * * *" }]
 }

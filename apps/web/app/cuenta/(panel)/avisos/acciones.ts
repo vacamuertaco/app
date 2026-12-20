@@ -4,10 +4,11 @@ import { redirect } from "next/navigation";
 import { revalidatePath, updateTag } from "next/cache";
 import { ETIQUETA_AVISOS } from "@/lib/listados/datos";
 import { crearClienteServidor, obtenerUsuario } from "@vm/db/next";
-import { accionesDisponibles, type AccionAviso, type EstadoAviso, type OrigenPausa } from "@vm/reglas";
-import { msg } from "@vm/validacion";
+import { accionesDisponibles, renovacionDisponible, type AccionAviso, type EstadoAviso, type OrigenPausa } from "@vm/reglas";
+import { msg, msgCon, VIGENCIA_SIMPLE } from "@vm/validacion";
 import { controlarRafaga, interpretarErrorAviso, publicarAviso } from "@/lib/avisos/publicacion";
 import { idDeRuta, leerAvisoPropio } from "@/lib/avisos/propios";
+import { fechaCorta } from "@/lib/avisos/formulario";
 
 /*
  * Acciones de Mis avisos. El cliente manda solo el id del aviso y la acción: quién es lo saca el
@@ -25,10 +26,11 @@ export interface EstadoAccion {
   marca: number;
 }
 
-const ACCIONES = ["pausar", "reactivar", "republicar", "eliminar"] as const;
+const ACCIONES = ["pausar", "reactivar", "republicar", "eliminar", "renovar"] as const;
 type AccionMisAvisos = (typeof ACCIONES)[number];
+type AccionDeEstado = Exclude<AccionMisAvisos, "renovar">;
 
-const HACIA: Record<AccionMisAvisos, EstadoAviso> = {
+const HACIA: Record<AccionDeEstado, EstadoAviso> = {
   pausar: "pausada",
   reactivar: "activa",
   republicar: "activa",
@@ -36,7 +38,7 @@ const HACIA: Record<AccionMisAvisos, EstadoAviso> = {
 };
 
 /** Textos del diseño (MisAvisos.dc.html). */
-function textoHecho(accion: AccionMisAvisos, titulo: string): string {
+function textoHecho(accion: AccionDeEstado, titulo: string): string {
   switch (accion) {
     case "pausar":
       return `Pausaste «${titulo}». Ya no aparece en los resultados.`;
@@ -72,6 +74,8 @@ export async function cambiarEstadoAviso(_: EstadoAccion | null, fd: FormData): 
     pausadaPor: aviso.pausada_por as OrigenPausa | null,
     venceEn: aviso.vence_en ? new Date(aviso.vence_en) : null,
   };
+  // Renovar no cambia el estado: tiene su propia regla (renovacionDisponible) dentro de renovar().
+  if (a === "renovar") return renovar(db, usuario.id, id, aviso);
   if (!accionesDisponibles(aviso.estado, ctx).includes(a)) {
     return falla(
       a === "reactivar" && aviso.pausada_por === "moderacion" ? msg("avisoPausadoModeracion") : msg("avisoNoDisponible"),
@@ -109,6 +113,51 @@ export async function cambiarEstadoAviso(_: EstadoAccion | null, fd: FormData): 
     ok: true,
     mensaje: textoHecho(a, titulo),
     deshacer: a === "pausar" ? { aviso: id, accion: "reactivar" } : a === "reactivar" ? { aviso: id, accion: "pausar" } : null,
+    marca: Date.now(),
+  };
+}
+
+type Db = NonNullable<Awaited<ReturnType<typeof crearClienteServidor>>>;
+type AvisoLeido = NonNullable<Awaited<ReturnType<typeof leerAvisoPropio>>>["aviso"];
+
+/**
+ * T109 · Renovar el Simple (gratis): los días vuelven a contar desde hoy. El cliente solo pide la
+ * renovación; la base decide si se puede (Simple activo, dentro de los 7 días previos al
+ * vencimiento, del propio anunciante) y pone la fecha real (trigger del aviso).
+ */
+async function renovar(db: Db, usuarioId: string, id: number, aviso: AvisoLeido): Promise<EstadoAccion> {
+  const { data: tipo } = await db.from("tipo_aviso").select("precio_ars").eq("id", aviso.tipo_aviso_id).maybeSingle();
+  const disponible = renovacionDisponible({
+    estado: aviso.estado,
+    requierePago: (tipo?.precio_ars ?? 0) > 0,
+    venceEn: aviso.vence_en ? new Date(aviso.vence_en) : null,
+    ahora: new Date(),
+    ventanaDias: VIGENCIA_SIMPLE.avisoPrevioDias,
+  });
+  if (!tipo || !disponible) return falla(msg("avisoRenovacionNoDisponible"));
+  const rafaga = await controlarRafaga("aviso_guardar_usuario", usuarioId);
+  if (!rafaga.ok) return falla(rafaga.mensaje);
+
+  const { data, error } = await db
+    .from("aviso")
+    .update({ renovado_en: new Date().toISOString() })
+    .eq("id", id)
+    .eq("anunciante_id", usuarioId)
+    .eq("estado", "activa")
+    .select("vence_en")
+    .maybeSingle();
+  if (error) {
+    if (error.message === "aviso_renovacion_no_disponible") return falla(msg("avisoRenovacionNoDisponible"));
+    return falla(interpretarErrorAviso(error).mensaje);
+  }
+  if (!data) return falla(msg("avisoNoDisponible"));
+
+  revalidatePath("/cuenta", "layout");
+  const titulo = aviso.titulo ?? aviso.codigo ?? "tu aviso";
+  return {
+    ok: true,
+    mensaje: msgCon("avisoRenovado", { titulo, fecha: fechaCorta(data.vence_en) }),
+    deshacer: null,
     marca: Date.now(),
   };
 }

@@ -19,13 +19,14 @@ describe("POST /api/v1/revalidar", () => {
     vi.restoreAllMocks();
   });
 
-  it("con el secreto correcto invalida SOLO la etiqueta de las notas, y expira ya", async () => {
+  it("con el secreto correcto invalida SOLO las notas y la configuración pública, y expira ya", async () => {
     vi.stubEnv("REVALIDAR_SECRETO", SECRETO);
     const r = await pedir(`Bearer ${SECRETO}`);
     expect(r.status).toBe(200);
     expect(await r.json()).toEqual({ ok: true, etiqueta: "notas-publicas" });
-    expect(revalidateTag).toHaveBeenCalledTimes(1);
+    expect(revalidateTag).toHaveBeenCalledTimes(2);
     expect(revalidateTag).toHaveBeenCalledWith("notas-publicas", { expire: 0 });
+    expect(revalidateTag).toHaveBeenCalledWith("configuracion-publica", { expire: 0 });
     expect(r.headers.get("cache-control")).toBe("no-store");
   });
 

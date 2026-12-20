@@ -404,6 +404,242 @@ export const mensajes = {
     texto: "Subiste muchas imágenes en poco tiempo. Probá de nuevo en un rato.",
     fuente: "Propio: límite de pedidos de subida por persona",
   },
+  // BackOffice › Configuración (T109): vigencia del aviso Simple.
+  configCampoObligatorio: { texto: "Completá este campo.", fuente: "Diseño BOConfiguracion" },
+  configSoloEnteros: { texto: "Escribí solo números enteros.", fuente: "Diseño BOConfiguracion" },
+  configVigenciaRango: {
+    texto: "Tiene que ser entre 1 y 365 días.",
+    fuente: "Propio: el diseño trae «…, o dejalo vacío para que no venza», pero el Simple ahora siempre vence",
+  },
+  configRevisarCampos: { texto: "Revisá los campos marcados para guardar.", fuente: "Diseño BOConfiguracion" },
+  configVigenciaAyuda: {
+    texto:
+      "Se cuenta desde que se publica o se renueva el aviso. Le avisamos al anunciante por email 7 días antes, con un enlace para renovarlo gratis; al vencer, pasa a vencido.",
+    fuente: "Propio: el texto del diseño («Vacío = sin vencimiento») es de la regla anterior",
+  },
+  configVigenciaDefecto: {
+    texto: "Valor por defecto: 180 días.",
+    fuente: "Propio: el diseño no trae el valor por defecto",
+  },
+  configVigenciaVigentes: {
+    texto: "Hoy hay {n} avisos Simple publicados que siguen esta duración.",
+    fuente: "Propio: contexto para que se vea el alcance del cambio",
+  },
+  configVigenciaVigentesUno: {
+    texto: "Hoy hay 1 aviso Simple publicado que sigue esta duración.",
+    fuente: "Propio: contexto para que se vea el alcance del cambio",
+  },
+  configUltimoCambio: {
+    texto: "Último cambio: {fecha}, de {antes} a {despues} días, por {quien}.",
+    fuente: "Propio: el diseño no muestra la auditoría",
+  },
+  configSinCambios: {
+    texto: "Todavía no se cambió: se usa el valor por defecto.",
+    fuente: "Propio: estado sin auditoría previa",
+  },
+  configConfirmarTitulo: { texto: "Confirmá el cambio", fuente: "Propio: el diseño guarda sin confirmación" },
+  configConfirmarCambio: {
+    texto: "El aviso Simple va a durar {nuevo} días desde su publicación o su última renovación (hoy dura {actual}).",
+    fuente: "Propio: confirmación en panel lateral que pide la tarea",
+  },
+  configConfirmarRecalculo: {
+    texto: "Esto cambia la fecha de vencimiento de {n} avisos Simple ya publicados: se recalcula desde el día en que se publicó o se renovó cada uno.",
+    fuente: "Propio: efecto del cambio sobre los avisos ya publicados",
+  },
+  configConfirmarRecalculoUno: {
+    texto: "Esto cambia la fecha de vencimiento de 1 aviso Simple ya publicado: se recalcula desde el día en que se publicó o se renovó.",
+    fuente: "Propio: efecto del cambio sobre los avisos ya publicados",
+  },
+  configConfirmarSinRecalculo: {
+    texto: "Ningún aviso Simple publicado cambia de fecha.",
+    fuente: "Propio: efecto del cambio sobre los avisos ya publicados",
+  },
+  configConfirmarVencen: {
+    texto: "{n} pasarían a vencido enseguida.",
+    fuente: "Propio: efecto del cambio sobre los avisos ya publicados",
+  },
+  configConfirmarVencenUno: {
+    texto: "1 pasaría a vencido enseguida.",
+    fuente: "Propio: efecto del cambio sobre los avisos ya publicados",
+  },
+  configConfirmarNadaVence: {
+    texto: "Ninguno pasa a vencido por este cambio.",
+    fuente: "Propio: efecto del cambio sobre los avisos ya publicados",
+  },
+  configConfirmarAuditoria: {
+    texto: "Queda registrado quién lo cambió, cuándo y qué valor tenía antes.",
+    fuente: "Propio: la auditoría que pide la tarea",
+  },
+  configConfirmarBoton: { texto: "Confirmar cambio", fuente: "Propio: botón de la confirmación en panel lateral" },
+  configVistaPreviaCargando: {
+    texto: "Calculando cuántos avisos cambian…",
+    fuente: "Propio: espera mientras se calcula el efecto del cambio",
+  },
+  configVistaPreviaError: {
+    texto: "No pudimos calcular el efecto del cambio. Probá de nuevo en unos segundos.",
+    fuente: "Propio: mismo patrón que los errores de servidor del diseño",
+  },
+  configGuardado: {
+    texto: "Guardamos el cambio. Los avisos Simple ya publicados se recalcularon desde su publicación o su última renovación.",
+    fuente: "Propio: el texto del diseño dice que los que ya corren mantienen su fecha, que ya no es cierto para el Simple",
+  },
+  configGuardadoSinRecalculo: {
+    texto: "Guardamos el cambio. Los avisos Simple nuevos van a durar {n} días.",
+    fuente: "Propio: confirmación cuando no hay avisos publicados para recalcular",
+  },
+  configSinCambiosAviso: {
+    texto: "No hubo cambios: el aviso Simple ya dura {n} días.",
+    fuente: "Propio: se guardó el mismo valor que ya estaba",
+  },
+  configSinPermiso: {
+    texto: "No tenés permiso para cambiar esta configuración.",
+    fuente: "Propio: solo el SuperAdmin puede cambiarla",
+  },
+  // T109: duración del Simple en las pantallas del anunciante (el diseño dice «no vence», que era
+  // la regla anterior) y renovación gratuita desde Mis avisos.
+  simpleChipVence: {
+    texto: "Simple · vence el {fecha}",
+    fuente: "Propio: el diseño trae «Simple · no vence», que era la regla anterior",
+  },
+  simpleChipGratis: {
+    texto: "Simple · gratis",
+    fuente: "Propio: el diseño trae «Simple · no vence», que era la regla anterior",
+  },
+  simpleChipDias: {
+    texto: "Simple · {n} días",
+    fuente: "Propio: el diseño trae «Simple · no vence», que era la regla anterior",
+  },
+  simplePlanVence: {
+    texto: "Simple · gratis, vence el {fecha}",
+    fuente: "Propio: el diseño trae «Simple · gratis y no vence», que era la regla anterior",
+  },
+  simplePlanDura: {
+    texto: "Simple · gratis, dura {n} días desde que lo publicás",
+    fuente: "Propio: el diseño trae «Simple · gratis y no vence», que era la regla anterior",
+  },
+  simpleMisAvisosVacio: {
+    texto: "Publicar es gratis y el aviso dura {n} días. Empezá por el primero: tarda unos minutos.",
+    fuente: "Propio: el diseño trae «… y el aviso no vence …», que era la regla anterior",
+  },
+  simplePublicarIntro: {
+    texto:
+      "Publicar es gratis y el aviso dura {n} días. Si querés más visibilidad, lo destacás al final o después, desde Mis avisos.",
+    fuente: "Propio: el diseño trae «… y el aviso no vence …», que era la regla anterior",
+  },
+  simpleDura: {
+    texto: "Dura {n} días",
+    fuente: "Propio: el diseño trae «No vence», que era la regla anterior",
+  },
+  simpleDias: {
+    texto: "{n} días",
+    fuente: "Propio: el diseño trae «No vence», que era la regla anterior",
+  },
+  simpleGratisDias: {
+    texto: "Gratis · {n} días",
+    fuente: "Propio: el diseño trae «Gratis · no vence», que era la regla anterior",
+  },
+  simpleGratisPorDias: {
+    texto: "Gratis por {n} días desde la publicación",
+    fuente: "Propio: el diseño trae «Gratis y sin vencimiento», que era la regla anterior",
+  },
+  simpleCaracteristica: {
+    texto: "Se publica al instante y dura {n} días",
+    fuente: "Propio: el diseño trae «Se publica al instante y no vence», que era la regla anterior",
+  },
+  simpleRevisarCuando: {
+    texto: "Se publica al instante, es gratis y dura {n} días.",
+    fuente: "Propio: el diseño trae «… es gratis y no vence.», que era la regla anterior",
+  },
+  simpleRevisarCuandoPago: {
+    texto:
+      "Se publica al instante como Simple, gratis por {n} días. El destaque {tipo} se activa cuando habilitemos los pagos.",
+    fuente: "Propio: el diseño trae «… gratis y sin vencimiento …», que era la regla anterior",
+  },
+  simpleTipoPago: {
+    texto: "Por ahora tu aviso se publica como Simple: gratis, al instante y por {n} días. Guardamos que elegiste",
+    fuente: "Propio: el diseño trae «… al instante y sin vencimiento …», que era la regla anterior",
+  },
+  simpleTipoGratis: {
+    texto: "El aviso Simple es gratis y dura {n} días. Lo podés destacar después, desde Mis avisos.",
+    fuente: "Propio: el diseño trae «… es gratis y no vence …», que era la regla anterior",
+  },
+  simplePublicadoPago: {
+    texto:
+      "Lo publicamos al instante como Simple: es gratis y dura {n} días. Guardamos que elegiste {tipo}: el destaque se activa cuando habilitemos los pagos.",
+    fuente: "Propio: el diseño trae «… es gratis y no vence …», que era la regla anterior",
+  },
+  simplePublicado: {
+    texto:
+      "Lo publicamos al instante como Simple: es gratis y dura {n} días. Te avisamos por email cada vez que alguien se interese.",
+    fuente: "Propio: el diseño trae «… es gratis y no vence …», que era la regla anterior",
+  },
+  simpleFaqCosto: {
+    texto: "Publicar un aviso Simple es gratis y dura {n} días.",
+    fuente: "Propio: el diseño PreguntasFrecuentes trae «… es gratis y no vence.», que era la regla anterior",
+  },
+  simpleFaqDiferencia: {
+    texto: "El Simple aparece en los resultados por fecha y dura {n} días.",
+    fuente: "Propio: el diseño PreguntasFrecuentes trae «… por fecha y no vence.», que era la regla anterior",
+  },
+  simpleComoFuncionaPaso: {
+    texto: "Simple es gratis y dura {n} días.",
+    fuente: "Propio: el diseño ComoFunciona trae «Simple es gratis y no vence.», que era la regla anterior",
+  },
+  simpleDiasDesdePublicacion: {
+    texto: "{n} días desde la publicación",
+    fuente: "Propio: el diseño ComoFunciona trae «No vence», que era la regla anterior",
+  },
+  avisoRenovar: {
+    texto: "Renovar",
+    fuente: "Propio: botón para renovar gratis el Simple, con el estilo de «Renovar destaque» del diseño",
+  },
+  avisoRenovado: {
+    texto: "Renovaste «{titulo}». Ahora vence el {fecha}.",
+    fuente: "Propio: mismo patrón que «Pausaste «…».» del diseño MisAvisos",
+  },
+  avisoRenovacionNoDisponible: {
+    texto: "Este aviso todavía no se puede renovar: se renueva gratis en los 7 días antes de que venza.",
+    fuente: "Propio: la renovación gratuita del Simple se abre 7 días antes del vencimiento",
+  },
+  // T109: email «tu aviso Simple está por vencer». El diseño no trae este email: se arma con la
+  // estructura de EmailDestaquePorVencer (encabezado, datos, botón y pie) y textos propios.
+  emailSimpleAsunto: {
+    texto: "Tu aviso vence el {fecha}",
+    fuente: "Propio: mismo patrón que «Tu destaque vence en 3 días» (Diseño EmailDestaquePorVencer)",
+  },
+  emailSimpleVistaPrevia: {
+    texto: "El {fecha} «{titulo}» deja de aparecer en los resultados. Renovalo gratis para que siga publicado.",
+    fuente: "Propio: mismo patrón que la vista previa de EmailDestaquePorVencer",
+  },
+  emailSimpleEtiqueta: {
+    texto: "Aviso por vencer",
+    fuente: "Propio: mismo patrón que «Destaque por vencer» (Diseño EmailDestaquePorVencer)",
+  },
+  emailSimpleHolaNombre: { texto: "Hola {nombre},", fuente: "Propio: saludo del email por vencer" },
+  emailSimpleHola: { texto: "Hola,", fuente: "Propio: saludo del email por vencer, sin nombre" },
+  emailSimpleCuerpo: {
+    texto: "tu aviso Simple vence el {fecha}. Cuando venza, deja de aparecer en los resultados.",
+    fuente: "Propio: el Simple vence desde T109",
+  },
+  emailSimpleRenovar: {
+    texto:
+      "Si querés que siga publicado, renovalo ahora. Es gratis y los días vuelven a contar desde el día en que lo renovás.",
+    fuente: "Propio: la renovación gratuita del Simple (T109)",
+  },
+  emailSimpleFilaRenovar: { texto: "Renovar", fuente: "Propio: fila de la tabla de datos del email" },
+  emailSimpleGratis: { texto: "Gratis", fuente: "Propio: fila de la tabla de datos del email" },
+  emailSimpleBoton: {
+    texto: "Renovar aviso",
+    fuente: "Propio: mismo patrón que «Renovar destaque» (Diseño EmailDestaquePorVencer)",
+  },
+  emailSimpleBajoBoton: {
+    texto: "Lo renovás desde Mis avisos, sin costo.",
+    fuente: "Propio: en lugar de «Pagás con dinero en cuenta, débito o crédito.», porque es gratis",
+  },
+  emailSimpleMotivo: {
+    texto: "Recibiste este email porque tenés un aviso publicado en vacamuerta.co.",
+    fuente: "Propio: el diseño remite a Ajustes › Notificaciones, que todavía no existe",
+  },
   errorServidor: {
     texto: "No pudimos completar el pedido. Probá de nuevo en unos segundos.",
     fuente: "Propio: mismo patrón que los errores de servidor del diseño",
@@ -415,6 +651,14 @@ export type ClaveMensaje = keyof typeof mensajes;
 /** Texto de un mensaje del catálogo. */
 export function msg(clave: ClaveMensaje): string {
   return mensajes[clave].texto;
+}
+
+/**
+ * Texto de un mensaje con sus marcas reemplazadas: `msgCon("avisoRenovado", { titulo, fecha })`
+ * cambia «{titulo}» y «{fecha}». Una marca sin valor queda como está (lo detecta la prueba).
+ */
+export function msgCon(clave: ClaveMensaje, valores: Record<string, string | number>): string {
+  return msg(clave).replace(/\{(\w+)\}/g, (marca, k: string) => (k in valores ? String(valores[k]) : marca));
 }
 
 /**

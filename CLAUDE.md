@@ -8,12 +8,12 @@ Marketplace regional de Vaca Muerta (Empleos, Inmuebles, Vehículos, Servicios).
 3. Diseño: `docs/design/vacamuerta-diseno` (ver su propio `CLAUDE.md`).
 4. Brief de producto: solo orienta.
 
-Ojo: el `CLAUDE.md` de la carpeta de diseño dice "solo Mercado Pago" y "sin revisión previa". Está desactualizado: vale el PRD y las decisiones (D-08, D-09: transferencia manual, Destacado y Premium con pago acreditado y revisión; Simple se publica directo). Ante la duda, preguntá.
+Los pagos son solo por Mercado Pago (dinero en cuenta, débito y tarjeta de crédito); no hay transferencia bancaria ni revisión previa de los avisos: se publican al instante (decisiones del 04/12/2026, F-01 y F-15; el `CLAUDE.md` de la carpeta de diseño coincide). Las facturas se envían manualmente al principio. Ante la duda, preguntá.
 
 ## Reglas permanentes
 - **Pixel perfect:** la implementación replica el diseño de `docs/design/vacamuerta-diseno` sin desviaciones. Textos copiados tal cual, tokens en vez de colores sueltos, todos los estados (vacío, cargando, error, éxito), accesibilidad AA.
 - **La landing no se rompe.** `vacamuerta.co` sigue sirviendo la landing hasta el lanzamiento (`docs/coexistencia-landing.md`). Indicá siempre si el cambio es LANDING o APP.
-- **Precios aprobados** (no cambiar): Destacado $18.000/30 días, Premium $45.000/30 días, Simple $0/15 días.
+- **Precios aprobados** (no cambiar): Destacado $18.000/30 días, Premium $45.000/30 días, Simple $0, vence a los 180 días por defecto desde su publicación o renovación (variable editable por el SuperAdmin en BackOffice › Configuración; se renueva gratis en los 7 días previos, decisiones del 13/12 y 20/12/2026).
 - **Seguridad:** RLS activa en toda tabla, el cliente nunca decide importes ni estados, nada de secretos en el código ni en el chat. Datos personales mínimos y sin loguear IP ni user agent.
 - **Escala y velocidad:** consultas con índices, paginación por cursor, HTML en servidor, sin `if (seccion === ...)` repartidos (la sección es un dato).
 - **No crear proyectos nuevos** de Vercel ni de Supabase. Planes gratuitos por ahora.

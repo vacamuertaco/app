@@ -93,3 +93,27 @@ export type ResultadoPedirSubida =
 export type ResultadoProcesarImagen =
   | { tipo: "ok"; url: string; meta: { nombre: string; ancho: number; alto: number; bytes: number } }
   | { tipo: "error"; error: ErrorImagenNota };
+
+// ---------------------------------------------------------------------------------------------
+// BackOffice › Configuración (BOConfiguracion): vigencia del aviso Simple
+// ---------------------------------------------------------------------------------------------
+
+/** Efecto de un cambio de vigencia sobre los Simple ya publicados (vista previa o resultado). */
+export interface EfectoVigencia {
+  /** Nueva cantidad de días. */
+  dias: number;
+  /** Avisos Simple publicados que cambian de fecha de vencimiento. */
+  recalculados: number;
+  /** De esos, los que quedarían ya vencidos (su nueva fecha ya pasó). */
+  pasanAVencer: number;
+}
+
+export type ResultadoVistaPreviaVigencia =
+  | ({ tipo: "ok" } & EfectoVigencia)
+  | { tipo: "validacion"; mensaje: string }
+  | { tipo: "servidor" };
+
+export type ResultadoGuardarVigencia =
+  | ({ tipo: "ok"; antes: number; cambio: boolean } & EfectoVigencia)
+  | { tipo: "validacion"; mensaje: string }
+  | { tipo: "servidor" };

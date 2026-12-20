@@ -31,8 +31,8 @@ select ok(not has_table_privilege('authenticated', 'public.configuracion', 'upda
 
 -- ---------------------------------------------------------------- datos sembrados
 select is((select row(simple_duracion_dias, destacado_duracion_dias, premium_duracion_dias, limite_avisos_diarios)::text
-           from public.configuracion), '(,30,30,5)',
-  'configuración: Simple sin vencimiento (F-05), destaques 30 días (F-08), 5 por día (DA-20)');
+           from public.configuracion), '(180,30,30,5)',
+  'configuración: Simple 180 días (T109, editable), destaques 30 días (F-08), 5 por día (DA-20)');
 select is((select string_agg(codigo || '=' || duracion_config, ',' order by orden) from public.tipo_aviso),
   'simple=simple_duracion_dias,destacado=destacado_duracion_dias,premium=premium_duracion_dias',
   'cada tipo toma su duración de la configuración');
@@ -185,10 +185,10 @@ select lives_ok($$update public.aviso set estado = 'activa' where titulo = 'Oper
   'A lo publica al instante (F-01)');
 select is((select estado::text from public.aviso where titulo = 'Operador de equipos de perforación'), 'activa',
   'queda activo');
-select ok((select publicado_en is not null and vence_en is null from public.aviso where titulo = 'Operador de equipos de perforación'),
-  'con fecha de publicación y sin vencimiento (F-05)');
+select ok((select publicado_en is not null and vence_en = publicado_en + interval '180 days' from public.aviso where titulo = 'Operador de equipos de perforación'),
+  'con fecha de publicación y vencimiento a los 180 días (T109)');
 select is((select tipo_snapshot from public.aviso where titulo = 'Operador de equipos de perforación'),
-  '{"codigo":"simple","nombre":"Simple","precio_ars":0,"duracion_dias":null}'::jsonb,
+  '{"codigo":"simple","nombre":"Simple","precio_ars":0,"duracion_dias":180}'::jsonb,
   'guarda la foto del tipo al publicar');
 select ok((select slug = 'operador-equipos-perforacion-anelo-' || id from public.aviso where titulo = 'Operador de equipos de perforación'),
   'slug {título + localidad sin relleno}-{id} (DA-37)');
@@ -337,7 +337,7 @@ reset role;
 
 -- Sistema (postgres / pg_cron)
 select throws_ok($$update public.aviso set estado = 'vencida' where id = current_setting('t.a_activo')::bigint$$,
-  'P0001', 'aviso_todavia_vigente', 'un Simple sin vencimiento no se vence (F-05)');
+  'P0001', 'aviso_todavia_vigente', 'un Simple todavía vigente no se vence antes de tiempo');
 update public.configuracion set simple_duracion_dias = 30;
 set local role authenticated;
 set local request.jwt.claims = '{"sub":"a0000000-0000-0000-0000-00000000000a","role":"authenticated"}';
@@ -380,7 +380,7 @@ select is((select estado::text from public.aviso where id = current_setting('t.a
 reset role;
 select throws_ok($$update public.aviso set titulo = 'Revive' where id = current_setting('t.a_vence')::bigint$$,
   'P0001', 'aviso_eliminado', 'ni siquiera el sistema edita un eliminado');
-update public.configuracion set simple_duracion_dias = null;
+update public.configuracion set simple_duracion_dias = 180;
 
 -- ---------------------------------------------------------------- duplicados y slug único (DA-20, DA-37)
 set local role authenticated;
