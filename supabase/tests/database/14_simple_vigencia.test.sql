@@ -279,6 +279,7 @@ reset role;
 select is((select count(*)::int from pgmq.q_emails), 0, 'la cola queda vacía');
 
 -- ---------------------------------------------------------------- renovar el Simple
+-- (Dentro de la prueba now() no cambia: para «pedir» de nuevo se manda otra fecha cualquiera.)
 set local role authenticated;
 set local request.jwt.claims = '{"sub":"a9000000-0000-0000-0000-0000000000a1","role":"authenticated"}';
 select lives_ok($$update public.aviso set renovado_en = '2000-01-01' where id = (select id from ids where k = 's5')$$,
@@ -290,7 +291,7 @@ select ok((select renovado_en > now() - interval '1 minute' and vence_en = renov
   'la base pone la fecha real (no la del cliente): los 150 días vuelven a contar desde hoy y el aviso previo se reinicia');
 set local role authenticated;
 set local request.jwt.claims = '{"sub":"a9000000-0000-0000-0000-0000000000a1","role":"authenticated"}';
-select throws_ok($$update public.aviso set renovado_en = now() where id = (select id from ids where k = 's5')$$,
+select throws_ok($$update public.aviso set renovado_en = '2001-01-01' where id = (select id from ids where k = 's5')$$,
   'P0001', 'aviso_renovacion_no_disponible', 'recién renovado, no se puede renovar de nuevo');
 select throws_ok($$update public.aviso set renovado_en = now() where id = (select id from ids where k = 's1')$$,
   'P0001', 'aviso_renovacion_no_disponible', 'lejos del vencimiento no se renueva');
@@ -312,7 +313,7 @@ reset role;
 select ok((select renovado_en is null from public.aviso where id = (select id from ids where k = 's1')),
   'otra cuenta no puede renovar un aviso ajeno (RLS)');
 set local role service_role;
-select throws_ok($$update public.aviso set renovado_en = now() where id = (select id from ids where k = 's5')$$,
+select throws_ok($$update public.aviso set renovado_en = '2001-01-01' where id = (select id from ids where k = 's5')$$,
   'P0001', 'aviso_renovacion_no_disponible', 'la moderación no renueva en nombre del anunciante');
 reset role;
 
