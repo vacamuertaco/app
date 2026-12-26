@@ -16,9 +16,15 @@ export interface EmailSaliente {
   asunto: string;
   html: string;
   texto: string;
+  /** Reply-To: a quién le llega la respuesta (el correo de la persona que contactó). */
+  responderA?: { email: string; nombre?: string | null };
   /** Etiqueta para las estadísticas de Brevo (sin datos personales). */
   etiqueta: string;
 }
+
+/** Sin saltos de línea ni caracteres de control (el nombre llega a un encabezado del correo). */
+// eslint-disable-next-line no-control-regex -- justamente se quitan los caracteres de control
+const sinControl = (v: string) => v.replace(/[\u0000-\u001f\u007f\u2028\u2029]/g, " ").replace(/\s+/g, " ").trim();
 
 export type ResultadoEnvio = { ok: true } | { ok: false; reintentar: boolean; estado: number | null };
 
@@ -41,7 +47,15 @@ export async function enviarConBrevo(email: EmailSaliente, o: OpcionesBrevo): Pr
       body: JSON.stringify({
         sender: { name: o.remitente.nombre, email: o.remitente.email },
         to: [{ email: email.para.email, ...(email.para.nombre ? { name: email.para.nombre } : {}) }],
-        subject: email.asunto,
+        ...(email.responderA
+          ? {
+              replyTo: {
+                email: sinControl(email.responderA.email),
+                ...(email.responderA.nombre ? { name: sinControl(email.responderA.nombre).slice(0, 120) } : {}),
+              },
+            }
+          : {}),
+        subject: sinControl(email.asunto),
         htmlContent: email.html,
         textContent: email.texto,
         tags: [email.etiqueta],

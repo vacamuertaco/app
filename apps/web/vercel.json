@@ -3,5 +3,8 @@
   "framework": "nextjs",
   "regions": ["gru1"],
   "ignoreCommand": "npx turbo-ignore@2.11.13 @vm/web",
-  "crons": [{ "path": "/api/v1/emails/enviar", "schedule": "41 11 * * *" }]
+  "crons": [
+    { "path": "/api/v1/emails/enviar", "schedule": "41 11 * * *" },
+    { "path": "/api/v1/cv/limpiar", "schedule": "17 6 * * *" }
+  ]
 }

@@ -3,19 +3,21 @@
  * solo los scripts con el nonce y los que ellos agreguen; los estilos admiten inline porque los
  * componentes usan atributos style.
  */
-export function politicaContenido(nonce: string, opciones: { desarrollo: boolean; https?: boolean; supabaseUrl?: string; google?: boolean }): string {
+export function politicaContenido(nonce: string, opciones: { desarrollo: boolean; https?: boolean; supabaseUrl?: string; google?: boolean; recaptcha?: boolean }): string {
   const supabase = opciones.supabaseUrl ? new URL(opciones.supabaseUrl).origin : "";
   const supabaseWs = supabase.replace(/^http/, "ws");
+  // reCAPTCHA v3 (formularios de contacto y postulación): el script, su iframe invisible y sus llamadas.
+  const recaptcha = opciones.recaptcha ? ["https://www.google.com", "https://www.gstatic.com"] : [];
   const directivas: Record<string, string[]> = {
     "default-src": ["'self'"],
-    "script-src": ["'self'", `'nonce-${nonce}'`, "'strict-dynamic'", ...(opciones.desarrollo ? ["'unsafe-eval'"] : [])],
+    "script-src": ["'self'", `'nonce-${nonce}'`, "'strict-dynamic'", ...recaptcha, ...(opciones.desarrollo ? ["'unsafe-eval'"] : [])],
     "style-src": ["'self'", "'unsafe-inline'"],
     // Supabase: fotos de las notas y logos de «Mi empresa» en el Storage público (lib/imagenes.ts: imagenPermitida).
-    "img-src": ["'self'", "data:", "blob:", supabase].filter(Boolean),
+    "img-src": ["'self'", "data:", "blob:", supabase, ...recaptcha].filter(Boolean),
     "font-src": ["'self'"],
-    "connect-src": ["'self'", supabase, supabaseWs, ...(opciones.desarrollo ? ["ws:"] : [])].filter(Boolean),
+    "connect-src": ["'self'", supabase, supabaseWs, ...recaptcha.slice(0, 1), ...(opciones.desarrollo ? ["ws:"] : [])].filter(Boolean),
     "frame-ancestors": ["'none'"],
-    "frame-src": ["'none'"],
+    "frame-src": opciones.recaptcha ? ["https://www.google.com/recaptcha/", "https://recaptcha.google.com/recaptcha/"] : ["'none'"],
     "object-src": ["'none'"],
     "base-uri": ["'self'"],
     "form-action": ["'self'", ...(opciones.google ? [supabase, "https://accounts.google.com"] : [])].filter(Boolean),
