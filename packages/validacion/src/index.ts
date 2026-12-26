@@ -3,6 +3,8 @@ export * from "./mensajes";
 export * from "./cuenta";
 export * from "./destino";
 export * from "./contacto";
+export * from "./contactos";
+export * from "./cv";
 export * from "./html";
 export * from "./aviso";
 export * from "./empleos";

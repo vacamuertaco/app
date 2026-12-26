@@ -52,6 +52,8 @@ Los proyectos de us-east-1 (`xdpr…`, `lozd…`) están en desuso y **no se bor
 | `WEB_URL` (T58; solo en `admin`, p. ej. `https://vacamuerta.co`) | solo servidor | no |
 | `BREVO_API_KEY` (T109; solo en `web`, clave de la API de Brevo para emails transaccionales) | solo servidor | **sí** |
 | `CRON_SECRET` (T109; solo en `web`, mínimo 16 caracteres, recomendado 32 o más al azar) | solo servidor | **sí** |
+| `RECAPTCHA_SITE_KEY` (T61/T62; solo en `web`, clave del sitio de reCAPTCHA v3; se entrega al navegador) | servidor (se pasa al cliente) | no |
+| `RECAPTCHA_SECRET_KEY` (T61/T62; solo en `web`, clave secreta de reCAPTCHA v3) | solo servidor | **sí** |
 | `EMAIL_REMITENTE` (T109; opcional, solo en `web`; por defecto `no-responder@vacamuerta.co`, tiene que ser un remitente verificado en Brevo) | solo servidor | no |
 
 Por entorno en Vercel: *Production* → proyecto de producción; *Preview* y *Development* → staging.
@@ -76,6 +78,19 @@ nunca se commitean. Sin `CRON_SECRET` la ruta rechaza todo (401); sin `BREVO_API
 se llama la ruta a mano con el secreto de Preview:
 `curl -H "Authorization: Bearer $CRON_SECRET" https://staging.vacamuerta.co/api/v1/emails/enviar`.
 La respuesta solo trae cantidades (enviados, descartados, archivados, pendientes).
+
+**reCAPTCHA v3 (T61/T62: consultas y postulaciones).** Claves en https://www.google.com/recaptcha/admin (tipo v3, dominio
+`vacamuerta.co`). `RECAPTCHA_SITE_KEY` y `RECAPTCHA_SECRET_KEY` se cargan en el proyecto `web` de Vercel; la secreta como
+"sensitive" y nunca se commitea. **Producción**: hacen falta las dos claves reales; sin ellas (o con las de prueba) los
+formularios no envían (falla cerrado). **Local y Preview (staging)**: sin variables se usan las **claves de prueba
+públicas de Google** (sitio `6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI`, secreta
+`6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe`; son públicas y aprueban todo): el navegador no carga el script de Google y manda un
+token fijo que el servidor acepta solo cuando `VERCEL_ENV` no es `production`. Para probar reCAPTCHA real en Preview
+se cargan claves reales en *Preview*. En la CI y el E2E no hace falta ninguna variable.
+
+**Bucket de CV (T62).** El bucket privado `cv` lo crea la migración `20261217120000_contactos_y_postulaciones.sql`; no
+hay que crearlo a mano. La limpieza de archivos subidos y nunca asociados a una postulación corre en el cron de Vercel
+(`/api/v1/cv/limpiar`, una vez por día, con `CRON_SECRET`); en Preview se puede llamar a mano igual que la ruta de emails.
 
 `NEXT_PUBLIC_SITE_URL` fija el origen de los links de los emails (por ejemplo
 `https://vacamuerta.co`). Si falta, se usa `VERCEL_PROJECT_PRODUCTION_URL` en producción y

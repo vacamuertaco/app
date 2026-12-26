@@ -136,3 +136,69 @@ body:has([data-fondo="niebla"]) {
   margin: 0;
   padding-left: 22px;
 }
+
+/*
+ * Ficha de Empleos: formulario de postulación (T62). El diseño de la ficha no dibuja el
+ * formulario: se usan los campos compartidos del diseño (tokens/estilos-compartidos.css: .fld,
+ * .ferr, .linkbtn) con los estados de error de COMPONENTES.md.
+ */
+.vm:where(.p-ficha-empleo) .fld {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--vm-line-strong);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--vm-ink);
+  background: var(--vm-on-dark);
+}
+.vm:where(.p-ficha-empleo) textarea.fld {
+  padding: 12px 14px;
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.5;
+}
+.vm:where(.p-ficha-empleo) .fld:focus {
+  outline: 2px solid var(--vm-teal);
+  outline-offset: 1px;
+  border-color: var(--vm-teal);
+}
+.vm:where(.p-ficha-empleo) .fld[aria-invalid="true"] {
+  border: 2px solid var(--vm-danger);
+  background: var(--vm-danger-field);
+}
+.vm:where(.p-ficha-empleo) .ferr {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--vm-danger);
+  font-weight: 600;
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+}
+.vm:where(.p-ficha-empleo) .btn-g:hover {
+  background: var(--vm-deep-teal) !important;
+  color: var(--vm-on-dark) !important;
+}
+.vm:where(.p-ficha-empleo) input:focus-visible,
+.vm:where(.p-ficha-empleo) textarea:focus-visible {
+  outline: 2px solid var(--vm-teal);
+  outline-offset: 2px;
+}
+/* Sí / No: botones de opción como los de Publicar empleo (seleccionado = fondo deep-teal). */
+.vm:where(.p-ficha-empleo) .vm-pill-input:checked + .vm-pill {
+  background: var(--vm-deep-teal) !important;
+  border-color: var(--vm-deep-teal) !important;
+  color: var(--vm-on-dark) !important;
+}
+.vm:where(.p-ficha-empleo) .vm-pill-input:focus-visible + .vm-pill {
+  outline: 2px solid var(--vm-teal);
+  outline-offset: 2px;
+}
+@media (max-width: 480px) {
+  .vm:where(.p-ficha-empleo) .g-form2 {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}

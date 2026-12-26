@@ -4,6 +4,8 @@ import { RUTA_EMPLEOS } from "@/lib/listados/rutas";
 import type { FichaPublica, Relacionado } from "@/lib/listados/vista";
 import { BotonCompartir, RegistrarVista } from "./Interacciones";
 import { CAJA_CON_LOGO, LogoEmpresa } from "../../../_componentes/LogoEmpresa";
+import { BotonPostularme, ProveedorPostulacion, SeccionPostulacion, TextoEstadoPostulacion } from "../../../_contactos/PostulacionEmpleo";
+import type { ConfigRecaptcha } from "../../../_contactos/recaptcha-cliente";
 
 /**
  * Ficha de un aviso de Empleos (docs/design/vacamuerta-diseno/pantallas/FichaEmpleo.dc.html, T51).
@@ -11,8 +13,9 @@ import { CAJA_CON_LOGO, LogoEmpresa } from "../../../_componentes/LogoEmpresa";
  * teléfono, DA-25).
  *
  * Desvíos declarados:
- * - Postularse es la Fase 5: «Postularme» queda en su lugar, deshabilitado y con una línea que lo
- *   explica. Si el aviso tiene postulación en la web de la empresa, el botón lleva ahí.
+ * - Postularse (T62): «Postularme» lleva a `#postular`, donde se abre el formulario (el diseño no lo
+ *   dibuja: se arma con los campos de PRD §5.4.1 y el patrón de campos del diseño). Si el aviso tiene
+ *   postulación en la web de la empresa, el botón lleva ahí, como antes.
  * - «Guardar» deshabilitado (no hay guardados todavía). «Compartir» funciona.
  * - Sin publicidad (F-13), sin «Denunciar» ni «Los avisos vencen solos» (otra fase; desde T109 el
  *   Simple vence a los días de BackOffice › Configuración, pero la ficha no lo muestra).
@@ -21,7 +24,6 @@ import { CAJA_CON_LOGO, LogoEmpresa } from "../../../_componentes/LogoEmpresa";
  */
 
 const OFF: CSSProperties = { opacity: ".5", cursor: "not-allowed" };
-export const TEXTO_SIN_POSTULACION = "Todavía no se puede postular desde vacamuerta.co.";
 
 const sDt: CSSProperties = {
   fontSize: "12px",
@@ -141,6 +143,8 @@ export interface PropsFicha {
   url: string;
   /** Página de prueba local: sin contador de vistas. */
   sinVista?: boolean;
+  /** Claves públicas de reCAPTCHA para el formulario de postulación (null: sin claves). */
+  recaptcha: ConfigRecaptcha | null;
 }
 
 function Postularme({ ficha, style, className }: { ficha: FichaPublica; style: CSSProperties; className: string }) {
@@ -151,24 +155,13 @@ function Postularme({ ficha, style, className }: { ficha: FichaPublica; style: C
       </a>
     );
   }
-  return (
-    <button
-      type="button"
-      className={className}
-      disabled
-      aria-disabled="true"
-      title={TEXTO_SIN_POSTULACION}
-      style={{ border: "0", font: "inherit", fontWeight: style.fontWeight, fontSize: style.fontSize, ...style, ...OFF }}
-    >
-      Postularme
-    </button>
-  );
+  return <BotonPostularme className={className} style={style} />;
 }
 
-export function VistaFichaEmpleo({ ficha: f, relacionados, url, sinVista }: PropsFicha) {
+export function VistaFichaEmpleo({ ficha: f, relacionados, url, sinVista, recaptcha }: PropsFicha) {
   const salarioLinea = [f.salario ? (/ a /.test(f.salario) ? "Rango bruto" : "Bruto") : "", f.jornada].filter(Boolean).join(" · ");
   return (
-    <>
+    <ProveedorPostulacion avisoId={f.id}>
       {!sinVista && <RegistrarVista id={f.id} />}
       {/* CABECERA DEL AVISO */}
       <section className="hero-bg" style={{ position: "relative", color: "var(--vm-on-dark)", padding: "32px 0 44px", overflow: "hidden" }}>
@@ -502,7 +495,7 @@ export function VistaFichaEmpleo({ ficha: f, relacionados, url, sinVista }: Prop
             )}
             {f.preguntas.length > 0 && (
               <>
-                <h3 style={sH3}>Preguntas para postularte</h3> <Lista items={f.preguntas} />{" "}
+                <h3 style={sH3}>Preguntas para postularte</h3> <Lista items={f.preguntas.map((p) => p.texto)} />{" "}
               </>
             )}
           </section>{" "}
@@ -556,6 +549,17 @@ export function VistaFichaEmpleo({ ficha: f, relacionados, url, sinVista }: Prop
                 </ul>{" "}
               </section>{" "}
             </>
+          )}
+          {!f.redireccion && (
+            <SeccionPostulacion
+              aviso={{ id: f.id, titulo: f.titulo, codigo: f.codigo }}
+              seccion="empleos"
+              preguntas={f.preguntas}
+              pedirCv={f.pedirCv}
+              recaptcha={recaptcha}
+              hrefSeguir={RUTA_EMPLEOS}
+              estiloTitulo={{ fontFamily: "var(--vm-font-display)", fontWeight: "700", fontSize: "22px", letterSpacing: "-0.01em" }}
+            />
           )}
           {relacionados.length > 0 && (
             <>
@@ -689,9 +693,9 @@ export function VistaFichaEmpleo({ ficha: f, relacionados, url, sinVista }: Prop
               }}
             />{" "}
             {!f.redireccion && (
-              <p style={{ fontSize: "13px", lineHeight: "1.5", color: "var(--vm-slate)", marginTop: "8px", textAlign: "center" }}>
-                {TEXTO_SIN_POSTULACION}
-              </p>
+              <TextoEstadoPostulacion
+                style={{ fontSize: "13px", lineHeight: "1.5", color: "var(--vm-slate)", marginTop: "8px", textAlign: "center" }}
+              />
             )}{" "}
             <div style={{ marginTop: "10px", display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "10px" }}>
               {" "}
@@ -858,7 +862,7 @@ export function VistaFichaEmpleo({ ficha: f, relacionados, url, sinVista }: Prop
           </span>
         </div>{" "}
       </div>
-    </>
+    </ProveedorPostulacion>
   );
 }
 
