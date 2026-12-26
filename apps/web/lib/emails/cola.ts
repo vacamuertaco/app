@@ -93,11 +93,12 @@ export function armarEmail(tipo: string | null, datos: unknown, origen: string):
     const para = correo(d.destinatario);
     const medio = medioDe(d.medio);
     if (!para || !medio) return null;
-    const nombre = texto(d.nombre);
     const rutaFicha =
       medio === "postulacion" && typeof d.aviso_id === "number" ? rutaFichaEmpleo({ slug: texto(d.slug), id: d.aviso_id }) : null;
-    const armado = emailConfirmacionContacto({ nombre, titulo: texto(d.titulo), codigo: texto(d.codigo), medio, rutaFicha }, origen);
-    return { para: { email: para, nombre }, ...armado, etiqueta: "contacto_confirmacion" };
+    // Sin nombre: ni la base lo entrega, ni se arma con él (cuerpo, destinatario de Brevo). Aunque un
+    // mensaje trajera `nombre`, acá se ignora.
+    const armado = emailConfirmacionContacto({ titulo: texto(d.titulo), codigo: texto(d.codigo), medio, rutaFicha }, origen);
+    return { para: { email: para }, ...armado, etiqueta: "contacto_confirmacion" };
   }
   return null;
 }

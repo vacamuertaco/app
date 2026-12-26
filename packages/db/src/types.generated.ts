@@ -1280,8 +1280,11 @@ export type Database = {
           p_nombre: string
           p_respuestas?: Json
           p_telefono?: string | null
+          p_tope_confirmaciones?: number | null
+          p_ventana_confirmaciones?: number
         }
         Returns: {
+          confirmacion: boolean
           contacto_id: number
           resultado: string
         }[]

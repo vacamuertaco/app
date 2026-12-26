@@ -26,8 +26,11 @@ export interface DatosNuevoInteresado {
   respuestas: { pregunta: string; respuesta: boolean }[];
 }
 
+/**
+ * La confirmación no lleva el nombre que escribió la persona (ni en el HTML, ni en el texto, ni como
+ * nombre del destinatario): por eso este tipo ni lo tiene.
+ */
 export interface DatosConfirmacion {
-  nombre: string | null;
   titulo: string | null;
   codigo: string | null;
   medio: "formulario" | "postulacion";
@@ -180,10 +183,9 @@ export function emailNuevoInteresado(d: DatosNuevoInteresado, origen: string): E
 /** A quien contactó: «Tu mensaje fue enviado», con los datos del aviso. */
 export function emailConfirmacionContacto(d: DatosConfirmacion, origen: string): EmailArmado {
   const titulo = sinControl(d.titulo ?? "") || "el aviso";
-  const nombre = sinControl(d.nombre ?? "");
   const esPostulacion = d.medio === "postulacion";
   const asunto = msgCon(esPostulacion ? "emailConfirmacionAsuntoPostulacion" : "emailConfirmacionAsuntoConsulta", { titulo });
-  const cuerpo = nombre ? msgCon("emailConfirmacionCuerpo", { nombre, titulo }) : msgCon("emailConfirmacionCuerpoSinNombre", { titulo });
+  const cuerpo = msgCon("emailConfirmacionCuerpo", { titulo });
   const codigo = d.codigo ? `#${d.codigo}` : "";
   const sitio = origen.replace(/\/+$/, "");
   const enlace = d.rutaFicha && d.rutaFicha.startsWith("/") ? `${sitio}${d.rutaFicha}` : null;

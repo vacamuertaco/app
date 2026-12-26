@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { crearUsuario, sql, type Usuario } from "./apoyo";
+import { msg } from "@vm/validacion";
 
 /*
  * Postulación a un empleo con CV y preguntas (T62), de punta a punta contra Supabase local: el
@@ -11,6 +12,7 @@ import { crearUsuario, sql, type Usuario } from "./apoyo";
 test.describe.configure({ mode: "serial" });
 
 const LETRAS = "abcdefghijklmnopqrstuvwxyz";
+const TEXTO_EXITO = msg("postularEnviadaTexto");
 const PALABRA = "zp" + Array.from({ length: 8 }, () => LETRAS[Math.floor(Math.random() * 26)]).join("");
 const EMAIL_ANUNCIANTE = `rrhh-${PALABRA}@empresa.e2e.vacamuerta.test`;
 const TELEFONO_ANUNCIANTE = "+54 299 555 0188";
@@ -143,6 +145,8 @@ for (const dispositivo of ["escritorio", "celular @celular"]) {
     await page.getByRole("button", { name: "Enviar postulación" }).click();
     await expect(page.getByRole("heading", { name: "Postulación enviada" })).toBeVisible();
     await expect(page.getByText("Ya te postulaste a este empleo.").first()).toBeVisible();
+    const pantallaExito = await page.locator("#postular").innerText();
+    expect(pantallaExito).toContain(TEXTO_EXITO);
 
     // La base: un contacto de postulación con CV definitivo y las dos respuestas Sí/No.
     expect(contactos(email)).toBe(1);
@@ -153,23 +157,29 @@ for (const dispositivo of ["escritorio", "celular @celular"]) {
     expect(objetosCv()).toBeGreaterThanOrEqual(1);
     expect(pendientesCv()).toBe(0);
     // Dos emails en la cola (anunciante y confirmación) con solo el tipo y el id.
-    expect(
-      sql(`select count(*) from pgmq.q_emails where message ->> 'contacto_id' = (select id::text from public.contacto where aviso_id = ${avisoId} and email = '${email}') and (select count(*) from jsonb_object_keys(message)) = 2`),
-    ).toBe("2");
+    const emailsEnCola = () =>
+      sql(`select count(*) from pgmq.q_emails where message ->> 'contacto_id' = (select id::text from public.contacto where aviso_id = ${avisoId} and email = '${email}') and (select count(*) from jsonb_object_keys(message)) = 2`);
+    expect(emailsEnCola()).toBe("2");
+    const objetosAntes = objetosCv();
 
     // Recargar: la tarjeta sigue diciendo que ya se postuló y «Postularme» queda deshabilitado.
     await page.reload();
     await expect(page.getByText("Ya te postulaste a este empleo.").first()).toBeVisible();
     await expect(page.getByRole("button", { name: "Postularme" }).first()).toBeDisabled();
 
-    // Otro navegador (sin lo recordado) con el mismo correo: lo dice la base («una persona = un correo por aviso»).
+    // Otro navegador (sin lo recordado) con el mismo correo: se responde EXACTAMENTE igual que un envío
+    // exitoso (misma pantalla, mismo texto) y no se guarda ni se manda nada: nadie puede averiguar si un
+    // correo ya se postuló. «una persona = un correo por aviso» lo cuida la base, en silencio.
     await page.evaluate(() => window.localStorage.clear());
     await abrirFormulario(page);
     await completar(page, email);
     await page.getByRole("button", { name: "Enviar postulación" }).click();
-    await expect(page.getByText("Ya te postulaste a este empleo.").first()).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Postulación enviada" })).toBeVisible();
+    expect(await page.locator("#postular").innerText()).toBe(pantallaExito);
     expect(contactos(email)).toBe(1);
-    expect(pendientesCv()).toBe(0);
+    expect(emailsEnCola()).toBe("2");
+    // El CV que subió la segunda vez no queda guardado (se borra después de responder).
+    await expect.poll(() => pendientesCv() + objetosCv() - objetosAntes).toBe(0);
   });
 }
 

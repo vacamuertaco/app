@@ -37,6 +37,7 @@ delete process.env.RECAPTCHA_SECRET_KEY;
 delete process.env.VERCEL_ENV;
 
 const { enviarAlAnunciante, pedirSubidaCv } = await import("../app/(sitio)/_contactos/acciones");
+const { TOPES_DIARIOS_CONTACTO } = await import("../lib/contactos/topes");
 
 const INICIAL = { estado: "inicial" as const };
 const CONSULTA = { id: 5, codigo: "VM-0005", titulo: "Depto", seccion: "inmuebles", medio: "formulario" as const, redireccion: false, pedirCv: false, preguntas: [] };
@@ -81,7 +82,7 @@ beforeEach(() => {
   m.aviso.mockResolvedValue(CONSULTA);
   m.ip.mockResolvedValue("203.0.113.9");
   m.limites.mockResolvedValue({ permitido: true, reintentarEn: 0 });
-  m.rpc.mockResolvedValue({ data: [{ resultado: "ok", contacto_id: 1 }], error: null });
+  m.rpc.mockResolvedValue({ data: [{ resultado: "ok", contacto_id: 1, confirmacion: true }], error: null });
   m.cv.tokenCvValido.mockReturnValue(true);
   m.cv.reclamarCv.mockResolvedValue({ ok: true, ruta: "7/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.pdf", nombre: "cv.pdf", bytes: 1234 });
   m.cv.descartarCv.mockResolvedValue(undefined);
@@ -91,7 +92,7 @@ beforeEach(() => {
 describe("consulta (Inmuebles, Vehículos, Servicios)", () => {
   it("guarda el contacto, deja el correo en minúsculas, no manda el mensaje en claro como huella y avisa por email al terminar", async () => {
     const r = await enviarAlAnunciante(INICIAL, consulta());
-    expect(r).toEqual({ estado: "enviado" });
+    expect(r).toEqual({ estado: "enviado", confirmacion: true });
     const args = m.rpc.mock.calls[0]![1];
     expect(m.rpc.mock.calls[0]![0]).toBe("contacto_crear");
     expect(args).toMatchObject({ p_aviso_id: 5, p_medio: "formulario", p_nombre: "Lucía Gómez", p_email: "lucia@ejemplo.com", p_telefono: "", p_respuestas: [], p_cv_ruta: null });
@@ -105,7 +106,7 @@ describe("consulta (Inmuebles, Vehículos, Servicios)", () => {
 
   it("la sección es un dato: Servicios y Vehículos usan el mismo camino", async () => {
     m.aviso.mockResolvedValue({ ...CONSULTA, seccion: "servicios" });
-    expect(await enviarAlAnunciante(INICIAL, consulta())).toEqual({ estado: "enviado" });
+    expect(await enviarAlAnunciante(INICIAL, consulta())).toEqual({ estado: "enviado", confirmacion: true });
     expect(m.rpc.mock.calls[0]![1]).toMatchObject({ p_medio: "formulario" });
   });
 
@@ -145,13 +146,31 @@ describe("consulta (Inmuebles, Vehículos, Servicios)", () => {
     expect(m.limites).toHaveBeenCalledWith([
       ["contacto_enviar_ip", "203.0.113.9"],
       ["contacto_enviar_email", "lucia@ejemplo.com"],
+      ["contacto_enviar_ip_dia", "203.0.113.9"],
+      ["contacto_enviar_email_dia", "lucia@ejemplo.com"],
     ]);
   });
 
-  it("envío repetido (misma persona, mismo aviso y mismo mensaje): estado «duplicado», sin segundo correo", async () => {
-    m.rpc.mockResolvedValueOnce({ data: [{ resultado: "duplicado", contacto_id: null }], error: null });
-    expect(await enviarAlAnunciante(INICIAL, consulta())).toEqual({ estado: "duplicado" });
+  it("envío repetido (misma persona, mismo aviso y mismo mensaje): responde igual que un envío exitoso y no manda nada", async () => {
+    const exitoso = await enviarAlAnunciante(INICIAL, consulta());
+    expect(m.despues).toHaveLength(1);
+    m.despues.length = 0;
+    m.rpc.mockResolvedValueOnce({ data: [{ resultado: "duplicado", contacto_id: null, confirmacion: true }], error: null });
+    const repetido = await enviarAlAnunciante(INICIAL, consulta());
+    expect(repetido).toEqual(exitoso);
+    expect(repetido).toEqual({ estado: "enviado", confirmacion: true });
+    // Ningún email: ni se vacía la cola.
     expect(m.despues).toHaveLength(0);
+    expect(m.procesarCola).toHaveBeenCalledTimes(0);
+  });
+
+  it("repetido con el tope de confirmaciones ya alcanzado: igual que un envío exitoso en esa misma situación", async () => {
+    m.rpc.mockResolvedValueOnce({ data: [{ resultado: "ok", contacto_id: 3, confirmacion: false }], error: null });
+    const exitoso = await enviarAlAnunciante(INICIAL, consulta());
+    m.rpc.mockResolvedValueOnce({ data: [{ resultado: "duplicado", contacto_id: null, confirmacion: false }], error: null });
+    const repetido = await enviarAlAnunciante(INICIAL, consulta());
+    expect(repetido).toEqual(exitoso);
+    expect(repetido).toEqual({ estado: "enviado", confirmacion: false });
   });
 
   it("aviso que dejó de estar activo mientras se completaba el formulario", async () => {
@@ -168,12 +187,44 @@ describe("consulta (Inmuebles, Vehículos, Servicios)", () => {
   });
 });
 
+describe("topes diarios y confirmación (seguridad)", () => {
+  it("los números están en un solo lugar: 20 por IP, 10 por correo y 100 confirmaciones por día, en ventana de 24 h", () => {
+    expect(TOPES_DIARIOS_CONTACTO).toEqual({ ventana: 86400, porIp: 20, porEmail: 10, confirmaciones: 100 });
+  });
+
+  it("la acción pasa a la base el tope de confirmaciones (la base decide, atómicamente, si sale el email)", async () => {
+    await enviarAlAnunciante(INICIAL, consulta());
+    expect(m.rpc.mock.calls[0]![1]).toMatchObject({
+      p_tope_confirmaciones: TOPES_DIARIOS_CONTACTO.confirmaciones,
+      p_ventana_confirmaciones: TOPES_DIARIOS_CONTACTO.ventana,
+    });
+  });
+
+  it("tope diario por IP o por correo superado: no se guarda nada", async () => {
+    // Pasa los de la hora y se pasa en uno de los de 24 h (consumirTodos corta en el primero que no permite).
+    m.limites.mockResolvedValueOnce({ permitido: false, reintentarEn: 80_000 });
+    expect(await enviarAlAnunciante(INICIAL, consulta())).toMatchObject({ estado: "error", error: msg("demasiadosIntentos") });
+    expect(m.rpc).not.toHaveBeenCalled();
+    expect(m.despues).toHaveLength(0);
+  });
+
+  it("tope de confirmaciones alcanzado: el contacto se guarda, el anunciante recibe su email y la pantalla no promete el de confirmación", async () => {
+    m.rpc.mockResolvedValueOnce({ data: [{ resultado: "ok", contacto_id: 9, confirmacion: false }], error: null });
+    const r = await enviarAlAnunciante(INICIAL, postulacion());
+    expect(r).toEqual({ estado: "enviado", confirmacion: false });
+    // El email al anunciante sigue su camino (se vacía la cola igual).
+    expect(m.despues).toHaveLength(1);
+    expect(msg("postularEnviadaTextoSinEmail")).not.toMatch(/email|confirmaci/i);
+    expect(msg("postularEnviadaTexto")).toMatch(/confirmación por email/);
+  });
+});
+
 describe("postulación (Empleos)", () => {
   beforeEach(() => m.aviso.mockResolvedValue(EMPLEO));
 
   it("guarda con CV y respuestas Sí/No atadas a su pregunta; el medio lo decide la sección, no el cliente", async () => {
     const r = await enviarAlAnunciante(INICIAL, postulacion({ medio: "formulario" }));
-    expect(r).toEqual({ estado: "enviado" });
+    expect(r).toEqual({ estado: "enviado", confirmacion: true });
     expect(m.cv.reclamarCv).toHaveBeenCalledWith("token-cv", 7);
     expect(m.rpc.mock.calls[0]![1]).toMatchObject({
       p_aviso_id: 7,
@@ -215,10 +266,18 @@ describe("postulación (Empleos)", () => {
     expect((await enviarAlAnunciante(INICIAL, postulacion())).errores?.cv).toBe(msg("ctoCvPeso"));
   });
 
-  it("ya postulado (constraint único): «duplicado» y se borra el CV recién movido", async () => {
-    m.rpc.mockResolvedValueOnce({ data: [{ resultado: "duplicado", contacto_id: null }], error: null });
-    expect(await enviarAlAnunciante(INICIAL, postulacion())).toEqual({ estado: "duplicado" });
+  it("ya postulado (constraint único): responde como un envío exitoso, sin guardar ni mandar nada; el CV recién movido se borra después de responder", async () => {
+    const exitoso = await enviarAlAnunciante(INICIAL, postulacion());
+    m.despues.length = 0;
+    m.rpc.mockResolvedValueOnce({ data: [{ resultado: "duplicado", contacto_id: null, confirmacion: true }], error: null });
+    const repetido = await enviarAlAnunciante(INICIAL, postulacion());
+    expect(repetido).toEqual(exitoso);
+    expect(m.cv.descartarCv).not.toHaveBeenCalled();
+    expect(m.despues).toHaveLength(1);
+    await m.despues[0]!();
     expect(m.cv.descartarCv).toHaveBeenCalledWith("7/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.pdf");
+    // No se vació la cola de emails: no hay nada nuevo que mandar.
+    expect(m.procesarCola).not.toHaveBeenCalled();
   });
 
   it("falla la base después de mover el CV: se borra el CV (no quedan archivos huérfanos)", async () => {
@@ -237,7 +296,7 @@ describe("postulación (Empleos)", () => {
   it("aviso sin CV pedido: no se exige ni se reclama", async () => {
     m.aviso.mockResolvedValue({ ...EMPLEO, pedirCv: false });
     m.cv.tokenCvValido.mockReturnValue(false);
-    expect(await enviarAlAnunciante(INICIAL, postulacion({ cvToken: undefined }))).toEqual({ estado: "enviado" });
+    expect(await enviarAlAnunciante(INICIAL, postulacion({ cvToken: undefined }))).toEqual({ estado: "enviado", confirmacion: true });
     expect(m.cv.reclamarCv).not.toHaveBeenCalled();
     expect(m.rpc.mock.calls[0]![1]).toMatchObject({ p_cv_ruta: null });
   });

@@ -1,6 +1,7 @@
 import "server-only";
 import { headers } from "next/headers";
 import { crearClienteServicio } from "@vm/db/admin";
+import { TOPES_DIARIOS_CONTACTO } from "@/lib/contactos/topes";
 import { huella } from "./firma";
 
 /**
@@ -34,6 +35,8 @@ export const LIMITES = {
   // `cv_token_uso` hace de un solo uso a cada permiso de subida (clave = ruta pendiente).
   contacto_enviar_ip: { maximo: 10, ventana: 60 * 60 },
   contacto_enviar_email: { maximo: 5, ventana: 60 * 60 },
+  contacto_enviar_ip_dia: { maximo: TOPES_DIARIOS_CONTACTO.porIp, ventana: TOPES_DIARIOS_CONTACTO.ventana },
+  contacto_enviar_email_dia: { maximo: TOPES_DIARIOS_CONTACTO.porEmail, ventana: TOPES_DIARIOS_CONTACTO.ventana },
   cv_subida_ip: { maximo: 10, ventana: 60 * 60 },
   cv_subida_email: { maximo: 5, ventana: 60 * 60 },
   cv_token_uso: { maximo: 1, ventana: 24 * 60 * 60 },

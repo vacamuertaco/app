@@ -44,8 +44,8 @@ export interface PropsFormularioAviso {
   recaptcha: ConfigRecaptcha | null;
   /** Dónde sigue la persona después de enviar («Seguir buscando…»). */
   hrefSeguir: string;
-  /** La postulación se envió, o la base dijo que ya existía. */
-  alTerminar?: (resultado: "enviado" | "duplicado") => void;
+  /** La postulación se envió (también cuando ya existía: el servidor responde igual). */
+  alTerminar?: () => void;
   /** Título del formulario, para nombrarlo ante lectores de pantalla. */
   idTitulo?: string;
   /** Ya se había enviado antes (lo recuerda el navegador): se abre mostrando «Ya te postulaste…». */
@@ -117,7 +117,7 @@ export function FormularioAviso({ aviso, seccion, preguntas = [], pedirCv = fals
   const tituloExito = useRef<HTMLHeadingElement>(null);
   const archivo = useRef<HTMLInputElement>(null);
 
-  const [estado, setEstado] = useState<EstadoEnvio>({ estado: yaEnviado ? "duplicado" : "inicial" });
+  const [estado, setEstado] = useState<EstadoEnvio>({ estado: "inicial" });
   const [errores, setErrores] = useState<ErroresPorCampo>({});
   const [enviando, setEnviando] = useState<null | "subiendo" | "enviando">(null);
   const [mensaje, setMensaje] = useState("");
@@ -229,9 +229,9 @@ export function FormularioAviso({ aviso, seccion, preguntas = [], pedirCv = fals
         setErrores(r.errores);
         enfocarPrimerError();
       }
-      if (r.estado === "enviado" || r.estado === "duplicado") {
+      if (r.estado === "enviado") {
         setEnviado(true);
-        alTerminar?.(r.estado);
+        alTerminar?.();
         window.requestAnimationFrame(() => tituloExito.current?.focus());
       }
     } catch {
@@ -243,7 +243,9 @@ export function FormularioAviso({ aviso, seccion, preguntas = [], pedirCv = fals
 
   // ---- Éxito (y «ya enviaste»): una tarjeta en el lugar del formulario.
   if (enviado) {
-    const yaExistia = estado.estado === "duplicado";
+    // «Ya te postulaste…» solo lo dice el propio navegador al volver a abrir la ficha (lo recuerda él,
+    // no el servidor): lo que responde el servidor a un envío repetido es la pantalla de éxito de siempre.
+    const yaExistia = yaEnviado && estado.estado !== "enviado";
     const titulo = postula ? msg("postularEnviadaTitulo") : msg(config?.enviada ?? "consultaEnviadaConsulta");
     return (
       <div role="status" style={{ display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start" }}>
@@ -276,7 +278,7 @@ export function FormularioAviso({ aviso, seccion, preguntas = [], pedirCv = fals
               {titulo}
             </h3>
             <p style={{ fontSize: "15px", lineHeight: "1.6", color: "var(--vm-slate)" }}>
-              {postula ? msg("postularEnviadaTexto") : msg("consultaEnviadaTexto")}
+              {postula ? msg(estado.confirmacion === false ? "postularEnviadaTextoSinEmail" : "postularEnviadaTexto") : msg("consultaEnviadaTexto")}
             </p>
           </>
         )}

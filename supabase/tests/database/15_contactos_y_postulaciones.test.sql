@@ -1,5 +1,5 @@
 begin;
-select plan(73);
+select plan(88);
 
 -- T61 + T62: consultas y postulaciones. RLS (IDOR entre anunciantes), alta solo por contacto_crear(),
 -- unicidad de la postulación, repetidos, aviso no activo, CV y respuestas, cola de emails sin datos
@@ -26,6 +26,13 @@ create function public._t_aviso(p_titulo text) returns bigint language sql as $$
   returning id
 $$;
 grant execute on function public._t_aviso(text) to authenticated;
+-- Alta como la hace el servidor, con un tope de confirmaciones que no se alcanza en las pruebas comunes.
+create function public._t_crear(p_aviso bigint, p_medio text, p_nombre text, p_email text, p_tel text, p_msj text,
+                                p_huella text, p_resp jsonb, p_cv text, p_cvn text, p_cvb integer)
+returns table (resultado text, contacto_id bigint, confirmacion boolean) language sql as $$
+  select * from public.contacto_crear(p_aviso, p_medio, p_nombre, p_email, p_tel, p_msj, p_huella, p_resp, p_cv, p_cvn, p_cvb, 1000, 86400)
+$$;
+grant execute on function public._t_crear(bigint, text, text, text, text, text, text, jsonb, text, text, integer) to public;
 create temp table ids (k text primary key, id bigint);
 grant all on ids to public;
 create temp table res (k text primary key, r text, id bigint);
@@ -91,15 +98,15 @@ select ok(not has_column_privilege('authenticated', 'public.contacto', 'cv_ruta'
           and not has_column_privilege('authenticated', 'public.contacto', 'huella_mensaje', 'select')
           and has_column_privilege('authenticated', 'public.contacto', 'nombre', 'select'),
   'el anunciante no puede leer la ruta del CV ni la huella: el CV se baja solo con URL firmada');
-select ok(not has_function_privilege('anon', 'public.contacto_crear(bigint,text,text,text,text,text,text,jsonb,text,text,integer)', 'execute')
-          and not has_function_privilege('authenticated', 'public.contacto_crear(bigint,text,text,text,text,text,text,jsonb,text,text,integer)', 'execute')
-          and has_function_privilege('service_role', 'public.contacto_crear(bigint,text,text,text,text,text,text,jsonb,text,text,integer)', 'execute'),
+select ok(not has_function_privilege('anon', 'public.contacto_crear(bigint,text,text,text,text,text,text,jsonb,text,text,integer,integer,integer)', 'execute')
+          and not has_function_privilege('authenticated', 'public.contacto_crear(bigint,text,text,text,text,text,text,jsonb,text,text,integer,integer,integer)', 'execute')
+          and has_function_privilege('service_role', 'public.contacto_crear(bigint,text,text,text,text,text,text,jsonb,text,text,integer,integer,integer)', 'execute'),
   'contacto_crear la ejecuta solo service_role (el servidor)');
 select ok(not has_function_privilege('anon', 'public.contacto_cv_ruta(bigint)', 'execute')
           and has_function_privilege('authenticated', 'public.contacto_cv_ruta(bigint)', 'execute'),
   'contacto_cv_ruta: anon no, el anunciante sí (y solo devuelve lo suyo)');
 select ok((select prosecdef and 'search_path=""' = any(proconfig) from pg_proc
-           where oid = 'public.contacto_crear(bigint,text,text,text,text,text,text,jsonb,text,text,integer)'::regprocedure),
+           where oid = 'public.contacto_crear(bigint,text,text,text,text,text,text,jsonb,text,text,integer,integer,integer)'::regprocedure),
   'contacto_crear es SECURITY DEFINER con search_path vacío');
 select ok(exists (select 1 from pg_indexes where tablename = 'contacto' and indexname = 'contacto_dueno_idx')
           and exists (select 1 from pg_indexes where tablename = 'contacto' and indexname = 'contacto_creado_idx')
@@ -135,85 +142,85 @@ reset role;
 -- ---------------------------------------------------------------- altas (service_role = el servidor)
 set local role service_role;
 -- Consulta (Servicios)
-insert into res select 'q1', resultado, contacto_id from public.contacto_crear(
+insert into res select 'q1', resultado, contacto_id from public._t_crear(
   (select id from ids where k = 'sv'), 'formulario', 'Lucas Ferreyra', 'Lucas@Example.com', null, 'Necesito un presupuesto.', 'h1', '[]'::jsonb, null, null, null);
-insert into res select 'q1b', resultado, contacto_id from public.contacto_crear(
+insert into res select 'q1b', resultado, contacto_id from public._t_crear(
   (select id from ids where k = 'sv'), 'formulario', 'Lucas Ferreyra', 'lucas@example.com', '2995550101', 'Necesito un presupuesto.', 'h1', '[]'::jsonb, null, null, null);
-insert into res select 'q2', resultado, contacto_id from public.contacto_crear(
+insert into res select 'q2', resultado, contacto_id from public._t_crear(
   (select id from ids where k = 'sv'), 'formulario', 'Lucas Ferreyra', 'lucas@example.com', null, 'Otra consulta distinta.', 'h2', '[]'::jsonb, null, null, null);
-insert into res select 'q3', resultado, contacto_id from public.contacto_crear(
+insert into res select 'q3', resultado, contacto_id from public._t_crear(
   (select id from ids where k = 'sv'), 'formulario', 'Lucas', 'lucas@example.com', null, 'x', 'h3',
   '[{"pregunta_id":1,"respuesta":true}]'::jsonb, null, null, null);
-insert into res select 'q4', resultado, contacto_id from public.contacto_crear(
+insert into res select 'q4', resultado, contacto_id from public._t_crear(
   (select id from ids where k = 'e1'), 'formulario', 'Lucas', 'lucas@example.com', null, 'x', 'h4', '[]'::jsonb, null, null, null);
-insert into res select 'q5', resultado, contacto_id from public.contacto_crear(
+insert into res select 'q5', resultado, contacto_id from public._t_crear(
   (select id from ids where k = 'sv'), 'formulario', 'Lucas', 'lucas@example.com', '12', 'x', 'h5', '[]'::jsonb, null, null, null);
 -- Postulación sin CV ni preguntas
-insert into res select 'p1', resultado, contacto_id from public.contacto_crear(
+insert into res select 'p1', resultado, contacto_id from public._t_crear(
   (select id from ids where k = 'e1'), 'postulacion', 'Mara Gómez', 'Mara@Example.com', '2995550102', 'Hola.', 'm1', '[]'::jsonb, null, null, null);
-insert into res select 'p1b', resultado, contacto_id from public.contacto_crear(
+insert into res select 'p1b', resultado, contacto_id from public._t_crear(
   (select id from ids where k = 'e1'), 'postulacion', 'Mara Gómez', 'mara@example.com', '2995550102', 'Otro texto.', 'm2', '[]'::jsonb, null, null, null);
-insert into res select 'p1c', resultado, contacto_id from public.contacto_crear(
+insert into res select 'p1c', resultado, contacto_id from public._t_crear(
   (select id from ids where k = 'e1'), 'postulacion', 'Mara Gómez', 'otra@example.com', null, null, 'm3', '[]'::jsonb, null, null, null);
-insert into res select 'p1d', resultado, contacto_id from public.contacto_crear(
+insert into res select 'p1d', resultado, contacto_id from public._t_crear(
   (select id from ids where k = 'e1'), 'postulacion', 'Mara Gómez', 'cv@example.com', '2995550102', null, 'm4', '[]'::jsonb,
   (select id::text from ids where k = 'e1') || '/' || repeat('a', 32) || '.pdf', 'cv.pdf', 1000);
-insert into res select 'p2', resultado, contacto_id from public.contacto_crear(
+insert into res select 'p2', resultado, contacto_id from public._t_crear(
   (select id from ids where k = 'eb'), 'postulacion', 'Mara Gómez', 'mara@example.com', '2995550102', null, 'm5',
   jsonb_build_array(jsonb_build_object(
     'pregunta_id', (select id from public.aviso_pregunta where aviso_id = (select id from ids where k = 'eb') limit 1), 'respuesta', true)),
   null, null, null);
 -- Postulación con CV y preguntas (e2)
-insert into res select 'c0', resultado, contacto_id from public.contacto_crear(
+insert into res select 'c0', resultado, contacto_id from public._t_crear(
   (select id from ids where k = 'e2'), 'postulacion', 'Lucas Ferreyra', 'lucas@example.com', '2995550103', 'Mensaje.', 'l0', '[]'::jsonb,
   (select id::text from ids where k = 'e2') || '/' || repeat('b', 32) || '.pdf', 'cv.pdf', 2000);
-insert into res select 'c1', resultado, contacto_id from public.contacto_crear(
+insert into res select 'c1', resultado, contacto_id from public._t_crear(
   (select id from ids where k = 'e2'), 'postulacion', 'Lucas Ferreyra', 'lucas@example.com', '2995550103', 'Mensaje.', 'l1',
   jsonb_build_array(
     jsonb_build_object('pregunta_id', (select id from public.aviso_pregunta where aviso_id = (select id from ids where k = 'e2') and orden = 1), 'respuesta', true),
     jsonb_build_object('pregunta_id', (select id from public.aviso_pregunta where aviso_id = (select id from ids where k = 'e2') and orden = 1), 'respuesta', false)),
   (select id::text from ids where k = 'e2') || '/' || repeat('b', 32) || '.pdf', 'cv.pdf', 2000);
-insert into res select 'c2', resultado, contacto_id from public.contacto_crear(
+insert into res select 'c2', resultado, contacto_id from public._t_crear(
   (select id from ids where k = 'e2'), 'postulacion', 'Lucas Ferreyra', 'lucas@example.com', '2995550103', 'Mensaje.', 'l2',
   jsonb_build_array(
     jsonb_build_object('pregunta_id', (select id from public.aviso_pregunta where aviso_id = (select id from ids where k = 'e2') and orden = 1), 'respuesta', true),
     jsonb_build_object('pregunta_id', (select id from public.aviso_pregunta where aviso_id = (select id from ids where k = 'eb') limit 1), 'respuesta', true)),
   (select id::text from ids where k = 'e2') || '/' || repeat('b', 32) || '.pdf', 'cv.pdf', 2000);
-insert into res select 'c3', resultado, contacto_id from public.contacto_crear(
+insert into res select 'c3', resultado, contacto_id from public._t_crear(
   (select id from ids where k = 'e2'), 'postulacion', 'Lucas Ferreyra', 'lucas@example.com', '2995550103', 'Mensaje.', 'l3',
   jsonb_build_array(
     jsonb_build_object('pregunta_id', (select id from public.aviso_pregunta where aviso_id = (select id from ids where k = 'e2') and orden = 1), 'respuesta', 'sí'),
     jsonb_build_object('pregunta_id', (select id from public.aviso_pregunta where aviso_id = (select id from ids where k = 'e2') and orden = 2), 'respuesta', true)),
   (select id::text from ids where k = 'e2') || '/' || repeat('b', 32) || '.pdf', 'cv.pdf', 2000);
-insert into res select 'c4', resultado, contacto_id from public.contacto_crear(
+insert into res select 'c4', resultado, contacto_id from public._t_crear(
   (select id from ids where k = 'e2'), 'postulacion', 'Lucas Ferreyra', 'lucas@example.com', '2995550103', 'Mensaje.', 'l4',
   jsonb_build_array(
     jsonb_build_object('pregunta_id', (select id from public.aviso_pregunta where aviso_id = (select id from ids where k = 'e2') and orden = 1), 'respuesta', true)),
   (select id::text from ids where k = 'e2') || '/' || repeat('b', 32) || '.pdf', 'cv.pdf', 2000);
-insert into res select 'c5', resultado, contacto_id from public.contacto_crear(
+insert into res select 'c5', resultado, contacto_id from public._t_crear(
   (select id from ids where k = 'e2'), 'postulacion', 'Lucas Ferreyra', 'lucas@example.com', '2995550103', 'Mensaje.', 'l5',
   jsonb_build_array(
     jsonb_build_object('pregunta_id', (select id from public.aviso_pregunta where aviso_id = (select id from ids where k = 'e2') and orden = 1), 'respuesta', true),
     jsonb_build_object('pregunta_id', (select id from public.aviso_pregunta where aviso_id = (select id from ids where k = 'e2') and orden = 2), 'respuesta', false)),
   (select id from ids where k = 'eb')::text || '/' || repeat('b', 32) || '.pdf', 'cv.pdf', 2000);
-insert into res select 'c6', resultado, contacto_id from public.contacto_crear(
+insert into res select 'c6', resultado, contacto_id from public._t_crear(
   (select id from ids where k = 'e2'), 'postulacion', 'Lucas Ferreyra', 'lucas@example.com', '2995550103', 'Mensaje.', 'l6',
   jsonb_build_array(
     jsonb_build_object('pregunta_id', (select id from public.aviso_pregunta where aviso_id = (select id from ids where k = 'e2') and orden = 1), 'respuesta', true),
     jsonb_build_object('pregunta_id', (select id from public.aviso_pregunta where aviso_id = (select id from ids where k = 'e2') and orden = 2), 'respuesta', false)),
   (select id::text from ids where k = 'e2') || '/' || repeat('b', 32) || '.pdf', 'cv.pdf', 2000);
 -- No activos, redirección y sección equivocada
-insert into res select 'n1', resultado, contacto_id from public.contacto_crear(
+insert into res select 'n1', resultado, contacto_id from public._t_crear(
   (select id from ids where k = 'e3'), 'postulacion', 'Mara', 'nueva@example.com', '2995550102', null, 'n1', '[]'::jsonb, null, null, null);
-insert into res select 'n2', resultado, contacto_id from public.contacto_crear(
+insert into res select 'n2', resultado, contacto_id from public._t_crear(
   (select id from ids where k = 'e5'), 'postulacion', 'Mara', 'nueva@example.com', '2995550102', null, 'n2', '[]'::jsonb, null, null, null);
-insert into res select 'n3', resultado, contacto_id from public.contacto_crear(
+insert into res select 'n3', resultado, contacto_id from public._t_crear(
   999999999, 'postulacion', 'Mara', 'nueva@example.com', '2995550102', null, 'n3', '[]'::jsonb, null, null, null);
-insert into res select 'n4', resultado, contacto_id from public.contacto_crear(
+insert into res select 'n4', resultado, contacto_id from public._t_crear(
   (select id from ids where k = 'e4'), 'postulacion', 'Mara', 'nueva@example.com', '2995550102', null, 'n4', '[]'::jsonb, null, null, null);
-insert into res select 'n5', resultado, contacto_id from public.contacto_crear(
+insert into res select 'n5', resultado, contacto_id from public._t_crear(
   (select id from ids where k = 'sv'), 'postulacion', 'Mara', 'nueva@example.com', '2995550102', null, 'n5', '[]'::jsonb, null, null, null);
-insert into res select 'n6', resultado, contacto_id from public.contacto_crear(
+insert into res select 'n6', resultado, contacto_id from public._t_crear(
   (select id from ids where k = 'e1'), 'whatsapp', 'Mara', 'nueva@example.com', '2995550102', null, 'n6', '[]'::jsonb, null, null, null);
 reset role;
 
@@ -275,6 +282,11 @@ select is((select datos ->> 'destinatario' || '|' || (datos ->> 'anunciante') ||
 select is((select datos ->> 'destinatario' || '|' || (datos ->> 'titulo')
            from leidos where msg_id = (select id from ids where k = 'm_conf')),
   'lucas@example.com|Operador de perforación', 'confirmación: a quien contactó');
+select ok((select bool_and(not (datos ? 'nombre') and datos::text not like '%Lucas%')
+           from leidos where tipo = 'contacto_confirmacion'),
+  'la confirmación no lleva el nombre que escribió la persona: la base ni lo entrega');
+select ok((select datos ? 'nombre' from leidos where msg_id = (select id from ids where k = 'm_nuevo')),
+  'el email al anunciante no cambia: sigue llevando el nombre');
 set local role service_role;
 select ok(not exists (select 1 from public.email_cola_leer(100, 60)),
   'mientras se envían, los mensajes quedan ocultos (no se toman dos veces)');
@@ -329,10 +341,71 @@ select is((select count(*)::int from public.contacto where aviso_id = (select id
   'pausado el aviso, A sigue viendo sus postulaciones');
 reset role;
 set local role service_role;
-insert into res select 'z1', resultado, contacto_id from public.contacto_crear(
+insert into res select 'z1', resultado, contacto_id from public._t_crear(
   (select id from ids where k = 'e2'), 'postulacion', 'Otra', 'otra-persona@example.com', '2995550104', null, 'z1', '[]'::jsonb, null, null, null);
 reset role;
 select is((select r from res where k = 'z1'), 'aviso_no_activo', 'recién pausado, ya no entran postulaciones nuevas');
+
+-- ---------------------------------------------------------------- tope diario de confirmaciones
+-- El contador es global (sin datos de nadie). Se parte de cero y con tope 2 en una ventana de 24 h.
+delete from privado.limite_intento where accion = 'contacto_confirmacion_dia';
+create temp table res2 (k text primary key, r text, id bigint, conf boolean);
+grant all on res2 to public;
+set local role service_role;
+insert into res2 select 't1', resultado, contacto_id, confirmacion from public.contacto_crear(
+  (select id from ids where k = 'e1'), 'postulacion', 'Tope Uno', 'tope1@example.com', '2995550201', null, 't1', '[]'::jsonb, null, null, null, 2, 86400);
+insert into res2 select 't1b', resultado, contacto_id, confirmacion from public.contacto_crear(
+  (select id from ids where k = 'e1'), 'postulacion', 'Tope Uno', 'TOPE1@example.com', '2995550201', null, 't1', '[]'::jsonb, null, null, null, 2, 86400);
+insert into res2 select 't2', resultado, contacto_id, confirmacion from public.contacto_crear(
+  (select id from ids where k = 'e1'), 'postulacion', 'Tope Dos', 'tope2@example.com', '2995550202', null, 't2', '[]'::jsonb, null, null, null, 2, 86400);
+insert into res2 select 't3', resultado, contacto_id, confirmacion from public.contacto_crear(
+  (select id from ids where k = 'e1'), 'postulacion', 'Tope Tres', 'tope3@example.com', '2995550203', null, 't3', '[]'::jsonb, null, null, null, 2, 86400);
+insert into res2 select 't3b', resultado, contacto_id, confirmacion from public.contacto_crear(
+  (select id from ids where k = 'e1'), 'postulacion', 'Tope Tres', 'tope3@example.com', '2995550203', null, 't3', '[]'::jsonb, null, null, null, 2, 86400);
+reset role;
+select is((select r || '|' || conf::text from res2 where k = 't1'), 'ok|true', 'primer contacto del día: se guarda y sale la confirmación');
+select is((select r || '|' || conf::text from res2 where k = 't1b'), 'duplicado|true',
+  'un repetido responde lo mismo que un alta (la confirmación habría salido) y no gasta lugar del tope');
+select is((select r || '|' || conf::text from res2 where k = 't2'), 'ok|true', 'segundo contacto: llega justo al tope y todavía sale la confirmación');
+select is((select r || '|' || conf::text from res2 where k = 't3'), 'ok|false',
+  'pasado el tope: el contacto se guarda igual, pero la confirmación no sale');
+select is((select r || '|' || conf::text from res2 where k = 't3b'), 'duplicado|false',
+  'un repetido, con el tope alcanzado, responde igual que un alta en esa misma situación');
+select is((select count(*)::int from public.contacto where email like 'tope%@example.com'), 3,
+  'los tres contactos están guardados y los repetidos no dejaron nada');
+select is((select count(*)::int from pgmq.q_emails
+           where message ->> 'tipo' = 'contacto_nuevo'
+             and (message ->> 'contacto_id')::bigint in (select id from res2 where k in ('t1', 't2', 't3'))), 3,
+  'el anunciante recibe su email en los tres casos, también con el tope alcanzado');
+select is((select count(*)::int from pgmq.q_emails
+           where message ->> 'tipo' = 'contacto_confirmacion'
+             and (message ->> 'contacto_id')::bigint in (select id from res2 where k in ('t1', 't2', 't3'))), 2,
+  'solo se encolan las dos confirmaciones que entran en el tope');
+select is((select intentos from privado.limite_intento where accion = 'contacto_confirmacion_dia'), 3,
+  'el contador de confirmaciones sumó tres altas y ningún repetido');
+select ok((select count(*) = 1 and bool_and(clave not like '%@%' and clave !~ '[0-9]{1,3}\.[0-9]{1,3}')
+           from privado.limite_intento where accion = 'contacto_confirmacion_dia'),
+  'el contador global no guarda ningún correo ni IP');
+
+-- Sin tope no hay confirmación (falla cerrado); la ventana vencida reabre el cupo.
+set local role service_role;
+insert into res2 select 'n_null', resultado, contacto_id, confirmacion from public.contacto_crear(
+  (select id from ids where k = 'e1'), 'postulacion', 'Sin Tope', 'sintope@example.com', '2995550204', null, 'n_null', '[]'::jsonb, null, null, null);
+insert into res2 select 'n_cero', resultado, contacto_id, confirmacion from public.contacto_crear(
+  (select id from ids where k = 'e1'), 'postulacion', 'Cero Tope', 'ceroTope@example.com', '2995550205', null, 'n_cero', '[]'::jsonb, null, null, null, 0, 86400);
+reset role;
+select is((select string_agg(r || '|' || conf::text, ',' order by k) from res2 where k in ('n_null', 'n_cero')), 'ok|false,ok|false',
+  'sin tope definido (o en cero) no sale ninguna confirmación, y el contacto se guarda');
+select is((select count(*)::int from pgmq.q_emails
+           where message ->> 'tipo' = 'contacto_confirmacion'
+             and (message ->> 'contacto_id')::bigint in (select id from res2 where k in ('n_null', 'n_cero'))), 0,
+  'tampoco se encola');
+update privado.limite_intento set ventana_inicio = now() - interval '25 hours' where accion = 'contacto_confirmacion_dia';
+set local role service_role;
+insert into res2 select 't4', resultado, contacto_id, confirmacion from public.contacto_crear(
+  (select id from ids where k = 'e1'), 'postulacion', 'Tope Cuatro', 'tope4@example.com', '2995550206', null, 't4', '[]'::jsonb, null, null, null, 2, 86400);
+reset role;
+select is((select r || '|' || conf::text from res2 where k = 't4'), 'ok|true', 'a las 24 horas el cupo de confirmaciones se renueva');
 
 select * from finish();
 rollback;

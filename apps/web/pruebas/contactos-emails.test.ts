@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { msg } from "@vm/validacion";
+import { msg, msgCon } from "@vm/validacion";
 
 /*
  * T61/T62 · Emails de contacto: lo que ve el anunciante («Nuevo interesado») y quien contactó
@@ -92,14 +92,14 @@ describe("mailto «Responder»: sin inyección de cabeceras", () => {
 
 describe("email de confirmación a quien contactó", () => {
   it("postulación: enlace a la ficha del empleo", () => {
-    const e = emailConfirmacionContacto({ nombre: "Lucía", titulo: "Operador de grúa", codigo: "VM-0042", medio: "postulacion", rutaFicha: "/empleo/ofertas/operador-42/" }, ORIGEN);
+    const e = emailConfirmacionContacto({ titulo: "Operador de grúa", codigo: "VM-0042", medio: "postulacion", rutaFicha: "/empleo/ofertas/operador-42/" }, ORIGEN);
     expect(e.asunto).toBe("Recibimos tu postulación a «Operador de grúa»");
     expect(e.html).toContain("https://vacamuerta.co/empleo/ofertas/operador-42/");
     expect(e.html).toContain(msg("emailConfirmacionTitulo"));
   });
 
   it("consulta: sin enlace; el enlace solo puede ser una ruta del sitio", () => {
-    const c = emailConfirmacionContacto({ nombre: null, titulo: "Depto", codigo: null, medio: "formulario", rutaFicha: "https://malo.com/" }, ORIGEN);
+    const c = emailConfirmacionContacto({ titulo: "Depto", codigo: null, medio: "formulario", rutaFicha: "https://malo.com/" }, ORIGEN);
     expect(c.html).not.toContain("malo.com");
     expect(c.asunto).toBe("Enviamos tu consulta por «Depto»");
   });
@@ -128,10 +128,54 @@ describe("armarEmail (mensajes de la cola)", () => {
   });
 
   it("contacto_confirmacion: a quien contactó, sin Reply-To", () => {
-    const e = armarEmail("contacto_confirmacion", { destinatario: "lucia@ejemplo.com", nombre: "Lucía", titulo: "Operador", codigo: "VM-1", medio: "postulacion", aviso_id: 42, slug: "operador-42" }, ORIGEN);
+    const e = armarEmail("contacto_confirmacion", { destinatario: "lucia@ejemplo.com", titulo: "Operador", codigo: "VM-1", medio: "postulacion", aviso_id: 42, slug: "operador-42" }, ORIGEN);
     expect(e?.para.email).toBe("lucia@ejemplo.com");
     expect(e?.responderA).toBeUndefined();
     expect(e?.html).toContain("/empleo/ofertas/operador-42/");
+  });
+
+  it("contacto_confirmacion nunca lleva el nombre escrito en el formulario: ni en el HTML, ni en el texto, ni como nombre del destinatario", () => {
+    const nombres = ["Lucía Gómez", "Lucía"];
+    // Aunque un mensaje de la cola (o una base vieja) todavía trajera `nombre`, se ignora.
+    for (const medio of ["postulacion", "formulario"] as const) {
+      const e = armarEmail(
+        "contacto_confirmacion",
+        { destinatario: "lucia@ejemplo.com", nombre: "Lucía Gómez", titulo: "Operador", codigo: "VM-1", medio, aviso_id: 42, slug: "operador-42" },
+        ORIGEN,
+      );
+      expect(e).not.toBeNull();
+      for (const n of nombres) {
+        expect(e!.html).not.toContain(n);
+        expect(e!.texto).not.toContain(n);
+        expect(e!.asunto).not.toContain(n);
+      }
+      expect(e!.para).toEqual({ email: "lucia@ejemplo.com" });
+      expect(e!.para.nombre).toBeUndefined();
+      // El saludo es el que no lleva nombre.
+      expect(e!.texto).toContain(msgCon("emailConfirmacionCuerpo", { titulo: "Operador" }));
+      expect(e!.texto).not.toMatch(/^Hola /m);
+    }
+  });
+
+  it("en Brevo, la confirmación sale sin «name» en el destinatario y sin el nombre en el contenido", async () => {
+    const e = armarEmail(
+      "contacto_confirmacion",
+      { destinatario: "lucia@ejemplo.com", nombre: "Lucía Gómez", titulo: "Operador", codigo: "VM-1", medio: "postulacion", aviso_id: 42, slug: "operador-42" },
+      ORIGEN,
+    )!;
+    const fetchFalso = vi.fn(async () => ({ ok: true, status: 201 }) as Response);
+    await enviarConBrevo(e, { clave: "k", remitente: { email: "no@vacamuerta.co", nombre: "vacamuerta.co" }, fetch: fetchFalso as never });
+    const cuerpo = JSON.parse(String((fetchFalso.mock.calls[0] as unknown as [string, RequestInit])[1].body));
+    expect(cuerpo.to).toEqual([{ email: "lucia@ejemplo.com" }]);
+    expect(cuerpo.replyTo).toBeUndefined();
+    expect(JSON.stringify(cuerpo)).not.toContain("Lucía");
+  });
+
+  it("el email al anunciante no cambia: sigue llevando el nombre y el Reply-To de quien contactó", () => {
+    const e = armarEmail("contacto_nuevo", nuevo, ORIGEN)!;
+    expect(e.html).toContain("Lucía");
+    expect(e.texto).toContain("Lucía");
+    expect(e.responderA?.nombre).toBe("Lucía");
   });
 
   it("datos que no sirven (sin destinatario, correo roto, medio raro, tipo desconocido) se descartan", () => {

@@ -16,6 +16,7 @@ import {
 } from "@vm/validacion";
 import { huella } from "@/lib/cuenta/firma";
 import { claveLimite, consumirTodos, ipCliente } from "@/lib/cuenta/limitador";
+import { TOPES_DIARIOS_CONTACTO } from "@/lib/contactos/topes";
 import { leerAvisoParaContacto, type AvisoParaContacto } from "@/lib/contactos/aviso";
 import { descartarCv, prepararSubidaCv, reclamarCv, tokenCvValido, type CvGuardado, type ErrorCv } from "@/lib/contactos/cv";
 import { verificarRecaptcha } from "@/lib/contactos/recaptcha";
@@ -31,11 +32,16 @@ import { procesarCola } from "@/lib/emails/cola";
  */
 
 export interface EstadoEnvio {
-  estado: "inicial" | "enviado" | "duplicado" | "error";
+  estado: "inicial" | "enviado" | "error";
   errores?: ErroresPorCampo;
   error?: string;
   /** Lo escrito, para volver a llenar el formulario (nunca el archivo). */
   valores?: Record<string, string>;
+  /**
+   * Con `enviado`: si le sale a la persona el email de confirmación. Es falso cuando se llegó al tope
+   * diario de confirmaciones; entonces la pantalla de éxito no lo promete.
+   */
+  confirmacion?: boolean;
   /** El permiso de subida del CV sigue vigente: el navegador no tiene que volver a subir el archivo. */
   cvConservado?: boolean;
 }
@@ -107,6 +113,9 @@ export async function enviarAlAnunciante(_: EstadoEnvio, fd: FormData): Promise<
     const limite = await consumirTodos([
       ["contacto_enviar_ip", claveLimite(await ipCliente())],
       ["contacto_enviar_email", claveLimite(datos.email)],
+      // Topes de 24 h (además de los de arriba, por hora). Con la misma clave: nada en claro.
+      ["contacto_enviar_ip_dia", claveLimite(await ipCliente())],
+      ["contacto_enviar_email_dia", claveLimite(datos.email)],
     ]);
     if (!limite.permitido) return { estado: "error", error: msg("demasiadosIntentos"), valores: conValores, cvConservado: true };
   } catch {
@@ -135,15 +144,29 @@ export async function enviarAlAnunciante(_: EstadoEnvio, fd: FormData): Promise<
       p_cv_ruta: cv?.ruta ?? null,
       p_cv_nombre: cv?.nombre ?? null,
       p_cv_bytes: cv?.bytes ?? null,
+      p_tope_confirmaciones: TOPES_DIARIOS_CONTACTO.confirmaciones,
+      p_ventana_confirmaciones: TOPES_DIARIOS_CONTACTO.ventana,
     });
-    const resultado = data?.[0]?.resultado;
+    const fila = data?.[0];
+    const resultado = fila?.resultado;
     if (error || !resultado) throw new Error("contacto_crear");
     if (resultado === "ok") {
       enviarEmailsDespues();
-      return { estado: "enviado" };
+      return { estado: "enviado", confirmacion: fila.confirmacion === true };
+    }
+    // Repetido: la respuesta es idéntica a la de un envío exitoso (misma pantalla, mismo texto), sin
+    // guardar ni enviar nada, para que nadie pueda averiguar si un correo ya contactó este aviso. El
+    // CV recién movido se borra después de responder, para no sumar una demora que lo delate.
+    if (resultado === "duplicado") {
+      if (cv) {
+        const ruta = cv.ruta;
+        after(async () => {
+          await descartarCv(ruta).catch(() => undefined);
+        });
+      }
+      return { estado: "enviado", confirmacion: fila.confirmacion === true };
     }
     if (cv) await descartarCv(cv.ruta);
-    if (resultado === "duplicado") return { estado: "duplicado" };
     if (resultado === "aviso_no_activo") return { estado: "error", error: msg("ctoNoActivo"), valores: conValores };
     if (resultado === "redireccion") return { estado: "error", error: msg("ctoRedireccion"), valores: conValores };
     return { estado: "error", error: msg("errorServidor"), valores: conValores };

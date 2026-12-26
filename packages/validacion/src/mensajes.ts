@@ -683,6 +683,10 @@ export const mensajes = {
     texto: "Le avisamos al anunciante y te mandamos una confirmación por email. Si corresponde, te responde por los datos que cargaste.",
     fuente: "Propio: paralelo a PRD §5.5.4",
   },
+  postularEnviadaTextoSinEmail: {
+    texto: "Le avisamos al anunciante. Si corresponde, te responde por los datos que cargaste.",
+    fuente: "Propio: se muestra cuando se llegó al tope diario de confirmaciones y no sale el email; paralelo a PRD §5.5.4",
+  },
   postularSeguirBuscando: { texto: "Seguir buscando empleos", fuente: "Propio: paralelo a «Seguir buscando en {categoría}» (PRD §5.5.4)" },
   postularPreguntasTitulo: { texto: "Preguntas del anunciante", fuente: "Propio: el diseño no dibuja el formulario de postulación (PRD §5.4.1)" },
   postularSi: { texto: "Sí", fuente: "Diseño PublicarEmpleo" },
@@ -789,13 +793,10 @@ export const mensajes = {
   },
   emailConfirmacionTitulo: { texto: "Tu mensaje fue enviado", fuente: "PRD §13.2" },
   emailConfirmacionEtiqueta: { texto: "Confirmación", fuente: "Propio: el diseño no trae el email de confirmación (PRD §13.2)" },
+  // Sin el nombre que escribió la persona: el email de confirmación nunca lo lleva.
   emailConfirmacionCuerpo: {
-    texto: "Hola {nombre}, le avisamos al anunciante de «{titulo}». Si corresponde, te responde por los datos que cargaste.",
-    fuente: "Propio: adapta PRD §5.5.4 («Le avisamos al anunciante…»)",
-  },
-  emailConfirmacionCuerpoSinNombre: {
     texto: "Le avisamos al anunciante de «{titulo}». Si corresponde, te responde por los datos que cargaste.",
-    fuente: "Propio: adapta PRD §5.5.4 («Le avisamos al anunciante…»)",
+    fuente: "Propio: adapta PRD §5.5.4 («Le avisamos al anunciante…»); sin nombre por seguridad",
   },
   emailConfirmacionBoton: { texto: "Ver el aviso", fuente: "Propio: el diseño no trae el email de confirmación (PRD §13.2)" },
   emailConfirmacionMotivoPostulacion: {

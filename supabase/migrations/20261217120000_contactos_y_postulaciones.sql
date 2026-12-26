@@ -6,8 +6,10 @@
 --      los de sus avisos, anon no ve nada y nadie escribe con la clave pública.
 --   2. `contacto_crear()`: única puerta de alta (SECURITY DEFINER, solo service_role, o sea el
 --      servidor). Revisa que el aviso esté activo, que no redirija a la web de la empresa, que
---      estén el CV y todas las respuestas que el aviso pide, evita duplicados y encola los dos
---      emails (al anunciante y a quien contacta) en la cola `emails` sin datos personales.
+--      estén el CV y todas las respuestas que el aviso pide, evita duplicados y encola los emails
+--      (al anunciante siempre; a quien contacta solo mientras no se pase el tope diario de
+--      confirmaciones) en la cola `emails` sin datos personales. El email de confirmación no lleva
+--      el nombre que escribió la persona: ni se encola ni se lee.
 --   3. `contacto_cv_ruta()`: el dueño del aviso obtiene la ruta de un CV (para firmar la descarga
 --      desde el servidor, la usa el PR 5B).
 --   4. `email_cola_leer()` aprende los tipos `contacto_nuevo` y `contacto_confirmacion`.
@@ -106,7 +108,7 @@ create policy contacto_respuesta_select_dueno on public.contacto_respuesta
 -- ---------------------------------------------------------------------------------------------
 -- 3. Alta de un contacto (la única puerta)
 -- ---------------------------------------------------------------------------------------------
--- Resultado: ok | duplicado | aviso_no_activo | medio_invalido | redireccion | cv_requerido |
+-- Resultado (y si la confirmación salió, según el tope diario): ok | duplicado | aviso_no_activo | medio_invalido | redireccion | cv_requerido |
 --            cv_no_pedido | respuestas | datos
 create or replace function public.contacto_crear(
   p_aviso_id       bigint,
@@ -119,9 +121,13 @@ create or replace function public.contacto_crear(
   p_respuestas     jsonb,
   p_cv_ruta        text,
   p_cv_nombre      text,
-  p_cv_bytes       integer
+  p_cv_bytes       integer,
+  -- Tope diario de emails de confirmación en total (lo define el servidor, en un solo lugar). Sin
+  -- tope (null o menor que 1) no se encola ninguna confirmación: falla cerrado.
+  p_tope_confirmaciones     integer default null,
+  p_ventana_confirmaciones  integer default 86400
 )
-returns table (resultado text, contacto_id bigint)
+returns table (resultado text, contacto_id bigint, confirmacion boolean)
 language plpgsql
 security definer
 set search_path = ''
@@ -135,30 +141,36 @@ declare
   v_elem     jsonb;
   v_vistos   bigint[] := '{}';
   v_pid      bigint;
+  v_tope     integer := case when coalesce(p_tope_confirmaciones, 0) >= 1 then p_tope_confirmaciones else 0 end;
+  v_ventana  integer := greatest(60, coalesce(p_ventana_confirmaciones, 86400));
+  v_conf     boolean := false;
+  -- Contador global del día: no lleva datos de nadie (no es una IP ni un correo).
+  c_accion   constant text := 'contacto_confirmacion_dia';
+  c_clave    constant text := 'contacto-confirmacion-global';
 begin
   select a.* into v_aviso from public.aviso a where a.id = p_aviso_id;
   -- Activo y vigente: pausado, vencido, eliminado o borrador no reciben contactos.
   if not found or v_aviso.estado <> 'activa' or (v_aviso.vence_en is not null and v_aviso.vence_en <= now()) then
-    return query select 'aviso_no_activo'::text, null::bigint; return;
+    return query select 'aviso_no_activo'::text, null::bigint, false; return;
   end if;
   select s.slug into v_slug from public.seccion s where s.id = v_aviso.seccion_id;
   -- La postulación es de Empleos; la consulta, de las demás secciones.
   if (p_medio = 'postulacion') is distinct from (v_slug = 'empleos') or p_medio not in ('formulario', 'postulacion') then
-    return query select 'medio_invalido'::text, null::bigint; return;
+    return query select 'medio_invalido'::text, null::bigint, false; return;
   end if;
   if v_aviso.redireccion_url is not null then
-    return query select 'redireccion'::text, null::bigint; return;
+    return query select 'redireccion'::text, null::bigint, false; return;
   end if;
 
   -- CV: solo si el aviso lo pide, y entonces es obligatorio.
   if v_aviso.pedir_cv and p_cv_ruta is null then
-    return query select 'cv_requerido'::text, null::bigint; return;
+    return query select 'cv_requerido'::text, null::bigint, false; return;
   end if;
   if not v_aviso.pedir_cv and p_cv_ruta is not null then
-    return query select 'cv_no_pedido'::text, null::bigint; return;
+    return query select 'cv_no_pedido'::text, null::bigint, false; return;
   end if;
   if p_cv_ruta is not null and p_cv_ruta not like (p_aviso_id::text || '/%') then
-    return query select 'datos'::text, null::bigint; return;
+    return query select 'datos'::text, null::bigint, false; return;
   end if;
 
   -- Respuestas (solo en postulaciones): exactamente las preguntas del aviso, una vez cada una, con
@@ -167,17 +179,17 @@ begin
   from public.aviso_pregunta q where q.aviso_id = p_aviso_id and p_medio = 'postulacion';
   if p_respuestas is null or jsonb_typeof(p_respuestas) is distinct from 'array'
      or jsonb_array_length(p_respuestas) <> coalesce(cardinality(v_ids), 0) then
-    return query select 'respuestas'::text, null::bigint; return;
+    return query select 'respuestas'::text, null::bigint, false; return;
   end if;
   for v_elem in select * from jsonb_array_elements(p_respuestas) loop
     if jsonb_typeof(v_elem) is distinct from 'object'
        or jsonb_typeof(v_elem -> 'respuesta') is distinct from 'boolean'
        or jsonb_typeof(v_elem -> 'pregunta_id') is distinct from 'number' then
-      return query select 'respuestas'::text, null::bigint; return;
+      return query select 'respuestas'::text, null::bigint, false; return;
     end if;
     v_pid := (v_elem ->> 'pregunta_id')::bigint;
     if not (v_pid = any (v_ids)) or v_pid = any (v_vistos) then
-      return query select 'respuestas'::text, null::bigint; return;
+      return query select 'respuestas'::text, null::bigint, false; return;
     end if;
     v_vistos := v_vistos || v_pid;
   end loop;
@@ -190,9 +202,14 @@ begin
     returning id into v_id;
   exception
     when unique_violation then
-      return query select 'duplicado'::text, null::bigint; return;
+      -- Igual que un alta: la persona no puede notar que ya había contactado. Dice si la
+      -- confirmación habría salido (sin consumir el tope: un repetido no gasta lugar).
+      if v_tope > 0 then
+        v_conf := public.intentos_restantes(c_clave, c_accion, v_tope, v_ventana) > 0;
+      end if;
+      return query select 'duplicado'::text, null::bigint, v_conf; return;
     when check_violation or not_null_violation then
-      return query select 'datos'::text, null::bigint; return;
+      return query select 'datos'::text, null::bigint, false; return;
   end;
 
   insert into public.contacto_respuesta (contacto_id, orden, pregunta_id, pregunta, respuesta)
@@ -202,13 +219,21 @@ begin
 
   -- Mensajes mínimos: solo el id. Los datos se leen al enviar (email_cola_leer).
   perform pgmq.send('emails', jsonb_build_object('tipo', 'contacto_nuevo', 'contacto_id', v_id), 0);
-  perform pgmq.send('emails', jsonb_build_object('tipo', 'contacto_confirmacion', 'contacto_id', v_id), 0);
+  -- Confirmación a quien contactó: solo si el día no llegó al tope. El contacto y el email al
+  -- anunciante salen igual.
+  if v_tope > 0 then
+    select l.permitido into v_conf from public.consumir_limite(c_clave, c_accion, v_tope, v_ventana) l;
+    v_conf := coalesce(v_conf, false);
+  end if;
+  if v_conf then
+    perform pgmq.send('emails', jsonb_build_object('tipo', 'contacto_confirmacion', 'contacto_id', v_id), 0);
+  end if;
 
-  return query select 'ok'::text, v_id;
+  return query select 'ok'::text, v_id, v_conf;
 end;
 $$;
-comment on function public.contacto_crear(bigint, text, text, text, text, text, text, jsonb, text, text, integer) is
-  'Alta de una consulta o postulación (T61, T62). Solo service_role: el servidor valida reCAPTCHA, límites y CV antes.';
+comment on function public.contacto_crear(bigint, text, text, text, text, text, text, jsonb, text, text, integer, integer, integer) is
+  'Alta de una consulta o postulación (T61, T62). Solo service_role: el servidor valida reCAPTCHA, límites y CV antes. Devuelve si la confirmación a quien contactó salió o no (tope diario).';
 
 -- El dueño del aviso pide la ruta del CV de un contacto suyo; quien no es el dueño recibe null.
 -- La URL firmada de corta duración la genera el servidor (Storage) con esa ruta (PR 5B).
@@ -229,7 +254,7 @@ declare
   f text;
 begin
   foreach f in array array[
-    'public.contacto_crear(bigint, text, text, text, text, text, text, jsonb, text, text, integer)'
+    'public.contacto_crear(bigint, text, text, text, text, text, text, jsonb, text, text, integer, integer, integer)'
   ] loop
     execute format('revoke execute on function %s from public, anon, authenticated', f);
     execute format('grant execute on function %s to service_role', f);
@@ -291,12 +316,12 @@ begin
              join public.aviso a on a.id = c.aviso_id
              join public.anunciante an on an.id = a.anunciante_id
              where c.id = (m.message ->> 'contacto_id')::bigint and a.contacto_email is not null)
-           -- A quien contactó: confirmación.
+           -- A quien contactó: confirmación. Sin el nombre que escribió (ni en el HTML, ni en el texto, ni como
+           -- nombre del destinatario): solo el correo.
            when 'contacto_confirmacion' then (
              select jsonb_build_object(
                'contacto_id', c.id,
                'destinatario', c.email,
-               'nombre', c.nombre,
                'titulo', a.titulo,
                'codigo', a.codigo,
                'medio', c.medio,
