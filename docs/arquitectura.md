@@ -747,3 +747,11 @@ cruzar varias partes (migración + tipos + pantallas). Cada app es un proyecto d
 - **Pendiente de GitHub (no versionable):** proteger `main` (PR obligatorio, verificaciones requeridas,
   sin force-push, sin exigir aprobaciones) y, en cada proyecto de Vercel, un *Ignored Build Step* para no redesplegar una app
   cuando solo cambió la otra.
+
+## Textos legales (APP · VM1-T17)
+
+Las páginas de Términos, Privacidad, Reglas de publicación y Cookies (`DocumentoLegal.tsx`) muestran los textos de
+`_vistas/textos-legales.ts`, con los títulos de sección del diseño `Legal.dc.html`. Son un **borrador del 26/12/2026** y
+conservan el aviso de revisión legal pendiente (el párrafo del aviso es «Propio»). Antes de lanzar: revisión de un
+abogado, jurisdicción confirmada, casilla `contacto@vacamuerta.co` funcionando y borrado a los 24 meses (T65) o cambio
+del plazo. Si cambian las cookies, el alojamiento o los proveedores, hay que actualizar estos textos.
