@@ -9,3 +9,4 @@ export {
   estiloBotonAmarillo,
   estiloBotonContorno,
 } from "./estados";
+export { ImagenMarca, MARCA_SRC, estiloEnlaceMarca } from "./Marca";

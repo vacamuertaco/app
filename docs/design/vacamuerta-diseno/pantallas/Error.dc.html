@@ -139,13 +139,15 @@ a{color:#0b555f}a:hover{color:#042f34}
 @keyframes vmspin{to{transform:rotate(360deg)}}
 .vm .spin{width:44px;height:44px;border-radius:50%;border:4px solid #d5e2e5;border-top-color:#042f34;animation:vmspin .9s linear infinite}
 @media (prefers-reduced-motion: reduce){.vm .spin{animation:none;border-top-color:#0b555f}}
+
+@container (max-width:700px){.vm .logo img{height:28px !important}.vm .flogo{height:28px !important}.vm .hdr-in{padding:0 16px !important;gap:12px !important}.vm .hdr-r{gap:8px !important}.vm .hdr-pub{padding:0 14px !important}.vm .hdr-pub svg{display:none !important}}
 </style>
 </helmet>
 <div class="vm" style="width: 100%; min-height: 100vh; display: flex; flex-direction: column; font-family: 'Public Sans', system-ui, sans-serif; color: #16232b; background: #e4eef0">
 <div class="demo-flag" role="note" style="background: #fdc732; color: #16232b; padding: 7px 16px; font-size: 13px; line-height: 1.4; text-align: center"><strong>Datos de ejemplo.</strong> Avisos, empresas, personas y cifras de esta pantalla son ilustrativos.</div>
 <header style="background: #042f34">
-<div style="max-width: 1268px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
-<a href="Main.dc.html" class="logo" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; color: #ffffff; text-decoration: none">vacamuerta<span style="color: #fdc732">.co</span></a>
+<div class="hdr-in" style="max-width: 1268px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main.dc.html" class="logo" aria-label="vacamuerta.co, ir al inicio" style="display: inline-flex; flex: 0 0 auto; line-height: 0; text-decoration: none"><img src="marca/vacamuerta-E_horizontal_inverso.svg" alt="" width="240" height="36" style="display: block; height: 36px; width: auto; min-width: 120px"></a>
 <sc-if value="{{showBack}}" hint-placeholder-val="{{ true }}"><a href="Main.dc.html" class="navl" style="font-size: 15px; font-weight: 600">Volver al sitio</a></sc-if>
 </div>
 </header>

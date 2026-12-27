@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { TarjetaAcceso, type PropsTarjetaAcceso } from "./TarjetaAcceso";
+import { ImagenMarca, estiloEnlaceMarca } from "@vm/ui/diseno";
 
 /**
  * Acceso (ingresar / crear cuenta). Portado de docs/design/vacamuerta-diseno/pantallas/Acceso.dc.html
@@ -33,22 +34,16 @@ export function Acceso(props: PropsTarjetaAcceso) {
             justifyContent: "space-between",
             gap: "16px",
           }}
-          className="vm-sb vm-w1268"
+          className="vm-sb vm-w1268 hdr-in"
         >
           {" "}
           <Link
             href="/"
             className="logo"
-            style={{
-              fontFamily: "var(--vm-font-display)",
-              fontWeight: "800",
-              fontSize: "24px",
-              letterSpacing: "-0.02em",
-              color: "var(--vm-on-dark)",
-              textDecoration: "none",
-            }}
-          >
-            vacamuerta<span style={{ color: "var(--vm-yellow)" }}>.co</span>
+aria-label="vacamuerta.co, ir al inicio"
+style={estiloEnlaceMarca}
+>
+<ImagenMarca variante="inverso" alto={36} />
           </Link>{" "}
           <Link
             href="/"

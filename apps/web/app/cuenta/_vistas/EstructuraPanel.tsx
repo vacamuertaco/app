@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
+import { ImagenMarca, estiloEnlaceMarca } from "@vm/ui/diseno";
 
 /**
  * Estructura del panel del anunciante: barra lateral (264 px) y barra superior en celular.
@@ -107,17 +108,10 @@ export function EstructuraPanel(p: PropsEstructuraPanel) {
             <Link
               href="/"
               className="logo"
-              style={{
-                fontFamily: "var(--vm-font-display)",
-                fontWeight: "800",
-                fontSize: "24px",
-                letterSpacing: "-0.02em",
-                color: "var(--vm-on-dark)",
-                textDecoration: "none",
-                padding: "0 8px",
-              }}
-            >
-              vacamuerta<span style={{ color: "var(--vm-yellow)" }}>.co</span>
+aria-label="vacamuerta.co, ir al inicio"
+style={{ ...estiloEnlaceMarca, alignSelf: "flex-start", padding: "0 8px", marginBottom: "8px" }}
+>
+<ImagenMarca variante="inverso" alto={32} />
             </Link>{" "}
             <p
               style={{
@@ -341,16 +335,10 @@ export function EstructuraPanel(p: PropsEstructuraPanel) {
                 <Link
                   href="/"
                   className="logo"
-                  style={{
-                    fontFamily: "var(--vm-font-display)",
-                    fontWeight: "800",
-                    fontSize: "20px",
-                    color: "var(--vm-on-dark)",
-                    textDecoration: "none",
-                  }}
-                >
-                  vacamuerta
-                  <span style={{ color: "var(--vm-yellow)" }}>.co</span>
+aria-label="vacamuerta.co, ir al inicio"
+style={estiloEnlaceMarca}
+>
+<ImagenMarca variante="inverso" alto={28} />
                 </Link>{" "}
                 <details className="mnav">
                   {" "}
