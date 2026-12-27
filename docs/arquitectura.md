@@ -42,6 +42,24 @@ Otros comandos: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm verificar` (to
 - **Paquetes como fuente.** Los paquetes internos exportan TypeScript sin paso de build y las
   apps los transpilan (`transpilePackages`).
 
+## Marca Línea E (logo y favicon)
+
+- El logo es siempre el SVG oficial del manual de marca (26/12/2026), nunca texto: `ImagenMarca`
+  (`packages/ui/src/diseno/Marca.tsx`) con `variante="inverso"` sobre Deep Teal o Charcoal y `"color"` sobre
+  fondos claros. Los archivos están en `public/marca/` de **las dos** apps (`apps/web` y `apps/admin`) y en
+  `docs/design/vacamuerta-diseno/pantallas/marca/`.
+- Alto: 36 px en encabezados de escritorio y 28 px en celular (regla `@container (max-width: 700px)` en
+  `globales.css` de cada app). En las barras laterales el ancho no da para 36 px: 32 px en el panel del
+  anunciante y 28 px en el BackOffice (mínimo del manual: 120 px de ancho). El enlace del logo conserva
+  `aria-label="vacamuerta.co, ir al inicio"`.
+- En celular, el encabezado del sitio achica márgenes (16 px) y separaciones y oculta el «+» de «Publicar»
+  para que entren logo, «Publicar» y menú a 390 px (clases `hdr-in` y `hdr-pub`).
+- Emails: los clientes de correo no muestran SVG, así que el encabezado usa
+  `public/marca/vacamuerta-E_horizontal_inverso@2x.png`, exportado tal cual del SVG oficial (480 × 72, se
+  muestra a 240 × 36).
+- Favicon e íconos: `app/favicon.ico`, `app/icon.svg` y `app/apple-icon.png` en las dos apps (convención de
+  archivos de Next) y `app/manifest.ts` en web con los íconos de `public/marca/icon-*.png`.
+
 ## Máquinas de estado
 
 Aviso: `borrador, activa, pausada, vencida, eliminada` (PRD §9.1 ajustado por F-01: se publica al

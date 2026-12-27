@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Fragment } from "react";
-import { css } from "@vm/ui/diseno";
+import { css, ImagenMarca, estiloEnlaceMarca } from "@vm/ui/diseno";
 import type { EstadoEnvio } from "../tipos";
 import { ConsultaActivacion, ReenvioActivacion, ReenvioVencido } from "./ReenvioActivacion";
 
@@ -86,23 +86,16 @@ export function Activacion(p: PropsActivacion) {
                   justifyContent: "space-between",
                   gap: "16px",
                 }}
-                className="vm-sb vm-w1268"
+                className="vm-sb vm-w1268 hdr-in"
               >
                 {" "}
                 <Link
                   href="/"
                   className="logo"
-                  style={{
-                    fontFamily: "var(--vm-font-display)",
-                    fontWeight: "800",
-                    fontSize: "24px",
-                    letterSpacing: "-0.02em",
-                    color: "var(--vm-on-dark)",
-                    textDecoration: "none",
-                  }}
-                >
-                  vacamuerta
-                  <span style={{ color: "var(--vm-yellow)" }}>.co</span>
+aria-label="vacamuerta.co, ir al inicio"
+style={estiloEnlaceMarca}
+>
+<ImagenMarca variante="inverso" alto={36} />
                 </Link>{" "}
                 <Link href="/" className="navl" style={{ fontSize: "15px", fontWeight: "600" }}>
                   Volver al sitio
@@ -132,7 +125,7 @@ export function Activacion(p: PropsActivacion) {
                   justifyContent: "space-between",
                   gap: "24px",
                 }}
-                className="vm-sb vm-w1268"
+                className="vm-sb vm-w1268 hdr-in"
               >
                 {" "}
                 <div style={{ display: "flex", alignItems: "center", gap: "48px" }}>
@@ -140,17 +133,10 @@ export function Activacion(p: PropsActivacion) {
                   <Link
                     href="/"
                     className="logo"
-                    style={{
-                      fontFamily: "var(--vm-font-display)",
-                      fontWeight: "800",
-                      fontSize: "24px",
-                      letterSpacing: "-0.02em",
-                      color: "var(--vm-on-dark)",
-                      textDecoration: "none",
-                    }}
-                  >
-                    vacamuerta
-                    <span style={{ color: "var(--vm-yellow)" }}>.co</span>
+aria-label="vacamuerta.co, ir al inicio"
+style={estiloEnlaceMarca}
+>
+<ImagenMarca variante="inverso" alto={36} />
                   </Link>{" "}
                   <nav
                     aria-label="Categorías"
