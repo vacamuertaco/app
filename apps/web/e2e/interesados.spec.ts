@@ -94,7 +94,8 @@ test("la bandeja muestra solo lo propio, con contador en el menú y paginación 
   await page.getByRole("button", { name: "Ver más interesados" }).click();
   await expect(page.getByText("Mostrando 26 de 26 interesados")).toBeVisible();
   await expect(page.getByRole("button", { name: "Ver más interesados" })).toHaveCount(0);
-  await expect(page.getByText("Lucia Gomez")).toBeVisible();
+  // El nombre aparece también dentro del mensaje: se busca la fila (botón), que es una sola.
+  await expect(page.getByRole("button", { name: /Lucia Gomez/ })).toHaveCount(1);
 });
 
 test("filtros: estado, búsqueda sin tildes y sin resultados con «Borrar filtros»", async ({ page }) => {
@@ -173,7 +174,7 @@ test("aislamiento: otra persona no ve ni descarga ni cambia lo ajeno", async ({ 
   expect(propio.status()).toBe(302);
   await page.goto(`/cuenta/interesados?ver=${contactoCv}`);
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await expect(page.getByText("Lucia Gomez")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /Lucia Gomez/ })).toHaveCount(0);
 });
 
 test("en el celular el panel ocupa todo el ancho y la lista no desborda", async ({ page }) => {
