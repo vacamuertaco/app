@@ -65,6 +65,21 @@ async function subirCv(ruta: string) {
   expect(r.ok, `subir CV: HTTP ${r.status}`).toBe(true);
 }
 
+/** Si la descarga falla, dice en qué paso: la vista, la ruta que da la base o la firma del Storage. */
+async function diagnosticoCv(u: Usuario, id: number): Promise<string> {
+  const token = await tokenDe(u);
+  const h = { apikey: ANON, Authorization: `Bearer ${token}`, "Content-Type": "application/json" };
+  const vista = await fetch(`${URL_SUPABASE}/rest/v1/interesado?select=tiene_cv,cv_nombre&id=eq.${id}`, { headers: h });
+  const ruta = await fetch(`${URL_SUPABASE}/rest/v1/rpc/contacto_cv_ruta`, { method: "POST", headers: h, body: JSON.stringify({ p_contacto_id: id }) });
+  const rutaTexto = await ruta.text();
+  const firma = await fetch(`${URL_SUPABASE}/storage/v1/object/sign/cv/${JSON.parse(rutaTexto)}`, {
+    method: "POST",
+    headers: { apikey: SERVICIO, Authorization: `Bearer ${SERVICIO}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ expiresIn: 60 }),
+  });
+  return `vista ${vista.status} ${await vista.text()} | ruta ${ruta.status} ${rutaTexto} | firma ${firma.status} ${await firma.text()}`;
+}
+
 test.beforeAll(async () => {
   duena = await crearUsuario("interesados");
   otra = await crearUsuario("ajena");
@@ -123,7 +138,7 @@ test("detalle: abre el panel, descarga el CV firmado, marca respondido, archiva 
 
   // El CV sale por una redirección a una URL firmada, no por una ruta pública.
   const cv = await context.request.get(`/cuenta/interesados/${contactoCv}/cv`, { maxRedirects: 0 });
-  expect(cv.status()).toBe(302);
+  expect(cv.status(), await diagnosticoCv(duena, contactoCv)).toBe(302);
   expect(cv.headers()["location"]).toMatch(/\/storage\/v1\/object\/sign\/cv\//);
 
   await panel.getByRole("button", { name: "Marcar como respondido" }).click();
