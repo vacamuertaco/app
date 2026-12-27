@@ -48,11 +48,13 @@ function crearAviso(dueno: Usuario, titulo: string): number {
 function crearContacto(aviso: number, dueno: Usuario, nombre: string, minutosAtras: number, extra = ""): number {
   return Number(
     sql(`
+      with nuevo as (
       insert into public.contacto (aviso_id, anunciante_id, medio, nombre, email, telefono, mensaje, creado_en ${extra ? ", cv_ruta, cv_nombre, cv_bytes" : ""})
       values (${aviso}, '${dueno.id}', '${extra ? "postulacion" : "formulario"}', '${nombre}',
               '${nombre.toLowerCase().replace(/[^a-z]/g, "")}@ejemplo.com', '2995550101',
               'Hola, me interesa. ${nombre} ${PALABRA}', now() - interval '${minutosAtras} minutes' ${extra})
-      returning id`),
+      returning id)
+      select id from nuevo`),
   );
 }
 
