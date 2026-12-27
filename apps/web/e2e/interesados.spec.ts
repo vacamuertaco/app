@@ -194,14 +194,25 @@ test("aislamiento: otra persona no ve ni descarga ni cambia lo ajeno", async ({ 
   await expect(page.getByRole("button", { name: /Lucia Gomez/ })).toHaveCount(0);
 });
 
+/** Elementos que se pasan del ancho de la pantalla (para decir cuál desborda si falla). */
+const desbordados = () =>
+  Array.from(document.querySelectorAll("body *"))
+    .filter((e) => e.getBoundingClientRect().right > window.innerWidth + 1)
+    .slice(0, 8)
+    .map((e) => `${e.tagName.toLowerCase()}.${String(e.className).slice(0, 40)}[${Math.round(e.getBoundingClientRect().right)}]`)
+    .join(" ");
+
 test("en el celular el panel ocupa todo el ancho y la lista no desborda", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await ingresar(page, duena);
   await page.goto("/cuenta/interesados");
+  await expect(page.getByText("Mostrando 20 de 26 interesados")).toBeVisible();
+  const antes = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(antes, `lista: ${await page.evaluate(desbordados)}`).toBeLessThanOrEqual(390);
   await page.getByRole("button", { name: /Persona/ }).first().click();
   const caja = await page.getByRole("dialog").boundingBox();
   expect(caja?.width).toBeLessThanOrEqual(391);
   expect(caja?.width).toBeGreaterThanOrEqual(380);
   const ancho = await page.evaluate(() => document.documentElement.scrollWidth);
-  expect(ancho).toBeLessThanOrEqual(390);
+  expect(ancho, `panel: ${await page.evaluate(desbordados)}`).toBeLessThanOrEqual(390);
 });
