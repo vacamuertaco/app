@@ -353,7 +353,9 @@ export interface FichaPublica {
   tareas: string[];
   requisitos: string[];
   beneficios: string[];
-  preguntas: string[];
+  preguntas: { id: number; texto: string }[];
+  /** El aviso pide CV al postularse (T62). */
+  pedirCv: boolean;
   salario: string | null;
   jornada: string;
   /** Postulación en la web de la empresa (único canal que funciona antes de la Fase 5). */
@@ -398,7 +400,8 @@ export function fichaPublica(a: AvisoPublico, c: CatalogoPublico): FichaPublica 
     tareas: lista(at.tareas),
     requisitos: lista(at.requisitos),
     beneficios: lista(at.beneficios),
-    preguntas: a.preguntas.filter((p) => p.trim() !== ""),
+    preguntas: a.preguntas.filter((p) => p.texto.trim() !== ""),
+    pedirCv: a.pedir_cv === true,
     salario: salarioPublico(a),
     jornada,
     redireccion: a.redireccion_url && /^https?:\/\//i.test(a.redireccion_url) ? a.redireccion_url : null,

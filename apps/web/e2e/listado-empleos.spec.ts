@@ -94,7 +94,7 @@ test("listado: búsqueda, filtros en la URL, paginación y sin contacto", async 
   await expect(page.getByText(/No encontramos empleos/)).toBeVisible();
 });
 
-test("ficha: datos, JSON-LD, canonical, sin contacto y Postularme deshabilitado", async ({ page }) => {
+test("ficha: datos, JSON-LD, canonical, sin contacto y Postularme lleva al formulario", async ({ page }) => {
   const id = ids[0]!;
   const slug = slugDe(id);
   const r = await page.goto(`/empleo/ofertas/${slug}/`);
@@ -103,9 +103,9 @@ test("ficha: datos, JSON-LD, canonical, sin contacto y Postularme deshabilitado"
   await expect(page.getByText("Petro Servicios E2E").first()).toBeVisible();
   await expect(page.getByText("U$S 2.800 a 3.400").first()).toBeVisible();
   await expect(page.getByRole("heading", { name: "Qué buscamos" })).toBeVisible();
-  // Postularse es la Fase 5: el botón está, deshabilitado y explicado.
-  await expect(page.getByRole("button", { name: "Postularme" }).first()).toBeDisabled();
-  await expect(page.getByText("Todavía no se puede postular desde vacamuerta.co.")).toBeVisible();
+  // Postularse (T62): «Postularme» es el enlace a #postular y la tarjeta pide completar el formulario.
+  await expect(page.getByRole("link", { name: "Postularme" }).first()).toHaveAttribute("href", "#postular");
+  await expect(page.getByText("Completá el formulario de postulación.")).toBeVisible();
 
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new RegExp(`/empleo/ofertas/${slug}/$`));
   const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}");

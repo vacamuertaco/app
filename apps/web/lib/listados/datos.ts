@@ -225,7 +225,7 @@ export async function leerListadoEmpleos(f: FiltrosEmpleo): Promise<ResultadoLis
 
 /** Columnas públicas de la ficha (nunca contacto: anon no las puede leer, DA-25). */
 const COLUMNAS_FICHA =
-  "id, codigo, slug, seccion_id, categoria_id, localidad_id, titulo, descripcion_html, descripcion_texto, precio_moneda, precio_desde, precio_hasta, precio_oculto, nombre_publico, ocultar_anunciante, redireccion_url, atributos, tipo_aviso_id, publicado_en, vence_en, actualizado_en" as const;
+  "id, codigo, slug, seccion_id, categoria_id, localidad_id, titulo, descripcion_html, descripcion_texto, precio_moneda, precio_desde, precio_hasta, precio_oculto, nombre_publico, ocultar_anunciante, redireccion_url, pedir_cv, atributos, tipo_aviso_id, publicado_en, vence_en, actualizado_en" as const;
 
 export interface AvisoPublico {
   id: number;
@@ -244,12 +244,15 @@ export interface AvisoPublico {
   nombre_publico: string | null;
   ocultar_anunciante: boolean;
   redireccion_url: string | null;
+  /** El aviso pide CV al postularse (T62). */
+  pedir_cv: boolean;
   atributos: Record<string, unknown>;
   tipo_aviso_id: number;
   publicado_en: string;
   vence_en: string | null;
   actualizado_en: string;
-  preguntas: string[];
+  /** Preguntas del anunciante para postularse (Sí/No). El id es el que vuelve en la postulación. */
+  preguntas: { id: number; texto: string }[];
   /** Logo de «Mi empresa». Nunca en avisos confidenciales. */
   logo_url: string | null;
 }
@@ -262,16 +265,16 @@ async function fichaSinCache(id: number): Promise<AvisoPublico | null> {
   if (!data) return null;
   const { data: preguntas, error: errorPreguntas } = await db
     .from("aviso_pregunta")
-    .select("texto, orden")
+    .select("id, texto, orden")
     .eq("aviso_id", id)
     .order("orden");
   if (errorPreguntas) throw new ErrorLectura(`aviso_pregunta: ${errorPreguntas.code}`);
   const aviso = data as unknown as Omit<AvisoPublico, "preguntas" | "logo_url">;
   const [conLogo] = await sumarLogos(db, [aviso]);
-  return { ...conLogo!, preguntas: (preguntas ?? []).map((p) => p.texto) };
+  return { ...conLogo!, preguntas: (preguntas ?? []).map((p) => ({ id: p.id, texto: p.texto })) };
 }
 
-const fichaCacheada = unstable_cache(fichaSinCache, ["ficha-aviso"], {
+const fichaCacheada = unstable_cache(fichaSinCache, ["ficha-aviso-v2"], {
   revalidate: SEGUNDOS_FICHA,
   tags: [ETIQUETA_AVISOS],
 });

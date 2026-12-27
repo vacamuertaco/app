@@ -41,6 +41,7 @@ export async function proxy(request: NextRequest) {
     https: Boolean(process.env.VERCEL),
     supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL,
     google: process.env.AUTH_GOOGLE === "true",
+    recaptcha: true,
   });
   const encabezados = new Headers(request.headers);
   encabezados.set("x-nonce", nonce);

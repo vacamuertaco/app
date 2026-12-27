@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { notFound, permanentRedirect } from "next/navigation";
+import { configRecaptchaCliente } from "@/lib/contactos/recaptcha";
 import { origenSitio } from "@/lib/cuenta/origen";
 import { leerAvisoPublico, leerCatalogoPublico, leerRelacionados, type AvisoPublico, type CatalogoPublico } from "@/lib/listados/datos";
 import { leerSlugId, rutaFichaEmpleo } from "@/lib/listados/rutas";
@@ -66,7 +67,7 @@ export default async function FichaEmpleo({ params }: { params: Params }) {
         nonce={nonce}
         dangerouslySetInnerHTML={{ __html: jsonLd(jobPosting(ficha, aviso, url)) }}
       />
-      <VistaFichaEmpleo ficha={ficha} relacionados={relacionados} url={url} />
+      <VistaFichaEmpleo ficha={ficha} relacionados={relacionados} url={url} recaptcha={configRecaptchaCliente()} />
     </>
   );
 }
