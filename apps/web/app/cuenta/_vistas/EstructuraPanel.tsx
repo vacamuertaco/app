@@ -5,8 +5,8 @@ import { ImagenMarca, estiloEnlaceMarca } from "@vm/ui/diseno";
 /**
  * Estructura del panel del anunciante: barra lateral (264 px) y barra superior en celular.
  * Portado de docs/design/vacamuerta-diseno/pantallas/Panel.dc.html con scripts/diseno/dc2jsx.py
- * (mismo DOM y estilos). El menú tiene «Panel de control», «Mis avisos» y «Mi empresa»: el resto
- * de las secciones (Interesados, Pagos, Ajustes, Ayuda) llega con sus fases.
+ * (mismo DOM y estilos). El menú tiene «Panel de control», «Mis avisos», «Interesados» y «Mi empresa»: el
+ * resto de las secciones (Pagos, Ajustes, Ayuda) llega con sus fases.
  */
 export interface PropsEstructuraPanel {
   nombreCompleto: string;
@@ -16,9 +16,11 @@ export interface PropsEstructuraPanel {
   /** Clase de la pantalla (CSS acotado por grupo en estilos.css). Por defecto, `p-cuenta`. */
   pantalla?: string;
   /** Ítem del menú marcado como actual (las pantallas de Publicar no marcan ninguno). */
-  actual?: "panel" | "avisos" | "empresa" | null;
+  actual?: "panel" | "avisos" | "interesados" | "empresa" | null;
   /** Avisos no eliminados del anunciante (número junto a «Mis avisos»). */
   avisos?: number;
+  /** Interesados nuevos, sin responder (número junto a «Interesados»). */
+  interesados?: number;
   /** Título de la página (Panel, Mis avisos). Sin título, la página arma su propio encabezado. */
   saludo?: string;
   bajada?: ReactNode;
@@ -47,7 +49,7 @@ const ICONO = (d: ReactNode) => (
   </svg>
 );
 
-/** Secciones del menú implementadas. El resto (Interesados, Pagos…) llega con sus fases. */
+/** Secciones del menú implementadas (en el orden del diseño). El resto (Pagos…) llega con sus fases. */
 const ITEMS = [
   { clave: "panel", href: "/cuenta", texto: "Panel de control", icono: ICONO(<path d="M4 20V14M10 20V9M16 20V4M2 20h20"></path>) },
   {
@@ -58,6 +60,17 @@ const ITEMS = [
       <>
         <rect x="4" y="4" width="16" height="16" rx="2"></rect>
         <path d="M8 9h8M8 13h8M8 17h5"></path>
+      </>,
+    ),
+  },
+  {
+    clave: "interesados",
+    href: "/cuenta/interesados",
+    texto: "Interesados",
+    icono: ICONO(
+      <>
+        <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+        <path d="M3 7l9 6 9-6"></path>
       </>,
     ),
   },
@@ -75,6 +88,9 @@ const ITEMS = [
 ] as const;
 
 export function EstructuraPanel(p: PropsEstructuraPanel) {
+  /** Número junto al ítem del menú (avisos no eliminados; interesados nuevos). */
+  const contador = (clave: string): number =>
+    clave === "avisos" ? (p.avisos ?? 0) : clave === "interesados" ? (p.interesados ?? 0) : 0;
   return (
     <>
       <div
@@ -198,7 +214,7 @@ style={{ ...estiloEnlaceMarca, alignSelf: "flex-start", padding: "0 8px", margin
                         {it.icono}
                         {it.texto}
                       </span>
-                      {it.clave === "avisos" && p.avisos !== undefined && p.avisos > 0 && (
+                      {contador(it.clave) > 0 && (
                         <span
                           className="num"
                           style={{
@@ -215,7 +231,7 @@ style={{ ...estiloEnlaceMarca, alignSelf: "flex-start", padding: "0 8px", margin
                             justifyContent: "center",
                           }}
                         >
-                          {p.avisos}
+                          {contador(it.clave)}
                         </span>
                       )}
                     </Link>{" "}
@@ -373,7 +389,7 @@ style={estiloEnlaceMarca}
                     {ITEMS.map((it) => (
                       <Link key={it.clave} href={it.href} aria-current={p.actual === it.clave ? "page" : undefined}>
                         {it.texto}
-                        {it.clave === "avisos" && p.avisos ? ` (${p.avisos})` : ""}
+                        {contador(it.clave) > 0 ? ` (${contador(it.clave)})` : ""}
                       </Link>
                     ))}
                     <Link

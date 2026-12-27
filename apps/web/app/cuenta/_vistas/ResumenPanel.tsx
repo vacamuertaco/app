@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { Fragment } from "react";
 import { css } from "@vm/ui/diseno";
+import type { FilaDto } from "@/lib/contactos/interesados-vista";
 
 /**
  * Contenido del Panel de control (Panel.dc.html) con datos reales de los avisos del anunciante.
- * Mismo DOM y estilos que el diseño. Quedan fuera los bloques de fases posteriores: tarjetas de
- * Interesados, Vistas y Pagos, «Últimos interesados», «Pagos», «Mi empresa» y la campana.
+ * Mismo DOM y estilos que el diseño. Con T63 suma la tarjeta «Interesados nuevos» y «Últimos interesados».
+ * Quedan fuera los bloques de fases posteriores: tarjetas de Vistas y Pagos, «Pagos», «Mi empresa» y la campana.
  */
 
 export type Tono = "danger" | "warning" | "info" | "neutral" | "success";
@@ -45,6 +46,8 @@ export interface PropsResumenPanel {
   total: number;
   pendientes: Pendiente[];
   categorias: CategoriaResumen[];
+  /** Interesados nuevos (sin responder) y los últimos que llegaron. */
+  interesados?: { nuevos: number; ultimos: FilaDto[] };
 }
 
 const plural = (n: number, uno: string, varios: string) => `${n.toLocaleString("es-AR")} ${n === 1 ? uno : varios}`;
@@ -105,8 +108,54 @@ export function ResumenPanel(p: PropsResumenPanel) {
             de {plural(p.total, "aviso publicado", "avisos publicados")}
           </span>{" "}
         </Link>{" "}
+        {p.interesados && (
+          <Link
+            className="card"
+            href="/cuenta/interesados"
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "6px",
+              padding: "20px",
+              borderRadius: "12px",
+              background: "var(--vm-on-dark)",
+              border: "1px solid var(--vm-on-dark-muted)",
+              textDecoration: "none",
+              color: "var(--vm-ink)",
+            }}
+          >
+            {" "}
+            <span
+              style={{ display: "flex", alignItems: "center", justifyContent: "space-between", color: "var(--vm-teal)" }}
+              className="vm-sb"
+            >
+              <span style={{ fontSize: "14px", fontWeight: "600", color: "var(--vm-slate)" }}>Interesados nuevos</span>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="M3 7l9 6 9-6"></path>
+              </svg>
+            </span>{" "}
+            <span
+              className="num vm-fs34"
+              style={{ fontFamily: "var(--vm-font-display)", fontWeight: "800", fontSize: "34px", color: "var(--vm-deep-teal)" }}
+            >
+              {p.interesados.nuevos.toLocaleString("es-AR")}
+            </span>{" "}
+            <span style={{ fontSize: "13px", color: "var(--vm-slate)" }}>sin responder</span>{" "}
+          </Link>
+        )}{" "}
       </section>{" "}
-      {p.pendientes.length > 0 && (
+      {(p.pendientes.length > 0 || (p.interesados?.ultimos.length ?? 0) > 0) && (
         <>
           <div
             className="pcols"
@@ -119,6 +168,7 @@ export function ResumenPanel(p: PropsResumenPanel) {
           >
             {" "}
             {/* REQUIERE TU ATENCIÓN */}{" "}
+            {p.pendientes.length > 0 && (
             <section
               aria-labelledby="h-atencion"
               style={{
@@ -194,7 +244,120 @@ export function ResumenPanel(p: PropsResumenPanel) {
                   </Fragment>
                 ))}{" "}
               </ul>{" "}
-            </section>{" "}
+            </section>
+            )}{" "}
+            {/* ÚLTIMOS INTERESADOS */}{" "}
+            {p.interesados && p.interesados.ultimos.length > 0 && (
+              <section
+                id="interesados"
+                aria-labelledby="h-int"
+                style={{
+                  background: "var(--vm-on-dark)",
+                  border: "1px solid var(--vm-on-dark-muted)",
+                  borderRadius: "12px",
+                  padding: "24px",
+                }}
+              >
+                {" "}
+                <h2 id="h-int" style={{ fontFamily: "var(--vm-font-display)", fontWeight: "700", fontSize: "22px" }}>
+                  Últimos interesados
+                </h2>{" "}
+                <ul style={{ listStyle: "none", margin: "12px 0 0", padding: "0" }}>
+                  {" "}
+                  {p.interesados.ultimos.map((l) => (
+                    <Fragment key={l.id}>
+                      <li
+                        style={{
+                          display: "flex",
+                          gap: "12px",
+                          padding: "14px 0",
+                          borderTop: "1px solid var(--vm-on-dark-muted)",
+                        }}
+                      >
+                        {" "}
+                        <span
+                          aria-hidden="true"
+                          style={{
+                            flex: "0 0 36px",
+                            height: "36px",
+                            borderRadius: "50%",
+                            background: "var(--vm-mist)",
+                            color: "var(--vm-deep-teal)",
+                            fontWeight: "700",
+                            fontSize: "13px",
+                            display: "inline-flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                          }}
+                        >
+                          {l.iniciales}
+                        </span>{" "}
+                        <div style={{ flex: "1", minWidth: "0" }}>
+                          {" "}
+                          <p
+                            style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}
+                          >
+                            <Link
+                              href={`/cuenta/interesados?ver=${l.id}`}
+                              style={{ fontSize: "15px", fontWeight: "700", color: "inherit", textDecoration: "none", overflowWrap: "anywhere" }}
+                            >
+                              {l.nombre}
+                            </Link>
+                            {l.estado === "nuevo" && (
+                              <span
+                                style={{
+                                  height: "22px",
+                                  padding: "0 8px",
+                                  borderRadius: "999px",
+                                  background: "var(--vm-yellow)",
+                                  color: "var(--vm-ink)",
+                                  fontSize: "11px",
+                                  fontWeight: "700",
+                                  display: "inline-flex",
+                                  alignItems: "center",
+                                }}
+                              >
+                                Nuevo
+                              </span>
+                            )}
+                          </p>{" "}
+                          <p style={{ fontSize: "14px", color: "var(--vm-slate)", marginTop: "2px" }}>
+                            <code
+                              style={{ fontFamily: "var(--vm-font-mono)", fontSize: "12px", color: "var(--vm-deep-teal)" }}
+                            >
+                              {l.codigo}
+                            </code>{" "}
+                            · {l.aviso}
+                          </p>{" "}
+                          <p className="num" style={{ fontSize: "13px", color: "var(--vm-slate)", marginTop: "2px" }}>
+                            {l.cuando}
+                          </p>{" "}
+                        </div>{" "}
+                      </li>
+                    </Fragment>
+                  ))}{" "}
+                </ul>{" "}
+                <Link
+                  href="/cuenta/interesados"
+                  className="btn-g"
+                  style={{
+                    marginTop: "8px",
+                    height: "44px",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    borderRadius: "8px",
+                    border: "1.5px solid var(--vm-deep-teal)",
+                    color: "var(--vm-deep-teal)",
+                    fontWeight: "700",
+                    fontSize: "14px",
+                    textDecoration: "none",
+                  }}
+                >
+                  Ver todos los interesados
+                </Link>
+              </section>
+            )}{" "}
           </div>{" "}
         </>
       )}

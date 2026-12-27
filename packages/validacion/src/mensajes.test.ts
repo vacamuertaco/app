@@ -33,3 +33,16 @@ describe("msgCon (T109)", () => {
     }
   });
 });
+
+describe("Interesados (T63)", () => {
+  it("los avisos de «hecho» nombran a la persona y el vacío usa las frases del PRD §7.7", async () => {
+    const { msgCon } = await import("./mensajes");
+    for (const k of ["interesadoHechoRespondido", "interesadoHechoArchivado", "interesadoHechoDesarchivado", "interesadoHechoNuevo"] as const) {
+      expect(msgCon(k, { nombre: "Lucía" }), k).toContain("Lucía");
+      expect(msgCon(k, { nombre: "Lucía" }), k).not.toContain("{nombre}");
+    }
+    expect(mensajes.interesadosVacioTitulo.fuente).toBe("PRD §7.7");
+    expect(mensajes.interesadosSinResultadosTitulo.texto).toBe("No hay interesados con esos filtros");
+    expect(mensajes.emailInteresadoBoton.texto).toBe("Ver interesado");
+  });
+});

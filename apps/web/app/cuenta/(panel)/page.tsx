@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { resumirAvisos } from "@/lib/avisos/resumen";
+import { ultimosInteresados } from "@/lib/contactos/interesados";
+import { aFila } from "@/lib/contactos/interesados-vista";
 import { contextoPanel } from "../_lib/panel";
 import { EstructuraPanel } from "../_vistas/EstructuraPanel";
 import { ResumenPanel } from "../_vistas/ResumenPanel";
@@ -13,6 +15,8 @@ export const metadata: Metadata = { title: "Panel de control" };
  */
 export default async function Panel() {
   const c = await contextoPanel("/cuenta");
+  const ahora = new Date();
+  const ultimos = (await ultimosInteresados(c.db)).map((i) => aFila(i, ahora));
   return (
     <EstructuraPanel
       {...c.barra}
@@ -32,7 +36,7 @@ export default async function Panel() {
         </>
       }
     >
-      <ResumenPanel {...resumirAvisos(c.avisos ?? [], c.secciones)} />
+      <ResumenPanel {...resumirAvisos(c.avisos ?? [], c.secciones)} interesados={{ nuevos: c.barra.interesados, ultimos }} />
     </EstructuraPanel>
   );
 }

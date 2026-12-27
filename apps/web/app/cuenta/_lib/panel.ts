@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { crearClienteServidor, obtenerUsuario } from "@vm/db/next";
 import type { ClienteDb } from "@vm/db";
 import { listarAvisosPropios } from "@/lib/avisos/propios";
+import { contarNuevos } from "@/lib/contactos/interesados";
 import type { Seccion } from "@/lib/avisos/resumen";
 import type { AvisoPropio } from "@/lib/avisos/formulario";
 import { datosSesion } from "./sesion";
@@ -14,7 +15,7 @@ import { datosSesion } from "./sesion";
 export interface ContextoPanel {
   usuario: { id: string; email: string | null };
   db: ClienteDb;
-  barra: { nombreCompleto: string; iniciales: string; empresa: string | null; avisos: number };
+  barra: { nombreCompleto: string; iniciales: string; empresa: string | null; avisos: number; interesados: number };
   nombre: string;
   avisos: AvisoPropio[] | null;
   secciones: Seccion[];
@@ -27,10 +28,11 @@ export async function contextoPanel(volverA: string): Promise<ContextoPanel> {
   const db = await crearClienteServidor();
   if (!db) throw new Error("Sin conexión a la base");
 
-  const [anunciante, avisos, secciones] = await Promise.all([
+  const [anunciante, avisos, secciones, nuevos] = await Promise.all([
     db.from("anunciante").select("nombre_visible, tipo, razon_social").eq("id", usuario.id).maybeSingle(),
     listarAvisosPropios(db, usuario.id),
     db.from("seccion").select("id, slug, nombre").eq("activo", true).order("orden"),
+    contarNuevos(db),
   ]);
   const a = anunciante.data;
   const s = datosSesion(a?.nombre_visible ?? usuario.email ?? "");
@@ -42,6 +44,7 @@ export async function contextoPanel(volverA: string): Promise<ContextoPanel> {
       iniciales: s.iniciales,
       empresa: a?.tipo === "empresa" ? a.razon_social : null,
       avisos: (avisos ?? []).filter((x) => x.estado !== "eliminada").length,
+      interesados: nuevos,
     },
     nombre: s.nombre,
     avisos,

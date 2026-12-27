@@ -221,7 +221,7 @@ export function VistaMiEmpresa({
   barra,
   datos,
 }: {
-  barra: Pick<PropsEstructuraPanel, "nombreCompleto" | "iniciales" | "empresa" | "avisos">;
+  barra: Pick<PropsEstructuraPanel, "nombreCompleto" | "iniciales" | "empresa" | "avisos" | "interesados">;
   datos: DatosMiEmpresa | null;
 }) {
   return (
