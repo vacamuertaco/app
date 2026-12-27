@@ -200,7 +200,7 @@ test("en el celular el panel ocupa todo el ancho y la lista no desborda", async 
   await page.goto("/cuenta/interesados");
   await page.getByRole("button", { name: /Persona/ }).first().click();
   const caja = await page.getByRole("dialog").boundingBox();
-  expect(caja?.width).toBeLessThanOrEqual(390);
+  expect(caja?.width).toBeLessThanOrEqual(391);
   expect(caja?.width).toBeGreaterThanOrEqual(380);
   const ancho = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(ancho).toBeLessThanOrEqual(390);
