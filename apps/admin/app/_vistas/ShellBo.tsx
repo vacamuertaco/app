@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ImagenMarca, estiloEnlaceMarca } from "@vm/ui/diseno";
 import { NavBo, type GrupoNav } from "./NavBo";
 
 /*
@@ -16,14 +17,7 @@ const GRUPOS_MENU: GrupoNav[] = [
   { titulo: "Sistema", items: [{ href: "/bo/configuracion", etiqueta: "Configuración" }] },
 ];
 
-const estiloMarca = {
-  fontFamily: "var(--vm-font-display)",
-  fontWeight: "800",
-  fontSize: "20px",
-  letterSpacing: "-0.02em",
-  color: "var(--vm-on-dark)",
-  textDecoration: "none",
-} as const;
+const estiloMarca = { ...estiloEnlaceMarca, alignSelf: "flex-start" } as const;
 
 const estiloInsignia = {
   height: "22px",
@@ -64,8 +58,8 @@ const estiloBotonSalir = {
 
 function Marca() {
   return (
-    <a href="/bo" style={estiloMarca}>
-      vacamuerta<span style={{ color: "var(--vm-yellow)" }}>.co</span>
+    <a href="/bo" aria-label="vacamuerta.co, ir al panel del BackOffice" style={estiloMarca}>
+      <ImagenMarca variante="inverso" alto={28} />
     </a>
   );
 }
@@ -86,7 +80,7 @@ export function ShellBo({ email, rolEtiqueta, children }: { email: string | null
     >
       <div className="botop" style={{ background: "var(--vm-ink)", color: "var(--vm-on-dark)", padding: "8px 16px" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px" }} className="vm-sb">
-          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "4px 10px" }}>
             <Marca />
             <span style={estiloInsignia}>BackOffice</span>
           </div>
@@ -148,7 +142,7 @@ export function ShellBo({ email, rolEtiqueta, children }: { email: string | null
             gap: "4px",
           }}
         >
-          <div style={{ padding: "0 12px 12px", display: "flex", flexDirection: "column", gap: "8px" }}>
+          <div style={{ padding: "0 12px 12px", display: "flex", flexDirection: "column", gap: "10px" }}>
             <Marca />
             <span style={estiloInsignia}>BackOffice</span>
           </div>

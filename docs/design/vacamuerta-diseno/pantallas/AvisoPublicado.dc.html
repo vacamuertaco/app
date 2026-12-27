@@ -122,6 +122,8 @@ a{color:#0b555f}a:hover{color:#042f34}
 .vm .tgl[aria-checked="true"] span{transform:translateX(22px)}
 
 @container (max-width:1000px){.vm .g2a{grid-template-columns:minmax(0,1fr) !important}}
+
+@container (max-width:700px){.vm .logo img{height:28px !important}.vm .flogo{height:28px !important}.vm .hdr-in{padding:0 16px !important;gap:12px !important}.vm .hdr-r{gap:8px !important}.vm .hdr-pub{padding:0 14px !important}.vm .hdr-pub svg{display:none !important}}
 </style>
 </helmet>
 <div class="vm" style="width: 100%; min-height: 100%; font-family: 'Public Sans', system-ui, sans-serif; color: #16232b; background: #e4eef0">
@@ -130,7 +132,7 @@ a{color:#0b555f}a:hover{color:#042f34}
 
 <!-- BARRA LATERAL -->
 <aside class="side" aria-label="Menú de la cuenta" style="flex: 0 0 264px; background: #042f34; color: #ffffff; display: flex; flex-direction: column; padding: 24px 16px">
-<a href="Main.dc.html" class="logo" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; color: #ffffff; text-decoration: none; padding: 0 8px">vacamuerta<span style="color: #fdc732">.co</span></a>
+<a href="Main.dc.html" class="logo" aria-label="vacamuerta.co, ir al inicio" style="display: inline-flex; flex: 0 0 auto; line-height: 0; text-decoration: none; align-self: flex-start; padding: 0 8px; margin-bottom: 8px"><img src="marca/vacamuerta-E_horizontal_inverso.svg" alt="" width="213" height="32" style="display: block; height: 32px; width: auto; min-width: 120px"></a>
 <p style="font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #b3f0d9; padding: 4px 8px 0">Cuenta de anunciante</p>
 <div style="margin-top: 20px; display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: rgba(255,255,255,.07)">
 <span aria-hidden="true" style="flex: 0 0 40px; height: 40px; border-radius: 50%; background: #b3f0d9; color: #042f34; font-family: Archivo, sans-serif; font-weight: 800; font-size: 15px; display: inline-flex; align-items: center; justify-content: center">MQ</span>
@@ -157,7 +159,7 @@ a{color:#0b555f}a:hover{color:#042f34}
 <!-- BARRA SUPERIOR EN CELULAR -->
 <header class="only-mob" style="background: #042f34">
 <div style="height: 64px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: nowrap">
-<a href="Main.dc.html" class="logo" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px; color: #ffffff; text-decoration: none">vacamuerta<span style="color: #fdc732">.co</span></a>
+<a href="Main.dc.html" class="logo" aria-label="vacamuerta.co, ir al inicio" style="display: inline-flex; flex: 0 0 auto; line-height: 0; text-decoration: none"><img src="marca/vacamuerta-E_horizontal_inverso.svg" alt="" width="187" height="28" style="display: block; height: 28px; width: auto; min-width: 120px"></a>
 <details class="mnav">
 <summary aria-label="Abrir menú de la cuenta" style="width: 44px; height: 44px; border-radius: 8px; border: 1px solid rgba(255,255,255,.35); color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
 <nav class="mnav-panel" aria-label="Secciones de la cuenta">

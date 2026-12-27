@@ -1,4 +1,5 @@
 import { Fragment, type ElementType, type ReactNode } from "react";
+import { ImagenMarca, estiloEnlaceMarca } from "./Marca";
 
 /**
  * Estructura del sitio público, portada de docs/design/vacamuerta-diseno/pantallas (Main.dc.html y
@@ -45,14 +46,7 @@ type PropsCabecera = {
   conSesion: boolean;
 };
 
-const sLogo = {
-  fontFamily: "var(--vm-font-display)",
-  fontWeight: "800",
-  fontSize: "24px",
-  letterSpacing: "-0.02em",
-  color: "var(--vm-on-dark)",
-  textDecoration: "none",
-} as const;
+const sLogo = estiloEnlaceMarca;
 
 const sActual = { opacity: "1", fontWeight: "700", boxShadow: "inset 0 -3px 0 var(--vm-yellow)" } as const;
 
@@ -75,13 +69,13 @@ export function CabeceraSitio({ Enlace = "a", inicio = false, actual, conSesion 
           justifyContent: "space-between",
           gap: "24px",
         }}
-        className="vm-sb vm-w1268"
+        className="vm-sb vm-w1268 hdr-in"
       >
         {" "}
         <div style={{ display: "flex", alignItems: "center", gap: "48px" }}>
           {" "}
-          <Enlace href={RUTAS_SITIO.inicio} className="logo" style={sLogo}>
-            vacamuerta<span style={{ color: "var(--vm-yellow)" }}>.co</span>
+          <Enlace href={RUTAS_SITIO.inicio} className="logo" aria-label="vacamuerta.co, ir al inicio" style={sLogo}>
+            <ImagenMarca variante="inverso" alto={36} />
           </Enlace>{" "}
           <nav
             aria-label="Categorías"
@@ -128,7 +122,7 @@ export function CabeceraSitio({ Enlace = "a", inicio = false, actual, conSesion 
             {cuenta.etiqueta}
           </Enlace>{" "}
           <Enlace
-            className="btn-y"
+            className="btn-y hdr-pub"
             href={publicar}
             style={{
               display: "inline-flex",
@@ -269,17 +263,7 @@ export function PieSitio({ Enlace = "a", anio }: { Enlace?: ElementType; anio: n
         {" "}
         <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
           {" "}
-          <p
-            style={{
-              fontFamily: "var(--vm-font-display)",
-              fontWeight: "800",
-              fontSize: "24px",
-              letterSpacing: "-0.02em",
-              color: "var(--vm-deep-teal)",
-            }}
-          >
-            vacamuerta.co
-          </p>{" "}
+          <ImagenMarca variante="color" alto={36} alt="vacamuerta.co" className="flogo" style={{ marginBottom: "4px" }} />{" "}
           <p style={{ fontSize: "14px", lineHeight: "1.6", color: "var(--vm-slate)" }}>
             El hub de oportunidades de Vaca Muerta: empleo, inmuebles, vehículos y servicios en una sola búsqueda.
           </p>{" "}
