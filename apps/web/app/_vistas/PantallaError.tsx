@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import { css } from "@vm/ui/diseno";
+import { css, ImagenMarca, estiloEnlaceMarca } from "@vm/ui/diseno";
 
 /**
  * Pantallas de error (404, 500, mantenimiento, sesión vencida). Portado de
@@ -152,22 +152,16 @@ export function PantallaError({
             justifyContent: "space-between",
             gap: "16px",
           }}
-          className="vm-sb vm-w1268"
+          className="vm-sb vm-w1268 hdr-in"
         >
           {" "}
           <Link
             href="/"
             className="logo"
-            style={{
-              fontFamily: "var(--vm-font-display)",
-              fontWeight: "800",
-              fontSize: "24px",
-              letterSpacing: "-0.02em",
-              color: "var(--vm-on-dark)",
-              textDecoration: "none",
-            }}
-          >
-            vacamuerta<span style={{ color: "var(--vm-yellow)" }}>.co</span>
+aria-label="vacamuerta.co, ir al inicio"
+style={estiloEnlaceMarca}
+>
+<ImagenMarca variante="inverso" alto={36} />
           </Link>{" "}
           {tipo !== "mantenimiento" && (
             <Link href="/" className="navl" style={{ fontSize: "15px", fontWeight: "600" }}>

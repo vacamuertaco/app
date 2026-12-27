@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { ErrorCampo } from "@vm/ui/diseno";
+import { ErrorCampo, ImagenMarca } from "@vm/ui/diseno";
 
 /*
  * Piezas de las pantallas de acceso del BackOffice. Portadas de BOLogin.dc.html con
@@ -68,17 +68,8 @@ export function TarjetaBo({
         boxShadow: "0 16px 48px rgba(0,0,0,.25)",
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-        <span
-          style={{
-            fontFamily: "var(--vm-font-display)",
-            fontWeight: "800",
-            fontSize: "22px",
-            color: "var(--vm-deep-teal)",
-          }}
-        >
-          vacamuerta<span style={{ color: "var(--vm-yellow-text)" }}>.co</span>
-        </span>
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "10px 14px" }}>
+        <ImagenMarca variante="color" alto={36} alt="vacamuerta.co" className="flogo" />
         {!sinInsignia && (
           <span
             style={{

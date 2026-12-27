@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Fragment, useActionState, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { ErrorCampo, css } from "@vm/ui/diseno";
+import { ErrorCampo, css, ImagenMarca, estiloEnlaceMarca } from "@vm/ui/diseno";
 import { esquemaNuevaContrasena, esquemaRecuperar, validar } from "@vm/validacion";
 import { guardarNuevaContrasena, recuperar } from "../acciones";
 import { pasoRecuperacion } from "../_lib/paso-recuperacion";
@@ -172,22 +172,16 @@ export function RecuperarContrasena(p: PropsRecuperar) {
               justifyContent: "space-between",
               gap: "16px",
             }}
-            className="vm-sb vm-w1268"
+            className="vm-sb vm-w1268 hdr-in"
           >
             {" "}
             <Link
               href="/"
               className="logo"
-              style={{
-                fontFamily: "var(--vm-font-display)",
-                fontWeight: "800",
-                fontSize: "24px",
-                letterSpacing: "-0.02em",
-                color: "var(--vm-on-dark)",
-                textDecoration: "none",
-              }}
-            >
-              vacamuerta<span style={{ color: "var(--vm-yellow)" }}>.co</span>
+aria-label="vacamuerta.co, ir al inicio"
+style={estiloEnlaceMarca}
+>
+<ImagenMarca variante="inverso" alto={36} />
             </Link>{" "}
             <Link href="/" className="navl" style={{ fontSize: "15px", fontWeight: "600" }}>
               Volver al sitio

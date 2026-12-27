@@ -1,4 +1,6 @@
-/** Marca del sitio: "vacamuerta" + ".co" en acento. */
+import { ImagenMarca } from "./diseno/Marca";
+
+/** Marca del sitio: logo horizontal Línea E, versión inversa (la cabecera es oscura). */
 export function Logo({ href = "/", className }: { href?: string; className?: string }) {
   return (
     <a
@@ -6,7 +8,7 @@ export function Logo({ href = "/", className }: { href?: string; className?: str
       href={href}
       aria-label="vacamuerta.co, ir al inicio"
     >
-      vacamuerta<span>.co</span>
+      <ImagenMarca variante="inverso" alto={36} />
     </a>
   );
 }
