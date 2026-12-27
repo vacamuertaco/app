@@ -213,6 +213,8 @@ test("en el celular el panel ocupa todo el ancho y la lista no desborda", async 
   const caja = await page.getByRole("dialog").boundingBox();
   expect(caja?.width).toBeLessThanOrEqual(391);
   expect(caja?.width).toBeGreaterThanOrEqual(380);
-  const ancho = await page.evaluate(() => document.documentElement.scrollWidth);
-  expect(ancho, `panel: ${await page.evaluate(desbordados)}`).toBeLessThanOrEqual(390);
+  // El panel entra deslizándose (como el de Mis avisos): se mide cuando la animación terminó.
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollWidth), { message: `panel: ${await page.evaluate(desbordados)}` })
+    .toBeLessThanOrEqual(390);
 });
