@@ -200,6 +200,9 @@ body:has([data-fondo="niebla"]) {
 @media (max-width: 480px) {
   .vm:where(.p-ficha-empleo) .g-form2 {
     grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
 /* Marca Línea E (manual del 26/12/2026): en celular el logo mide 28 px de alto. En el encabezado del
  * sitio se achican márgenes y separaciones para que entren logo, «Publicar» y menú a 390 px. */
 @container (max-width: 700px) {

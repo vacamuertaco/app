@@ -750,9 +750,10 @@ quedan fuera de esta variable (precios aprobados: $18.000 y $45.000; no cambiaro
 ## Consultas y postulaciones (VM1-T61 y VM1-T62, apps/web)
 
 Que cada consulta y cada postulación llegue al anunciante **sin exponer su correo ni su teléfono**, y que quien
-contacta reciba confirmación. Una postulación cuenta como contacto (DA-24). **Fuera de este PR**: la bandeja
-Interesados, las notificaciones en el sitio y el recordatorio de 48 h (T63); el botón de WhatsApp, el límite de
-contactos por tipo de aviso y la medición (T64); el borrado y la exportación (T65).
+contacta reciba confirmación. Una postulación cuenta como contacto (DA-24). La bandeja **Interesados** y la descarga
+del CV son de T63 (sección «Interesados y descarga de CV» más abajo). **Fuera de estos PR**: las notificaciones en el
+sitio y el recordatorio de 48 h; el botón de WhatsApp, el límite de contactos por tipo de aviso y la medición (T64);
+el borrado y la exportación (T65).
 
 **Base** (`supabase/migrations/20261217120000_contactos_y_postulaciones.sql`, pruebas
 `supabase/tests/database/15_contactos_y_postulaciones.test.sql`):
@@ -835,14 +836,15 @@ una persona va escapado. A quien contactó, «Tu mensaje fue enviado» con el t�
 lleva el nombre que escribió la persona**: ni en el HTML, ni en el texto plano, ni como nombre del destinatario en
 Brevo (`DatosConfirmacion` ni siquiera tiene el campo; `armarEmail` ignora `nombre` aunque llegara). Usa siempre el
 saludo sin nombre (`emailConfirmacionCuerpo`). El email al anunciante no cambia.
-- **Botón «Responder» provisorio hasta T63.** El diseño dice «Ver interesado» y lleva a Interesados, que todavía no
-  existe. Hasta T63 el botón dice **«Responder»** y abre un `mailto:` al interesado con asunto «Re: {título}»
-  (codificado, sin caracteres de control ni parámetros extra). Es **un solo punto de cambio**:
-  `ACCION_PRINCIPAL_INTERESADO` en `lib/emails/contactos.ts` (texto y enlace). En T63 vuelve a «Ver interesado» →
-  Interesados. El texto está marcado «Propio» en `mensajes.ts` (`emailInteresadoBoton`).
+- **Botón «Ver interesado» (T63).** Era «Responder» (un `mailto:`) hasta que existió la bandeja. Ahora vuelve al texto
+  del diseño y lleva a `/cuenta/interesados?ver=<contactoId>`, que abre el detalle de ese contacto. Es **un solo punto
+  de cambio**: `ACCION_PRINCIPAL_INTERESADO` en `lib/emails/contactos.ts`. El `mailto:` con asunto «Re: {título}» sigue
+  existiendo (`mailtoResponder`), pero ahora lo usa el panel de detalle («Responder por email»). Sin id válido el
+  botón lleva a la bandeja sin parámetros. El texto del botón sale de `mensajes.ts` (`emailInteresadoBoton`, fuente
+  «Diseño EmailNuevoInteresado»).
 - Se agregaron al email las filas **Email y Teléfono** del interesado porque PRD §13.2 (prioridad sobre el diseño) dice
   que el aviso al anunciante lleva nombre, correo, teléfono, mensaje, respuestas y CV.
-- El «CV: Adjunto en tu panel» todavía no se puede abrir: la descarga es del PR 5B.
+- El «CV: Adjunto en tu panel» se abre desde el detalle del interesado (T63).
 
 **CV** (`lib/contactos/cv.ts`). Vercel limita el cuerpo de una request a 4,5 MB y el CV puede pesar 5 MB, así que el
 archivo **no pasa por una server action**: lo sube el navegador, directo al Storage, con un permiso del servidor.
@@ -902,6 +904,63 @@ E2E `apps/web/e2e/postulacion-empleos.spec.ts` (escritorio y celular: postulaci�
 misma pantalla y el mismo texto que el éxito y sin segundo contacto, email ni CV guardado,
 errores, CV falso o pesado, aviso pausado, y que ni el HTML ni la API pública traigan el correo o el teléfono del
 anunciante).
+
+## Interesados y descarga de CV (VM1-T63, apps/web)
+
+La bandeja `/cuenta/interesados` (PRD §7.7, `Interesados.dc.html`): los contactos de los avisos de quien tiene la
+sesión, con filtros, búsqueda, paginación por cursor, detalle, estados y descarga del CV. **APP** (la landing no se toca).
+**Fuera de este PR**: notificaciones en el sitio, recordatorio de 48 h, WhatsApp/medición (T64) y borrado/exportación (T65).
+
+**Base** (`supabase/migrations/20261218120000_interesados.sql`, pruebas `supabase/tests/database/16_interesados.test.sql`).
+**La migración no se aplica desde el PR**: se aplica primero en staging y después en producción, y se corre `pnpm db:types`.
+- Vista `public.interesado` (`security_invoker = true`): une `contacto` con `aviso` y expone lo que la bandeja necesita
+  (`tiene_cv`, `cv_nombre`, `aviso_codigo`, `aviso_titulo`, `seccion_id`…) **sin** `cv_ruta`, `huella_mensaje` ni
+  `anunciante_id`. Oculta los contactos de avisos eliminados. Solo `select` a `authenticated`; la RLS de `contacto`
+  (`contacto_select_dueno`) decide qué filas ve cada persona.
+- `interesados_buscar(...)` (SECURITY INVOKER, `search_path ''`): filtra por sección, aviso, estado y texto (nombre o
+  mensaje, sin tildes ni mayúsculas, `%` y `_` literales), orden `creado_en desc, id desc` y cursor `(creado_en, id)`.
+  Tope de 51 filas por llamada. `interesados_contar(...)` cuenta con los mismos filtros.
+- `contacto_cambiar_estado(id, estado)` (SECURITY DEFINER, `search_path ''`): **valida en la base** que el contacto sea
+  del anunciante (`anunciante_id = auth.uid()`) y que el aviso no esté eliminado; devuelve el estado nuevo o `null`
+  (inválido, ajeno o inexistente: el mismo `null`, sin distinguir). `authenticated` **no tiene UPDATE** sobre `contacto`.
+- Índice parcial `contacto_nuevo_idx` para el contador del menú.
+- Descarga del CV: `contacto_cv_ruta` (5A) solo devuelve la ruta al dueño; la ruta no sale al navegador.
+
+**App.**
+- `lib/contactos/interesados-filtros.ts` (puro: filtros desde la URL, cursor codificado en base64url con el
+  `creado_en` tal cual lo da la base —conserva microsegundos— y validado, enlaces, iniciales, fechas en hora argentina).
+  `lib/contactos/interesados.ts` (lecturas con la sesión de la persona, nunca con la clave de servicio) y
+  `interesados-vista.ts` (lo que viaja al navegador: ni ruta del CV ni nada que no se muestre).
+- `/cuenta/interesados` (`(panel)/interesados/page.tsx`): HTML en servidor con esqueleto (`Suspense` por filtros).
+  Filtros en la URL (`categoria`, `aviso`, `estado`, `q`); `?ver=<id>` abre el detalle (lo usa el email). «Ver más»
+  pide la página siguiente por server action (`masInteresados`) con el cursor. Los estados cambian con la acción
+  `cambiarEstadoInteresado` → `contacto_cambiar_estado`, con aviso y «Deshacer».
+- Panel de detalle en la capa `superpuesto` de `EstructuraPanel` (no dentro de `<main>`, porque `.vm` tiene
+  `container-type` y fijaría el `position: fixed`): 480 px, ancho completo en celular, `role="dialog"`, foco y Escape.
+- CV: `GET /cuenta/interesados/<id>/cv` exige sesión, comprueba con la vista (RLS) que el contacto es suyo y tiene CV,
+  pide la ruta con `contacto_cv_ruta` y responde **302 a una URL firmada de 60 s** (`urlDescargaCv`), `no-store`. Cualquier
+  falla es 404 igual, sin dato de la ruta.
+- Menú «Interesados» con contador de **nuevos** (`contextoPanel` → `barra.interesados`), y en el Panel la tarjeta
+  «Interesados nuevos» y «Últimos interesados» (4).
+- Email al anunciante: «Responder» vuelve a «Ver interesado» (ver arriba).
+
+**Decisiones respecto del diseño** (el PRD §7.7 manda sobre el diseño; para el fundador):
+- Filtros: **Categoría, Aviso, Estado y búsqueda** (PRD), en lugar de «Medio» y «Solo sin leer» del diseño. Estados
+  Nuevo / Respondido / Archivado (PRD), no «Marcar como leído».
+- Textos del vacío y de «sin resultados» según el PRD, partidos en título y cuerpo; el cuerpo de «sin resultados» y los
+  avisos de «hecho»/«Deshacer» son **Propio** (`mensajes.ts`).
+- **No se construyó** la «Respuesta rápida» con plantillas (la plataforma enviaría email; no está en el PRD §7.7), ni
+  «Responder por WhatsApp» (T64), ni la campana de notificaciones. La respuesta es «Responder por email» (`mailto:`).
+
+**Tipos.** `packages/db/src/types.generated.ts`: se agregaron **a mano** la vista `interesado` y las funciones
+`contacto_cambiar_estado`, `interesados_buscar` e `interesados_contar`. Al aplicar la migración, correr `pnpm db:types`.
+
+**Pruebas.** pgTAP `16_interesados.test.sql` (56 aserciones: privilegios, IDOR entre anunciantes, orden y desempate del
+cursor, filtros, búsqueda sin tildes y comodines literales, cambio de estado solo del dueño, aviso eliminado).
+Unitarias en `apps/web/pruebas/interesados-filtros.test.ts` e `interesados-acciones.test.ts` (acciones, lecturas, ruta
+del CV) y `contactos-emails.test.ts` (botón «Ver interesado»). E2E `apps/web/e2e/interesados.spec.ts` (bandeja,
+«Ver más», filtros, detalle, CV firmado, estados con «Deshacer», `?ver=`, aislamiento y celular). Los pgTAP y los E2E
+los corre la CI (job «Migraciones y pruebas pgTAP» y E2E), no se corrieron en local.
 
 ## Repositorio, revisión y CI
 

@@ -73,6 +73,7 @@ export function armarEmail(tipo: string | null, datos: unknown, origen: string):
     const anunciante = texto(d.anunciante);
     const armado = emailNuevoInteresado(
       {
+        contactoId: typeof d.contacto_id === "number" ? d.contacto_id : null,
         anunciante,
         titulo: texto(d.titulo),
         codigo: texto(d.codigo),

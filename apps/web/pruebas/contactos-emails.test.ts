@@ -57,12 +57,21 @@ describe("email «Nuevo interesado»", () => {
     expect(e.html).toContain("&lt;script&gt;alert(3)&lt;/script&gt;");
   });
 
-  it("el botón es «Responder» (provisorio hasta T63) y abre un mailto al interesado con «Re: título»", () => {
-    expect(ACCION_PRINCIPAL_INTERESADO.texto()).toBe("Responder");
-    const e = emailNuevoInteresado(BASE, ORIGEN);
-    expect(e.html).toContain("Responder");
-    expect(e.html).toContain(`mailto:lucia@ejemplo.com?subject=${encodeURIComponent("Re: Operador de grúa")}`);
-    expect(e.html).not.toContain("Ver interesado");
+  it("el botón es «Ver interesado» y lleva a la bandeja con ese contacto abierto (T63)", () => {
+    expect(ACCION_PRINCIPAL_INTERESADO.texto()).toBe("Ver interesado");
+    const e = emailNuevoInteresado({ ...BASE, contactoId: 321 }, ORIGEN);
+    expect(e.html).toContain("Ver interesado");
+    expect(e.html).toContain(`${ORIGEN}/cuenta/interesados?ver=321`);
+    expect(e.texto).toContain(`Ver interesado: ${ORIGEN}/cuenta/interesados?ver=321`);
+    expect(e.html).not.toContain("mailto:");
+    // El correo del interesado sigue sin ir en ningún enlace: solo se ve como dato y en Reply-To (Brevo).
+    expect(e.html).not.toMatch(/href="[^"]*lucia@ejemplo\.com/);
+  });
+
+  it("sin id del contacto (o con uno inválido) el botón lleva a la bandeja, sin parámetros", () => {
+    for (const contactoId of [undefined, null, 0, -4, 1.5, Number.NaN]) {
+      expect(ACCION_PRINCIPAL_INTERESADO.enlace({ contactoId }, `${ORIGEN}/`)).toBe(`${ORIGEN}/cuenta/interesados`);
+    }
   });
 
   it("consulta (formulario): título propio y sin CV ni preguntas", () => {

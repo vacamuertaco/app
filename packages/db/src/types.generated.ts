@@ -1136,6 +1136,26 @@ export type Database = {
           },
         ]
       }
+      interesado: {
+        Row: {
+          aviso_codigo: string | null
+          aviso_id: number | null
+          aviso_titulo: string | null
+          creado_en: string | null
+          cv_bytes: number | null
+          cv_nombre: string | null
+          email: string | null
+          estado: string | null
+          id: number | null
+          medio: string | null
+          mensaje: string | null
+          nombre: string | null
+          seccion_id: number | null
+          telefono: string | null
+          tiene_cv: boolean | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       aviso_actor: { Args: Record<PropertyKey, never>; Returns: string }
@@ -1289,6 +1309,10 @@ export type Database = {
           resultado: string
         }[]
       }
+      contacto_cambiar_estado: {
+        Args: { p_contacto_id: number; p_estado: string }
+        Returns: string
+      }
       contacto_cv_ruta: { Args: { p_contacto_id: number }; Returns: string }
       contar_avisos_publicos: {
         Args: Record<PropertyKey, never>
@@ -1296,6 +1320,43 @@ export type Database = {
           cantidad: number
           seccion: string
         }[]
+      }
+      interesados_buscar: {
+        Args: {
+          p_aviso?: number | null
+          p_cursor_creado?: string | null
+          p_cursor_id?: number | null
+          p_estado?: string | null
+          p_limite?: number
+          p_q?: string | null
+          p_seccion?: number | null
+        }
+        Returns: {
+          aviso_codigo: string | null
+          aviso_id: number | null
+          aviso_titulo: string | null
+          creado_en: string | null
+          cv_bytes: number | null
+          cv_nombre: string | null
+          email: string | null
+          estado: string | null
+          id: number | null
+          medio: string | null
+          mensaje: string | null
+          nombre: string | null
+          seccion_id: number | null
+          telefono: string | null
+          tiene_cv: boolean | null
+        }[]
+      }
+      interesados_contar: {
+        Args: {
+          p_aviso?: number | null
+          p_estado?: string | null
+          p_q?: string | null
+          p_seccion?: number | null
+        }
+        Returns: number
       }
       email_con_rol_bo: { Args: { p_email: string }; Returns: boolean }
       email_cola_archivar: { Args: { p_msg_id: number }; Returns: boolean }

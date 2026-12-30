@@ -775,10 +775,7 @@ export const mensajes = {
     fuente: "Propio: el diseño remite al panel de Interesados, que todavía no existe (T63)",
   },
   emailInteresadoMensajeDe: { texto: "Mensaje de {nombre}", fuente: "Diseño EmailNuevoInteresado" },
-  emailInteresadoBoton: {
-    texto: "Responder",
-    fuente: "Propio: provisorio hasta T63; el diseño dice «Ver interesado» y lleva a Interesados, que todavía no existe",
-  },
+  emailInteresadoBoton: { texto: "Ver interesado", fuente: "Diseño EmailNuevoInteresado" },
   emailInteresadoBajoBoton: { texto: "Responder rápido suele conseguir mejores candidatos.", fuente: "Diseño EmailNuevoInteresado" },
   emailInteresadoCv: { texto: "Adjunto en tu panel", fuente: "Diseño EmailNuevoInteresado" },
   emailInteresadoMedio: { texto: "Formulario del aviso", fuente: "Diseño EmailNuevoInteresado" },
@@ -810,6 +807,34 @@ export const mensajes = {
   errorServidor: {
     texto: "No pudimos completar el pedido. Probá de nuevo en unos segundos.",
     fuente: "Propio: mismo patrón que los errores de servidor del diseño",
+  },
+  // Interesados (T63, PRD §7.7). Vacío y «sin resultados» usan las frases del PRD, partidas en título y texto.
+  interesadosVacioTitulo: { texto: "Todavía no recibiste interesados", fuente: "PRD §7.7" },
+  interesadosVacioTexto: { texto: "Cuando alguien contacte un aviso tuyo, lo vas a ver acá.", fuente: "PRD §7.7" },
+  interesadosSinResultadosTitulo: { texto: "No hay interesados con esos filtros", fuente: "PRD §7.7" },
+  interesadosSinResultadosTexto: {
+    texto: "Probá con otra categoría, otro aviso o con otra búsqueda.",
+    fuente: "Propio: el diseño dice «con otro medio», y el PRD §7.7 no trae filtro de medio",
+  },
+  interesadoSinMensaje: {
+    texto: "Sin mensaje.",
+    fuente: "Propio: la postulación puede no llevar mensaje y el diseño no trae ese caso",
+  },
+  interesadoHechoRespondido: {
+    texto: "Marcaste el contacto de {nombre} como respondido.",
+    fuente: "Propio: el diseño no trae los textos del aviso de «hecho» (PRD §7.7 solo lista las acciones)",
+  },
+  interesadoHechoArchivado: {
+    texto: "Archivaste el contacto de {nombre}.",
+    fuente: "Propio: el diseño no trae los textos del aviso de «hecho» (PRD §7.7 solo lista las acciones)",
+  },
+  interesadoHechoDesarchivado: {
+    texto: "Desarchivaste el contacto de {nombre}.",
+    fuente: "Propio: el diseño no trae los textos del aviso de «hecho» (PRD §7.7 solo lista las acciones)",
+  },
+  interesadoHechoNuevo: {
+    texto: "Volviste a marcar como nuevo el contacto de {nombre}.",
+    fuente: "Propio: el diseño no trae los textos del aviso de «hecho» (PRD §7.7 solo lista las acciones)",
   },
 } as const satisfies Record<string, Mensaje>;
 
