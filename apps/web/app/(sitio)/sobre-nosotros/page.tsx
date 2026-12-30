@@ -163,9 +163,9 @@ export default function SobreNosotros() {
               Contacto
             </Link>
             . Si ves un aviso sospechoso,&#32;
-            <Link className="lnk" href="/denunciar">
+            <a className="lnk" href="/denunciar">
               reportalo
-            </Link>
+            </a>
             .
           </p>
         </section>{" "}

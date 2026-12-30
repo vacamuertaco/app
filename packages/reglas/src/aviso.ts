@@ -62,7 +62,7 @@ export interface ContextoAviso {
   requierePago: boolean;
   /** Estado del pago vigente del aviso (null si todavía no hay). */
   pago: EstadoPago | null;
-  /** Solo en `pausada`: quién la pausó. */
+  /** Quién la pausó. En `vencida` solo queda si la había pausado la moderación: el bloqueo sigue. */
   pausadaPor?: OrigenPausa | null;
   /** Fin de la vigencia actual (null = no vence). */
   venceEn?: Date | null;
@@ -95,8 +95,8 @@ export function puedeTransicionarAviso(de: EstadoAviso, a: EstadoAviso, ctx: Con
   if (a === "activa" && (de === "borrador" || de === "vencida") && ctx.requierePago && ctx.pago !== "acreditado") {
     return { ok: false, motivo: "requiere_pago" };
   }
-  // F-02: lo que pausó la moderación solo lo reactiva la moderación.
-  if (de === "pausada" && a === "activa" && ctx.actor === "anunciante" && ctx.pausadaPor === "moderacion") {
+  // F-02: lo que pausó la moderación solo lo reactiva la moderación, aunque mientras tanto haya vencido.
+  if ((de === "pausada" || de === "vencida") && a === "activa" && ctx.actor === "anunciante" && ctx.pausadaPor === "moderacion") {
     return { ok: false, motivo: "pausada_por_moderacion" };
   }
   // Reactivar un aviso cuya vigencia ya terminó no tiene sentido: pasa a vencida (y se republica).

@@ -128,6 +128,7 @@ export type Database = {
           huella: string | null
           id: number
           localidad_id: number | null
+          moderacion_motivo: string | null
           nombre_anunciante: string | null
           nombre_publico: string | null
           ocultar_anunciante: boolean
@@ -174,6 +175,7 @@ export type Database = {
           huella?: never
           id?: never
           localidad_id?: number | null
+          moderacion_motivo?: string | null
           nombre_anunciante?: string | null
           nombre_publico?: never
           ocultar_anunciante?: boolean
@@ -219,6 +221,7 @@ export type Database = {
           huella?: never
           id?: never
           localidad_id?: number | null
+          moderacion_motivo?: string | null
           nombre_anunciante?: string | null
           nombre_publico?: never
           ocultar_anunciante?: boolean
@@ -821,6 +824,74 @@ export type Database = {
         }
         Relationships: []
       }
+      reporte_aviso: {
+        Row: {
+          aviso_id: number
+          cerrado_en: string | null
+          cerrado_por: string | null
+          codigo: string
+          creado_en: string
+          descripcion: string | null
+          email: string | null
+          estado: string
+          huella: string | null
+          id: number
+          motivo: string
+          repetido_de: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          aviso_id: number
+          cerrado_en?: string | null
+          cerrado_por?: string | null
+          codigo?: never
+          creado_en?: string
+          descripcion?: string | null
+          email?: string | null
+          estado?: string
+          huella?: never
+          id?: never
+          motivo: string
+          repetido_de?: number | null
+        }
+        Update: {
+          aviso_id?: number
+          cerrado_en?: string | null
+          cerrado_por?: string | null
+          codigo?: never
+          creado_en?: string
+          descripcion?: string | null
+          email?: string | null
+          estado?: string
+          huella?: never
+          id?: never
+          motivo?: string
+          repetido_de?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reporte_aviso_aviso_id_fkey"
+            columns: ["aviso_id"]
+            isOneToOne: false
+            referencedRelation: "aviso"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reporte_aviso_aviso_id_fkey"
+            columns: ["aviso_id"]
+            isOneToOne: false
+            referencedRelation: "aviso_publico"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reporte_aviso_repetido_de_fkey"
+            columns: ["repetido_de"]
+            isOneToOne: false
+            referencedRelation: "reporte_aviso"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       seccion: {
         Row: {
           activo: boolean
@@ -1232,6 +1303,8 @@ export type Database = {
         Args: { p_actor: string; p_dias: number }
         Returns: Json
       }
+      bo_contar_reportes_abiertos: { Args: Record<PropertyKey, never>; Returns: number }
+      bo_descartar_reporte: { Args: { p_reporte_id: number }; Returns: Json }
       bo_despublicar_nota: {
         Args: { p_actor: string; p_id: number }
         Returns: Json
@@ -1240,6 +1313,43 @@ export type Database = {
       bo_guardar_nota: {
         Args: { p_actor: string; p_datos: Json; p_id: number }
         Returns: Json
+      }
+      bo_listar_avisos: {
+        Args: {
+          p_cursor_id?: number
+          p_estado?: string
+          p_limite?: number
+          p_q?: string
+          p_sentido?: string
+        }
+        Returns: {
+          antes: number
+          anunciante: string
+          codigo: string
+          creado_en: string
+          descripcion: string
+          email: string
+          estado: string
+          historial: Json
+          id: number
+          interesados: number
+          localidad: string
+          moderacion_motivo: string
+          pausada_por: string
+          provincia: string
+          provincia_slug: string
+          publicado_en: string
+          reportes_abiertos: number
+          seccion: string
+          seccion_slug: string
+          slug: string
+          tipo_codigo: string
+          tipo_nombre: string
+          titulo: string
+          total: number
+          vence_en: string
+          vistas: number
+        }[]
       }
       bo_listar_notas: {
         Args: {
@@ -1267,6 +1377,41 @@ export type Database = {
           titulo: string
           total: number
         }[]
+      }
+      bo_listar_reportes: {
+        Args: {
+          p_cursor_id?: number
+          p_estado?: string
+          p_limite?: number
+          p_motivo?: string
+          p_q?: string
+          p_sentido?: string
+        }
+        Returns: {
+          antes: number
+          aviso_codigo: string
+          aviso_estado: string
+          aviso_id: number
+          aviso_titulo: string
+          codigo: string
+          creado_en: string
+          descripcion: string
+          email: string
+          estado: string
+          id: number
+          motivo: string
+          reportes_abiertos: number
+          total: number
+        }[]
+      }
+      bo_moderar_aviso: {
+        Args: {
+          p_accion: string
+          p_aviso_id: number
+          p_motivo: string
+          p_reporte_id?: number
+        }
+        Returns: Json
       }
       bo_publicar_nota: { Args: { p_actor: string; p_id: number }; Returns: Json }
       bo_vigencia_simple: { Args: { p_actor: string }; Returns: Json }
@@ -1451,6 +1596,18 @@ export type Database = {
       reiniciar_limite: {
         Args: { p_accion: string; p_clave: string }
         Returns: undefined
+      }
+      reporte_aviso_crear: {
+        Args: {
+          p_aviso_id: number
+          p_descripcion: string
+          p_email: string
+          p_motivo: string
+        }
+        Returns: {
+          codigo: string
+          resultado: string
+        }[]
       }
       simple_dias_aviso_previo: { Args: Record<PropertyKey, never>; Returns: number }
       solicitar_verificacion_empresa: {

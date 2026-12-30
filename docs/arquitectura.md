@@ -199,8 +199,8 @@ paginación.
   guarda); los envoltorios devuelven null y la pantalla muestra su estado de error. La ficha vuelve
   a mirar `vence_en` sobre lo cacheado. Publicar, editar, pausar, reactivar, republicar y eliminar
   llaman a `updateTag("avisos-publicos")`, así que el cambio se ve al instante. Cualquier cambio de
-  estado por fuera de esas acciones (moderación del BackOffice, cron de vencimiento, SQL a mano)
-  tiene que invalidar la misma etiqueta. Si no, la ficha cacheada puede seguir visible hasta 300 s.
+  estado por fuera de esas acciones (cron de vencimiento, SQL a mano) tiene que invalidar la misma
+  etiqueta; la moderación del BackOffice ya lo hace con `POST /api/v1/revalidar`. Si no, la ficha cacheada puede seguir visible hasta 300 s.
 - **Ficha** (`app/(sitio)/empleo/ofertas/[slugId]/`): el layout tiene la cabecera y el pie. Un aviso
   inexistente, no público o de otra sección da 404 (`not-found.tsx`, estado «no disponible»). Un
   error de la base va a `error.tsx` (estado «error», con «Reintentar»). No hay `loading.tsx`: con
@@ -607,8 +607,8 @@ producción sigue siendo solo https.
 - **CSP del admin:** `lib/seguridad.ts` agrega **solo el origen de Supabase** a `img-src` (miniatura) y
   `connect-src` (subida firmada), a partir de `NEXT_PUBLIC_SUPABASE_URL`; nada más cambia.
 - **Caché entre proyectos:** `admin` y `web` son proyectos separados de Vercel, y `updateTag` en admin
-  no invalida la web. `apps/web/app/api/v1/revalidar/route.ts` (POST) invalida **solo** la etiqueta
-  `notas-publicas` (`expire: 0`), autenticado con `Authorization: Bearer <REVALIDAR_SECRETO>` con
+  no invalida la web. `apps/web/app/api/v1/revalidar/route.ts` (POST) invalida **solo** las etiquetas
+  `notas-publicas`, `configuracion-publica` (T109) y `avisos-publicos` (T76) (`expire: 0`), autenticado con `Authorization: Bearer <REVALIDAR_SECRETO>` con
   comparación en tiempo constante (se comparan hashes SHA-256); sin secreto (o de menos de 16
   caracteres) rechaza todo con 401, no hay modo abierto, y no lee ningún dato del pedido. `admin`
   lo llama (`lib/notas/revalidar.ts`, timeout de 5 s, solo `https` o `localhost`, nunca lanza) después
@@ -961,6 +961,66 @@ Unitarias en `apps/web/pruebas/interesados-filtros.test.ts` e `interesados-accio
 del CV) y `contactos-emails.test.ts` (botón «Ver interesado»). E2E `apps/web/e2e/interesados.spec.ts` (bandeja,
 «Ver más», filtros, detalle, CV firmado, estados con «Deshacer», `?ver=`, aislamiento y celular). Los pgTAP y los E2E
 los corre la CI (job «Migraciones y pruebas pgTAP» y E2E), no se corrieron en local.
+
+## Moderación mínima y «Denunciar» (VM1-T76 y VM1-T82, apps/web y apps/admin)
+
+Quien visita el sitio denuncia un aviso desde el pie de la ficha y el SuperAdmin lo pausa, lo elimina o descarta el
+reporte desde el BackOffice. **APP** (la landing no se toca).
+
+**Base** (`supabase/migrations/20261219120000_moderacion_y_denuncias.sql`, pruebas `17_moderacion_y_denuncias.test.sql`).
+**La migración no se aplica desde el PR, y va antes que el código**: Mis avisos y el BackOffice leen lo nuevo. Primero
+staging, después producción, y después `pnpm db:types` (los tipos se agregaron **a mano**).
+- `reporte_aviso`: número `R-0001`, motivo, descripción, email opcional y estado (`abierto`, `pausado`, `resuelto`,
+  `descartado`, `repetido`). RLS activa sin políticas y sin permisos para ningún rol de la API, ni `service_role`: se
+  escribe y se lee solo por funciones. **Sin IP ni user agent.**
+- `reporte_aviso_crear` (solo `service_role`): exige el aviso activo. Un repetido (mismo aviso, con el mismo email o el
+  mismo texto, y el anterior todavía abierto) responde `ok` con un número nuevo; queda una fila mínima `repetido`, sin
+  texto ni email, que apunta al original. Buscar ese número en Reportes muestra el original.
+- `aviso.moderacion_motivo`: lo lee el dueño; `anon`, no. El trigger lo limpia al reactivar.
+- Funciones `bo_listar_avisos`, `bo_moderar_aviso`, `bo_listar_reportes`, `bo_descartar_reporte` y
+  `bo_contar_reportes_abiertos`. **Se llaman con la sesión de la persona, no con la clave de servicio** (a diferencia de
+  Notas y Configuración): cada una exige `mi_rol_bo() = 'superadmin'`, que solo responde con aal2. El actor de
+  `auditoria` sale del token. Acciones: `aviso_pausar`, `aviso_reactivar`, `aviso_eliminar`, `reporte_descartar`.
+- Pausar o eliminar cierra todos los reportes abiertos del aviso. El motivo es obligatorio (5 a 500 caracteres) en las
+  tres acciones y la base rechaza el que incluya el correo de quien denunció.
+- **Un aviso pausado por moderación no lo reactiva el anunciante**, tampoco si después vence (ese hueco se cerró en el
+  trigger y en `packages/reglas`). El BackOffice no reactiva lo que pausó el propio anunciante.
+
+**Sitio.**
+- `app/(sitio)/_denuncias/Denunciar.tsx`: `ProveedorDenuncia`, `PieAviso` y `EnlaceDenunciar`. **No saben nada de la
+  sección**: una ficha nueva se envuelve en el proveedor con `{ id, codigo, titulo }`. El panel se monta en `#vm-capa`.
+- `_denuncias/acciones.ts`: esquema compartido (`packages/validacion/src/denuncias.ts`) → reCAPTCHA v3 (acción
+  `denunciar`) → límites por IP (5 por hora, 15 por día) y por email (5 por hora, 10 por día) → base. Los límites
+  fallan cerrados.
+- `/denunciar` redirige con **307** a `/preguntas-frecuentes#reportar`. Los enlaces a esa ruta son `<a>` y no `<Link>`:
+  la navegación de Next pierde el ancla de una redirección.
+- Mis avisos y el Panel muestran que la moderación pausó o eliminó el aviso, con el motivo y sin datos de quien denunció.
+
+**BackOffice.** `/bo/publicaciones` y `/bo/reportes` comparten `app/_vistas/moderacion/ListadoModeracion.tsx` (filtros y
+cursor por id en la URL, detalle en panel lateral, confirmación en línea con el motivo). Después de cada cambio,
+`revalidarSitio()` invalida `avisos-publicos`; si el sitio no responde, el cambio vale igual y la pantalla avisa que
+puede tardar unos minutos. Usa las variables que ya existían (`WEB_URL`, `REVALIDAR_SECRETO`). El menú muestra cuántos
+reportes esperan una decisión.
+
+**Decisiones del fundador (30/12/2026).**
+- **No hay pausa automática por cantidad de reportes**, así que el sitio no la promete. Los textos del diseño que la
+  nombran (formulario, confirmación y Preguntas frecuentes) dicen «Revisamos cada denuncia y, si corresponde, pausamos o
+  eliminamos la publicación», y el BackOffice no muestra «2 de 3» ni «Llegó al límite». **Cuando exista la pausa
+  automática, estos textos vuelven a los del diseño.**
+- El email de quien denuncia es opcional: «Solo lo usamos si necesitamos más datos sobre la denuncia».
+- `/denunciar` es temporal: puede tener página propia más adelante.
+
+**Diferencias con el diseño.** Reactivar también pide confirmación (por el motivo). Se suman el estado «Vencida», quién
+pausó el aviso, su descripción en el detalle, «Eliminar aviso» en Reportes y los enlaces «Ver aviso» y «Ver en el sitio».
+Los motivos de Reportes son los del formulario. No se construyeron «Exportar CSV», los filtros de categoría, tipo y
+reportes, «Reabrir», ni el resto del menú.
+
+**Pendiente.** Emails a quien denunció y al anunciante; pausa automática; cuánto tiempo se guardan los reportes (T65).
+
+**Pruebas.** pgTAP `17_moderacion_y_denuncias.test.sql`. Unitarias: `denuncias.test.ts` (validación y web),
+`moderacion-acciones.test.ts` y `moderacion-vistas.test.ts` (admin). E2E en escritorio y celular:
+`apps/web/e2e/denunciar.spec.ts` y `apps/admin/e2e/moderacion.spec.ts` (que también comprueba que el aviso desaparece
+del sitio). Los pgTAP y los E2E los corre la CI.
 
 ## Repositorio, revisión y CI
 

@@ -2,6 +2,7 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import { crearClientePublico, type ClienteDb, type Json } from "@vm/db";
 import { siglaProvincia } from "@vm/db/catalogo";
+import { ETIQUETA_AVISOS } from "./etiqueta";
 import { filtrosBase, POR_PAGINA, type FiltrosEmpleo } from "./filtros";
 
 /**
@@ -11,7 +12,7 @@ import { filtrosBase, POR_PAGINA, type FiltrosEmpleo } from "./filtros";
  * de datos: `unstable_cache` con etiquetas que invalidan publicar, pausar, editar y eliminar.
  */
 
-export const ETIQUETA_AVISOS = "avisos-publicos";
+export { ETIQUETA_AVISOS };
 export const ETIQUETA_CATALOGO = "catalogo-publico";
 /** El vencimiento automático no avisa a la app: el tope de la caché del listado es corto. */
 const SEGUNDOS_LISTADO = 120;

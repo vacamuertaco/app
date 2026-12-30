@@ -285,9 +285,9 @@ export default async function PreguntasFrecuentes() {
                 >
                   No. Por ahora vacamuerta.co no verifica empresas ni personas. Los datos de cada aviso los carga quien
                   publica, incluidas matrículas y habilitaciones. Revisalos antes de cerrar un trato y&#32;
-                  <Link className="lnk" href="/denunciar">
+                  <a className="lnk" href="/denunciar">
                     reportá
-                  </Link>
+                  </a>
                   &#32;cualquier aviso sospechoso.
                 </p>
               </div>
@@ -606,12 +606,12 @@ export default async function PreguntasFrecuentes() {
                   itemProp="text"
                   style={{ fontSize: "16px", lineHeight: "1.65", color: "var(--vm-slate)", marginTop: "8px" }}
                 >
-                  Un aviso se pausa automáticamente cuando varias personas lo denuncian por no cumplir las&#32;
+                  Revisamos cada denuncia y, si corresponde, pausamos o eliminamos la publicación por no cumplir las&#32;
                   <Link className="lnk" href="/reglas-de-publicacion">
                     reglas de publicación
                   </Link>
-                  : por ejemplo, si pide dinero por adelantado o está en la categoría equivocada. Te avisamos por email
-                  con el motivo.
+                  : por ejemplo, si pide dinero por adelantado o está en la categoría equivocada. En
+                  Mis avisos ves el motivo.
                 </p>
               </div>
             </article>{" "}
@@ -924,9 +924,9 @@ export default async function PreguntasFrecuentes() {
                 >
                   No. No transfieras señas ni depósitos antes de ver el inmueble y firmar. Si te piden dinero por
                   adelantado,&#32;
-                  <Link className="lnk" href="/denunciar">
+                  <a className="lnk" href="/denunciar">
                     reportá el aviso
-                  </Link>
+                  </a>
                   .
                 </p>
               </div>
@@ -1158,8 +1158,8 @@ export default async function PreguntasFrecuentes() {
                   itemProp="text"
                   style={{ fontSize: "16px", lineHeight: "1.65", color: "var(--vm-slate)", marginTop: "8px" }}
                 >
-                  Con el enlace «Denunciar», al pie de cada publicación. Elegí el motivo y contanos qué pasó. Si varias
-                  personas denuncian la misma publicación, se pausa automáticamente.
+                  Con el enlace «Denunciar», al pie de cada publicación. Elegí el motivo y contanos qué pasó.
+                  Revisamos cada denuncia y, si corresponde, pausamos o eliminamos la publicación.
                 </p>
               </div>
             </article>{" "}
