@@ -2,75 +2,72 @@ import { Fragment } from "react";
 import { EncabezadoPagina } from "@vm/ui/diseno";
 import Link from "next/link";
 import { EstructuraSitio } from "../_componentes/EstructuraSitio";
+import {
+  ACTUALIZACION,
+  TEXTOS_COOKIES,
+  TEXTOS_PRIVACIDAD,
+  TEXTOS_REGLAS,
+  TEXTOS_TERMINOS,
+  type Bloque,
+} from "./textos-legales";
+
+function BloqueLegal({ bloque }: { bloque: Bloque }) {
+  const estilo = { fontSize: "15px", lineHeight: "1.6", color: "var(--vm-slate)" } as const;
+  if (typeof bloque === "string") return <p style={estilo}>{bloque}</p>;
+  if ("lista" in bloque) {
+    return (
+      <ul style={{ ...estilo, margin: 0, paddingLeft: "20px", display: "flex", flexDirection: "column", gap: "6px" }}>
+        {bloque.lista.map((item) =>
+          typeof item === "string" ? (
+            <li key={item}>{item}</li>
+          ) : (
+            <li key={item[0]}>
+              <strong>{item[0]}</strong> {item[1]}
+            </li>
+          ),
+        )}
+      </ul>
+    );
+  }
+  const celda = { border: "1px solid var(--vm-line-strong)", padding: "8px 10px", textAlign: "left", verticalAlign: "top" } as const;
+  return (
+    <div style={{ overflowX: "auto" }}>
+      <table style={{ ...estilo, borderCollapse: "collapse", width: "100%" }}>
+        <thead>
+          <tr>
+            {bloque.tabla.cabecera.map((c) => (
+              <th key={c} scope="col" style={{ ...celda, background: "var(--vm-surface-alt)" }}>
+                {c}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {bloque.tabla.filas.map((fila) => (
+            <tr key={fila[0]}>
+              {fila.map((c) => (
+                <td key={c} style={celda}>
+                  {c}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 /**
  * Documentos legales (docs/design/vacamuerta-diseno/pantallas/Legal.dc.html). Títulos y secciones
- * tal cual el diseño; el texto todavía no existe y el diseño lo marca como «Borrador sujeto a
- * revisión legal» con «[Texto a redactar por la asesoría legal]» en cada sección.
+ * tal cual el diseño; el texto está en textos-legales.ts y sigue siendo un borrador sujeto a
+ * revisión legal.
  */
 export const DOCUMENTOS_LEGALES = {
-  terminos: {
-    titulo: "Términos y condiciones",
-    secciones: [
-      "Quiénes somos",
-      "Aceptación de los términos",
-      "Cuentas y validación",
-      "Publicación de avisos",
-      "Tipos de aviso, precios y pagos",
-      "Facturación",
-      "Revisión y baja de avisos",
-      "Responsabilidad del anunciante",
-      "Limitación de responsabilidad",
-      "Propiedad intelectual",
-      "Cambios en los términos",
-      "Ley aplicable y jurisdicción",
-      "Contacto",
-    ],
-  },
-  privacidad: {
-    titulo: "Política de privacidad",
-    secciones: [
-      "Responsable de los datos",
-      "Qué datos recolectamos",
-      "Para qué los usamos",
-      "Base legal",
-      "Con quién los compartimos",
-      "Postulaciones y CV",
-      "Cuánto tiempo los guardamos",
-      "Tus derechos",
-      "Seguridad",
-      "Menores de edad",
-      "Cambios en esta política",
-      "Contacto",
-    ],
-  },
-  reglas: {
-    titulo: "Reglas de publicación",
-    secciones: [
-      "Qué se puede publicar",
-      "Qué no se puede publicar",
-      "Avisos de empleo",
-      "Avisos de inmuebles",
-      "Avisos de vehículos",
-      "Avisos de servicios",
-      "Fotos e imágenes",
-      "Precios y datos de contacto",
-      "Avisos duplicados",
-      "Revisión, rechazo y baja",
-      "Reportes",
-    ],
-  },
-  cookies: {
-    titulo: "Política de cookies",
-    secciones: [
-      "Qué son las cookies",
-      "Qué cookies usamos",
-      "Cookies de terceros",
-      "Cómo gestionarlas",
-      "Cambios en esta política",
-      "Contacto",
-    ],
-  },
+  terminos: { titulo: "Términos y condiciones", textos: TEXTOS_TERMINOS },
+  privacidad: { titulo: "Política de privacidad", textos: TEXTOS_PRIVACIDAD },
+  reglas: { titulo: "Reglas de publicación", textos: TEXTOS_REGLAS },
+  cookies: { titulo: "Política de cookies", textos: TEXTOS_COOKIES },
 } as const;
 
 export type DocumentoLegal = keyof typeof DOCUMENTOS_LEGALES;
@@ -83,13 +80,19 @@ export function metadatosLegal(doc: DocumentoLegal) {
 }
 
 export function PaginaLegal({ doc }: { doc: DocumentoLegal }) {
-  const { titulo, secciones } = DOCUMENTOS_LEGALES[doc];
-  const secs = secciones.map((t, i) => ({ t, n: i + 1, id: `s${i + 1}`, href: `#s${i + 1}` }));
+  const { titulo, textos } = DOCUMENTOS_LEGALES[doc];
+  const secs = Object.entries<readonly Bloque[]>(textos).map(([t, bloques], i) => ({
+    t,
+    bloques,
+    n: i + 1,
+    id: `s${i + 1}`,
+    href: `#s${i + 1}`,
+  }));
   return (
     <EstructuraSitio pantalla="legal">
       <EncabezadoPagina Enlace={Link} migas={titulo} titulo={titulo}>
         <p className="num" style={{ fontSize: "15px", color: "rgba(255,255,255,.9)", marginTop: "10px" }}>
-          Versión: a definir · Última actualización: a definir
+          Versión: borrador · Última actualización: {ACTUALIZACION}
         </p>{" "}
       </EncabezadoPagina>{" "}
       <main
@@ -135,8 +138,7 @@ export function PaginaLegal({ doc }: { doc: DocumentoLegal }) {
           <div>
             <p style={{ fontSize: "16px", fontWeight: "700" }}>Borrador sujeto a revisión legal</p>
             <p style={{ fontSize: "15px", lineHeight: "1.55", color: "var(--vm-slate)", marginTop: "2px" }}>
-              Esta página muestra solo la estructura de títulos. El texto lo redacta y aprueba la asesoría legal antes
-              de publicar el sitio.
+              Este texto es provisorio y puede cambiar después de la revisión de la asesoría legal.
             </p>
           </div>
         </div>{" "}
@@ -203,18 +205,9 @@ export function PaginaLegal({ doc }: { doc: DocumentoLegal }) {
                   >
                     {x.n}. {x.t}
                   </h2>
-                  <p
-                    style={{
-                      padding: "14px 16px",
-                      border: "1px dashed var(--vm-line-strong)",
-                      borderRadius: "8px",
-                      background: "var(--vm-surface-alt)",
-                      fontSize: "15px",
-                      color: "var(--vm-slate)",
-                    }}
-                  >
-                    [Texto a redactar por la asesoría legal]
-                  </p>
+                  {x.bloques.map((b, i) => (
+                    <BloqueLegal key={i} bloque={b} />
+                  ))}
                 </section>
               </Fragment>
             ))}{" "}
