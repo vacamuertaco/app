@@ -14,6 +14,8 @@ import { escapar, type EmailArmado } from "./simplePorVencer";
  */
 
 export interface DatosNuevoInteresado {
+  /** Id del contacto: el botón «Ver interesado» abre ese contacto en la bandeja. */
+  contactoId?: number | null;
   anunciante: string | null;
   titulo: string | null;
   codigo: string | null;
@@ -41,11 +43,16 @@ export interface DatosConfirmacion {
 const FUENTE = "font-family: Arial, Helvetica, sans-serif";
 const CELDA = `padding: 6px 0; ${FUENTE}; font-size: 14px; line-height: 20px; border-top: 1px solid #e4eef0`;
 
-/** Fuera de la plantilla, una sola vez: lo que T63 cambia cuando exista la bandeja de Interesados. */
+/** Fuera de la plantilla, una sola vez: el botón principal del email al anunciante («Ver interesado», T63). */
 export const ACCION_PRINCIPAL_INTERESADO = {
   texto: () => msg("emailInteresadoBoton"),
-  /** Hasta T63: responder por email al interesado. En T63: enlace a Interesados. */
-  enlace: (d: Pick<DatosNuevoInteresado, "email" | "titulo">, _origen: string) => mailtoResponder(d.email, d.titulo ?? ""),
+  /** Enlace a la bandeja con el contacto abierto (/cuenta/interesados?ver=id). Sin sesión, pide ingresar y vuelve acá. */
+  enlace: (d: Pick<DatosNuevoInteresado, "contactoId">, origen: string) => {
+    const base = `${origen.replace(/\/+$/, "")}/cuenta/interesados`;
+    return typeof d.contactoId === "number" && Number.isSafeInteger(d.contactoId) && d.contactoId > 0
+      ? `${base}?ver=${d.contactoId}`
+      : base;
+  },
 } as const;
 
 /** Sin caracteres de control ni saltos de línea: lo que llega a una cabecera o a un enlace. */
