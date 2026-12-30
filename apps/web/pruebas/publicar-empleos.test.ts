@@ -272,6 +272,28 @@ describe("resumirAvisos (Panel)", () => {
     expect(chips).toEqual(expect.arrayContaining(["Pausada por denuncias", "Pausada por moderación"]));
     expect(r.pendientes.find((p) => p.titulo === "Aviso 4")?.href).toBe("/cuenta/publicar/4");
   });
+  it("muestra el motivo de la moderación, y lo eliminado por ella durante 30 días (T76)", () => {
+    const AHORA = Date.parse("2026-12-30T12:00:00Z");
+    const mod = (id: number, estado: string, extra: object) => ({ ...(a(id, estado, "moderacion") as object), ...extra }) as never;
+    const r = resumirAvisos(
+      [
+        mod(1, "pausada", { moderacion_motivo: "Pide dinero por adelantado" }),
+        mod(2, "vencida", { moderacion_motivo: "Contacto falso" }),
+        mod(3, "eliminada", { pausada_por: null, moderacion_motivo: "Discriminatorio", eliminado_en: "2026-12-20T12:00:00Z" }),
+        mod(4, "eliminada", { pausada_por: null, moderacion_motivo: "Viejo", eliminado_en: "2026-11-01T12:00:00Z" }),
+        mod(5, "eliminada", { pausada_por: null, moderacion_motivo: null, eliminado_en: "2026-12-29T12:00:00Z" }),
+      ],
+      SECC,
+      AHORA,
+    );
+    expect(r.pendientes.map((p) => [p.titulo, p.chip])).toEqual([
+      ["Aviso 1", "Pausada por moderación"],
+      ["Aviso 2", "Pausada por moderación"],
+      ["Aviso 3", "Eliminada por moderación"],
+    ]);
+    expect(r.pendientes[0]?.texto).toContain("Motivo: Pide dinero por adelantado");
+    expect(r.pendientes[2]?.texto).toBe("La moderación eliminó el aviso. Motivo: Discriminatorio");
+  });
 });
 
 // ------------------------------------------------------------------------------------------

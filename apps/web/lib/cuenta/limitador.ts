@@ -40,6 +40,11 @@ export const LIMITES = {
   cv_subida_ip: { maximo: 10, ventana: 60 * 60 },
   cv_subida_email: { maximo: 5, ventana: 60 * 60 },
   cv_token_uso: { maximo: 1, ventana: 24 * 60 * 60 },
+  // Denuncias (T82): por IP y por correo (si lo dejó), por hora y por día.
+  denuncia_ip: { maximo: 5, ventana: 60 * 60 },
+  denuncia_ip_dia: { maximo: 15, ventana: 24 * 60 * 60 },
+  denuncia_email: { maximo: 5, ventana: 60 * 60 },
+  denuncia_email_dia: { maximo: 10, ventana: 24 * 60 * 60 },
   // Vistas de la ficha: una persona navegando no pasa de esto; un script, sí.
   vista_ip: { maximo: 120, ventana: 60 * 60 },
 } as const;

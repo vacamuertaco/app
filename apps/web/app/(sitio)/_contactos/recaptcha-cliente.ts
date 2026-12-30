@@ -48,7 +48,7 @@ export function precargarRecaptcha(config: ConfigRecaptcha | null) {
 }
 
 /** Token para la acción pedida, o null si no se pudo obtener. */
-export async function tokenRecaptcha(config: ConfigRecaptcha | null, accion: "enviar_contacto" | "cv_subida"): Promise<string | null> {
+export async function tokenRecaptcha(config: ConfigRecaptcha | null, accion: "enviar_contacto" | "cv_subida" | "denunciar"): Promise<string | null> {
   if (!config) return null;
   if (config.prueba) return TOKEN_PRUEBA_CLIENTE;
   try {

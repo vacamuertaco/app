@@ -78,7 +78,7 @@ export async function cambiarEstadoAviso(_: EstadoAccion | null, fd: FormData): 
   if (a === "renovar") return renovar(db, usuario.id, id, aviso);
   if (!accionesDisponibles(aviso.estado, ctx).includes(a)) {
     return falla(
-      a === "reactivar" && aviso.pausada_por === "moderacion" ? msg("avisoPausadoModeracion") : msg("avisoNoDisponible"),
+      (a === "reactivar" || a === "republicar") && aviso.pausada_por === "moderacion" ? msg("avisoPausadoModeracion") : msg("avisoNoDisponible"),
     );
   }
 

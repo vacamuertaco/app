@@ -18,8 +18,8 @@ export function VistaContacto({ estadoInicial }: { estadoInicial?: EstadoContact
             maxWidth: "720px",
           }}
         >
-          Escribinos por consultas, problemas con tu cuenta o pagos. Si querés reportar un aviso, usá el formulario de
-          reporte.
+          Escribinos por consultas, problemas con tu cuenta o pagos. Si querés reportar un aviso, usá el enlace
+          «Denunciar» al pie de cada aviso.
         </p>{" "}
       </EncabezadoPagina>{" "}
       <main
@@ -112,9 +112,9 @@ export function VistaContacto({ estadoInicial }: { estadoInicial?: EstadoContact
                 </Link>
               </li>
               <li>
-                <Link className="lnk" href="/denunciar">
+                <a className="lnk" href="/denunciar">
                   Reportar un aviso
-                </Link>
+                </a>
               </li>
               <li>
                 <Link className="lnk" href="/como-funciona">

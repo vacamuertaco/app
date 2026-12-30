@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 
 /*
- * Estilos repetidos de BONotas.dc.html y BONotaEditor.dc.html (el objeto BS del script y los chips),
+ * Estilos repetidos de BONotas, BONotaEditor, BOPublicaciones y BOReportes (.dc.html) (el objeto BS del script y los chips),
  * con tokens en vez de colores sueltos.
  */
 
@@ -39,6 +39,10 @@ export type TonoBoton = keyof typeof BS;
 const TONO_CHIP = {
   success: ["var(--vm-success)", "var(--vm-success-bg)"],
   neutral: ["var(--vm-neutral)", "var(--vm-neutral-bg)"],
+  warning: ["var(--vm-warning)", "var(--vm-warning-bg)"],
+  danger: ["var(--vm-danger)", "var(--vm-danger-bg)"],
+  premium: ["var(--vm-premium)", "var(--vm-premium-bg)"],
+  dest: ["var(--vm-dest)", "var(--vm-dest-bg)"],
 } as const;
 
 /** El chip de estado de la tabla. */

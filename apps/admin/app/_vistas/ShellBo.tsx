@@ -7,12 +7,19 @@ import { NavBo, type GrupoNav } from "./NavBo";
  * BONotaEditor.dc.html, con los mismos estilos (tokens en vez de colores sueltos). Sin imports con
  * alias «@/»: la verificación de píxeles las usa desde otra app.
  *
- * Solo muestra lo que existe: «Contenido › Notas», «Sistema › Configuración» y «Cerrar sesión». El
- * diseño trae además Operación, Ingresos, Soporte, Rubros y Usuarios BO (con contadores): no se
- * construyen todavía, así que no hay enlaces rotos ni números inventados.
+ * Solo muestra lo que existe: «Operación › Publicaciones y Reportes», «Contenido › Notas», «Sistema ›
+ * Configuración» y «Cerrar sesión». El diseño trae además Panel, Contactos, Anunciantes, Ingresos,
+ * Soporte, Rubros y Usuarios BO: no se construyen todavía, así que no hay enlaces rotos.
  */
 
-const GRUPOS_MENU: GrupoNav[] = [
+const gruposMenu = (reportes: number): GrupoNav[] => [
+  {
+    titulo: "Operación",
+    items: [
+      { href: "/bo/publicaciones", etiqueta: "Publicaciones" },
+      { href: "/bo/reportes", etiqueta: "Reportes", pendientes: reportes },
+    ],
+  },
   { titulo: "Contenido", items: [{ href: "/bo/notas", etiqueta: "Notas" }] },
   { titulo: "Sistema", items: [{ href: "/bo/configuracion", etiqueta: "Configuración" }] },
 ];
@@ -64,7 +71,18 @@ function Marca() {
   );
 }
 
-export function ShellBo({ email, rolEtiqueta, children }: { email: string | null; rolEtiqueta: string; children: ReactNode }) {
+export function ShellBo({
+  email,
+  rolEtiqueta,
+  reportesAbiertos = 0,
+  children,
+}: {
+  email: string | null;
+  rolEtiqueta: string;
+  reportesAbiertos?: number;
+  children: ReactNode;
+}) {
+  const grupos = gruposMenu(reportesAbiertos);
   return (
     <div
       className="vm p-bo-notas"
@@ -78,6 +96,8 @@ export function ShellBo({ email, rolEtiqueta, children }: { email: string | null
         background: "var(--vm-surface-alt)",
       }}
     >
+      {/* Donde se montan los paneles laterales de los listados (ver ListadoModeracion). */}
+      <div id="vm-capa" style={{ display: "contents" }} />
       <div className="botop" style={{ background: "var(--vm-ink)", color: "var(--vm-on-dark)", padding: "8px 16px" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px" }} className="vm-sb">
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "4px 10px" }}>
@@ -115,7 +135,7 @@ export function ShellBo({ email, rolEtiqueta, children }: { email: string | null
                 boxShadow: "0 16px 40px rgba(0,0,0,.35)",
               }}
             >
-              <NavBo grupos={GRUPOS_MENU}>
+              <NavBo grupos={grupos}>
                 <a href="/bo/contrasena">
                   <span>Cambiar contraseña</span>
                 </a>
@@ -147,7 +167,7 @@ export function ShellBo({ email, rolEtiqueta, children }: { email: string | null
             <span style={estiloInsignia}>BackOffice</span>
           </div>
           <nav className="bonav" aria-label="Secciones">
-            <NavBo grupos={GRUPOS_MENU} />
+            <NavBo grupos={grupos} />
           </nav>
           <div
             style={{

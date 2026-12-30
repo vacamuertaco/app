@@ -141,6 +141,13 @@ describe("aviso: guardas", () => {
     ).toEqual({ ok: true });
   });
 
+  it("lo que pausó la moderación sigue bloqueado para el anunciante aunque venza (T76)", () => {
+    const vencida = { ...base, pausadaPor: "moderacion" as const, venceEn: PASADO };
+    expect(puedeTransicionarAviso("vencida", "activa", vencida)).toEqual({ ok: false, motivo: "pausada_por_moderacion" });
+    expect(puedeTransicionarAviso("vencida", "activa", { ...vencida, actor: "moderacion" })).toEqual({ ok: true });
+    expect(accionesDisponibles("vencida", vencida)).toEqual(["eliminar"]);
+  });
+
   it("el anunciante reactiva lo que pausó él y lo pausado por denuncias (MisAvisos.dc.html)", () => {
     for (const pausadaPor of ["anunciante", "reportes"] as const) {
       expect(puedeTransicionarAviso("pausada", "activa", { ...base, pausadaPor })).toEqual({ ok: true });
