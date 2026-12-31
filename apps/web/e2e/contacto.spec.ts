@@ -16,7 +16,9 @@ for (const dispositivo of ["escritorio", "celular @celular"]) {
   test(`enviar una consulta: ${dispositivo}`, async ({ page }) => {
     const correo = `consulta-${Date.now()}-${Math.floor(Math.random() * 1e6)}@e2e.vacamuerta.test`;
     await page.goto("/contacto");
-    await page.waitForLoadState("networkidle");
+    // El formulario ya está vivo (React lo tomó). No sirve «networkidle»: las precargas de las secciones
+    // que todavía no existen quedan abiertas.
+    await page.waitForFunction(() => Object.keys(document.querySelector("main form") ?? {}).some((k) => k.startsWith("__reactProps")));
     await expect(page.getByText("contacto@vacamuerta.co")).toBeVisible();
     await expect(page.getByText("Horario de atención")).toHaveCount(0);
     await expect(page.getByText("Tiempo de respuesta")).toHaveCount(0);
