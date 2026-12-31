@@ -27,6 +27,8 @@ export interface AvisoLista {
   lugar: string;
   estado: "borrador" | "activa" | "pausada" | "vencida" | "eliminada";
   pausadaPor: string | null;
+  /** Motivo que cargó el SuperAdmin al pausarlo o eliminarlo (T76). Nunca trae datos de quien denunció. */
+  motivoModeracion: string | null;
   /** Código del tipo vigente (simple, destacado, premium). */
   tipo: string;
   diasDestaque: number | null;
@@ -193,7 +195,7 @@ export function VistaMisAvisos({ barra, avisos, diasSimple, inicial }: PropsMisA
       ),
       borrador: chip("neutral", "Borrador"),
       vencida: chip("neutral", "Vencida"),
-      eliminada: chip("danger", "Eliminada"),
+      eliminada: chip("danger", a.motivoModeracion ? "Eliminada por moderación" : "Eliminada"),
     };
     const stC = st[a.estado];
     const paid = a.tipo !== "simple" && a.diasDestaque !== null;
@@ -209,7 +211,11 @@ export function VistaMisAvisos({ barra, avisos, diasSimple, inicial }: PropsMisA
         : [{ t: `Publicado el ${a.publicado}` }]
             .concat(a.pausadaPor === "reportes" ? [{ t: "Pausado automáticamente por denuncias" }] : [])
             .concat(a.pausadaPor === "moderacion" ? [{ t: "Pausado por la moderación" }] : [])
-            .concat(a.estado === "eliminada" ? [{ t: `Eliminado el ${a.eliminado}` }] : []);
+            .concat(
+              a.estado === "eliminada"
+                ? [{ t: a.motivoModeracion ? `Eliminado por la moderación el ${a.eliminado}` : `Eliminado el ${a.eliminado}` }]
+                : [],
+            );
     return {
       ...a,
       title: titulo,
@@ -235,7 +241,12 @@ export function VistaMisAvisos({ barra, avisos, diasSimple, inicial }: PropsMisA
           : a.estado === "eliminada"
             ? `Eliminada el ${a.eliminado}`
             : `Publicado el ${a.publicado}`,
-      statsTxt: a.estado === "borrador" ? "Completá el aviso y publicalo: es gratis." : "",
+      statsTxt:
+        a.estado === "borrador"
+          ? "Completá el aviso y publicalo: es gratis."
+          : a.motivoModeracion
+            ? msgCon("moderacionMotivoLinea", { motivo: a.motivoModeracion })
+            : "",
       planTxt: paid
         ? `${plan} · vence en ${a.diasDestaque} días; después sigue como Simple`
         : a.venceEl
@@ -464,7 +475,28 @@ export function VistaMisAvisos({ barra, avisos, diasSimple, inicial }: PropsMisA
                           >
                             {d.title}
                           </h3>
-
+                          {d.motivoModeracion && (
+                            <div
+                              style={{
+                                padding: "12px 14px",
+                                borderRadius: "10px",
+                                border: "1px solid var(--vm-danger-border)",
+                                background: "var(--vm-danger-bg)",
+                                fontSize: "15px",
+                                lineHeight: "1.5",
+                              }}
+                            >
+                              <p style={{ margin: "0", fontWeight: "700", color: "var(--vm-danger)" }}>
+                                {msg(d.estado === "eliminada" ? "moderacionTituloEliminado" : "moderacionTituloPausado")}
+                              </p>
+                              <p style={{ margin: "4px 0 0", whiteSpace: "pre-line", overflowWrap: "anywhere" }}>
+                                {d.motivoModeracion}
+                              </p>
+                              <p style={{ margin: "8px 0 0", fontSize: "14px", color: "var(--vm-slate)" }}>
+                                {msg(d.estado === "eliminada" ? "moderacionAyudaEliminado" : "avisoPausadoModeracion")}
+                              </p>
+                            </div>
+                          )}
                           <dl style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px", fontSize: "15px" }}>
                             <div style={{ display: "flex", justifyContent: "space-between", gap: "12px" }} className="vm-sb">
                               <dt style={{ color: "var(--vm-slate)" }}>Publicación</dt>

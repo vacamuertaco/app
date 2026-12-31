@@ -50,6 +50,7 @@ export default async function MisAvisos({
         lugar: presencialidad === "remoto" ? "Remoto" : a.localidad_id ? (lugar.get(a.localidad_id) ?? "") : "Sin localidad",
         estado: a.estado,
         pausadaPor: a.pausada_por,
+        motivoModeracion: a.moderacion_motivo,
         tipo: tipo.get(a.tipo_aviso_id) ?? "simple",
         diasDestaque,
         publicado: fechaCorta(a.publicado_en),

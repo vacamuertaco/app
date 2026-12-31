@@ -5,6 +5,7 @@ import type { FichaPublica, Relacionado } from "@/lib/listados/vista";
 import { BotonCompartir, RegistrarVista } from "./Interacciones";
 import { CAJA_CON_LOGO, LogoEmpresa } from "../../../_componentes/LogoEmpresa";
 import { BotonPostularme, ProveedorPostulacion, SeccionPostulacion, TextoEstadoPostulacion } from "../../../_contactos/PostulacionEmpleo";
+import { EnlaceDenunciar, PieAviso, ProveedorDenuncia } from "../../../_denuncias/Denunciar";
 import type { ConfigRecaptcha } from "../../../_contactos/recaptcha-cliente";
 
 /**
@@ -17,8 +18,7 @@ import type { ConfigRecaptcha } from "../../../_contactos/recaptcha-cliente";
  *   dibuja: se arma con los campos de PRD §5.4.1 y el patrón de campos del diseño). Si el aviso tiene
  *   postulación en la web de la empresa, el botón lleva ahí, como antes.
  * - «Guardar» deshabilitado (no hay guardados todavía). «Compartir» funciona.
- * - Sin publicidad (F-13), sin «Denunciar» ni «Los avisos vencen solos» (otra fase; desde T109 el
- *   Simple vence a los días de BackOffice › Configuración, pero la ficha no lo muestra).
+ * - Sin publicidad (F-13). «Denunciar» (T82) está en `_denuncias/Denunciar.tsx`, con sus desvíos.
  * - Sin el nivel «Categoría» (la taxonomía de Empleos tiene un solo nivel, el rubro: DA-06).
  * - Empresa con nombre: sin enlace al perfil ni descripción (el perfil público es de otra fase).
  */
@@ -162,6 +162,7 @@ export function VistaFichaEmpleo({ ficha: f, relacionados, url, sinVista, recapt
   const salarioLinea = [f.salario ? (/ a /.test(f.salario) ? "Rango bruto" : "Bruto") : "", f.jornada].filter(Boolean).join(" · ");
   return (
     <ProveedorPostulacion avisoId={f.id}>
+      <ProveedorDenuncia aviso={{ id: f.id, codigo: f.codigo, titulo: f.titulo }} recaptcha={recaptcha}>
       {!sinVista && <RegistrarVista id={f.id} />}
       {/* CABECERA DEL AVISO */}
       <section className="hero-bg" style={{ position: "relative", color: "var(--vm-on-dark)", padding: "32px 0 44px", overflow: "hidden" }}>
@@ -786,6 +787,15 @@ export function VistaFichaEmpleo({ ficha: f, relacionados, url, sinVista, recapt
               </>
             )}{" "}
           </div>{" "}
+          <p style={{ fontSize: "13px", lineHeight: "1.5", color: "var(--vm-slate)", display: "flex", gap: "8px" }}>
+            <Svg tamano={16} estilo={{ flex: "0 0 auto", marginTop: "2px" }}>
+              <path d="M4 21V4h11l-1 4h6v9H9l1-4H4"></path>
+            </Svg>
+            <span>
+              Los avisos vencen solos. Si algo no te cierra,{" "}
+              <EnlaceDenunciar style={{ color: "var(--vm-teal)", fontWeight: "600" }}>reportá este aviso</EnlaceDenunciar>.
+            </span>
+          </p>{" "}
         </aside>{" "}
       </main>
       <div
@@ -845,23 +855,9 @@ export function VistaFichaEmpleo({ ficha: f, relacionados, url, sinVista, recapt
       </div>
       <div style={{ maxWidth: "1268px", margin: "0 auto", padding: "8px 24px 40px" }} className="vm-w1268">
         {" "}
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            alignItems: "center",
-            gap: "4px 10px",
-            paddingTop: "16px",
-            borderTop: "1px solid var(--vm-on-dark-muted)",
-            fontSize: "14px",
-            color: "var(--vm-slate)",
-          }}
-        >
-          <span className="num">
-            Publicación <code style={{ fontFamily: "var(--vm-font-mono)", color: "var(--vm-deep-teal)" }}>{`#${f.codigo}`}</code>
-          </span>
-        </div>{" "}
+        <PieAviso />{" "}
       </div>
+      </ProveedorDenuncia>
     </ProveedorPostulacion>
   );
 }

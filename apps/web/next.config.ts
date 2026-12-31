@@ -13,7 +13,11 @@ const config: NextConfig = {
   // El tamaño real se valida en el servidor (prepararLogo) y el bucket repite el límite.
   experimental: { serverActions: { bodySizeLimit: "3mb" } },
   async redirects() {
-    return [{ source: "/empleos", destination: "/empleo/ofertas/", permanent: true }];
+    return [
+      { source: "/empleos", destination: "/empleo/ofertas/", permanent: true },
+      // Temporal (307) a propósito: se denuncia desde el pie de cada aviso y todavía no hay página propia.
+      { source: "/denunciar", destination: "/preguntas-frecuentes#reportar", permanent: false },
+    ];
   },
   // La CSP lleva un nonce por request: la arma proxy.ts. El resto de los encabezados son fijos.
   // Fuera de producción (VERCEL_ENV !== "production") se suma X-Robots-Tag: noindex, nofollow.

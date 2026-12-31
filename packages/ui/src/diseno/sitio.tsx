@@ -29,6 +29,7 @@ export const RUTAS_SITIO = {
   preguntasFrecuentes: "/preguntas-frecuentes",
   contacto: "/contacto",
   sobreNosotros: "/sobre-nosotros",
+  /** Redirige a la pregunta «¿Cómo reporto un aviso sospechoso?» (next.config.ts): va siempre con <a>, porque la navegación de Next pierde el ancla. */
   denunciar: "/denunciar",
   terminos: "/terminos",
   privacidad: "/privacidad",
@@ -236,9 +237,15 @@ function ColumnaPie({
       <p style={sTituloPie}>{titulo}</p>{" "}
       {enlaces.map((e) => (
         <Fragment key={e.etiqueta}>
-          <Enlace className="flink" href={e.href}>
-            {e.etiqueta}
-          </Enlace>{" "}
+          {e.href === RUTAS_SITIO.denunciar ? (
+            <a className="flink" href={e.href}>
+              {e.etiqueta}
+            </a>
+          ) : (
+            <Enlace className="flink" href={e.href}>
+              {e.etiqueta}
+            </Enlace>
+          )}{" "}
         </Fragment>
       ))}
     </nav>

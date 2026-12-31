@@ -117,3 +117,18 @@ export type ResultadoGuardarVigencia =
   | ({ tipo: "ok"; antes: number; cambio: boolean } & EfectoVigencia)
   | { tipo: "validacion"; mensaje: string }
   | { tipo: "servidor" };
+
+/** Resultado de pausar, reactivar o eliminar un aviso, y de descartar un reporte (T76). */
+export type ResultadoModeracion =
+  | {
+      tipo: "ok";
+      /** Cómo quedó el aviso. */
+      avisoEstado: string;
+      /** false: el sitio no confirmó el cambio y lo toma solo en unos minutos. */
+      sitio: boolean;
+    }
+  /** El motivo no sirve: se marca en el campo. */
+  | { tipo: "motivo"; mensaje: string }
+  /** La base no lo permite (cambió el estado, ya no existe…): reintentar no ayuda. */
+  | { tipo: "rechazo"; mensaje: string }
+  | { tipo: "servidor" };

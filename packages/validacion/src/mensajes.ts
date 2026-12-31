@@ -246,6 +246,24 @@ export const mensajes = {
     texto: "Lo pausó la moderación: solo la moderación lo puede reactivar. Escribinos desde Ayuda y consultas.",
     fuente: "Propio: F-02 sin texto en el diseño",
   },
+  // Motivo de la moderación en la cuenta del anunciante (T76, decisión del 30/12/2026).
+  moderacionMotivoLinea: { texto: "Motivo: {motivo}", fuente: "Propio: motivo de la moderación, sin texto en el diseño" },
+  moderacionTituloPausado: {
+    texto: "Por qué lo pausó la moderación",
+    fuente: "Propio: motivo de la moderación, sin texto en el diseño",
+  },
+  moderacionTituloEliminado: {
+    texto: "Por qué lo eliminó la moderación",
+    fuente: "Propio: motivo de la moderación, sin texto en el diseño",
+  },
+  moderacionAyudaEliminado: {
+    texto: "Si creés que es un error, escribinos desde Ayuda y consultas.",
+    fuente: "Propio: motivo de la moderación, sin texto en el diseño",
+  },
+  moderacionPanelEliminado: {
+    texto: "La moderación eliminó el aviso.",
+    fuente: "Propio: motivo de la moderación, sin texto en el diseño",
+  },
   empresaNombre: { texto: "Escribí el nombre comercial.", fuente: "PRD §7.9" },
   empresaPresentacionLarga: {
     texto: "La presentación puede tener hasta 600 caracteres.",
@@ -835,6 +853,91 @@ export const mensajes = {
   interesadoHechoNuevo: {
     texto: "Volviste a marcar como nuevo el contacto de {nombre}.",
     fuente: "Propio: el diseño no trae los textos del aviso de «hecho» (PRD §7.7 solo lista las acciones)",
+  },
+  // Denunciar (T82; F-10). La pausa automática por cantidad de denuncias no existe todavía: donde el diseño
+  // la promete va el texto que decidió el fundador (30/12/2026). Vuelve al diseño cuando exista.
+  denTitulo: { texto: "Denunciar publicación", fuente: "Diseño FichaEmpleo" },
+  denErrorTitulo: { texto: "No pudimos enviar la denuncia", fuente: "Diseño FichaEmpleo" },
+  denErrorTexto: { texto: "Puede ser un problema de conexión. Lo que escribiste sigue acá.", fuente: "Diseño FichaEmpleo" },
+  denRevisar: { texto: "Revisá los campos marcados para enviar la denuncia.", fuente: "Diseño FichaEmpleo" },
+  denMotivo: { texto: "Elegí un motivo.", fuente: "Diseño FichaEmpleo" },
+  denDescripcion: { texto: "Contanos qué pasó en al menos 10 caracteres.", fuente: "Diseño FichaEmpleo" },
+  denDescripcionLarga: {
+    texto: "La descripción puede tener hasta 1000 caracteres.",
+    fuente: "Propio: el diseño corta el campo en 1000 y no trae el error",
+  },
+  denDescripcionEjemplo: { texto: "Qué te pidieron, cuándo y por qué medio.", fuente: "Diseño FichaEmpleo" },
+  denDescripcionAyuda: { texto: "Mínimo 10 caracteres.", fuente: "Diseño FichaEmpleo" },
+  denEmail: { texto: "Revisá el email: parece incompleto.", fuente: "Diseño FichaEmpleo" },
+  denEmailAyuda: {
+    texto: "Solo lo usamos si necesitamos más datos sobre la denuncia.",
+    fuente: "Propio: decisión del 30/12/2026 (todavía no se avisa el resultado por email)",
+  },
+  denRevision: {
+    texto: "Revisamos cada denuncia y, si corresponde, pausamos o eliminamos la publicación.",
+    fuente: "Propio: decisión del 30/12/2026 (todavía no hay pausa automática)",
+  },
+  denCuidado: {
+    texto: "No compartas datos personales ni transfieras dinero mientras tanto.",
+    fuente: "Diseño FichaEmpleo",
+  },
+  denExito: { texto: "Gracias, recibimos tu denuncia", fuente: "Diseño FichaEmpleo" },
+  denNoActivo: {
+    texto: "La publicación ya no está activa, así que no hace falta denunciarla.",
+    fuente: "Propio: el diseño no trae ese caso",
+  },
+  // Moderación del BackOffice (T76).
+  modMotivo: { texto: "Escribí el motivo en al menos 5 caracteres.", fuente: "Propio: motivo obligatorio, sin texto en el diseño" },
+  modMotivoLargo: {
+    texto: "El motivo puede tener hasta 500 caracteres.",
+    fuente: "Propio: motivo obligatorio, sin texto en el diseño",
+  },
+  modMotivoDatos: {
+    texto: "El motivo lo lee el anunciante: sacá el email de quien denunció.",
+    fuente: "Propio: el anunciante nunca ve datos de quien denunció",
+  },
+  modMotivoAyuda: {
+    texto: "El anunciante lo ve en Mis avisos. No pongas datos de quien denunció.",
+    fuente: "Propio: motivo obligatorio, sin texto en el diseño",
+  },
+  modMotivoAyudaReactivar: {
+    texto: "Queda en el historial. El anunciante no lo ve.",
+    fuente: "Propio: motivo obligatorio, sin texto en el diseño",
+  },
+  modReactivar: {
+    texto: "¿Reactivar «{titulo}»? Vuelve a verse en el sitio.",
+    fuente: "Propio: el motivo es obligatorio, así que reactivar también se confirma",
+  },
+  modPorAnunciante: { texto: "Por el anunciante", fuente: "Propio: el diseño no distingue quién pausó" },
+  modPorModeracion: { texto: "Por moderación", fuente: "Propio: el diseño no distingue quién pausó" },
+  modErrorTexto: {
+    texto: "El aviso no cambió. Probá de nuevo en unos segundos.",
+    fuente: "Propio: mismo patrón que los errores de servidor del diseño",
+  },
+  modSinPermiso: { texto: "No tenés permiso para moderar avisos.", fuente: "Propio: solo el SuperAdmin modera" },
+  modCambio: {
+    texto: "El aviso cambió mientras lo mirabas. Recargá la página y probá de nuevo.",
+    fuente: "Propio: el diseño no trae ese caso",
+  },
+  modVigencia: {
+    texto: "La vigencia del aviso ya terminó. Cuando figure como vencido lo vas a poder reactivar.",
+    fuente: "Propio: el diseño no trae ese caso",
+  },
+  modIncompleto: {
+    texto: "Al aviso le faltan datos para volver a publicarse. El anunciante tiene que completarlo.",
+    fuente: "Propio: el diseño no trae ese caso",
+  },
+  modRequierePago: {
+    texto: "El destaque de este aviso venció: necesita un pago nuevo para volver a publicarse.",
+    fuente: "Propio: el diseño no trae ese caso",
+  },
+  modReporteCerrado: {
+    texto: "Este reporte ya se resolvió. Recargá la página para ver el estado.",
+    fuente: "Propio: el diseño no trae ese caso",
+  },
+  modSitioDemora: {
+    texto: "El sitio puede tardar unos minutos en actualizarse.",
+    fuente: "Propio: el diseño no trae ese caso",
   },
 } as const satisfies Record<string, Mensaje>;
 

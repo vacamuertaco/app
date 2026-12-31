@@ -10,7 +10,7 @@ export type FilaAviso = Database["public"]["Tables"]["aviso"]["Row"];
 
 /** Columnas que leen las pantallas del anunciante (nunca `*`: no hace falta la huella ni la búsqueda). */
 export const COLUMNAS_AVISO =
-  "id, codigo, estado, seccion_id, categoria_id, titulo, descripcion_html, localidad_id, precio_moneda, precio_desde, precio_hasta, precio_oculto, nombre_anunciante, ocultar_anunciante, contacto_email, contacto_telefono, redireccion_url, recibir_email, recibir_whatsapp, pedir_cv, atributos, tipo_aviso_id, tipo_elegido_id, pausada_por, creado_en, actualizado_en, publicado_en, vence_en, destaque_vence_en, eliminado_en, slug" as const;
+  "id, codigo, estado, seccion_id, categoria_id, titulo, descripcion_html, localidad_id, precio_moneda, precio_desde, precio_hasta, precio_oculto, nombre_anunciante, ocultar_anunciante, contacto_email, contacto_telefono, redireccion_url, recibir_email, recibir_whatsapp, pedir_cv, atributos, tipo_aviso_id, tipo_elegido_id, pausada_por, moderacion_motivo, creado_en, actualizado_en, publicado_en, vence_en, destaque_vence_en, eliminado_en, slug" as const;
 
 export type AvisoPropio = Pick<
   FilaAviso,
@@ -38,6 +38,7 @@ export type AvisoPropio = Pick<
   | "tipo_aviso_id"
   | "tipo_elegido_id"
   | "pausada_por"
+  | "moderacion_motivo"
   | "creado_en"
   | "actualizado_en"
   | "publicado_en"

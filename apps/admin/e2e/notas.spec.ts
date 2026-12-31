@@ -84,7 +84,7 @@ test.describe("SuperAdmin con verificación en dos pasos", () => {
     await expect(menu.getByRole("link", { name: "Notas" })).toHaveAttribute("aria-current", "page");
     await expect(menu.getByRole("button", { name: "Cerrar sesión" })).toBeVisible();
     await expect(menu.getByRole("link", { name: "Configuración" })).toBeVisible();
-    await expect(menu.getByRole("link")).toHaveCount(4); // la marca, Notas, Configuración y Cambiar contraseña
+    await expect(menu.getByRole("link")).toHaveCount(6); // la marca, Publicaciones, Reportes, Notas, Configuración y Cambiar contraseña
   });
 
   test("borrador: alcanza con el título; el servidor también valida para publicar", async ({ page }) => {
