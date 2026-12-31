@@ -1022,6 +1022,35 @@ reportes, «Reabrir», ni el resto del menú.
 `apps/web/e2e/denunciar.spec.ts` y `apps/admin/e2e/moderacion.spec.ts` (que también comprueba que el aviso desaparece
 del sitio). Los pgTAP y los E2E los corre la CI.
 
+## Contacto del sitio (VM1-T104, apps/web)
+
+Cada consulta del formulario de `/contacto` se guarda con un número y le llega por email al equipo. **APP** (la landing no
+se toca).
+
+**Base** (`supabase/migrations/20261220120000_consultas_sitio.sql`, pruebas `18_consultas_sitio.test.sql`). **La
+migración no se aplica desde el PR, y va antes que el código**: sin ella el formulario muestra un error. Primero staging,
+después producción, y después `pnpm db:types` (los tipos se agregaron **a mano**).
+- `consulta_sitio`: número `C-00001`, nombre, email, motivo (las opciones del selector), código de aviso opcional y
+  mensaje. RLS activa sin políticas y sin permisos para ningún rol de la API, ni `service_role`. **Sin IP ni user agent.**
+- `consulta_sitio_crear` (solo `service_role`): guarda y, en la misma transacción, deja `{tipo: "consulta_sitio",
+  consulta_id}` en la cola `emails` (sin datos personales). `email_cola_leer` arma los datos al enviar.
+
+**Envío** (`app/(sitio)/contacto/acciones.ts`): validación → reCAPTCHA v3 (acción `contacto_sitio`) → límites
+`contacto_ip` (5 por hora) y `contacto_email` (3 por hora), que fallan cerrados → base → `after()` vacía la cola.
+- Con la consulta guardada la persona ve «enviado» y su número, aunque Brevo falle: el mensaje queda en la cola, lo
+  reintenta el cron diario y a los 5 intentos se archiva en `pgmq.a_emails` (la consulta sigue en la tabla).
+- El email (`lib/emails/consultaSitio.ts`) va a `EMAIL_CONTACTO` (`lib/contacto/destino.ts`, la misma casilla que muestra
+  la página), con **Reply-To de quien consultó**. Todo lo que escribió la persona va escapado.
+
+**Decisiones del fundador.** La casilla es `contacto@vacamuerta.co` y la página no muestra horario ni tiempo de respuesta
+(el diseño y el PRD dicen `soporte@` y traen esos datos).
+
+**Pendiente.** Bandeja de consultas en el BackOffice; email de confirmación a quien consulta; cuánto tiempo se guardan las
+consultas (T65). Hoy se leen por la casilla (o desde Supabase).
+
+**Pruebas.** pgTAP `18_consultas_sitio.test.sql`; unitarias `contacto.test.ts` y `contacto-email.test.ts`; E2E
+`apps/web/e2e/contacto.spec.ts` (escritorio y celular). Los pgTAP y los E2E los corre la CI.
+
 ## Repositorio, revisión y CI
 
 Es un monorepo (pnpm + Turborepo): `apps/web`, `apps/admin`, `packages/*`, `supabase/` y `docs/`. Se

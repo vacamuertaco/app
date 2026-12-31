@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useRef, useState, type FormEvent } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent } from "react";
 import { AlertaError, ErrorCampo } from "@vm/ui/diseno";
 import {
   LARGO_MAXIMO_CODIGO_AVISO,
@@ -11,6 +11,7 @@ import {
   validar,
   type ErroresPorCampo,
 } from "@vm/validacion";
+import { precargarRecaptcha, tokenRecaptcha, type ConfigRecaptcha } from "../_contactos/recaptcha-cliente";
 import { enviarContacto, type EstadoContacto } from "./acciones";
 
 const sCampo = { display: "flex", flexDirection: "column", gap: "6px" } as const;
@@ -28,14 +29,25 @@ function Obligatorio() {
 
 /**
  * Formulario de Contacto (Contacto.dc.html): mismo marcado y estilos. Valida en el cliente y en el
- * servidor con las mismas reglas; «Enviar otra consulta» vuelve al formulario vacío.
+ * servidor con las mismas reglas; antes de enviar pide el token de reCAPTCHA. «Enviar otra consulta»
+ * vuelve al formulario vacío.
  */
-export function FormularioContacto({ estadoInicial = { estado: "inicial" } }: { estadoInicial?: EstadoContacto }) {
+export function FormularioContacto({
+  estadoInicial = { estado: "inicial" },
+  recaptcha = null,
+}: {
+  estadoInicial?: EstadoContacto;
+  recaptcha?: ConfigRecaptcha | null;
+}) {
   const [estado, enviar, enviando] = useActionState<EstadoContacto, FormData>(enviarContacto, estadoInicial);
   const [erroresCliente, setErroresCliente] = useState<ErroresPorCampo | null>(null);
   const [otra, setOtra] = useState(0);
   const [visto, setVisto] = useState<EstadoContacto | null>(null);
+  const [verificando, setVerificando] = useState(false);
   const formulario = useRef<HTMLFormElement>(null);
+  const titulo = useRef<HTMLHeadingElement>(null);
+  const enCurso = useRef(false);
+  const ocupado = verificando || enviando;
 
   const enviado = estado.estado === "enviado" && visto !== estado;
   const errores = erroresCliente ?? estado.errores ?? {};
@@ -44,11 +56,19 @@ export function FormularioContacto({ estadoInicial = { estado: "inicial" } }: { 
   const describe = (c: string, extra?: string) =>
     [extra, errores[c] ? `e-${c}` : undefined].filter(Boolean).join(" ") || undefined;
 
-  function alEnviar(e: FormEvent<HTMLFormElement>) {
+  // El botón desaparece al enviar: el foco va al título de la confirmación.
+  useEffect(() => {
+    if (enviado) titulo.current?.focus();
+  }, [enviado]);
+
+  async function alEnviar(e: FormEvent<HTMLFormElement>) {
+    // Se envía a mano, con el token de reCAPTCHA. (`action` queda en el formulario para que, sin JS,
+    // los datos no viajen en la URL.)
+    e.preventDefault();
+    if (enCurso.current || enviando) return;
     const fd = new FormData(e.currentTarget);
     const r = validar(esquemaContacto, Object.fromEntries(fd));
     if (!r.ok) {
-      e.preventDefault();
       setErroresCliente(r.errores);
       window.requestAnimationFrame(() =>
         formulario.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus(),
@@ -56,6 +76,12 @@ export function FormularioContacto({ estadoInicial = { estado: "inicial" } }: { 
       return;
     }
     setErroresCliente(null);
+    enCurso.current = true;
+    setVerificando(true);
+    fd.set("recaptcha", (await tokenRecaptcha(recaptcha, "contacto_sitio")) ?? "");
+    startTransition(() => enviar(fd));
+    enCurso.current = false;
+    setVerificando(false);
   }
 
   if (enviado) {
@@ -80,8 +106,19 @@ export function FormularioContacto({ estadoInicial = { estado: "inicial" } }: { 
           >
             ✓
           </span>{" "}
-          <h2 style={sTitulo}>Recibimos tu consulta</h2>{" "}
-          <p style={{ fontSize: "16px", lineHeight: "1.65", color: "var(--vm-slate)" }}>Te respondemos por email.</p>{" "}
+          <h2 ref={titulo} tabIndex={-1} style={{ ...sTitulo, outline: "none" }}>
+            Recibimos tu consulta
+          </h2>{" "}
+          <p style={{ fontSize: "16px", lineHeight: "1.65", color: "var(--vm-slate)" }}>
+            Te respondemos por email.
+            {estado.codigo && (
+              <>
+                {" "}
+                Guardá este número por si tenés que escribirnos de nuevo:{" "}
+                <code style={{ fontFamily: "var(--vm-font-mono)", color: "var(--vm-deep-teal)" }}>{estado.codigo}</code>.
+              </>
+            )}
+          </p>{" "}
           <button
             type="button"
             className="btn-g"
@@ -123,6 +160,7 @@ export function FormularioContacto({ estadoInicial = { estado: "inicial" } }: { 
         ref={formulario}
         action={enviar}
         onSubmit={alEnviar}
+        onFocus={() => precargarRecaptcha(recaptcha)}
         noValidate
         style={{ marginTop: "20px", display: "flex", flexDirection: "column", gap: "18px" }}
       >
@@ -229,8 +267,8 @@ export function FormularioContacto({ estadoInicial = { estado: "inicial" } }: { 
         <button
           type="submit"
           className="btn-y"
-          disabled={enviando}
-          aria-busy={enviando}
+          disabled={ocupado}
+          aria-busy={ocupado}
           style={{
             display: "inline-flex",
             alignItems: "center",
@@ -249,7 +287,7 @@ export function FormularioContacto({ estadoInicial = { estado: "inicial" } }: { 
             padding: "0 28px",
           }}
         >
-          {enviando ? "Enviando…" : "Enviar consulta"}
+          {ocupado ? "Enviando…" : "Enviar consulta"}
         </button>{" "}
       </form>
     </>

@@ -1,11 +1,23 @@
 import Link from "next/link";
 import { EncabezadoPagina } from "@vm/ui/diseno";
+import { EMAIL_CONTACTO } from "@/lib/contacto/destino";
 import { EstructuraSitio } from "../_componentes/EstructuraSitio";
+import type { ConfigRecaptcha } from "../_contactos/recaptcha-cliente";
 import { FormularioContacto } from "./FormularioContacto";
 import type { EstadoContacto } from "./acciones";
 
-/** Contacto (docs/design/vacamuerta-diseno/pantallas/Contacto.dc.html). */
-export function VistaContacto({ estadoInicial }: { estadoInicial?: EstadoContacto }) {
+/**
+ * Contacto (docs/design/vacamuerta-diseno/pantallas/Contacto.dc.html). Desvíos por pedido del fundador
+ * (T104): el correo es contacto@ y no van «Horario de atención» ni «Tiempo de respuesta», que el diseño
+ * trae «A definir».
+ */
+export function VistaContacto({
+  estadoInicial,
+  recaptcha = null,
+}: {
+  estadoInicial?: EstadoContacto;
+  recaptcha?: ConfigRecaptcha | null;
+}) {
   return (
     <EstructuraSitio pantalla="contacto">
       <EncabezadoPagina Enlace={Link} migas="Contacto" titulo="Contacto">
@@ -47,7 +59,7 @@ export function VistaContacto({ estadoInicial }: { estadoInicial?: EstadoContact
           }}
         >
           {" "}
-          <FormularioContacto estadoInicial={estadoInicial} />{" "}
+          <FormularioContacto estadoInicial={estadoInicial} recaptcha={recaptcha} />{" "}
         </section>{" "}
         <aside style={{ flex: "1 1 320px", maxWidth: "400px", display: "flex", flexDirection: "column", gap: "16px" }}>
           {" "}
@@ -65,15 +77,7 @@ export function VistaContacto({ estadoInicial }: { estadoInicial?: EstadoContact
             <dl style={{ margin: "12px 0 0", display: "flex", flexDirection: "column", gap: "10px", fontSize: "15px" }}>
               <div>
                 <dt style={{ color: "var(--vm-slate)", fontSize: "13px" }}>Email</dt>
-                <dd style={{ margin: "0", fontWeight: "600" }}>soporte@vacamuerta.co</dd>
-              </div>
-              <div>
-                <dt style={{ color: "var(--vm-slate)", fontSize: "13px" }}>Horario de atención</dt>
-                <dd style={{ margin: "0", fontWeight: "600" }}>A definir</dd>
-              </div>
-              <div>
-                <dt style={{ color: "var(--vm-slate)", fontSize: "13px" }}>Tiempo de respuesta</dt>
-                <dd style={{ margin: "0", fontWeight: "600" }}>A definir</dd>
+                <dd style={{ margin: "0", fontWeight: "600" }}>{EMAIL_CONTACTO}</dd>
               </div>
             </dl>
           </section>{" "}

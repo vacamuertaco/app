@@ -40,7 +40,7 @@ export interface DatosConfirmacion {
   rutaFicha: string | null;
 }
 
-const FUENTE = "font-family: Arial, Helvetica, sans-serif";
+export const FUENTE = "font-family: Arial, Helvetica, sans-serif";
 const CELDA = `padding: 6px 0; ${FUENTE}; font-size: 14px; line-height: 20px; border-top: 1px solid #e4eef0`;
 
 /** Fuera de la plantilla, una sola vez: el botón principal del email al anunciante («Ver interesado», T63). */
@@ -57,7 +57,7 @@ export const ACCION_PRINCIPAL_INTERESADO = {
 
 /** Sin caracteres de control ni saltos de línea: lo que llega a una cabecera o a un enlace. */
 // eslint-disable-next-line no-control-regex -- justamente se quitan los caracteres de control
-const sinControl = (v: string) => v.replace(/[\u0000-\u001f\u007f\u2028\u2029]/g, " ").replace(/\s+/g, " ").trim();
+export const sinControl = (v: string) => v.replace(/[\u0000-\u001f\u007f\u2028\u2029]/g, " ").replace(/\s+/g, " ").trim();
 
 /** mailto con el asunto «Re: {título}» codificado: no admite inyectar cabeceras ni otros destinatarios. */
 export function mailtoResponder(email: string, titulo: string): string {
@@ -66,20 +66,22 @@ export function mailtoResponder(email: string, titulo: string): string {
   return `mailto:${destino}?subject=${encodeURIComponent(asunto)}`;
 }
 
-function fila(etiqueta: string, valorHtml: string): string {
+export function fila(etiqueta: string, valorHtml: string): string {
   return `<tr><td style="${CELDA}; color: #41565e">${escapar(etiqueta)}</td><td align="right" style="${CELDA}; font-weight: bold; color: #16232b">${valorHtml}</td></tr>`;
 }
 
 /** Texto en varias líneas escapado (los saltos del mensaje se conservan). */
-const parrafos = (v: string) => escapar(v).replace(/\n/g, "<br>");
+export const parrafos = (v: string) => escapar(v).replace(/\n/g, "<br>");
 
-function marco(o: {
+export function marco(o: {
   asunto: string;
   vistaPrevia: string;
   etiqueta: string;
   titulo: string;
   bloques: string;
   motivo: string;
+  /** Última línea del pie. */
+  cierre?: string;
   origen: string;
 }): string {
   const sitio = o.origen.replace(/\/+$/, "");
@@ -93,14 +95,14 @@ function marco(o: {
 <tr><td bgcolor="#042f34" style="padding: 22px 40px; background: #042f34"><p style="margin: 0; ${FUENTE}; font-size: 24px; font-weight: bold; color: #ffffff">vacamuerta<span style="color: #fdc732">.co</span></p></td></tr>
 <tr><td style="padding: 36px 40px 0"><p style="margin: 0; ${FUENTE}; font-size: 13px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; color: #0b555f">${escapar(o.etiqueta)}</p><h1 style="margin: 10px 0 0; ${FUENTE}; font-size: 28px; line-height: 34px; font-weight: bold; color: #16232b">${escapar(o.titulo)}</h1></td></tr>
 ${o.bloques}
-<tr><td bgcolor="#f4f8f9" style="padding: 22px 40px 26px; background: #f4f8f9; border-top: 1px solid #d5e2e5; ${FUENTE}; font-size: 13px; line-height: 20px; color: #41565e"><p style="margin: 0"><a href="${escapar(sitio)}" style="color: #0b555f; font-weight: bold">vacamuerta.co</a> · <a href="${escapar(sitio)}/preguntas-frecuentes" style="color: #0b555f; font-weight: bold">Ayuda</a> · <a href="${escapar(sitio)}/privacidad" style="color: #0b555f; font-weight: bold">Privacidad</a></p><p style="margin: 8px 0 0">${escapar(o.motivo)}</p><p style="margin: 8px 0 0">Este email se envía desde una casilla que no recibe respuestas. © 2026 Dibrand LLC.</p></td></tr>
+<tr><td bgcolor="#f4f8f9" style="padding: 22px 40px 26px; background: #f4f8f9; border-top: 1px solid #d5e2e5; ${FUENTE}; font-size: 13px; line-height: 20px; color: #41565e"><p style="margin: 0"><a href="${escapar(sitio)}" style="color: #0b555f; font-weight: bold">vacamuerta.co</a> · <a href="${escapar(sitio)}/preguntas-frecuentes" style="color: #0b555f; font-weight: bold">Ayuda</a> · <a href="${escapar(sitio)}/privacidad" style="color: #0b555f; font-weight: bold">Privacidad</a></p><p style="margin: 8px 0 0">${escapar(o.motivo)}</p><p style="margin: 8px 0 0">${escapar(o.cierre ?? "Este email se envía desde una casilla que no recibe respuestas. © 2026 Dibrand LLC.")}</p></td></tr>
 </table>
 </td></tr></table>
 </body>
 </html>`;
 }
 
-const bloqueTexto = (texto: string) =>
+export const bloqueTexto = (texto: string) =>
   `<tr><td style="padding: 16px 40px 0"><p style="margin: 0; ${FUENTE}; font-size: 16px; line-height: 25px; color: #16232b">${escapar(texto)}</p></td></tr>`;
 
 const bloqueBoton = (texto: string, enlace: string, nota: string | null) =>

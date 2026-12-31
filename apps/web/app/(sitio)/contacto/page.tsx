@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { configRecaptchaCliente } from "@/lib/contactos/recaptcha";
 import { VistaContacto } from "./VistaContacto";
 
 export const metadata: Metadata = {
@@ -8,5 +9,5 @@ export const metadata: Metadata = {
 
 /** Contacto (docs/design/vacamuerta-diseno/pantallas/Contacto.dc.html). */
 export default function Contacto() {
-  return <VistaContacto />;
+  return <VistaContacto recaptcha={configRecaptchaCliente()} />;
 }
