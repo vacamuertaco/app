@@ -22,7 +22,7 @@ export const TOKEN_PRUEBA = "clave-de-prueba";
 export const UMBRAL_PUNTAJE = 0.5;
 export const URL_SITEVERIFY = "https://www.google.com/recaptcha/api/siteverify";
 
-export const ACCIONES_RECAPTCHA = ["enviar_contacto", "cv_subida", "denunciar"] as const;
+export const ACCIONES_RECAPTCHA = ["enviar_contacto", "cv_subida", "denunciar", "contacto_sitio"] as const;
 export type AccionRecaptcha = (typeof ACCIONES_RECAPTCHA)[number];
 
 const esProduccion = () => process.env.VERCEL_ENV === "production";

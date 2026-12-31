@@ -36,10 +36,16 @@ describe("TOTP de las pruebas E2E (RFC 6238)", () => {
 
   it("codigoSiguiente rota entre los pasos que Auth acepta", () => {
     const clave = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ";
-    const a = codigoSiguiente(clave, 59_000);
-    const b = codigoSiguiente(clave, 59_000);
-    const c = codigoSiguiente(clave, 59_000);
+    const a = codigoSiguiente(clave, 45_000);
+    const b = codigoSiguiente(clave, 45_000);
+    const c = codigoSiguiente(clave, 45_000);
     expect(new Set([a, b, c]).size).toBe(3);
-    expect(a).toBe(codigoTotp(clave, 0, 59_000));
+    expect(a).toBe(codigoTotp(clave, 0, 45_000));
+  });
+
+  it("sobre el final del paso no usa el código anterior, que vencería antes de verificarse", () => {
+    const clave = "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP";
+    const dados = [1, 2, 3, 4].map(() => codigoSiguiente(clave, 59_000));
+    expect(dados).not.toContain(codigoTotp(clave, -1, 59_000));
   });
 });

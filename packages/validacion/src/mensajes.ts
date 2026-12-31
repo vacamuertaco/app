@@ -137,6 +137,17 @@ export const mensajes = {
     texto: "Revisá el código del aviso: usá solo letras, números y guiones (Ej.: VM-2045).",
     fuente: "Propio: el diseño Contacto no trae errores; el ejemplo es del diseño",
   },
+  emailConsultaAsunto: { texto: "Consulta {codigo} · {motivo}", fuente: "Propio: el diseño no trae el email de la consulta (T104)" },
+  emailConsultaEtiqueta: { texto: "Consulta del sitio", fuente: "Propio: el diseño no trae el email de la consulta (T104)" },
+  emailConsultaTitulo: { texto: "Consulta {codigo}", fuente: "Propio: el diseño no trae el email de la consulta (T104)" },
+  emailConsultaResponder: {
+    texto: "Al responder este email le escribís a quien consultó.",
+    fuente: "Propio: el diseño no trae el email de la consulta (T104)",
+  },
+  emailConsultaMotivo: {
+    texto: "Recibiste este email porque alguien completó el formulario de Contacto de vacamuerta.co.",
+    fuente: "Propio: el diseño no trae el email de la consulta (T104)",
+  },
   contactoMensajeObligatorio: {
     texto: "Escribí tu consulta.",
     fuente: "Propio: el diseño Contacto no trae errores",

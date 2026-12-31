@@ -2,6 +2,8 @@ import "server-only";
 import { crearClienteServicio } from "@vm/db/admin";
 import { rutaFichaEmpleo } from "@/lib/listados/rutas";
 import { origenSitio } from "@/lib/cuenta/origen";
+import { EMAIL_CONTACTO } from "@/lib/contacto/destino";
+import { emailConsultaSitio } from "./consultaSitio";
 import { enviarConBrevo, type EmailSaliente, type ResultadoEnvio } from "./brevo";
 import { emailConfirmacionContacto, emailNuevoInteresado } from "./contactos";
 import { emailSimplePorVencer } from "./simplePorVencer";
@@ -89,6 +91,17 @@ export function armarEmail(tipo: string | null, datos: unknown, origen: string):
     );
     // Reply-To = correo de quien contactó: «Responder» en el correo le escribe directo.
     return { para: { email: para, nombre: anunciante }, ...armado, responderA: { email: interesado, nombre }, etiqueta: "contacto_nuevo" };
+  }
+  if (tipo === "consulta_sitio") {
+    const email = correo(d.email);
+    const codigo = texto(d.codigo);
+    const motivo = texto(d.motivo);
+    const nombre = texto(d.nombre);
+    const mensaje = texto(d.mensaje);
+    if (!email || !codigo || !motivo || !nombre || !mensaje) return null;
+    const armado = emailConsultaSitio({ codigo, motivo, codigoAviso: texto(d.codigo_aviso), nombre, email, mensaje }, origen);
+    // Reply-To = quien consultó: «Responder» en la casilla le escribe directo.
+    return { para: { email: EMAIL_CONTACTO }, ...armado, responderA: { email, nombre }, etiqueta: "consulta_sitio" };
   }
   if (tipo === "contacto_confirmacion") {
     const para = correo(d.destinatario);

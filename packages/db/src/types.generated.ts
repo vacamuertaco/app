@@ -448,6 +448,39 @@ export type Database = {
         }
         Relationships: []
       }
+      consulta_sitio: {
+        Row: {
+          codigo: string | null
+          codigo_aviso: string | null
+          creado_en: string
+          email: string
+          id: number
+          mensaje: string
+          motivo: string
+          nombre: string
+        }
+        Insert: {
+          codigo?: string | null
+          codigo_aviso?: string | null
+          creado_en?: string
+          email: string
+          id?: never
+          mensaje: string
+          motivo: string
+          nombre: string
+        }
+        Update: {
+          codigo?: string | null
+          codigo_aviso?: string | null
+          creado_en?: string
+          email?: string
+          id?: never
+          mensaje?: string
+          motivo?: string
+          nombre?: string
+        }
+        Relationships: []
+      }
       contacto: {
         Row: {
           anunciante_id: string
@@ -1430,6 +1463,19 @@ export type Database = {
         Returns: {
           permitido: boolean
           reintentar_en: number
+        }[]
+      }
+      consulta_sitio_crear: {
+        Args: {
+          p_codigo_aviso: string
+          p_email: string
+          p_mensaje: string
+          p_motivo: string
+          p_nombre: string
+        }
+        Returns: {
+          codigo: string
+          resultado: string
         }[]
       }
       contacto_crear: {
