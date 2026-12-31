@@ -46,10 +46,19 @@ const usados = new Map<string, Set<string>>();
 /** Desplazamientos que Auth acepta (±1 paso): se rotan para no repetir el mismo código seguido. */
 const DESPLAZAMIENTOS = [0, 1, -1] as const;
 
+/**
+ * Margen mínimo para usar el código del paso anterior: si el paso cambia antes de que Auth lo verifique,
+ * queda a dos pasos y lo rechaza (el ingreso de la prueba no llega nunca a destino).
+ */
+const MARGEN_PASO_ANTERIOR_MS = 5_000;
+
 /** Un código válido ahora para esa clave, evitando repetir el último que se usó. */
 export function codigoSiguiente(clave: string, ahoraMs = Date.now()): string {
   const ya = usados.get(clave) ?? new Set<string>();
-  const candidatos = DESPLAZAMIENTOS.map((d) => codigoTotp(clave, d, ahoraMs));
+  const restaMs = 30_000 - (ahoraMs % 30_000);
+  const candidatos = DESPLAZAMIENTOS.filter((d) => d !== -1 || restaMs >= MARGEN_PASO_ANTERIOR_MS).map((d) =>
+    codigoTotp(clave, d, ahoraMs),
+  );
   const libre = candidatos.find((c) => !ya.has(c)) ?? candidatos[0]!;
   if (ya.size >= DESPLAZAMIENTOS.length) ya.clear();
   ya.add(libre);
